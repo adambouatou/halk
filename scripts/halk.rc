@@ -1,5 +1,7 @@
 on post-fs-data
     exec_background - root root -- /system/bin/halk-zram
+    mkdir /data/local/tmp 0771 shell shell
+    exec_background - root root -- /system/bin/halk-lmkd
 
 on property:sys.boot_completed=1
     # essais en machine virtuelle : pas de mise en veille

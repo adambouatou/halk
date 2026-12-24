@@ -20,7 +20,7 @@ sudo python3 scripts/sans_omx.py arbre/system/vendor/etc/vintf | tee -a "$R/omx.
 sudo cp arbre/system/bin/lmkd "$R/lmkd.bin"; sudo chmod a+r "$R/lmkd.bin"
 # modules du noyau HALK a la place de ceux de BlissOS
 sudo rm -rf arbre/system/lib/modules/* ; sudo mkdir -p arbre/system/lib/modules; sudo tar -C arbre/system/lib/modules --zstd -xf sortie/modules.tar.zst; sudo find arbre/system/lib/modules -name build -delete
-sudo cp scripts/halk.rc arbre/system/etc/init/halk.rc; sudo cp scripts/halk-zram.sh arbre/system/bin/halk-zram; sudo chown 0:2000 arbre/system/bin/halk-zram; sudo chmod 755 arbre/system/bin/halk-zram; sudo chmod 644 arbre/system/etc/init/halk.rc
+sudo cp scripts/halk.rc arbre/system/etc/init/halk.rc; sudo cp scripts/halk-zram.sh arbre/system/bin/halk-zram; sudo chown 0:2000 arbre/system/bin/halk-zram; sudo chmod 755 arbre/system/bin/halk-zram; sudo chmod 644 arbre/system/etc/init/halk.rc; sudo install -o 0 -g 2000 -m 755 scripts/lmkd.sh arbre/system/bin/halk-lmkd
 sudo tee -a arbre/system/build.prop < scripts/halk.prop >/dev/null
 rm -f img/system.img; sudo mkfs.erofs -zlz4hc,9 -C65536 img/system.img arbre >/dev/null; ls -la img | tee -a "$R/taille_avant.txt"; sudo rm -rf arbre
 truncate -s 5G img/halk.img; mkfs.ext4 -q -L HALK -O ^has_journal img/halk.img; tune2fs -O has_journal img/halk.img >/dev/null 2>&1; mkdir -p d; sudo mount -o loop img/halk.img d; sudo mkdir -p d/HALK/data
