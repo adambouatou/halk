@@ -17,6 +17,7 @@ sudo grep -rlE 'media\.omx|omx-ffmpeg' arbre/system/etc arbre/system/vendor/etc 
 sudo find arbre -name '*.rc' -path '*init*' -exec grep -lE '^service .*(media\.omx|omx@)' {} + 2>/dev/null | while read -r f; do sudo grep -H '' "$f" >> "$R/omx.txt"; sudo rm "$f"; done || true
 sudo cp arbre/system/vendor/etc/vintf/manifest.xml "$R/manifest_vendor.xml" 2>/dev/null || true; sudo chmod a+r "$R"/*
 sudo python3 scripts/sans_omx.py arbre/system/vendor/etc/vintf | tee -a "$R/omx.txt"
+sudo cp arbre/system/bin/lmkd "$R/lmkd.bin"; sudo chmod a+r "$R/lmkd.bin"
 # modules du noyau HALK a la place de ceux de BlissOS
 sudo rm -rf arbre/system/lib/modules/* ; sudo mkdir -p arbre/system/lib/modules; sudo tar -C arbre/system/lib/modules --zstd -xf sortie/modules.tar.zst; sudo find arbre/system/lib/modules -name build -delete
 sudo cp scripts/halk.rc arbre/system/etc/init/halk.rc; sudo cp scripts/halk-zram.sh arbre/system/bin/halk-zram; sudo chown 0:2000 arbre/system/bin/halk-zram; sudo chmod 755 arbre/system/bin/halk-zram; sudo chmod 644 arbre/system/etc/init/halk.rc

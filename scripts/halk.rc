@@ -2,6 +2,8 @@ on post-fs-data
     exec_background - root root -- /system/bin/halk-zram
 
 on property:sys.boot_completed=1
+    # essais en machine virtuelle : pas de mise en veille
+    exec_background - root root -- /system/bin/sh -c "grep -q halk.essai=1 /proc/cmdline && echo halk > /sys/power/wake_lock"
     stop statsd
     stop incidentd
     stop traced
