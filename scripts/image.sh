@@ -1,13 +1,13 @@
 #!/bin/bash
 # Fabrique le disque HALK : Android 12L allege, noyau HALK, installe sur ext4
-set -euo pipefail; cd "$(dirname "$0")/.."; mkdir -p rapport img; R=$PWD/rapport
+set -euo pipefail; trap 'echo "ERREUR ligne $LINENO : $BASH_COMMAND"' ERR; set -E; cd "$(dirname "$0")/.."; mkdir -p rapport img; R=$PWD/rapport
 sudo apt-get install -y -q erofs-utils aapt rsync squashfs-tools >/dev/null
 xorriso -osirrox on -indev bliss.iso -find / -maxdepth 1 2>/dev/null | tee "$R/racine_iso.txt"
 F=$(grep -oE 'system\.(sfs|efs|img)' "$R/racine_iso.txt" | head -1); xorriso -osirrox on -indev bliss.iso -extract "/$F" "img/$F" 2>/dev/null
 mkdir -p m1 m2; sudo mount -o loop,ro "img/$F" m1; S=m1; [ -f m1/system.img ] && { sudo mount -o loop,ro m1/system.img m2; S=m2; }
 sudo rsync -aHAX "$S/" arbre/; sudo umount m2 2>/dev/null || true; sudo umount m1; rm -f "img/$F"; sudo du -sm arbre | tee "$R/taille_avant.txt"
 # inventaire des applications par nom de paquet
-sudo find arbre -name '*.apk' | while read -r a; do p=$(sudo aapt dump badging "$a" 2>/dev/null | sed -n "s/^package: name='\([^']*\)'.*/\1/p;T;q"); echo "$p $(sudo stat -c %s "$a") $a"; done | sort > "$R/applications.txt"
+sudo find arbre -name '*.apk' | while read -r a; do p=$( (sudo aapt dump badging "$a" 2>/dev/null </dev/null || true) | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | tail -1); echo "$p $(sudo stat -c %s "$a") $a"; done | sort > "$R/applications.txt"
 while read -r p; do [ -n "$p" ] || continue; case $p in \#*) continue;; esac
   awk -v p="$p" '$1==p{print $3}' "$R/applications.txt" | while read -r a; do d=$(dirname "$a"); case $d in */app/*|*/priv-app/*) sudo rm -rf "$d"; echo "retire $p";; esac; done; done < scripts/retirer.txt | tee "$R/retires.txt"
 # modules du noyau HALK a la place de ceux de BlissOS
