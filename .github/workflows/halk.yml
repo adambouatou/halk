@@ -21,6 +21,7 @@ jobs:
         with: { name: noyau, path: sortie, retention-days: 7 }
   android:
     needs: noyau
+    permissions: { contents: write }
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -34,3 +35,10 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: rapport, path: rapport, retention-days: 14 }
+      - if: always()
+        name: Rapport dans la branche rapports
+        run: |
+          mkdir -p rapport; cd rapport; find . -type f -size +8M -exec truncate -s 8M {} +
+          git init -q -b rapports; git config user.name HALK; git config user.email halk@localhost
+          git add -A; git commit -qm "essai ${{ github.run_id }} ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" rapports
