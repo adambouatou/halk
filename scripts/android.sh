@@ -14,6 +14,7 @@ sha256sum bliss.iso | tee -a rapport/resume.md; xorriso -indev bliss.iso -find /
 xorriso -osirrox on -indev bliss.iso -extract /initrd.img initrd.img -extract /kernel noyau_bliss 2>/dev/null; chmod u+w initrd.img noyau_bliss
 # modules HALK ajoutes a l'initrd par concatenation
 mkdir -p a/lib/modules; tar -C a/lib/modules --zstd -xf sortie/modules.tar.zst; (cd a; find . | cpio -o -H newc 2>/dev/null | gzip) > mod.gz; cat initrd.img mod.gz > initrd-halk.img
+ECHECS=0
 essai(){ # nom processeur memoire noyau initrd delai
   local n=$1 s; s=$(date +%s); rm -f mon ser; echo "--- essai $n"
   local amorce=(-kernel "$4" -initrd "$5" -append "root=/dev/ram0 console=ttyS0 HWACCEL=0 androidboot.selinux=permissive androidboot.enable_console=1 halk.essai=1 SLEEP_STATE=none sysrq_always_enabled ignore_loglevel DEBUG= ${7:-}")
@@ -37,7 +38,8 @@ try:
     s=socket.socket(socket.AF_UNIX);s.connect('mon');time.sleep(1);s.sendall(f'screendump {sys.argv[1]}.ppm\n'.encode());time.sleep(3)
 except Exception as e: print(e)
 P
-  convert $n.ppm rapport/$n.png 2>/dev/null; kill $p 2>/dev/null; wait $p 2>/dev/null; grep -aE "Kernel panic|not syncing|Call Trace" rapport/$n-serie.txt | head -5 | tee -a rapport/resume.md; }
+  convert $n.ppm rapport/$n.png 2>/dev/null; local lum; lum=$(convert $n.ppm -colorspace Gray -format '%[fx:int(1000*standard_deviation)]' info: 2>/dev/null || echo 0)
+  if [ "${lum:-0}" -ge 15 ]; then note "$n : affichage correct ($lum)"; else note "$n : ECRAN NOIR ($lum)"; ECHECS=$((ECHECS+1)); fi; [ $ok = oui ] || ECHECS=$((ECHECS+1)); kill $p 2>/dev/null; wait $p 2>/dev/null; grep -aE "Kernel panic|not syncing|Call Trace" rapport/$n-serie.txt | head -5 | tee -a rapport/resume.md; }
 note "| Essai | Processeur | Memoire | Resultat | Duree |"; note "|---|---|---|---|---|"
 bash scripts/image.sh > rapport/image.log 2>&1 || { note "ECHEC : fabrication de l'image"; tail -20 rapport/image.log; exit 0; }
 V="-drive file=img/halk.img,format=raw,if=none,id=h,cache=unsafe,snapshot=on"
@@ -48,6 +50,8 @@ VGA=std essai virtualbox-secours-1go Nehalem 1024 disque - 200 "" "$V -device ah
 VGA=std essai uefi-usb-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 $E -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"
 VGA=std essai uefi-secours-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 -smbios type=1,product=HALK-ESSAI-SECOURS -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"
 ACC_ESSAI=tcg,thread=multi essai n450-bios-usb n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 1500 "" "$V -device usb-ehci,id=u -device usb-storage,bus=u.0,drive=h,bootindex=1 $E"
+essai port-adb-ferme Nehalem 1024 disque - 90 "" "$V -device ide-hd,drive=h"; ECHECS=$((ECHECS-1)) # adb doit rester muet : "non" attendu
+note "Echecs : $ECHECS"; [ $ECHECS -eq 0 ] || { note "IMAGE NON LIVREE"; exit 0; }
 mkdir -p livraison-usb livraison-virtualbox
 qemu-img convert -O vdi img/halk.img livraison-virtualbox/HALK.vdi; mv img/halk.img livraison-usb/HALK.img; cp LISEZMOI.txt livraison-usb/; cp LISEZMOI.txt livraison-virtualbox/; ls -la livraison-* | tee -a rapport/resume.md
 exit 0
