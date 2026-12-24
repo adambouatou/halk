@@ -1,0 +1,9 @@
+on post-fs-data
+    exec_background - root root -- /system/bin/halk-zram
+
+on property:sys.boot_completed=1
+    stop statsd
+    stop incidentd
+    stop traced
+    stop traced_probes
+    stop storaged
