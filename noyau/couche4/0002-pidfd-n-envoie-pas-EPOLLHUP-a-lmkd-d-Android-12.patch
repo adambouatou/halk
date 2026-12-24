@@ -1,0 +1,45 @@
+From d271309041e00def3dd81842a35f70b0b57acff2 Mon Sep 17 00:00:00 2001
+From: HALK <halk@localhost>
+Date: Thu, 24 Dec 2026 19:39:40 +0000
+Subject: [PATCH] pidfd: n'envoie pas EPOLLHUP a lmkd d'Android 12
+
+---
+ fs/Kconfig | 9 +++++++++
+ fs/pidfs.c | 3 ++-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/fs/Kconfig b/fs/Kconfig
+index 0bfdaecaa..90157d760 100644
+--- a/fs/Kconfig
++++ b/fs/Kconfig
+@@ -422,4 +422,13 @@ source "fs/unicode/Kconfig"
+ config IO_WQ
+ 	bool
+ 
++config HALK_PIDFD_NO_HUP
++	bool "Do not report EPOLLHUP on the pidfd of a reaped process"
++	help
++	  Since pidfs, polling the pidfd of a reaped process also returns
++	  EPOLLHUP. The lmkd daemon of Android 12 takes any EPOLLHUP for the
++	  loss of its connection to the system server: after a kill it closes
++	  that connection, breaks its event counter and spins at real-time
++	  priority. Say Y to keep the former behaviour (EPOLLIN only).
++
+ endmenu
+diff --git a/fs/pidfs.c b/fs/pidfs.c
+index 19ffb1f0b..43d76cbe2 100644
+--- a/fs/pidfs.c
++++ b/fs/pidfs.c
+@@ -265,7 +265,8 @@ static __poll_t pidfd_poll(struct file *file, struct poll_table_struct *pts)
+ 	guard(rcu)();
+ 	task = pid_task(pid, PIDTYPE_PID);
+ 	if (!task)
+-		poll_flags = EPOLLIN | EPOLLRDNORM | EPOLLHUP;
++		poll_flags = EPOLLIN | EPOLLRDNORM |
++			     (IS_ENABLED(CONFIG_HALK_PIDFD_NO_HUP) ? 0 : EPOLLHUP);
+ 	else if (task->exit_state && !delay_group_leader(task))
+ 		poll_flags = EPOLLIN | EPOLLRDNORM;
+ 
+-- 
+2.43.0
+

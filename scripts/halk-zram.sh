@@ -8,5 +8,6 @@ echo $((m * 3 / 4))K > /sys/block/zram0/disksize
 z=/dev/block/zram0; [ -e $z ] || z=/dev/zram0
 mkswap $z && swapon $z
 echo 120 > /proc/sys/vm/swappiness
-echo 6144 > /proc/sys/vm/min_free_kbytes
+echo 16384 > /proc/sys/vm/min_free_kbytes
+echo 100 > /proc/sys/vm/watermark_scale_factor
 echo 0 > /proc/sys/vm/page-cluster

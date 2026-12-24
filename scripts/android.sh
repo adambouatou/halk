@@ -43,4 +43,5 @@ D="-drive file=img/halk.img,format=raw,if=virtio,cache=unsafe"
 essai disque-2go Nehalem 2048 sortie/bzImage initrd-halk.img 300 "SRC=HALK" "$D"
 essai disque-1go Nehalem 1024 sortie/bzImage initrd-halk.img 300 "SRC=HALK" "$D"
 essai disque-1go-llvmpipe Nehalem 1024 sortie/bzImage initrd-halk.img 300 "SRC=HALK MESA_LLVMPIPE=1" "$D"
+ACC_ESSAI=tcg,thread=multi essai n450-emule n270,+lm,+syscall,+lahf_lm,+cx16 1024 sortie/bzImage initrd-halk.img 1500 "SRC=HALK" "$D"
 exit 0
