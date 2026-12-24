@@ -32,6 +32,10 @@ jobs:
         uses: actions/cache@v4
         with: { path: bliss.iso, key: bliss-15-foss }
       - run: bash scripts/android.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: HALK-cle-USB, path: livraison-usb, retention-days: 90, compression-level: 6, if-no-files-found: warn }
+      - uses: actions/upload-artifact@v4
+        with: { name: HALK-VirtualBox, path: livraison-virtualbox, retention-days: 90, compression-level: 6, if-no-files-found: warn }
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: rapport, path: rapport, retention-days: 14 }

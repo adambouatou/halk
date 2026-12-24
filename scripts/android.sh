@@ -2,7 +2,7 @@
 # Demarre Android 12L (BlissOS 15) sur le noyau HALK, puis mesure et photographie
 set -uo pipefail; cd "$(dirname "$0")/.."; mkdir -p rapport
 note(){ echo "$*" | tee -a rapport/resume.md "${GITHUB_STEP_SUMMARY:-/dev/null}"; }
-sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 xorriso adb zstd imagemagick >/dev/null
+sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 xorriso adb zstd imagemagick ovmf >/dev/null
 sudo chmod 666 /dev/kvm 2>/dev/null; ACC=tcg; [ -w /dev/kvm ] && ACC=kvm; note "Acceleration : $ACC"
 if [ ! -s bliss.iso ]; then
   curl -fsSL "https://sourceforge.net/projects/blissos-x86/rss?path=/Official/BlissOS15" -o rss.xml
@@ -16,9 +16,10 @@ xorriso -osirrox on -indev bliss.iso -extract /initrd.img initrd.img -extract /k
 mkdir -p a/lib/modules; tar -C a/lib/modules --zstd -xf sortie/modules.tar.zst; (cd a; find . | cpio -o -H newc 2>/dev/null | gzip) > mod.gz; cat initrd.img mod.gz > initrd-halk.img
 essai(){ # nom processeur memoire noyau initrd delai
   local n=$1 s; s=$(date +%s); rm -f mon ser; echo "--- essai $n"
-  qemu-system-x86_64 -accel ${ACC_ESSAI:-$ACC} -cpu "$2" -smp 2 -m "$3" -display none -vga virtio -chardev socket,id=ser,path=ser,server=on,wait=off,logfile=rapport/$n-serie.txt -serial chardev:ser -monitor unix:mon,server,nowait \
-    -nic user,model=e1000,hostfwd=tcp::5555-:5555 -device virtio-tablet-pci -audiodev none,id=a -device intel-hda -device hda-duplex,audiodev=a ${8:--cdrom bliss.iso} -kernel "$4" -initrd "$5" \
-    -append "root=/dev/ram0 console=ttyS0 HWACCEL=0 androidboot.selinux=permissive androidboot.enable_console=1 halk.essai=1 SLEEP_STATE=none sysrq_always_enabled ignore_loglevel DEBUG= ${7:-}" & local p=$! ok=non
+  local amorce=(-kernel "$4" -initrd "$5" -append "root=/dev/ram0 console=ttyS0 HWACCEL=0 androidboot.selinux=permissive androidboot.enable_console=1 halk.essai=1 SLEEP_STATE=none sysrq_always_enabled ignore_loglevel DEBUG= ${7:-}")
+  [ "$4" = disque ] && amorce=(-boot c)
+  qemu-system-x86_64 -accel ${ACC_ESSAI:-$ACC} -cpu "$2" -smp 2 -m "$3" -display none -vga ${VGA:-virtio} -chardev socket,id=ser,path=ser,server=on,wait=off,logfile=rapport/$n-serie.txt -serial chardev:ser -monitor unix:mon,server,nowait \
+    -nic user,model=e1000,hostfwd=tcp::5555-:5555 -device virtio-tablet-pci -audiodev none,id=a -device intel-hda -device hda-duplex,audiodev=a ${8:--cdrom bliss.iso} "${amorce[@]}" & local p=$! ok=non
   while [ $(( $(date +%s) - s )) -lt "$6" ] && kill -0 $p 2>/dev/null; do sleep 10; adb connect 127.0.0.1:5555 >/dev/null 2>&1
     [ "$(timeout 8 adb -s 127.0.0.1:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { ok=oui; break; }; done
   note "| $n | $2 | $3 Mo | demarre : $ok | $(( $(date +%s) - s )) s |"
@@ -39,9 +40,14 @@ P
   convert $n.ppm rapport/$n.png 2>/dev/null; kill $p 2>/dev/null; wait $p 2>/dev/null; grep -aE "Kernel panic|not syncing|Call Trace" rapport/$n-serie.txt | head -5 | tee -a rapport/resume.md; }
 note "| Essai | Processeur | Memoire | Resultat | Duree |"; note "|---|---|---|---|---|"
 bash scripts/image.sh > rapport/image.log 2>&1 || { note "ECHEC : fabrication de l'image"; tail -20 rapport/image.log; exit 0; }
-D="-drive file=img/halk.img,format=raw,if=virtio,cache=unsafe"
-essai disque-2go Nehalem 2048 sortie/bzImage initrd-halk.img 300 "SRC=HALK" "$D"
-essai disque-1go Nehalem 1024 sortie/bzImage initrd-halk.img 300 "SRC=HALK" "$D"
-essai disque-1go-llvmpipe Nehalem 1024 sortie/bzImage initrd-halk.img 300 "SRC=HALK MESA_LLVMPIPE=1" "$D"
-ACC_ESSAI=tcg,thread=multi essai n450-emule n270,+lm,+syscall,+lahf_lm,+cx16 1024 sortie/bzImage initrd-halk.img 1500 "SRC=HALK" "$D"
+V="-drive file=img/halk.img,format=raw,if=none,id=h,cache=unsafe,snapshot=on"
+cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd
+E="-smbios type=1,product=HALK-ESSAI"
+essai bios-ide-1go Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"
+VGA=vmware essai bios-ahci-vmware-1go Nehalem 1024 disque - 300 "" "$V -device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0 $E"
+essai uefi-usb-2go Nehalem 2048 disque - 300 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 $E -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"
+essai port-adb-ferme Nehalem 1024 disque - 90 "" "$V -device ide-hd,drive=h"
+ACC_ESSAI=tcg,thread=multi essai n450-bios-usb n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 1500 "" "$V -device usb-ehci,id=u -device usb-storage,bus=u.0,drive=h,bootindex=1 $E"
+mkdir -p livraison-usb livraison-virtualbox
+qemu-img convert -O vdi img/halk.img livraison-virtualbox/HALK.vdi; mv img/halk.img livraison-usb/HALK.img; cp LISEZMOI.txt livraison-usb/; cp LISEZMOI.txt livraison-virtualbox/; ls -la livraison-* | tee -a rapport/resume.md
 exit 0

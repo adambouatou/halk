@@ -1,0 +1,14 @@
+HALK - Android 12L sur noyau HALK, version de developpement
+
+Il faut un processeur 64 bits (Atom N450 ou plus recent) et 1 Go de memoire. Pas d'Atom N270 / N280.
+
+CLE USB (8 Go ou plus) : ecrire HALK.img sur la cle avec Rufus (mode image DD) ou balenaEtcher.
+  ATTENTION : tout le contenu de la cle est efface. Demarrer ensuite l'ordinateur sur la cle.
+  Rien n'est ecrit sur le disque de l'ordinateur tant que vous n'y touchez pas depuis Android.
+
+VIRTUALBOX : nouvelle machine, type Linux, version "Other Linux (64-bit)", 2 processeurs, 1024 a 2048 Mo,
+  "utiliser un disque existant" : HALK.vdi. Affichage : controleur VMSVGA, 64 Mo ou plus.
+  Reseau : NAT, carte Intel PRO/1000. Ecran noir : choisir "affichage de secours" au demarrage.
+
+Limites connues : SELinux en mode permissif, mise en veille coupee, affichage calcule par le processeur.
+Base Android : BlissOS 15 (BlissRoms-x86), logiciel libre. HALK n'est pas un produit de BlissLabs.

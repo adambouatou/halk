@@ -20,8 +20,19 @@ sudo python3 scripts/sans_omx.py arbre/system/vendor/etc/vintf | tee -a "$R/omx.
 sudo cp arbre/system/bin/lmkd "$R/lmkd.bin"; sudo chmod a+r "$R/lmkd.bin"
 # modules du noyau HALK a la place de ceux de BlissOS
 sudo rm -rf arbre/system/lib/modules/* ; sudo mkdir -p arbre/system/lib/modules; sudo tar -C arbre/system/lib/modules --zstd -xf sortie/modules.tar.zst; sudo find arbre/system/lib/modules -name build -delete
-sudo cp scripts/halk.rc arbre/system/etc/init/halk.rc; sudo cp scripts/halk-zram.sh arbre/system/bin/halk-zram; sudo chown 0:2000 arbre/system/bin/halk-zram; sudo chmod 755 arbre/system/bin/halk-zram; sudo chmod 644 arbre/system/etc/init/halk.rc; sudo install -o 0 -g 2000 -m 755 scripts/lmkd.sh arbre/system/bin/halk-lmkd
+sudo cp scripts/halk.rc arbre/system/etc/init/halk.rc; sudo cp scripts/halk-zram.sh arbre/system/bin/halk-zram; sudo chown 0:2000 arbre/system/bin/halk-zram; sudo chmod 755 arbre/system/bin/halk-zram; sudo chmod 644 arbre/system/etc/init/halk.rc; sudo install -o 0 -g 2000 -m 755 scripts/lmkd.sh arbre/system/bin/halk-lmkd; sudo install -o 0 -g 2000 -m 755 scripts/essai.sh arbre/system/bin/halk-essai
 sudo tee -a arbre/system/build.prop < scripts/halk.prop >/dev/null
 rm -f img/system.img; sudo mkfs.erofs -zlz4hc,9 -C65536 img/system.img arbre >/dev/null; ls -la img | tee -a "$R/taille_avant.txt"; sudo rm -rf arbre
-truncate -s 5G img/halk.img; mkfs.ext4 -q -L HALK -O ^has_journal img/halk.img; tune2fs -O has_journal img/halk.img >/dev/null 2>&1; mkdir -p d; sudo mount -o loop img/halk.img d; sudo mkdir -p d/HALK/data
-sudo mv img/system.img d/HALK/; sudo cp sortie/bzImage d/HALK/kernel; sudo cp initrd-halk.img d/HALK/initrd.img; df -h d; sudo umount d
+# disque amorcable : MBR, FAT32 (GRUB pour BIOS, UEFI 64 et UEFI 32, noyau), ext4 (Android et donnees)
+sudo apt-get install -y -q grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin dosfstools mtools >/dev/null
+truncate -s 5G img/halk.img
+printf 'label: dos\nstart=2048, size=409600, type=c, bootable\nstart=411648, type=83\n' | sudo sfdisk -q img/halk.img
+L=$(sudo losetup -Pf --show img/halk.img); sudo mkfs.vfat -F32 -n HALKBOOT ${L}p1 >/dev/null; sudo mkfs.ext4 -q -L HALK ${L}p2
+mkdir -p b d; sudo mount ${L}p1 b; sudo mount ${L}p2 d; sudo mkdir -p d/HALK/data b/halk b/EFI/BOOT b/grub
+sudo mv img/system.img d/HALK/; sudo cp sortie/bzImage b/halk/kernel; sudo cp initrd-halk.img b/halk/initrd.img; sudo cp scripts/grub.cfg b/grub/grub.cfg
+sudo grub-install --target=i386-pc --boot-directory=b --no-floppy --modules="part_msdos fat" "$L"
+echo 'search --no-floppy --file --set=root /halk/kernel
+set prefix=($root)/grub
+configfile /grub/grub.cfg' > g.cfg
+for x in x86_64-efi:BOOTX64 i386-efi:BOOTIA32; do grub-mkstandalone -O ${x%:*} --install-modules="part_msdos part_gpt fat search search_fs_file configfile linux normal all_video gfxterm font echo test sleep reboot halt" --modules="part_msdos fat" -o ${x#*:}.EFI "boot/grub/grub.cfg=g.cfg"; sudo cp ${x#*:}.EFI b/EFI/BOOT/; done
+df -h b d; sudo umount b d; sudo losetup -d "$L"; ls -la img
