@@ -1,0 +1,769 @@
+From 4c098886af177078d79e5d1b7b36a365b14a0936 Mon Sep 17 00:00:00 2001
+From: HALK agent <halk@localhost>
+Date: Thu, 24 Dec 2026 14:47:43 +0000
+Subject: [PATCH] x86: emule SSE4.1, SSE4.2 et POPCNT pour les Atom sans SSE4.2
+
+Origin: HALK
+Reason: executer Android x86_64 (x86-64-v2) sur N450 a N2800
+Upstream-Status: Inappropriate propre a HALK
+HALK-Layer: 4
+---
+ arch/x86/Kconfig                 |   9 +
+ arch/x86/include/asm/halk_sse4.h |  15 +
+ arch/x86/kernel/Makefile         |   1 +
+ arch/x86/kernel/halk_sse4.c      | 658 +++++++++++++++++++++++++++++++
+ arch/x86/kernel/traps.c          |  11 +
+ 5 files changed, 694 insertions(+)
+ create mode 100644 arch/x86/include/asm/halk_sse4.h
+ create mode 100644 arch/x86/kernel/halk_sse4.c
+
+diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
+index d836f5f32..28b6e1325 100644
+--- a/arch/x86/Kconfig
++++ b/arch/x86/Kconfig
+@@ -1745,6 +1745,15 @@ config X86_PAT
+ 
+ 	  If unsure, say Y.
+ 
++config HALK_SSE4_EMUL
++	bool "Emulate SSE4.1, SSE4.2 and POPCNT on older processors"
++	depends on EXPERT
++	select CRC32
++	help
++	  Lets programs built for x86-64-v2 run on processors that stop at
++	  SSSE3, such as Atom N270 to N2800 and Core 2. The kernel emulates
++	  each missing instruction, which is slow but correct.
++
+ config X86_UMIP
+ 	def_bool y
+ 	prompt "User Mode Instruction Prevention" if EXPERT
+diff --git a/arch/x86/include/asm/halk_sse4.h b/arch/x86/include/asm/halk_sse4.h
+new file mode 100644
+index 000000000..2c5ff8fd3
+--- /dev/null
++++ b/arch/x86/include/asm/halk_sse4.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _ASM_X86_HALK_SSE4_H
++#define _ASM_X86_HALK_SSE4_H
++
++#include <linux/types.h>
++
++struct pt_regs;
++
++#ifdef CONFIG_HALK_SSE4_EMUL
++bool halk_sse4_fixup(struct pt_regs *regs);
++#else
++static inline bool halk_sse4_fixup(struct pt_regs *regs) { return false; }
++#endif
++
++#endif
+diff --git a/arch/x86/kernel/Makefile b/arch/x86/kernel/Makefile
+index 558b96d53..25239047e 100644
+--- a/arch/x86/kernel/Makefile
++++ b/arch/x86/kernel/Makefile
+@@ -157,6 +157,7 @@ obj-$(CONFIG_UPROBES)			+= uprobes.o
+ obj-$(CONFIG_PERF_EVENTS)		+= perf_regs.o
+ obj-$(CONFIG_SCHED_MC_PRIO)		+= itmt.o
+ obj-$(CONFIG_X86_UMIP)			+= umip.o
++obj-$(CONFIG_HALK_SSE4_EMUL)		+= halk_sse4.o
+ 
+ obj-$(CONFIG_UNWINDER_ORC)		+= unwind_orc.o
+ obj-$(CONFIG_UNWINDER_FRAME_POINTER)	+= unwind_frame.o
+diff --git a/arch/x86/kernel/halk_sse4.c b/arch/x86/kernel/halk_sse4.c
+new file mode 100644
+index 000000000..a3c1f6ba4
+--- /dev/null
++++ b/arch/x86/kernel/halk_sse4.c
+@@ -0,0 +1,658 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * HALK - emulation de SSE4.1, SSE4.2 et POPCNT pour les Atom et Core 2 qui
++ * s'arretent a SSSE3. Les programmes x86-64-v2 (Android 12L x86_64) y
++ * declenchent #UD ; le noyau execute l'instruction puis reprend.
++ *
++ * Ecrit en C : aucune abstraction Rust n'existe pour les registres SSE ni
++ * pour le decodeur d'instructions du noyau.
++ */
++#define pr_fmt(fmt) "halk_sse4: " fmt
++
++#include <linux/crc32c.h>
++#include <linux/moduleparam.h>
++#include <linux/sched/signal.h>
++#include <linux/uaccess.h>
++#include <asm/cpufeature.h>
++#include <asm/fpu/api.h>
++#include <asm/insn.h>
++#include <asm/insn-eval.h>
++#include <asm/traps.h>
++#include <asm/halk_sse4.h>
++
++#define FL_ARITH (X86_EFLAGS_CF | X86_EFLAGS_PF | X86_EFLAGS_AF | \
++		  X86_EFLAGS_ZF | X86_EFLAGS_SF | X86_EFLAGS_OF)
++#define MAX_RUN 32
++#define MXCSR_IE 0x01
++#define MXCSR_PE 0x20
++#define MXCSR_DAZ 0x40
++
++typedef union {
++	u8 b[16]; s8 sb[16]; u16 w[8]; s16 sw[8];
++	u32 d[4]; s32 sd[4]; u64 q[2]; s64 sq[2];
++} __aligned(16) xv;
++
++struct ctx {
++	struct pt_regs *regs;
++	struct insn insn;
++	void __user *addr;	/* operande memoire, si !isreg */
++	bool isreg, w;
++	int reg, rm;
++	u8 imm;
++};
++
++static bool enabled = true;
++module_param(enabled, bool, 0644);
++static unsigned long count;
++module_param(count, ulong, 0444);
++
++static void fpu_get(void)
++{
++	fpregs_lock();
++	fpregs_assert_state_consistent();
++	if (test_thread_flag(TIF_NEED_FPU_LOAD))
++		switch_fpu_return();
++}
++
++static void fpu_put(void)
++{
++	fpregs_unlock();
++}
++
++#ifdef CONFIG_X86_64
++#define EACH_HIGH(op) op(8) op(9) op(10) op(11) op(12) op(13) op(14) op(15)
++#else
++#define EACH_HIGH(op)
++#endif
++#define EACH(op) op(0) op(1) op(2) op(3) op(4) op(5) op(6) op(7) EACH_HIGH(op)
++
++static void xget(int r, xv *v)
++{
++	fpu_get();
++	switch (r) {
++#define R(n) case n: asm volatile("movdqu %%xmm" #n ", %0" : "=m"(*v)); break;
++	EACH(R)
++#undef R
++	}
++	fpu_put();
++}
++
++static void xset(int r, const xv *v)
++{
++	fpu_get();
++	switch (r) {
++#define W(n) case n: asm volatile("movdqu %0, %%xmm" #n : : "m"(*v)); break;
++	EACH(W)
++#undef W
++	}
++	fpu_put();
++}
++
++/* Lecture de l'operande r/m : registre XMM ou n octets en memoire */
++static int src(struct ctx *c, xv *v, int n)
++{
++	if (c->isreg) {
++		xget(c->rm, v);
++		return 0;
++	}
++	memset(v, 0, sizeof(*v));
++	return copy_from_user(v, c->addr, n) ? -EFAULT : 0;
++}
++
++static unsigned long *gpr_rm(struct ctx *c)
++{
++	int off = insn_get_modrm_rm_off(&c->insn, c->regs);
++
++	return off < 0 ? NULL : (void *)c->regs + off;
++}
++
++/* Lecture d'un entier de n octets : registre general ou memoire */
++static int gsrc(struct ctx *c, u64 *v, int n)
++{
++	unsigned long *p;
++
++	*v = 0;
++	if (!c->isreg)
++		return copy_from_user(v, c->addr, n) ? -EFAULT : 0;
++	if (n == 1 && !c->insn.rex_prefix.nbytes && c->rm >= 4) {
++		/* AH, CH, DH, BH */
++		unsigned long r[4] = { c->regs->ax, c->regs->cx,
++				       c->regs->dx, c->regs->bx };
++		*v = (r[c->rm - 4] >> 8) & 0xff;
++		return 0;
++	}
++	p = gpr_rm(c);
++	if (!p)
++		return -EINVAL;
++	*v = n == 8 ? *p : *p & ((1ULL << (8 * n)) - 1);
++	return 0;
++}
++
++/* Ecriture : un registre recoit la valeur etendue par des zeros */
++static int gdst(struct ctx *c, u64 v, int n)
++{
++	unsigned long *p;
++
++	if (!c->isreg)
++		return copy_to_user(c->addr, &v, n) ? -EFAULT : 0;
++	p = gpr_rm(c);
++	if (!p)
++		return -EINVAL;
++	*p = v;
++	return 0;
++}
++
++static void flags(struct pt_regs *regs, unsigned long f)
++{
++	regs->flags = (regs->flags & ~FL_ARITH) | f;
++}
++
++static u32 mxcsr_get(void)
++{
++	u32 m;
++
++	fpu_get();
++	asm volatile("stmxcsr %0" : "=m"(m));
++	fpu_put();
++	return m;
++}
++
++static void mxcsr_or(u32 bits)
++{
++	u32 m;
++
++	fpu_get();
++	asm volatile("stmxcsr %0" : "=m"(m));
++	m |= bits;
++	asm volatile("ldmxcsr %0" : : "m"(m));
++	fpu_put();
++}
++
++/* Arrondi entier d'un flottant, sans unite flottante. mb : bits de mantisse */
++static u64 fround(u64 x, int mb, int eb, int mode, u32 mxcsr, u32 *ex)
++{
++	int bias = (1 << (eb - 1)) - 1;
++	u64 sign = x & (1ULL << (mb + eb)), mant = x & ((1ULL << mb) - 1);
++	int e = (int)((x >> mb) & ((1 << eb) - 1));
++	u64 one = (u64)bias << mb, mask, half, a = x & ~sign, r;
++
++	if (e == (1 << eb) - 1) {
++		if (mant && !(mant >> (mb - 1))) {
++			*ex |= MXCSR_IE;
++			x |= 1ULL << (mb - 1);
++		}
++		return x;
++	}
++	if (!e && (mxcsr & MXCSR_DAZ))
++		return sign;
++	if (!a || e - bias >= mb)
++		return x;
++	if (e < bias) {
++		*ex |= MXCSR_PE;
++		switch (mode) {
++		case 0:
++			return a > one - (1ULL << mb) ? sign | one : sign;
++		case 1:
++			return sign ? sign | one : 0;
++		case 2:
++			return sign ? sign : one;
++		default:
++			return sign;
++		}
++	}
++	mask = (1ULL << (mb - (e - bias))) - 1;
++	if (!(a & mask))
++		return x;
++	*ex |= MXCSR_PE;
++	half = (mask >> 1) + 1;
++	r = a & ~mask;
++	switch (mode) {
++	case 0:
++		if ((a & mask) > half || ((a & mask) == half && (r & (mask + 1))))
++			r += mask + 1;
++		/* e == bias : le bit de poids 1 est implicite, donc impair */
++		else if ((a & mask) == half && e == bias)
++			r += mask + 1;
++		break;
++	case 1:
++		if (sign)
++			r += mask + 1;
++		break;
++	case 2:
++		if (!sign)
++			r += mask + 1;
++		break;
++	}
++	return sign | r;
++}
++
++/* Produits scalaires : calcules par l'unite SSE, registres rendus intacts */
++static void dot(xv *a, xv *b, u8 imm, bool dbl)
++{
++	xv s0, s1, t;
++	u32 old, run, neu;
++	int i;
++
++	/* Un element ecarte vaut 0 et ne leve aucun indicateur. */
++	for (i = 0; i < (dbl ? 2 : 4); i++) {
++		if (imm & (16 << i))
++			continue;
++		if (dbl)
++			a->q[i] = b->q[i] = 0;
++		else
++			a->d[i] = b->d[i] = 0;
++	}
++
++	fpu_get();
++	asm volatile("movdqu %%xmm0, %0" : "=m"(s0));
++	asm volatile("movdqu %%xmm1, %0" : "=m"(s1));
++	asm volatile("stmxcsr %0" : "=m"(old));
++	run = old | 0x1f80;
++	asm volatile("ldmxcsr %0" : : "m"(run));
++	asm volatile("movdqu %0, %%xmm0" : : "m"(*a));
++	asm volatile("movdqu %0, %%xmm1" : : "m"(*b));
++	if (dbl)
++		asm volatile("mulpd %xmm1, %xmm0");
++	else
++		asm volatile("mulps %xmm1, %xmm0");
++	if (dbl)
++		asm volatile("haddpd %xmm0, %xmm0");
++	else
++		asm volatile("haddps %xmm0, %xmm0; haddps %xmm0, %xmm0");
++	asm volatile("movdqu %%xmm0, %0" : "=m"(t));
++	asm volatile("stmxcsr %0" : "=m"(neu));
++	neu = old | (neu & 0x3f);
++	asm volatile("ldmxcsr %0" : : "m"(neu));
++	asm volatile("movdqu %0, %%xmm0" : : "m"(s0));
++	asm volatile("movdqu %0, %%xmm1" : : "m"(s1));
++	fpu_put();
++
++	for (i = 0; i < (dbl ? 2 : 4); i++) {
++		if (dbl)
++			a->q[i] = imm & (1 << i) ? t.q[0] : 0;
++		else
++			a->d[i] = imm & (1 << i) ? t.d[0] : 0;
++	}
++}
++
++static int elem(const xv *v, int i, u8 imm)
++{
++	switch (imm & 3) {
++	case 0: return v->b[i];
++	case 1: return v->w[i];
++	case 2: return v->sb[i];
++	default: return v->sw[i];
++	}
++}
++
++static int slen(const xv *v, int n, u8 imm)
++{
++	int i;
++
++	for (i = 0; i < n && elem(v, i, imm); i++)
++		;
++	return i;
++}
++
++static int elen(unsigned long r, bool w, int n)
++{
++	s64 l = w ? (s64)r : (s32)r;
++
++	if (l < 0)
++		l = -l;
++	/* -INT64_MIN reste negatif : sature aussi */
++	return l < 0 || l > n ? n : (int)l;
++}
++
++static int pcmpstr(struct ctx *c, u8 op, xv *a, xv *b)
++{
++	struct pt_regs *regs = c->regs;
++	u8 imm = c->imm;
++	int n = imm & 1 ? 8 : 16, la, lb, i, j;
++	u32 r = 0, all = (1u << n) - 1;
++	unsigned long f = 0;
++
++	if (op == 0x60 || op == 0x61) {
++		la = elen(regs->ax, c->w, n);
++		lb = elen(regs->dx, c->w, n);
++	} else {
++		la = slen(a, n, imm);
++		lb = slen(b, n, imm);
++	}
++	for (j = 0; j < n; j++) {
++		bool m = false;
++
++		switch ((imm >> 2) & 3) {
++		case 0:
++			for (i = 0; j < lb && i < la && !m; i++)
++				m = elem(a, i, imm) == elem(b, j, imm);
++			break;
++		case 1:
++			for (i = 0; j < lb && i + 1 < la && !m; i += 2)
++				m = elem(a, i, imm) <= elem(b, j, imm) &&
++				    elem(b, j, imm) <= elem(a, i + 1, imm);
++			break;
++		case 2:
++			m = j < la && j < lb ?
++				elem(a, j, imm) == elem(b, j, imm) :
++				j >= la && j >= lb;
++			break;
++		case 3:
++			m = true;
++			for (i = 0; i < la && i + j < n && m; i++)
++				m = i + j < lb &&
++				    elem(a, i, imm) == elem(b, i + j, imm);
++			break;
++		}
++		if (m)
++			r |= 1u << j;
++	}
++	switch ((imm >> 4) & 3) {
++	case 1:
++		r ^= all;
++		break;
++	case 3:
++		r ^= (1u << lb) - 1;
++		break;
++	}
++	if (op & 1) {
++		regs->cx = !r ? n : imm & 0x40 ? fls(r) - 1 : __ffs(r);
++	} else {
++		xv m = {};
++
++		if (!(imm & 0x40))
++			m.d[0] = r;
++		else
++			for (i = 0; i < n; i++) {
++				if (!(r & (1u << i)))
++					continue;
++				if (n == 16)
++					m.b[i] = 0xff;
++				else
++					m.w[i] = 0xffff;
++			}
++		xset(0, &m);
++	}
++	f |= r ? X86_EFLAGS_CF : 0;
++	f |= lb < n ? X86_EFLAGS_ZF : 0;
++	f |= la < n ? X86_EFLAGS_SF : 0;
++	f |= r & 1 ? X86_EFLAGS_OF : 0;
++	flags(regs, f);
++	return 0;
++}
++
++#define LOOP(n, expr) do { int i; for (i = 0; i < (n); i++) { expr; } } while (0)
++
++static int op38(struct ctx *c, u8 op)
++{
++	static const u8 movsz[6] = { 8, 4, 2, 8, 4, 8 };
++	xv a, b, m, r;
++	int n = 16, e;
++
++	switch (op) {
++	case 0x10: case 0x14: case 0x15: case 0x17:
++	case 0x28 ... 0x2b: case 0x37 ... 0x41:
++		break;
++	case 0x20 ... 0x25: case 0x30 ... 0x35:
++		n = movsz[op & 7];
++		break;
++	default:
++		return -EINVAL;
++	}
++	if (op == 0x2a && c->isreg)
++		return -EINVAL;
++	e = src(c, &b, n);
++	if (e)
++		return e;
++	xget(c->reg, &a);
++	r = a;
++	switch (op) {
++	case 0x10:
++		xget(0, &m);
++		LOOP(16, if (m.sb[i] < 0) r.b[i] = b.b[i]);
++		break;
++	case 0x14:
++		xget(0, &m);
++		LOOP(4, if (m.sd[i] < 0) r.d[i] = b.d[i]);
++		break;
++	case 0x15:
++		xget(0, &m);
++		LOOP(2, if (m.sq[i] < 0) r.q[i] = b.q[i]);
++		break;
++	case 0x17:
++		flags(c->regs,
++		      (!((a.q[0] & b.q[0]) | (a.q[1] & b.q[1])) ? X86_EFLAGS_ZF : 0) |
++		      (!((~a.q[0] & b.q[0]) | (~a.q[1] & b.q[1])) ? X86_EFLAGS_CF : 0));
++		return 0;
++	case 0x20: LOOP(8, r.sw[i] = b.sb[i]); break;
++	case 0x21: LOOP(4, r.sd[i] = b.sb[i]); break;
++	case 0x22: LOOP(2, r.sq[i] = b.sb[i]); break;
++	case 0x23: LOOP(4, r.sd[i] = b.sw[i]); break;
++	case 0x24: LOOP(2, r.sq[i] = b.sw[i]); break;
++	case 0x25: LOOP(2, r.sq[i] = b.sd[i]); break;
++	case 0x30: LOOP(8, r.w[i] = b.b[i]); break;
++	case 0x31: LOOP(4, r.d[i] = b.b[i]); break;
++	case 0x32: LOOP(2, r.q[i] = b.b[i]); break;
++	case 0x33: LOOP(4, r.d[i] = b.w[i]); break;
++	case 0x34: LOOP(2, r.q[i] = b.w[i]); break;
++	case 0x35: LOOP(2, r.q[i] = b.d[i]); break;
++	case 0x28: LOOP(2, r.sq[i] = (s64)a.sd[2 * i] * b.sd[2 * i]); break;
++	case 0x29: LOOP(2, r.q[i] = a.q[i] == b.q[i] ? ~0ULL : 0); break;
++	case 0x2a: r = b; break;
++	case 0x2b:
++		LOOP(4, r.w[i] = clamp(a.sd[i], 0, 0xffff));
++		LOOP(4, r.w[i + 4] = clamp(b.sd[i], 0, 0xffff));
++		break;
++	case 0x37: LOOP(2, r.q[i] = a.sq[i] > b.sq[i] ? ~0ULL : 0); break;
++	case 0x38: LOOP(16, r.sb[i] = min(a.sb[i], b.sb[i])); break;
++	case 0x39: LOOP(4, r.sd[i] = min(a.sd[i], b.sd[i])); break;
++	case 0x3a: LOOP(8, r.w[i] = min(a.w[i], b.w[i])); break;
++	case 0x3b: LOOP(4, r.d[i] = min(a.d[i], b.d[i])); break;
++	case 0x3c: LOOP(16, r.sb[i] = max(a.sb[i], b.sb[i])); break;
++	case 0x3d: LOOP(4, r.sd[i] = max(a.sd[i], b.sd[i])); break;
++	case 0x3e: LOOP(8, r.w[i] = max(a.w[i], b.w[i])); break;
++	case 0x3f: LOOP(4, r.d[i] = max(a.d[i], b.d[i])); break;
++	case 0x40: LOOP(4, r.d[i] = a.d[i] * b.d[i]); break;
++	case 0x41: {
++		int k = 0;
++
++		LOOP(8, if (b.w[i] < b.w[k]) k = i);
++		memset(&r, 0, sizeof(r));
++		r.w[0] = b.w[k];
++		r.w[1] = k;
++		break;
++	}
++	}
++	xset(c->reg, &r);
++	return 0;
++}
++
++static int op3a(struct ctx *c, u8 op)
++{
++	u8 imm = c->imm;
++	int e, mode;
++	u32 mx, ex = 0;
++	xv a, b, r;
++	u64 g;
++
++	switch (op) {
++	case 0x14:
++		xget(c->reg, &a);
++		return gdst(c, a.b[imm & 15], 1);
++	case 0x15:
++		xget(c->reg, &a);
++		return gdst(c, a.w[imm & 7], 2);
++	case 0x16:
++		xget(c->reg, &a);
++		return c->w ? gdst(c, a.q[imm & 1], 8) : gdst(c, a.d[imm & 3], 4);
++	case 0x17:
++		xget(c->reg, &a);
++		return gdst(c, a.d[imm & 3], 4);
++	case 0x20:
++	case 0x22:
++		e = gsrc(c, &g, op == 0x20 ? (c->isreg ? 4 : 1) : c->w ? 8 : 4);
++		if (e)
++			return e;
++		xget(c->reg, &r);
++		if (op == 0x20)
++			r.b[imm & 15] = g;
++		else if (c->w)
++			r.q[imm & 1] = g;
++		else
++			r.d[imm & 3] = g;
++		xset(c->reg, &r);
++		return 0;
++	case 0x08 ... 0x0e: case 0x21: case 0x40 ... 0x42: case 0x60 ... 0x63:
++		break;
++	default:
++		return -EINVAL;
++	}
++	e = src(c, &b, op == 0x0a || op == 0x21 ? 4 : op == 0x0b ? 8 : 16);
++	if (e)
++		return e;
++	xget(c->reg, &a);
++	r = a;
++	switch (op) {
++	case 0x08 ... 0x0b:
++		mx = mxcsr_get();
++		mode = imm & 4 ? (mx >> 13) & 3 : imm & 3;
++		if (op == 0x08)
++			LOOP(4, r.d[i] = fround(b.d[i], 23, 8, mode, mx, &ex));
++		else if (op == 0x09)
++			LOOP(2, r.q[i] = fround(b.q[i], 52, 11, mode, mx, &ex));
++		else if (op == 0x0a)
++			r.d[0] = fround(b.d[0], 23, 8, mode, mx, &ex);
++		else
++			r.q[0] = fround(b.q[0], 52, 11, mode, mx, &ex);
++		if (imm & 8)
++			ex &= ~MXCSR_PE;
++		if (ex)
++			mxcsr_or(ex);
++		break;
++	case 0x0c: LOOP(4, if (imm & (1 << i)) r.d[i] = b.d[i]); break;
++	case 0x0d: LOOP(2, if (imm & (1 << i)) r.q[i] = b.q[i]); break;
++	case 0x0e: LOOP(8, if (imm & (1 << i)) r.w[i] = b.w[i]); break;
++	case 0x21:
++		r.d[(imm >> 4) & 3] = b.d[c->isreg ? imm >> 6 : 0];
++		LOOP(4, if (imm & (1 << i)) r.d[i] = 0);
++		break;
++	case 0x40:
++	case 0x41:
++		dot(&r, &b, imm, op == 0x41);
++		break;
++	case 0x42: {
++		int o1 = imm & 4 ? 4 : 0, o2 = (imm & 3) * 4, k;
++
++		LOOP(8, r.w[i] = 0;
++			for (k = 0; k < 4; k++)
++				r.w[i] += abs((int)a.b[o1 + i + k] - b.b[o2 + k]));
++		break;
++	}
++	default:
++		return pcmpstr(c, op, &a, &b);
++	}
++	xset(c->reg, &r);
++	return 0;
++}
++
++static int emulate_one(struct pt_regs *regs, unsigned long *fault)
++{
++	u8 buf[MAX_INSN_SIZE], *o;
++	bool p66 = false, f2 = false, f3 = false;
++	struct ctx c = { .regs = regs };
++	unsigned long *dst;
++	int nr, i, e, sz;
++	u64 v;
++
++	nr = insn_fetch_from_user(regs, buf);
++	if (nr <= 0 || !insn_decode_from_regs(&c.insn, regs, buf, nr))
++		return -EINVAL;
++	o = c.insn.opcode.bytes;
++	if (o[0] != 0x0f || c.insn.vex_prefix.nbytes || !c.insn.modrm.nbytes)
++		return -EINVAL;
++	for (i = 0; i < c.insn.prefixes.nbytes; i++) {
++		p66 |= c.insn.prefixes.bytes[i] == 0x66;
++		f2 |= c.insn.prefixes.bytes[i] == 0xf2;
++		f3 |= c.insn.prefixes.bytes[i] == 0xf3;
++		if (c.insn.prefixes.bytes[i] == 0xf0)
++			return -EINVAL;
++	}
++	if (c.insn.rex_prefix.nbytes) {
++		u8 rex = c.insn.rex_prefix.bytes[0];
++
++		c.w = rex & 8;
++		c.reg = rex & 4 ? 8 : 0;
++		c.rm = rex & 1 ? 8 : 0;
++	}
++	c.reg |= X86_MODRM_REG(c.insn.modrm.bytes[0]);
++	c.rm |= X86_MODRM_RM(c.insn.modrm.bytes[0]);
++	c.isreg = X86_MODRM_MOD(c.insn.modrm.bytes[0]) == 3;
++	c.imm = c.insn.immediate.bytes[0];
++	if (!c.isreg) {
++		c.addr = insn_get_addr_ref(&c.insn, regs);
++		if (c.addr == (void __user *)-1L)
++			return -EINVAL;
++		*fault = (unsigned long)c.addr;
++	}
++
++	if (o[1] == 0xb8 && f3) {
++		sz = c.w ? 8 : p66 ? 2 : 4;
++		e = gsrc(&c, &v, sz);
++		dst = insn_get_modrm_reg_ptr(&c.insn, regs);
++		if (e || !dst)
++			return e ?: -EINVAL;
++		flags(regs, v ? 0 : X86_EFLAGS_ZF);
++		v = hweight64(v);
++		if (sz == 2)
++			*(u16 *)dst = v;
++		else
++			*dst = v;
++	} else if (o[1] == 0x38 && f2 && (o[2] == 0xf0 || o[2] == 0xf1)) {
++		sz = o[2] == 0xf0 ? 1 : c.w ? 8 : p66 ? 2 : 4;
++		e = gsrc(&c, &v, sz);
++		dst = insn_get_modrm_reg_ptr(&c.insn, regs);
++		if (e || !dst)
++			return e ?: -EINVAL;
++		*dst = crc32c((u32)*dst, &v, sz);
++	} else if (o[1] == 0x38 && p66 && !f2 && !f3) {
++		e = op38(&c, o[2]);
++		if (e)
++			return e;
++	} else if (o[1] == 0x3a && p66 && !f2 && !f3) {
++		e = op3a(&c, o[2]);
++		if (e)
++			return e;
++	} else {
++		return -EINVAL;
++	}
++	regs->ip += c.insn.length;
++	return 0;
++}
++
++/* Appele depuis #UD en mode utilisateur, interruptions actives. */
++bool halk_sse4_fixup(struct pt_regs *regs)
++{
++	unsigned long fault = 0;
++	int n, e = 0;
++
++	if (!enabled || boot_cpu_has(X86_FEATURE_XMM4_2) ||
++	    !boot_cpu_has(X86_FEATURE_SSSE3))
++		return false;
++
++	/* Les instructions SSE4 se suivent souvent : une seule exception. */
++	for (n = 0; n < MAX_RUN; n++) {
++		e = emulate_one(regs, &fault);
++		if (e || (regs->flags & X86_EFLAGS_TF))
++			break;
++	}
++	if (e == -EFAULT) {
++		force_sig_fault(SIGSEGV, SEGV_MAPERR, (void __user *)fault);
++		return true;
++	}
++	if (!n && e)
++		return false;
++	WRITE_ONCE(count, READ_ONCE(count) + n);
++	if (unlikely(n && count == n))
++		pr_info("premiere emulation, processus %s\n", current->comm);
++	return true;
++}
+diff --git a/arch/x86/kernel/traps.c b/arch/x86/kernel/traps.c
+index 6b22611e6..d07d56696 100644
+--- a/arch/x86/kernel/traps.c
++++ b/arch/x86/kernel/traps.c
+@@ -63,6 +63,7 @@
+ #include <asm/fpu/xstate.h>
+ #include <asm/vm86.h>
+ #include <asm/umip.h>
++#include <asm/halk_sse4.h>
+ #include <asm/insn.h>
+ #include <asm/insn-eval.h>
+ #include <asm/vdso.h>
+@@ -394,7 +395,17 @@ DEFINE_IDTENTRY_RAW(exc_invalid_op)
+ 
+ 	state = irqentry_enter(regs);
+ 	instrumentation_begin();
++	if (IS_ENABLED(CONFIG_HALK_SSE4_EMUL) && user_mode(regs)) {
++		bool done;
++
++		cond_local_irq_enable(regs);
++		done = halk_sse4_fixup(regs);
++		cond_local_irq_disable(regs);
++		if (done)
++			goto out;
++	}
+ 	handle_invalid_op(regs);
++out:
+ 	instrumentation_end();
+ 	irqentry_exit(regs, state);
+ }
+-- 
+2.43.0
+

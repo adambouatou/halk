@@ -1,0 +1,2 @@
+#!/bin/sh
+for i in $(ls /sys/class/net | grep -E '^(eth|en)'); do ifconfig $i up; udhcpc -i $i -n -q -s /bin/udhcpc.sh; done; ifconfig

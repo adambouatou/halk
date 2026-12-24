@@ -1,0 +1,2 @@
+#!/bin/sh
+echo "classe $(cat /run/halk/class), variante $(cat /run/halk/variant), graphique $(cat /run/halk/gpu)"; free -m; lsmod | head -40; dmesg | grep -iE "error|fail" | tail -20

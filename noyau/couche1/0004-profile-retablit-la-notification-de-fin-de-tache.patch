@@ -1,0 +1,145 @@
+From e3ec54865acf10543fed4d9e43069baba4909b66 Mon Sep 17 00:00:00 2001
+From: HALK agent <halk@localhost>
+Date: Thu, 24 Dec 2026 13:24:31 +0000
+Subject: [PATCH 4/4] profile: retablit la notification de fin de tache
+
+Origin: https://github.com/aosp-mirror/kernel_common@android17-6.18
+Reason: requise par uid_sys_stats
+Upstream-Status: Inappropriate propre a Android
+HALK-Layer: 1
+---
+ include/linux/profile.h | 26 ++++++++++++++++++++
+ kernel/exit.c           |  1 +
+ kernel/profile.c        | 53 +++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 80 insertions(+)
+
+diff --git a/include/linux/profile.h b/include/linux/profile.h
+index 3f53cdb0c..0ca3ee578 100644
+--- a/include/linux/profile.h
++++ b/include/linux/profile.h
+@@ -24,6 +24,11 @@ static inline int create_proc_profile(void)
+ }
+ #endif
+ 
++enum profile_type {
++	PROFILE_TASK_EXIT,
++	PROFILE_MUNMAP
++};
++
+ #ifdef CONFIG_PROFILING
+ 
+ extern int prof_on __read_mostly;
+@@ -54,6 +59,15 @@ static inline void profile_hit(int type, void *ip)
+ struct task_struct;
+ struct mm_struct;
+ 
++/* task is in do_exit() */
++void profile_task_exit(struct task_struct * task);
++
++/* sys_munmap */
++void profile_munmap(unsigned long addr);
++
++int profile_event_register(enum profile_type, struct notifier_block * n);
++int profile_event_unregister(enum profile_type, struct notifier_block * n);
++
+ #else
+ 
+ #define prof_on 0
+@@ -78,6 +92,18 @@ static inline void profile_hit(int type, void *ip)
+ 	return;
+ }
+ 
++static inline int profile_event_register(enum profile_type t, struct notifier_block * n)
++{
++	return -ENOSYS;
++}
++
++static inline int profile_event_unregister(enum profile_type t, struct notifier_block * n)
++{
++	return -ENOSYS;
++}
++
++#define profile_task_exit(a) do { } while (0)
++#define profile_munmap(a) do { } while (0)
+ 
+ #endif /* CONFIG_PROFILING */
+ 
+diff --git a/kernel/exit.c b/kernel/exit.c
+index 39ce4d610..370c43df6 100644
+--- a/kernel/exit.c
++++ b/kernel/exit.c
+@@ -917,6 +917,7 @@ void __noreturn do_exit(long code)
+ 	if (unlikely(kthread))
+ 		kthread_do_exit(kthread, code);
+ 
++	profile_task_exit(tsk);
+ 	kcov_task_exit(tsk);
+ 	kmsan_task_exit(tsk);
+ 
+diff --git a/kernel/profile.c b/kernel/profile.c
+index e7defa90a..2b96e8714 100644
+--- a/kernel/profile.c
++++ b/kernel/profile.c
+@@ -114,6 +114,59 @@ int __ref profile_init(void)
+ 	return -ENOMEM;
+ }
+ 
++/* Profile event notifications */
++
++static BLOCKING_NOTIFIER_HEAD(task_exit_notifier);
++static BLOCKING_NOTIFIER_HEAD(munmap_notifier);
++
++void profile_task_exit(struct task_struct *task)
++{
++	blocking_notifier_call_chain(&task_exit_notifier, 0, task);
++}
++
++void profile_munmap(unsigned long addr)
++{
++	blocking_notifier_call_chain(&munmap_notifier, 0, (void *)addr);
++}
++
++int profile_event_register(enum profile_type type, struct notifier_block *n)
++{
++	int err = -EINVAL;
++
++	switch (type) {
++	case PROFILE_TASK_EXIT:
++		err = blocking_notifier_chain_register(
++				&task_exit_notifier, n);
++		break;
++	case PROFILE_MUNMAP:
++		err = blocking_notifier_chain_register(
++				&munmap_notifier, n);
++		break;
++	}
++
++	return err;
++}
++EXPORT_SYMBOL_GPL(profile_event_register);
++
++int profile_event_unregister(enum profile_type type, struct notifier_block *n)
++{
++	int err = -EINVAL;
++
++	switch (type) {
++	case PROFILE_TASK_EXIT:
++		err = blocking_notifier_chain_unregister(
++				&task_exit_notifier, n);
++		break;
++	case PROFILE_MUNMAP:
++		err = blocking_notifier_chain_unregister(
++				&munmap_notifier, n);
++		break;
++	}
++
++	return err;
++}
++EXPORT_SYMBOL_GPL(profile_event_unregister);
++
+ static void do_profile_hits(int type, void *__pc, unsigned int nr_hits)
+ {
+ 	unsigned long pc;
+-- 
+2.43.0
+

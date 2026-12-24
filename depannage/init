@@ -1,0 +1,34 @@
+#!/bin/busybox sh
+# HALK - initramfs de depannage
+/bin/busybox --install -s /bin 2>/dev/null; export PATH=/bin:/sbin HOME=/root PS1='halk# '
+mount -t proc p /proc; mount -t sysfs s /sys; mount -t devtmpfs d /dev 2>/dev/null; mkdir -p /dev/pts /run/halk /mnt /root /tmp; mount -t devpts x /dev/pts
+echo /bin/mdev > /dev/null; for i in 1 2; do find /sys/devices -name modalias -exec cat {} + 2>/dev/null | sort -u | while read -r m; do modprobe -q -b "$m" 2>/dev/null; done; done
+CL=$(cat /proc/cmdline); arg(){ for x in $CL; do case $x in $1=*) echo "${x#*=}";; esac; done; }
+MO=$(( $(awk '/MemTotal/{print $2}' /proc/meminfo) / 1024 )); F=" $(grep -m1 ^flags /proc/cpuinfo) "
+case "$F" in *" lm "*) LM=1;; *) LM=0;; esac; case "$F" in *" sse4_2 "*) S42=1;; *) S42=0;; esac
+if [ $MO -lt 880 ]; then C=C0; V=aucune
+elif grep -q " hypervisor " /proc/cpuinfo && [ $S42 = 1 ]; then C=C4; [ $MO -lt 1800 ] && V=halk_x86_64_lowmem || V=halk_x86_64
+elif [ $S42 = 0 ]; then C=C1; [ $LM = 1 ] && V=halk_x86_64_lowmem || V=halk_i686
+elif [ $MO -lt 1800 ]; then C=C2; V=halk_x86_64_lowmem; else C=C3; V=halk_x86_64; fi
+K=$(arg halk.class); [ -n "$K" ] && C=$K
+G=G0; for d in /sys/class/drm/renderD*/device/driver; do [ -e "$d" ] && case $(basename $(readlink $d)) in virtio-pci|virtio_gpu|vmwgfx) G=G3;; i915) G=G2;; radeon|amdgpu) G=G1;; esac; done
+case "$(cat /sys/bus/pci/devices/*/device 2>/dev/null | tr '\n' ' ')" in *0x27a2*|*0x27ae*|*0xa001*|*0xa011*) G=G0;; esac
+echo $C > /run/halk/class; echo $V > /run/halk/variant; echo $G > /run/halk/gpu
+clear; cat <<T
+
+  HALK 2.0 - mode de depannage                     noyau $(uname -r) $(uname -m)
+  ---------------------------------------------------------------------------
+  Processeur : $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2)
+  Memoire    : $MO Mo        SSE4.2 : $S42     64 bits : $LM
+  Classe     : $C        Graphique : $G     Variante : $V
+  Ecran      : $(cat /sys/class/drm/*/modes 2>/dev/null | head -1)
+  Disques    : $(ls /sys/block | grep -E '^(sd|nvme|mmcblk|vd|sr)' | tr '\n' ' ')
+  Reseau     : $(ls /sys/class/net | grep -v -E '^(lo|sit|ip|tun|dummy|erspan|gre)' | tr '\n' ' ')
+T
+[ $C = C0 ] && echo "  ATTENTION : moins de 880 Mo. Le systeme unifie est indisponible, depannage seulement."
+mkdir -p /dev/binderfs; mount -t binder binder /dev/binderfs 2>/dev/null && B=ok || B=absent; [ -e /dev/ashmem ] && A=ok || A=absent
+[ $S42 = 1 ] && E4=materiel || { grep -q ' ssse3 ' /proc/cpuinfo && E4='emule par le noyau' || E4=absent; }
+echo "  Android    : Binder $B, ashmem $A, SSE4.2 $E4"
+echo; echo "  Commandes : halk-info  halk-dhcp  halk-disques  poweroff -f  reboot -f"; echo
+[ -n "$(arg halk.test)" ] && { echo "HALK-TEST $C $V $G $MO Binder=$B ashmem=$A modules=$(lsmod | tail -n +2 | wc -l)"; poweroff -f; }
+while :; do setsid cttyhack sh; done

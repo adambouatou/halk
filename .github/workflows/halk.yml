@@ -1,0 +1,36 @@
+name: HALK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency: { group: halk, cancel-in-progress: true }
+jobs:
+  noyau:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - id: cache
+        uses: actions/cache@v4
+        with: { path: sortie, key: "noyau-${{ hashFiles('noyau/**') }}" }
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: bash scripts/noyau.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: noyau, path: sortie, retention-days: 7 }
+  android:
+    needs: noyau
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: noyau, path: sortie }
+      - id: iso
+        uses: actions/cache@v4
+        with: { path: bliss.iso, key: bliss-15-foss }
+      - run: bash scripts/android.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: rapport, path: rapport, retention-days: 14 }
