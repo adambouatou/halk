@@ -1,6 +1,7 @@
 #!/system/bin/sh
 # zram : 75 % de la memoire, lz4 (cahier des charges, annexe A.4)
 m=$(grep MemTotal /proc/meminfo | tr -dc 0-9)
+grep -q halk.zram=0 /proc/cmdline && exit 0
 grep -q zram /proc/swaps && exit 0
 echo lz4 > /sys/block/zram0/comp_algorithm
 echo $((m * 3 / 4))K > /sys/block/zram0/disksize

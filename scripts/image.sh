@@ -10,6 +10,13 @@ sudo rsync -aHAX "$S/" arbre/; sudo umount m2 2>/dev/null || true; sudo umount m
 sudo find arbre -name '*.apk' | while read -r a; do p=$( (sudo aapt dump badging "$a" 2>/dev/null </dev/null || true) | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | tail -1); echo "$p $(sudo stat -c %s "$a") $a"; done | sort > "$R/applications.txt"
 while read -r p; do [ -n "$p" ] || continue; case $p in \#*) continue;; esac
   awk -v p="$p" '$1==p{print $3}' "$R/applications.txt" | while read -r a; do d=$(dirname "$a"); case $d in */app/*|*/priv-app/*) sudo rm -rf "$d"; echo "retire $p";; esac; done; done < scripts/retirer.txt | tee "$R/retires.txt"
+# applications installees au premier demarrage : on garde seulement le gestionnaire de fichiers
+sudo find arbre/system/etc/user_app -name '*.apk' ! -name 'amaze*' -print -delete | tee -a "$R/retires.txt"
+# codec OMX 32 bits : s'arrete toutes les 5 s faute de gralloc 32 bits ; Codec2 le remplace
+sudo grep -rlE 'media\.omx|omx-ffmpeg' arbre/system/etc arbre/system/vendor/etc arbre/system/system_ext/etc > "$R/omx.txt" 2>/dev/null || true
+sudo find arbre -name '*.rc' -path '*init*' -exec grep -lE '^service .*(media\.omx|omx@)' {} + 2>/dev/null | while read -r f; do sudo grep -H '' "$f" >> "$R/omx.txt"; sudo rm "$f"; done || true
+sudo cp arbre/system/vendor/etc/vintf/manifest.xml "$R/manifest_vendor.xml" 2>/dev/null || true; sudo chmod a+r "$R"/*
+sudo python3 scripts/sans_omx.py arbre/system/vendor/etc/vintf | tee -a "$R/omx.txt"
 # modules du noyau HALK a la place de ceux de BlissOS
 sudo rm -rf arbre/system/lib/modules/* ; sudo mkdir -p arbre/system/lib/modules; sudo tar -C arbre/system/lib/modules --zstd -xf sortie/modules.tar.zst; sudo find arbre/system/lib/modules -name build -delete
 sudo cp scripts/halk.rc arbre/system/etc/init/halk.rc; sudo cp scripts/halk-zram.sh arbre/system/bin/halk-zram; sudo chown 0:2000 arbre/system/bin/halk-zram; sudo chmod 755 arbre/system/bin/halk-zram; sudo chmod 644 arbre/system/etc/init/halk.rc

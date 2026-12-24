@@ -18,13 +18,14 @@ essai(){ # nom processeur memoire noyau initrd delai
   local n=$1 s; s=$(date +%s); rm -f mon ser; echo "--- essai $n"
   qemu-system-x86_64 -accel ${ACC_ESSAI:-$ACC} -cpu "$2" -smp 2 -m "$3" -display none -vga virtio -chardev socket,id=ser,path=ser,server=on,wait=off,logfile=rapport/$n-serie.txt -serial chardev:ser -monitor unix:mon,server,nowait \
     -nic user,model=e1000,hostfwd=tcp::5555-:5555 -device virtio-tablet-pci -audiodev none,id=a -device intel-hda -device hda-duplex,audiodev=a ${8:--cdrom bliss.iso} -kernel "$4" -initrd "$5" \
-    -append "root=/dev/ram0 console=ttyS0 HWACCEL=0 androidboot.selinux=permissive androidboot.enable_console=1 DEBUG= ${7:-}" & local p=$! ok=non
+    -append "root=/dev/ram0 console=ttyS0 HWACCEL=0 androidboot.selinux=permissive androidboot.enable_console=1 sysrq_always_enabled ignore_loglevel DEBUG= ${7:-}" & local p=$! ok=non
   while [ $(( $(date +%s) - s )) -lt "$6" ] && kill -0 $p 2>/dev/null; do sleep 10; adb connect 127.0.0.1:5555 >/dev/null 2>&1
     [ "$(timeout 8 adb -s 127.0.0.1:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { ok=oui; break; }; done
   note "| $n | $2 | $3 Mo | demarre : $ok | $(( $(date +%s) - s )) s |"
-  if [ $ok = oui ]; then sleep 60; A="timeout 60 adb -s 127.0.0.1:5555 shell"
+  if [ $ok = oui ]; then sleep 60; A="timeout 25 adb -s 127.0.0.1:5555 shell"
     { $A uname -a; $A getprop ro.build.version.release; $A getprop ro.build.version.sdk; $A cat /proc/meminfo; $A cat /sys/module/halk_sse4/parameters/count; $A dumpsys meminfo; $A ps -A -o RSS,NAME; } > rapport/$n-android.txt 2>&1
     $A logcat -d > rapport/$n-logcat.txt 2>&1; note "MemAvailable : $(grep -m1 MemAvailable rapport/$n-android.txt)"; fi
+  if [ $ok = oui ]; then timeout 20 adb -s 127.0.0.1:5555 shell true || { note "$n : FIGE apres le demarrage"; python3 scripts/gel.py rapport/$n-gel.txt; }; fi
   [ $ok = non ] && python3 scripts/console.py ser rapport/$n-diagnostic.txt
   python3 - "$n" <<'P'
 import socket,sys,time
@@ -37,7 +38,7 @@ note "| Essai | Processeur | Memoire | Resultat | Duree |"; note "|---|---|---|-
 bash scripts/image.sh > rapport/image.log 2>&1 || { note "ECHEC : fabrication de l'image"; tail -20 rapport/image.log; exit 0; }
 D="-drive file=img/halk.img,format=raw,if=virtio,cache=unsafe"
 essai disque-2go Nehalem 2048 sortie/bzImage initrd-halk.img 300 "SRC=HALK" "$D"
-essai disque-1go Nehalem 1024 sortie/bzImage initrd-halk.img 400 "SRC=HALK" "$D"
-essai disque-1go-bis Nehalem 1024 sortie/bzImage initrd-halk.img 300 "SRC=HALK" "$D"
-ACC_ESSAI=tcg,thread=multi essai n450-emule n270,+lm,+syscall,+lahf_lm,+cx16 1024 sortie/bzImage initrd-halk.img 3000 "SRC=HALK" "$D"
+essai disque-1go Nehalem 1024 sortie/bzImage initrd-halk.img 300 "SRC=HALK" "$D"
+essai disque-1go-sans-zram Nehalem 1024 sortie/bzImage initrd-halk.img 300 "SRC=HALK halk.zram=0" "$D"
+essai disque-1go-llvmpipe Nehalem 1024 sortie/bzImage initrd-halk.img 300 "SRC=HALK MESA_LLVMPIPE=1" "$D"
 exit 0
