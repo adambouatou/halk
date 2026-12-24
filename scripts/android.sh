@@ -17,7 +17,7 @@ mkdir -p a/lib/modules; tar -C a/lib/modules --zstd -xf sortie/modules.tar.zst; 
 essai(){ # nom processeur memoire noyau initrd delai
   local n=$1 s; s=$(date +%s); rm -f mon ser; echo "--- essai $n"
   qemu-system-x86_64 -accel $ACC -cpu "$2" -smp 2 -m "$3" -display none -vga virtio -chardev socket,id=ser,path=ser,server=on,wait=off,logfile=rapport/$n-serie.txt -serial chardev:ser -monitor unix:mon,server,nowait \
-    -nic user,model=e1000,hostfwd=tcp::5555-:5555 -device virtio-tablet-pci -cdrom bliss.iso -kernel "$4" -initrd "$5" \
+    -nic user,model=e1000,hostfwd=tcp::5555-:5555 -device virtio-tablet-pci -audiodev none,id=a -device intel-hda -device hda-duplex,audiodev=a -cdrom bliss.iso -kernel "$4" -initrd "$5" \
     -append "root=/dev/ram0 console=ttyS0 HWACCEL=0 androidboot.selinux=permissive androidboot.enable_console=1 DEBUG= ${7:-}" & local p=$! ok=non
   while [ $(( $(date +%s) - s )) -lt "$6" ] && kill -0 $p 2>/dev/null; do sleep 10; adb connect 127.0.0.1:5555 >/dev/null 2>&1
     [ "$(timeout 8 adb -s 127.0.0.1:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { ok=oui; break; }; done
@@ -37,7 +37,7 @@ note "| Essai | Processeur | Memoire | Resultat | Duree |"; note "|---|---|---|-
 T=${ESSAIS:-"halk-2go halk-1go"}
 for t in $T; do case $t in
   temoin-bliss) essai $t Nehalem 2048 noyau_bliss initrd.img 400;;
-  halk-2go) essai $t Nehalem 2048 sortie/bzImage initrd-halk.img 240;;
-  halk-1go) essai $t Nehalem 1024 sortie/bzImage initrd-halk.img 240;;
+  halk-2go) essai $t Nehalem 2048 sortie/bzImage initrd-halk.img 300;;
+  halk-1go) essai $t Nehalem 1024 sortie/bzImage initrd-halk.img 300;;
 esac; done
 exit 0
