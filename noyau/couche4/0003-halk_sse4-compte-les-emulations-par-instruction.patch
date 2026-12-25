@@ -1,0 +1,61 @@
+From c50376ab1165ec418aec6b45d386a086105dad19 Mon Sep 17 00:00:00 2001
+From: HALK <halk@localhost>
+Date: Fri, 25 Dec 2026 12:37:11 +0000
+Subject: [PATCH] halk_sse4: compte les emulations par instruction
+
+---
+ arch/x86/kernel/halk_sse4.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/arch/x86/kernel/halk_sse4.c b/arch/x86/kernel/halk_sse4.c
+index a3c1f6ba4..2d35d52e1 100644
+--- a/arch/x86/kernel/halk_sse4.c
++++ b/arch/x86/kernel/halk_sse4.c
+@@ -46,6 +46,28 @@ module_param(enabled, bool, 0644);
+ static unsigned long count;
+ module_param(count, ulong, 0444);
+ 
++/*
++ * Mesure : nombre d'emulations par code operation, pour savoir quoi eviter.
++ * 0-255 : 0f 38 xx, 256-511 : 0f 3a xx, 512 : popcnt.
++ */
++static unsigned int histo[513];
++static unsigned long exceptions;
++module_param(exceptions, ulong, 0444);
++
++static int histo_get(char *buf, const struct kernel_param *kp)
++{
++	int i, n = 0;
++
++	for (i = 0; i < ARRAY_SIZE(histo) && n < PAGE_SIZE - 32; i++)
++		if (histo[i])
++			n += scnprintf(buf + n, PAGE_SIZE - n, "%s%02x %u\n",
++				       i == 512 ? "b8 " : i < 256 ? "38 " : "3a ",
++				       i & 255, histo[i]);
++	return n;
++}
++static const struct kernel_param_ops histo_ops = { .get = histo_get };
++module_param_cb(histo, &histo_ops, NULL, 0444);
++
+ static void fpu_get(void)
+ {
+ 	fpregs_lock();
+@@ -625,6 +647,7 @@ static int emulate_one(struct pt_regs *regs, unsigned long *fault)
+ 	} else {
+ 		return -EINVAL;
+ 	}
++	histo[o[1] == 0x38 ? o[2] : o[1] == 0x3a ? 256 + o[2] : 512]++;
+ 	regs->ip += c.insn.length;
+ 	return 0;
+ }
+@@ -652,6 +675,7 @@ bool halk_sse4_fixup(struct pt_regs *regs)
+ 	if (!n && e)
+ 		return false;
+ 	WRITE_ONCE(count, READ_ONCE(count) + n);
++	exceptions++;
+ 	if (unlikely(n && count == n))
+ 		pr_info("premiere emulation, processus %s\n", current->comm);
+ 	return true;
+-- 
+2.43.0
+
