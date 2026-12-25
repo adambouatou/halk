@@ -15,6 +15,9 @@ xorriso -osirrox on -indev bliss.iso -extract /initrd.img initrd.img -extract /k
 # modules HALK ajoutes a l'initrd par concatenation
 mkdir -p a/lib/modules; tar -C a/lib/modules --zstd -xf sortie/modules.tar.zst; (cd a; find . | cpio -o -H newc 2>/dev/null | gzip) > mod.gz; cat initrd.img mod.gz > initrd-halk.img
 ECHECS=0
+# part d'un coeur donnee a chaque fil pour obtenir la vitesse d'un Atom N450 (PassMark mono-fil 279, 352 avec ses deux fils), selon le processeur du serveur
+case "$(lscpu)" in *7763*) N450=1400;; *9V74*) N450=1200;; *9V45*) N450=900;; *6975P*) N450=1000;; *) N450=1200;; esac
+note "Atom N450 simule : $N450/10000 de $(lscpu | sed -n 's/^Model name: *//p')"
 essai(){ # nom processeur memoire noyau initrd delai
   local n=$1 s; s=$(date +%s); rm -f mon ser; echo "--- essai $n"
   local amorce=(-kernel "$4" -initrd "$5" -append "root=/dev/ram0 console=ttyS0 HWACCEL=0 androidboot.selinux=permissive androidboot.enable_console=1 halk.essai=1 SLEEP_STATE=none sysrq_always_enabled ignore_loglevel DEBUG= ${7:-}")
@@ -61,12 +64,12 @@ E="-smbios type=1,product=HALK-ESSAI"
 n450(){
   qemu-img create -q -f qcow2 -b halk.img -F raw img/n450.qcow2
   W="-drive file=img/n450.qcow2,format=qcow2,if=none,id=h,cache=unsafe,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER"
-  for i in 1 2; do BRIDE=1400 essai n450-demarrage$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done
+  for i in 1 2; do BRIDE=$N450 essai n450-demarrage$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done
   sudo modprobe nbd max_part=8; sudo qemu-nbd -r -c /dev/nbd0 img/n450.qcow2; sleep 3; mkdir -p t; sudo mount -o ro /dev/nbd0p1 t && { for r in t/rapport/*.txt; do sudo cp "$r" "rapport/cle-$(basename "$r")"; done; ls t/rapport; sudo umount t; }; sudo qemu-nbd -d /dev/nbd0; sudo chmod a+r rapport/*; note "Rapport ecrit sur la cle : $(ls rapport/cle-* 2>/dev/null | wc -l) fichier(s)"; rm -f img/n450.qcow2; }
 if [ -f scripts/mode-rapide ]; then # mise au point : un seul essai, rien n'est livre
 lscpu | grep -E "Model name|MHz" | tee -a rapport/resume.md
   if [ -f scripts/essai-premier ]; then W="$V,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER"
-    for i in 1 2 3 4 5; do BRIDE=1400 essai n450-premier$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done; note "Mode rapide : aucune image livree"; exit 0; fi
+    for i in 1 2 3 4 5; do BRIDE=$N450 essai n450-premier$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done; note "Mode rapide : aucune image livree"; exit 0; fi
   if [ -f scripts/essai-wifi ]; then
   bash scripts/wifi-hote.sh wifi && bash scripts/disque-essai.sh wifi img/wifi.img 200M
   essai wifi Nehalem 2048 disque - 200 "" "$V -device ide-hd,drive=h $E -drive file=img/wifi.img,format=raw,if=virtio,cache=unsafe"
