@@ -1,0 +1,493 @@
+//! hwcomposer.halk.so : assemble les fenetres avec le processeur (interface HWC2).
+//! Ne recalcule que les zones modifiees. Ce qui n'est pas gere (rotation, coins arrondis)
+//! est rendu a SurfaceFlinger, qui le dessine dans la « cible client ».
+use crate::{abi::*, kms::Ecran, pixels};
+use libc::{c_char, c_int, c_void};
+use std::{collections::HashMap, ptr, sync::{Condvar, Mutex, MutexGuard}, time::Instant};
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Rect { pub gauche: i32, pub haut: i32, pub droite: i32, pub bas: i32 }
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct RectF { pub g: f32, pub h: f32, pub d: f32, pub b: f32 }
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct Region { n: usize, r: *const Rect }
+
+impl Rect {
+    pub fn vide(&self) -> bool { self.droite <= self.gauche || self.bas <= self.haut }
+    pub fn inter(&self, o: &Rect) -> Rect { Rect { gauche: self.gauche.max(o.gauche), haut: self.haut.max(o.haut), droite: self.droite.min(o.droite), bas: self.bas.min(o.bas) } }
+    pub fn union(&self, o: &Rect) -> Rect { if self.vide() { *o } else if o.vide() { *self } else { Rect { gauche: self.gauche.min(o.gauche), haut: self.haut.min(o.haut), droite: self.droite.max(o.droite), bas: self.bas.max(o.bas) } } }
+    pub fn contient(&self, o: &Rect) -> bool { self.gauche <= o.gauche && self.haut <= o.haut && self.droite >= o.droite && self.bas >= o.bas }
+    fn aire(&self) -> i64 { if self.vide() { 0 } else { (self.droite - self.gauche) as i64 * (self.bas - self.haut) as i64 } }
+}
+/// Fusionne les zones qui se recouvrent et borne leur nombre a 6.
+pub fn reduire(l: &mut Vec<Rect>) {
+    l.retain(|r| !r.vide());
+    loop {
+        let mut fusion = None;
+        'x: for i in 0..l.len() {
+            for j in i + 1..l.len() {
+                let u = l[i].union(&l[j]);
+                if u.aire() <= l[i].aire() + l[j].aire() || l.len() > 6 { fusion = Some((i, j, u)); break 'x; }
+            }
+        }
+        match fusion { Some((i, j, u)) => { l.swap_remove(j); l[i] = u; } None => break }
+    }
+}
+
+const CLIENT: i32 = 1;
+const DEVICE: i32 = 2;
+const UNI: i32 = 3;
+
+struct Carte { base: *const u8, taille: usize, vu: u64 }
+/// Image lisible : adresse, pas en octets, dimensions, format.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct Image { pub base: *const u8, pub pas: usize, pub w: i32, pub h: i32, pub format: i32 }
+
+#[derive(Clone, PartialEq, Debug)]
+struct Geo { cadre: Rect, crop: RectF, z: u32, melange: i32, alpha: f32, transfo: i32, genre: i32, couleur: [u8; 4] }
+#[derive(Clone)]
+struct Couche { geo: Geo, image: Option<Image>, barriere: i32, neuf: bool, degats: Vec<Rect>, degats_complets: bool, demande: i32 }
+impl Default for Couche {
+    fn default() -> Self { Couche { geo: Geo { cadre: Rect::default(), crop: RectF::default(), z: 0, melange: 1, alpha: 1.0, transfo: 0, genre: CLIENT, couleur: [0; 4] }, image: None, barriere: -1, neuf: false, degats: vec![], degats_complets: true, demande: CLIENT } }
+}
+#[derive(Default)]
+struct Mesures { images: u64, client: u64, ns: u64, pixels: u64, vides: u64 }
+pub struct Etat {
+    ecran: Option<Ecran>,
+    w: i32,
+    h: i32,
+    image: Vec<u32>,
+    couches: HashMap<u64, Couche>,
+    suivant: u64,
+    cible: Couche,
+    avant: Vec<(u64, Geo)>,
+    tout: bool,
+    matrice: bool,
+    valide: bool,
+    cartes: HashMap<u64, Carte>,
+    tour: u64,
+    mesures: Mesures,
+}
+unsafe impl Send for Etat {}
+
+fn proche(a: f32) -> bool { (a - a.round()).abs() < 0.01 }
+impl Etat {
+    fn nouveau(ecran: Option<Ecran>, w: i32, h: i32) -> Etat {
+        Etat { ecran, w, h, image: vec![0xFF00_0000; (w * h) as usize], couches: HashMap::new(), suivant: 1, cible: Couche::default(), avant: vec![], tout: true, matrice: false, valide: false, cartes: HashMap::new(), tour: 0, mesures: Mesures::default() }
+    }
+    unsafe fn image(&mut self, h: *const Poignee) -> Option<Image> {
+        let p = Poignee::lire(h)?;
+        let bpp = match p.format { RGBA_8888 | RGBX_8888 | BGRA_8888 | 0x22 => 4, RGB_888 => 3, RGB_565 => 2, _ => return None };
+        let (id, taille, tour) = (p.numero(), p.taille as usize, self.tour);
+        let c = match self.cartes.entry(id) {
+            std::collections::hash_map::Entry::Occupied(e) => e.into_mut(),
+            std::collections::hash_map::Entry::Vacant(e) => {
+                let b = libc::mmap(ptr::null_mut(), taille, libc::PROT_READ, libc::MAP_SHARED, p.fd, 0);
+                if b == libc::MAP_FAILED { return None; }
+                e.insert(Carte { base: b as *const u8, taille, vu: 0 })
+            }
+        };
+        c.vu = tour;
+        Some(Image { base: c.base, pas: p.pas as usize * bpp, w: p.largeur, h: p.hauteur, format: p.format })
+    }
+    /// Libere les images que plus aucune couche n'utilise depuis 120 affichages.
+    fn menage(&mut self) {
+        self.tour += 1;
+        if self.tour % 60 != 0 { return; }
+        let t = self.tour;
+        let vus: Vec<*const u8> = self.couches.values().chain([&self.cible]).filter_map(|c| c.image.map(|i| i.base)).collect();
+        self.cartes.retain(|_, c| { let garde = c.vu + 120 > t || vus.contains(&c.base); if !garde { unsafe { libc::munmap(c.base as *mut c_void, c.taille) }; } garde });
+    }
+    fn faisable(&self, c: &Couche) -> bool {
+        if self.matrice || c.geo.transfo != 0 { return false; }
+        match c.demande { UNI => true, DEVICE | 4 => c.image.is_some(), _ => false }
+    }
+    fn ordre(&self) -> Vec<u64> {
+        let mut l: Vec<u64> = self.couches.keys().copied().collect();
+        l.sort_by_key(|i| (self.couches[i].geo.z, *i));
+        l
+    }
+    /// Choisit qui dessine quoi ; rend les couches dont le genre change.
+    fn valider(&mut self) -> Vec<(u64, i32)> {
+        let l = self.ordre();
+        let non: Vec<usize> = (0..l.len()).filter(|i| !self.faisable(&self.couches[&l[*i]])).collect();
+        let plage = non.first().map(|a| *a..=*non.last().unwrap());
+        let mut ch = vec![];
+        for (i, id) in l.iter().enumerate() {
+            let c = self.couches.get_mut(id).unwrap();
+            // les couches rendues a SurfaceFlinger doivent se suivre
+            let g = if plage.as_ref().is_some_and(|p| p.contains(&i)) { CLIENT } else if c.demande == 4 { DEVICE } else { c.demande };
+            c.geo.genre = g;
+            if g != c.demande { ch.push((*id, g)); }
+        }
+        self.valide = true;
+        ch
+    }
+    fn zones(&mut self, l: &[u64]) -> Vec<Rect> {
+        let ecran = Rect { gauche: 0, haut: 0, droite: self.w, bas: self.h };
+        let apres: Vec<(u64, Geo)> = l.iter().map(|i| (*i, self.couches[i].geo.clone())).collect();
+        let mut z = vec![];
+        let ordre = |v: &[(u64, Geo)], o: &[(u64, Geo)]| -> Vec<u64> { v.iter().filter(|x| o.iter().any(|y| y.0 == x.0)).map(|x| x.0).collect() };
+        if self.tout || ordre(&self.avant, &apres) != ordre(&apres, &self.avant) { z.push(ecran); } else {
+            for (i, g) in &self.avant { if !apres.iter().any(|a| a.0 == *i) { z.push(g.cadre); } }
+            for (i, g) in &apres {
+                match self.avant.iter().find(|a| a.0 == *i) {
+                    None => z.push(g.cadre),
+                    Some((_, v)) => {
+                        let mut v = v.clone();
+                        v.z = g.z;
+                        if v != *g { z.push(v.cadre); z.push(g.cadre); continue; }
+                        let c = &self.couches[i];
+                        if g.genre == CLIENT || !c.neuf { continue; }
+                        let echelle = !Self::simple(g);
+                        if c.degats_complets || echelle { z.push(g.cadre); } else {
+                            let (dx, dy) = (g.cadre.gauche - g.crop.g.round() as i32, g.cadre.haut - g.crop.h.round() as i32);
+                            z.extend(c.degats.iter().map(|r| Rect { gauche: r.gauche + dx, haut: r.haut + dy, droite: r.droite + dx, bas: r.bas + dy }.inter(&g.cadre)));
+                        }
+                    }
+                }
+            }
+            if self.cible.neuf && apres.iter().any(|a| a.1.genre == CLIENT) {
+                if self.cible.degats_complets { z.push(ecran); } else { z.extend(self.cible.degats.iter().copied()); }
+            }
+        }
+        for r in &mut z { *r = r.inter(&ecran); }
+        reduire(&mut z);
+        self.avant = apres;
+        self.tout = false;
+        z
+    }
+    fn simple(g: &Geo) -> bool {
+        proche(g.crop.g) && proche(g.crop.h) && (g.crop.d - g.crop.g - (g.cadre.droite - g.cadre.gauche) as f32).abs() < 0.01 && (g.crop.b - g.crop.h - (g.cadre.bas - g.cadre.haut) as f32).abs() < 0.01
+    }
+    fn presenter(&mut self) {
+        let t = Instant::now();
+        let l = self.ordre();
+        for c in self.couches.values_mut().chain([&mut self.cible]) { attendre(&mut c.barriere); }
+        let z = self.zones(&l);
+        // liste a dessiner, du fond vers le dessus ; la cible client prend la place de ses couches
+        let mut d: Vec<(Geo, Option<Image>)> = vec![];
+        let mut client = false;
+        for i in &l {
+            let c = &self.couches[i];
+            if c.geo.genre == CLIENT {
+                if !client {
+                    client = true;
+                    if let Some(im) = self.cible.image {
+                        let r = Rect { gauche: 0, haut: 0, droite: self.w, bas: self.h };
+                        d.push((Geo { cadre: r, crop: RectF { g: 0.0, h: 0.0, d: self.w as f32, b: self.h as f32 }, z: 0, melange: 2, alpha: 1.0, transfo: 0, genre: DEVICE, couleur: [0; 4] }, Some(im)));
+                    }
+                }
+            } else { d.push((c.geo.clone(), c.image)); }
+        }
+        for r in &z { composer(&mut self.image, self.w, r, &d); self.mesures.pixels += r.aire() as u64; }
+        for c in self.couches.values_mut().chain([&mut self.cible]) { c.neuf = false; }
+        if let Some(e) = &mut self.ecran { e.presenter(&self.image, &z); }
+        self.menage();
+        let m = &mut self.mesures;
+        m.images += 1;
+        m.client += client as u64;
+        m.vides += z.is_empty() as u64;
+        m.ns += t.elapsed().as_nanos() as u64;
+        if m.images % 1000 == 0 { trace(&self.resume()); }
+    }
+    fn resume(&self) -> String {
+        let m = &self.mesures;
+        let n = m.images.max(1);
+        format!("halk-hwc : {} images, {} avec aide de SurfaceFlinger, {} sans changement, {:.2} ms par image, {} pixels par image, {} tampons, {} couches", m.images, m.client, m.vides, m.ns as f64 / n as f64 / 1e6, m.pixels / n, self.cartes.len(), self.couches.len())
+    }
+}
+fn attendre(f: &mut i32) {
+    if *f >= 0 {
+        let mut p = libc::pollfd { fd: *f, events: libc::POLLIN, revents: 0 };
+        unsafe { libc::poll(&mut p, 1, 1000); libc::close(*f); }
+        *f = -1;
+    }
+}
+
+/// Dessine les couches `d` (du fond vers le dessus) dans la zone `z`.
+fn composer(dst: &mut [u32], w: i32, z: &Rect, d: &[(Geo, Option<Image>)]) {
+    let opaque = |g: &Geo, i: &Option<Image>| g.alpha >= 0.999 && (g.genre != UNI || g.couleur[3] == 255) && (g.genre == UNI || g.melange == 1 || i.is_some_and(|i| matches!(i.format, RGBX_8888 | RGB_565 | RGB_888)));
+    let fond = d.iter().rposition(|(g, i)| g.cadre.contient(z) && opaque(g, i));
+    if fond.is_none() { for y in z.haut..z.bas { dst[(y * w + z.gauche) as usize..(y * w + z.droite) as usize].fill(0xFF00_0000); } }
+    let mut tmp = vec![0u32; (z.droite - z.gauche).max(0) as usize];
+    for (g, im) in &d[fond.unwrap_or(0)..] {
+        let c = g.cadre.inter(z);
+        if c.vide() { continue; }
+        let n = (c.droite - c.gauche) as usize;
+        let pa = (g.alpha.clamp(0.0, 1.0) * 255.0).round() as u32;
+        let op = opaque(g, im);
+        if g.genre == UNI {
+            let [r, v, b, a] = g.couleur.map(u32::from);
+            let mut p = [r | v << 8 | b << 16 | a << 24];
+            pixels::premultiplie(&mut p);
+            tmp[..n].fill(p[0]);
+            for y in c.haut..c.bas {
+                let o = (y * w + c.gauche) as usize;
+                if op { dst[o..o + n].fill(p[0]); } else { pixels::melange(&mut dst[o..o + n], &tmp[..n], pa); }
+            }
+            continue;
+        }
+        let Some(im) = im else { continue };
+        let simple = Etat::simple(g);
+        // bornes : la source ne doit jamais etre lue hors du tampon
+        let (sx, sy) = (g.crop.g.round() as i32 + c.gauche - g.cadre.gauche, g.crop.h.round() as i32 - g.cadre.haut);
+        let direct = simple && sx >= 0 && sx + n as i32 <= im.w && sy + c.haut >= 0 && sy + c.bas <= im.h;
+        let (fx, fy) = ((g.crop.d - g.crop.g) / (g.cadre.droite - g.cadre.gauche) as f32, (g.crop.b - g.crop.h) / (g.cadre.bas - g.cadre.haut) as f32);
+        for y in c.haut..c.bas {
+            let o = (y * w + c.gauche) as usize;
+            let ligne = &mut dst[o..o + n];
+            unsafe {
+                if direct {
+                    let s = im.base.add((sy + y) as usize * im.pas);
+                    let quad = matches!(im.format, RGBA_8888 | RGBX_8888 | 0x22);
+                    if quad && op {
+                        ptr::copy_nonoverlapping((s as *const u32).add(sx as usize), ligne.as_mut_ptr(), n);
+                        continue;
+                    }
+                    if im.format == RGBA_8888 && g.melange == 2 {
+                        pixels::melange(ligne, std::slice::from_raw_parts((s as *const u32).add(sx as usize), n), pa);
+                        continue;
+                    }
+                    for (x, t) in tmp[..n].iter_mut().enumerate() { *t = pixels::pixel(s, sx as usize + x, im.format); }
+                } else {
+                    // mise a l'echelle bilineaire
+                    let v = (g.crop.h + (y - g.cadre.haut) as f32 * fy + fy * 0.5 - 0.5).clamp(0.0, (im.h - 1) as f32);
+                    let (y0, vy) = (v as i32, ((v - v.floor()) * 256.0) as u32);
+                    let (l0, l1) = (im.base.add(y0 as usize * im.pas), im.base.add((y0 + 1).min(im.h - 1) as usize * im.pas));
+                    for (x, t) in tmp[..n].iter_mut().enumerate() {
+                        let u = (g.crop.g + (c.gauche - g.cadre.gauche + x as i32) as f32 * fx + fx * 0.5 - 0.5).clamp(0.0, (im.w - 1) as f32);
+                        let (x0, ux) = (u as usize, ((u - u.floor()) * 256.0) as u32);
+                        let x1 = (x0 + 1).min(im.w as usize - 1);
+                        let p = |l, x| pixels::pixel(l, x, im.format);
+                        *t = pixels::entre(pixels::entre(p(l0, x0), p(l0, x1), ux), pixels::entre(p(l1, x0), p(l1, x1), ux), vy);
+                    }
+                }
+            }
+            if g.melange == 1 { for t in &mut tmp[..n] { *t |= 0xFF00_0000; } }
+            if g.melange == 3 { pixels::premultiplie(&mut tmp[..n]); }
+            if op { ligne.copy_from_slice(&tmp[..n]); } else { pixels::melange(ligne, &tmp[..n], pa); }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- interface C
+type D = *mut Hwc;
+#[repr(C)]
+pub struct Hwc {
+    commun: Appareil,
+    capacites: unsafe extern "C" fn(D, *mut u32, *mut i32),
+    fonction: unsafe extern "C" fn(D, i32) -> *const c_void,
+}
+#[derive(Default, Clone, Copy)]
+struct Rappel { donnee: usize, f: usize }
+#[derive(Default)]
+struct Sync { actif: bool, rappel: Rappel, periode: i64 }
+static ETAT: Mutex<Option<Etat>> = Mutex::new(None);
+static SYNC: Mutex<Sync> = Mutex::new(Sync { actif: false, rappel: Rappel { donnee: 0, f: 0 }, periode: 16_666_666 });
+static REVEIL: Condvar = Condvar::new();
+
+fn etat() -> MutexGuard<'static, Option<Etat>> { ETAT.lock().unwrap_or_else(|e| e.into_inner()) }
+const BON: i32 = 0;
+const MAUVAIS_ECRAN: i32 = 2;
+const MAUVAISE_COUCHE: i32 = 3;
+fn avec(d: u64, f: impl FnOnce(&mut Etat) -> i32) -> i32 { if d != 0 { return MAUVAIS_ECRAN; } match etat().as_mut() { Some(e) => f(e), None => MAUVAIS_ECRAN } }
+fn couche(d: u64, l: u64, f: impl FnOnce(&mut Couche)) -> i32 { avec(d, |e| { e.valide = false; match e.couches.get_mut(&l) { Some(c) => { f(c); BON } None => MAUVAISE_COUCHE } }) }
+
+fn metronome() {
+    let mut t = 0i64;
+    loop {
+        let (r, per) = { let mut s = SYNC.lock().unwrap_or_else(|e| e.into_inner()); while !s.actif || s.rappel.f == 0 { s = REVEIL.wait(s).unwrap_or_else(|e| e.into_inner()); t = 0; } (s.rappel, s.periode) };
+        unsafe {
+            let mut n = libc::timespec { tv_sec: 0, tv_nsec: 0 };
+            libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut n);
+            let m = n.tv_sec as i64 * 1_000_000_000 + n.tv_nsec as i64;
+            t = if t + per > m { t + per } else { m - m % per + per };
+            let a = libc::timespec { tv_sec: (t / 1_000_000_000) as _, tv_nsec: (t % 1_000_000_000) as _ };
+            while libc::clock_nanosleep(libc::CLOCK_MONOTONIC, libc::TIMER_ABSTIME, &a, ptr::null_mut()) == libc::EINTR {}
+            let f: unsafe extern "C" fn(*mut c_void, u64, i64) = std::mem::transmute(r.f);
+            if SYNC.lock().unwrap_or_else(|e| e.into_inner()).actif { f(r.donnee as *mut c_void, 0, t); }
+        }
+    }
+}
+unsafe extern "C" fn capacites(_: D, n: *mut u32, _l: *mut i32) { *n = 0; }
+
+unsafe extern "C" fn accepter(_: D, d: u64) -> i32 { avec(d, |e| if e.valide { for c in e.couches.values_mut() { c.demande = c.geo.genre; } BON } else { 7 }) }
+unsafe extern "C" fn creer_couche(_: D, d: u64, o: *mut u64) -> i32 { avec(d, |e| { let i = e.suivant; e.suivant += 1; e.couches.insert(i, Couche::default()); e.valide = false; *o = i; BON }) }
+unsafe extern "C" fn detruire_couche(_: D, d: u64, l: u64) -> i32 { avec(d, |e| { e.valide = false; match e.couches.remove(&l) { Some(mut c) => { attendre(&mut c.barriere); BON } None => MAUVAISE_COUCHE } }) }
+unsafe extern "C" fn virtuel(_: D, _w: u32, _h: u32, _f: *mut i32, _o: *mut u64) -> i32 { 6 }
+unsafe extern "C" fn refus_ecran(_: D, _d: u64) -> i32 { MAUVAIS_ECRAN }
+unsafe extern "C" fn journal(_: D, n: *mut u32, t: *mut c_char) {
+    let s = etat().as_ref().map(|e| e.resume()).unwrap_or_default() + "\n";
+    if t.is_null() { *n = s.len() as u32 + 64; } else { let k = s.len().min(*n as usize); ptr::copy_nonoverlapping(s.as_ptr(), t as *mut u8, k); *n = k as u32; }
+}
+unsafe extern "C" fn config_active(_: D, d: u64, o: *mut u32) -> i32 { avec(d, |_| { *o = 0; BON }) }
+unsafe extern "C" fn changements(_: D, d: u64, n: *mut u32, l: *mut u64, g: *mut i32) -> i32 {
+    avec(d, |e| {
+        if !e.valide { return 7; }
+        let ch: Vec<_> = e.ordre().into_iter().filter(|i| e.couches[i].geo.genre != e.couches[i].demande).collect();
+        if l.is_null() || g.is_null() { *n = ch.len() as u32; return BON; }
+        let k = ch.len().min(*n as usize);
+        for (j, i) in ch.iter().take(k).enumerate() { *l.add(j) = *i; *g.add(j) = e.couches[i].geo.genre; }
+        *n = k as u32;
+        BON
+    })
+}
+unsafe extern "C" fn cible_possible(_: D, d: u64, w: u32, h: u32, f: i32, _ds: i32) -> i32 { avec(d, |e| if w as i32 == e.w && h as i32 == e.h && matches!(f, RGBA_8888 | RGBX_8888 | BGRA_8888 | RGB_565) { BON } else { 8 }) }
+unsafe extern "C" fn modes_couleur(_: D, d: u64, n: *mut u32, l: *mut i32) -> i32 { avec(d, |_| { if !l.is_null() && *n > 0 { *l = 0; } *n = 1; BON }) }
+unsafe extern "C" fn attribut(_: D, d: u64, c: u32, a: i32, o: *mut i32) -> i32 {
+    avec(d, |e| {
+        if c != 0 { return 1; }
+        let dpi = |px: i32, mm: i32| if mm > 0 { (px as i64 * 25400 / mm as i64) as i32 } else { -1 };
+        let mm = e.ecran.as_ref().map_or((0, 0), |s| s.mm);
+        *o = match a { 1 => e.w, 2 => e.h, 3 => e.ecran.as_ref().map_or(16_666_666, |s| s.periode) as i32, 4 => dpi(e.w, mm.0), 5 => dpi(e.h, mm.1), 7 => 0, _ => { *o = -1; return 4; } };
+        BON
+    })
+}
+unsafe extern "C" fn configs(_: D, d: u64, n: *mut u32, l: *mut u32) -> i32 { avec(d, |_| { if !l.is_null() && *n > 0 { *l = 0; } *n = 1; BON }) }
+unsafe extern "C" fn nom(_: D, d: u64, n: *mut u32, t: *mut c_char) -> i32 { avec(d, |_| { let s = b"HALK"; if !t.is_null() { ptr::copy_nonoverlapping(s.as_ptr(), t as *mut u8, s.len().min(*n as usize)); } *n = s.len() as u32; BON }) }
+unsafe extern "C" fn demandes(_: D, d: u64, r: *mut i32, n: *mut u32, _l: *mut u64, _q: *mut i32) -> i32 { avec(d, |_| { *r = 0; *n = 0; BON }) }
+unsafe extern "C" fn genre_ecran(_: D, d: u64, o: *mut i32) -> i32 { avec(d, |_| { *o = 1; BON }) }
+unsafe extern "C" fn somnolence(_: D, d: u64, o: *mut i32) -> i32 { avec(d, |_| { *o = 0; BON }) }
+unsafe extern "C" fn hdr(_: D, d: u64, n: *mut u32, _t: *mut i32, a: *mut f32, b: *mut f32, c: *mut f32) -> i32 { avec(d, |_| { *n = 0; for p in [a, b, c] { if !p.is_null() { *p = 0.0; } } BON }) }
+unsafe extern "C" fn max_virtuels(_: D) -> u32 { 0 }
+unsafe extern "C" fn liberations(_: D, d: u64, n: *mut u32, _l: *mut u64, _f: *mut i32) -> i32 { avec(d, |_| { *n = 0; BON }) }
+unsafe extern "C" fn presenter(_: D, d: u64, f: *mut i32) -> i32 { avec(d, |e| { *f = -1; if !e.valide { return 7; } e.presenter(); BON }) }
+unsafe extern "C" fn rappels(_: D, q: i32, donnee: *mut c_void, f: *const c_void) -> i32 {
+    match q {
+        1 => if !f.is_null() && etat().is_some() { let g: unsafe extern "C" fn(*mut c_void, u64, i32) = std::mem::transmute(f); g(donnee, 0, 1); },
+        3 => { SYNC.lock().unwrap_or_else(|e| e.into_inner()).rappel = Rappel { donnee: donnee as usize, f: f as usize }; REVEIL.notify_all(); }
+        2 => {}
+        _ => return 4,
+    }
+    BON
+}
+unsafe extern "C" fn choisir_config(_: D, d: u64, c: u32) -> i32 { avec(d, |_| if c == 0 { BON } else { 1 }) }
+unsafe fn poser(e: &mut Etat, h: *const Poignee) -> Option<Image> { if h.is_null() { None } else { e.image(h) } }
+unsafe fn region(r: Region) -> (Vec<Rect>, bool) { if r.n == 0 || r.r.is_null() { (vec![], true) } else { (std::slice::from_raw_parts(r.r, r.n).to_vec(), false) } }
+unsafe extern "C" fn cible(_: D, d: u64, h: *const Poignee, f: i32, _ds: i32, r: Region) -> i32 {
+    avec(d, |e| { let i = poser(e, h); attendre(&mut e.cible.barriere); e.cible.image = i; e.cible.barriere = f; e.cible.neuf = true; (e.cible.degats, e.cible.degats_complets) = region(r); if i.is_none() && !h.is_null() { 4 } else { BON } })
+}
+unsafe extern "C" fn mode_couleur(_: D, d: u64, _m: i32) -> i32 { avec(d, |_| BON) }
+unsafe extern "C" fn matrice(_: D, d: u64, _m: *const f32, q: i32) -> i32 { avec(d, |e| { let m = q != 0; if m != e.matrice { e.matrice = m; e.tout = true; e.valide = false; } BON }) }
+unsafe extern "C" fn curseur(_: D, d: u64, l: u64, x: i32, y: i32) -> i32 { couche(d, l, |c| { let r = c.geo.cadre; c.geo.cadre = Rect { gauche: x, haut: y, droite: x + r.droite - r.gauche, bas: y + r.bas - r.haut }; }) }
+unsafe extern "C" fn c_melange(_: D, d: u64, l: u64, m: i32) -> i32 { couche(d, l, |c| c.geo.melange = m) }
+unsafe extern "C" fn c_tampon(_: D, d: u64, l: u64, h: *const Poignee, f: i32) -> i32 {
+    avec(d, |e| { let i = poser(e, h); e.valide = false; match e.couches.get_mut(&l) { Some(c) => { attendre(&mut c.barriere); c.image = i; c.barriere = f; c.neuf = true; BON } None => { let mut f = f; attendre(&mut f); MAUVAISE_COUCHE } } })
+}
+#[repr(C)]
+pub struct Couleur { r: u8, v: u8, b: u8, a: u8 }
+unsafe extern "C" fn c_couleur(_: D, d: u64, l: u64, c: Couleur) -> i32 { couche(d, l, |k| k.geo.couleur = [c.r, c.v, c.b, c.a]) }
+unsafe extern "C" fn c_genre(_: D, d: u64, l: u64, g: i32) -> i32 { couche(d, l, |c| c.demande = g) }
+unsafe extern "C" fn c_espace(_: D, d: u64, l: u64, _s: i32) -> i32 { couche(d, l, |_| ()) }
+unsafe extern "C" fn c_cadre(_: D, d: u64, l: u64, r: Rect) -> i32 { couche(d, l, |c| c.geo.cadre = r) }
+unsafe extern "C" fn c_alpha(_: D, d: u64, l: u64, a: f32) -> i32 { couche(d, l, |c| c.geo.alpha = a) }
+unsafe extern "C" fn c_flux(_: D, _d: u64, _l: u64, _s: *const c_void) -> i32 { 8 }
+unsafe extern "C" fn c_crop(_: D, d: u64, l: u64, r: RectF) -> i32 { couche(d, l, |c| c.geo.crop = r) }
+unsafe extern "C" fn c_degats(_: D, d: u64, l: u64, r: Region) -> i32 { let (v, t) = region(r); couche(d, l, |c| { c.degats = v; c.degats_complets = t; }) }
+unsafe extern "C" fn c_transfo(_: D, d: u64, l: u64, t: i32) -> i32 { couche(d, l, |c| c.geo.transfo = t) }
+unsafe extern "C" fn c_visible(_: D, d: u64, l: u64, _r: Region) -> i32 { couche(d, l, |_| ()) }
+unsafe extern "C" fn c_z(_: D, d: u64, l: u64, z: u32) -> i32 { couche(d, l, |c| c.geo.z = z) }
+unsafe extern "C" fn sortie(_: D, _d: u64, _h: *const Poignee, f: i32) -> i32 { let mut f = f; attendre(&mut f); 8 }
+unsafe extern "C" fn alimentation(_: D, d: u64, m: i32) -> i32 { avec(d, |e| { if !(0..=3).contains(&m) { return 4; } if m == 1 || m == 3 { return 8; } if let Some(s) = &mut e.ecran { s.alimenter(m == 2); } e.tout = true; BON }) }
+unsafe extern "C" fn synchro(_: D, d: u64, a: i32) -> i32 { if d != 0 { return MAUVAIS_ECRAN; } SYNC.lock().unwrap_or_else(|e| e.into_inner()).actif = a == 1; REVEIL.notify_all(); BON }
+unsafe extern "C" fn valider(_: D, d: u64, n: *mut u32, r: *mut u32) -> i32 { avec(d, |e| { let c = e.valider(); *n = c.len() as u32; *r = 0; if c.is_empty() { BON } else { 5 } }) }
+
+unsafe extern "C" fn fonction(_: D, i: i32) -> *const c_void {
+    match i {
+        1 => accepter as *const c_void, 2 => creer_couche as _, 3 => virtuel as _, 4 => detruire_couche as _, 5 => refus_ecran as _, 6 => journal as _, 7 => config_active as _, 8 => changements as _, 9 => cible_possible as _,
+        10 => modes_couleur as _, 11 => attribut as _, 12 => configs as _, 13 => nom as _, 14 => demandes as _, 15 => genre_ecran as _, 16 => somnolence as _, 17 => hdr as _, 18 => max_virtuels as _, 19 => liberations as _,
+        20 => presenter as _, 21 => rappels as _, 22 => choisir_config as _, 23 => cible as _, 24 => mode_couleur as _, 25 => matrice as _, 26 => curseur as _, 27 => c_melange as _, 28 => c_tampon as _, 29 => c_couleur as _,
+        30 => c_genre as _, 31 => c_espace as _, 32 => c_cadre as _, 33 => c_alpha as _, 34 => c_flux as _, 35 => c_crop as _, 36 => c_degats as _, 37 => c_transfo as _, 38 => c_visible as _, 39 => c_z as _,
+        40 => sortie as _, 41 => alimentation as _, 42 => synchro as _, 43 => valider as _,
+        _ => ptr::null(),
+    }
+}
+unsafe extern "C" fn fermer(a: *mut Appareil) -> c_int { drop(Box::from_raw(a as D)); 0 }
+unsafe extern "C" fn ouvrir(m: *const Module, n: *const c_char, o: *mut *mut Appareil) -> c_int {
+    if libc::strcmp(n, c"composer".as_ptr()) != 0 { return -libc::EINVAL; }
+    let mut g = etat();
+    if g.is_none() {
+        // simpledrm peut ceder sa place au vrai pilote pendant le demarrage
+        let e = (0..50).find_map(|i| { if i > 0 { std::thread::sleep(std::time::Duration::from_millis(200)); } Ecran::ouvrir() });
+        let Some(e) = e else { trace("halk-hwc : aucun ecran utilisable"); return -libc::ENODEV };
+        SYNC.lock().unwrap_or_else(|e| e.into_inner()).periode = e.periode;
+        let (w, h) = (e.largeur, e.hauteur);
+        *g = Some(Etat::nouveau(Some(e), w, h));
+        std::thread::spawn(metronome);
+    }
+    *o = Box::into_raw(Box::new(Hwc { commun: Appareil { tag: HARDWARE_DEVICE_TAG, version: 0x0200_0000, module: m, reserved: [0; 12], close: fermer }, capacites, fonction })) as *mut Appareil;
+    0
+}
+static METHODES: Methodes = Methodes { open: ouvrir };
+#[cfg_attr(feature = "hwc", export_name = "HMI")]
+pub static mut MODULE_HWC: Module = Module { tag: HARDWARE_MODULE_TAG, module_api_version: 0x0200, hal_api_version: 0, id: c"hwcomposer".as_ptr(), name: c"HALK hwc".as_ptr(), author: c"HALK".as_ptr(), methods: &METHODES, dso: ptr::null_mut(), reserved: [0; 25] };
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn alea(g: &mut u64) -> u32 { *g ^= *g << 13; *g ^= *g >> 7; *g ^= *g << 17; (*g >> 20) as u32 }
+    fn cree(e: &mut Etat, z: u32, r: Rect, px: &[u32], w: i32, h: i32, melange: i32) -> u64 {
+        let i = e.suivant; e.suivant += 1;
+        let mut c = Couche { image: Some(Image { base: px.as_ptr() as *const u8, pas: w as usize * 4, w, h, format: RGBA_8888 }), neuf: true, demande: DEVICE, ..Default::default() };
+        c.geo.cadre = r; c.geo.z = z; c.geo.melange = melange;
+        c.geo.crop = RectF { g: 0.0, h: 0.0, d: (r.droite - r.gauche) as f32, b: (r.bas - r.haut) as f32 };
+        e.couches.insert(i, c); i
+    }
+    fn r(g: i32, h: i32, d: i32, b: i32) -> Rect { Rect { gauche: g, haut: h, droite: d, bas: b } }
+    /// Mouvements au hasard : le calcul partiel doit donner la meme image que le calcul complet.
+    #[test]
+    fn partiel_egal_complet() {
+        let mut g = 0xABCD_EF12_3456_7891u64;
+        let (w, h) = (160, 100);
+        let fond: Vec<u32> = (0..w * h).map(|_| alea(&mut g) | 0xFF00_0000).collect();
+        let mut fen: Vec<Vec<u32>> = (0..4).map(|_| (0..64 * 48).map(|_| { let a = alea(&mut g) >> 24; a << 24 | (a / 2) << 8 | a / 3 }).collect()).collect();
+        let mut e = Etat::nouveau(None, w, h);
+        cree(&mut e, 0, r(0, 0, w, h), &fond, w, h, 1);
+        let ids: Vec<u64> = (0..4).map(|k| cree(&mut e, k as u32 + 1, r(k * 20, k * 10, k * 20 + 64, k * 10 + 48), &fen[k as usize], 64, 48, 2)).collect();
+        for tour in 0..400 {
+            let k = (alea(&mut g) % 4) as usize;
+            match alea(&mut g) % 6 {
+                0 => { let (x, y) = ((alea(&mut g) % 200) as i32 - 40, (alea(&mut g) % 140) as i32 - 30); e.couches.get_mut(&ids[k]).unwrap().geo.cadre = r(x, y, x + 64, y + 48); }
+                1 => { let (x, y) = ((alea(&mut g) % 60) as usize, (alea(&mut g) % 44) as usize); for j in y..y + 4 { for i in x..x + 4 { fen[k][j * 64 + i] = 0xFF00_00FF; } } let c = e.couches.get_mut(&ids[k]).unwrap(); c.neuf = true; c.degats_complets = false; c.degats = vec![r(x as i32, y as i32, x as i32 + 4, y as i32 + 4)]; }
+                2 => e.couches.get_mut(&ids[k]).unwrap().geo.alpha = (alea(&mut g) % 100) as f32 / 99.0,
+                3 => e.couches.get_mut(&ids[k]).unwrap().geo.z = alea(&mut g) % 9 + 1,
+                4 => { let c = e.couches.get_mut(&ids[k]).unwrap(); let f = (alea(&mut g) % 90) as i32 + 10; c.geo.cadre.droite = c.geo.cadre.gauche + f; c.geo.crop = RectF { g: 0.0, h: 0.0, d: 64.0, b: 48.0 }; }
+                _ => {}
+            }
+            assert!(e.valider().is_empty());
+            e.presenter();
+            let partiel = e.image.clone();
+            e.tout = true; e.presenter();
+            assert!(partiel == e.image, "ecart au tour {tour}");
+        }
+        assert!(e.mesures.pixels / e.mesures.images < (w * h) as u64);
+    }
+    #[test]
+    fn couches_client_contigues() {
+        let px = vec![0xFF11_2233u32; 100 * 100];
+        let mut e = Etat::nouveau(None, 100, 100);
+        let l: Vec<u64> = (0..5).map(|z| cree(&mut e, z, r(0, 0, 100, 100), &px, 100, 100, 2)).collect();
+        e.couches.get_mut(&l[1]).unwrap().geo.transfo = 4;
+        e.couches.get_mut(&l[3]).unwrap().demande = CLIENT;
+        let ch = e.valider();
+        assert_eq!(ch, vec![(l[1], CLIENT), (l[2], CLIENT)]);
+        assert_eq!(e.couches[&l[0]].geo.genre, DEVICE);
+        assert_eq!(e.couches[&l[4]].geo.genre, DEVICE);
+    }
+    #[test]
+    fn vitesse() {
+        let (w, h) = (1024, 600);
+        let a = vec![0xFF10_2030u32; (w * h) as usize];
+        let b = vec![0x8010_1010u32; (w * 40) as usize];
+        let mut e = Etat::nouveau(None, w, h);
+        let f = cree(&mut e, 0, r(0, 0, w, h), &a, w, h, 1);
+        cree(&mut e, 1, r(0, 0, w, 40), &b, w, 40, 2);
+        let t = Instant::now();
+        for _ in 0..200 { e.couches.get_mut(&f).unwrap().neuf = true; e.valider(); e.presenter(); }
+        eprintln!("{:.3} ms par image complete 1024x600", t.elapsed().as_secs_f64() * 5.0);
+    }
+}

@@ -18,6 +18,11 @@ sudo find arbre -name '*.rc' -path '*init*' -exec grep -lE '^service .*(media\.o
 sudo cp arbre/system/vendor/etc/vintf/manifest.xml "$R/manifest_vendor.xml" 2>/dev/null || true; sudo chmod a+r "$R"/*
 sudo python3 scripts/sans_omx.py arbre/system/vendor/etc/vintf | tee -a "$R/omx.txt"
 sudo cp arbre/system/bin/lmkd "$R/lmkd.bin"; sudo chmod a+r "$R/lmkd.bin"
+sudo cp arbre/system/etc/init.sh "$R/init_iso.sh"; sudo chmod a+r "$R/init_iso.sh"
+# affichage HALK : choisi par Android des que l'acceleration graphique est coupee
+sudo find arbre/system -path '*/hw/*' \( -name 'gralloc*' -o -name 'hwcomposer*' -o -name '*mapper*' -o -name '*composer*' \) > "$R/affichage_iso.txt"
+if [ ! -f scripts/sans-affichage-halk ]; then for l in lib64 lib; do
+  for f in sortie-composants/$l/*.so; do sudo install -o 0 -g 0 -m 644 "$f" "arbre/system/vendor/$l/hw/$(basename "$f")"; done; done; fi
 # modules du noyau HALK a la place de ceux de BlissOS
 sudo rm -rf arbre/system/lib/modules/* ; sudo mkdir -p arbre/system/lib/modules; sudo tar -C arbre/system/lib/modules --zstd -xf sortie/modules.tar.zst; sudo find arbre/system/lib/modules -name build -delete
 sudo cp scripts/halk.rc arbre/system/etc/init/halk.rc; sudo cp scripts/halk-zram.sh arbre/system/bin/halk-zram; sudo chown 0:2000 arbre/system/bin/halk-zram; sudo chmod 755 arbre/system/bin/halk-zram; sudo chmod 644 arbre/system/etc/init/halk.rc; sudo install -o 0 -g 2000 -m 755 scripts/lmkd.sh arbre/system/bin/halk-lmkd; sudo install -o 0 -g 2000 -m 755 scripts/essai.sh arbre/system/bin/halk-essai

@@ -1,0 +1,195 @@
+//! Sortie ecran : KMS ancien (SETCRTC, PAGE_FLIP) avec tampons simples. Convient a
+//! simpledrm, i915, gma500, virtio, bochs et vmwgfx.
+use crate::abi::trace;
+use libc::{c_int, c_void};
+use std::{fs, os::fd::{AsRawFd, OwnedFd}, ptr};
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+struct Mode {
+    clock: u32,
+    h: [u16; 5],
+    v: [u16; 5],
+    vrefresh: u32,
+    flags: u32,
+    typ: u32,
+    name: [u8; 32],
+}
+#[repr(C)]
+#[derive(Default)]
+struct Ressources { fb: u64, crtc: u64, conn: u64, enc: u64, nfb: u32, ncrtc: u32, nconn: u32, nenc: u32, minw: u32, maxw: u32, minh: u32, maxh: u32 }
+#[repr(C)]
+#[derive(Default)]
+struct Connecteur { enc: u64, modes: u64, props: u64, vals: u64, nmodes: u32, nprops: u32, nenc: u32, enc_id: u32, id: u32, typ: u32, typ_id: u32, etat: u32, mmw: u32, mmh: u32, sub: u32, pad: u32 }
+#[repr(C)]
+#[derive(Default)]
+struct Encodeur { id: u32, typ: u32, crtc: u32, possibles: u32, clones: u32 }
+#[repr(C)]
+#[derive(Default)]
+struct Crtc { conns: u64, nconns: u32, id: u32, fb: u32, x: u32, y: u32, gamma: u32, valide: u32, mode: Mode }
+#[repr(C)]
+#[derive(Default)]
+struct Creer { h: u32, w: u32, bpp: u32, flags: u32, handle: u32, pitch: u32, size: u64 }
+#[repr(C)]
+#[derive(Default)]
+struct Mapper { handle: u32, pad: u32, offset: u64 }
+#[repr(C)]
+#[derive(Default)]
+struct Fb2 { id: u32, w: u32, h: u32, format: u32, flags: u32, handles: [u32; 4], pitches: [u32; 4], offsets: [u32; 4], pad: u32, modif: [u64; 4] }
+#[repr(C)]
+#[derive(Default)]
+struct Flip { crtc: u32, fb: u32, flags: u32, res: u32, donnee: u64 }
+#[repr(C)]
+#[derive(Default)]
+struct Sale { fb: u32, flags: u32, couleur: u32, n: u32, clips: u64 }
+
+fn ioc<T>(fd: c_int, nr: u64, a: &mut T) -> c_int {
+    let code = 0xC000_0000u64 | (std::mem::size_of::<T>() as u64) << 16 | 0x6400 | nr;
+    loop {
+        let r = unsafe { libc::ioctl(fd, code as _, a as *mut T as *mut c_void) };
+        if r == 0 { return 0; }
+        let e = std::io::Error::last_os_error().raw_os_error().unwrap_or(5);
+        if e != libc::EINTR && e != libc::EAGAIN { return -e; }
+    }
+}
+const XRGB: u32 = u32::from_le_bytes(*b"XR24");
+const XBGR: u32 = u32::from_le_bytes(*b"XB24");
+
+struct Tampon { fb: u32, pas: usize, base: *mut u32, retard: Vec<super::hwc::Rect> }
+pub struct Ecran {
+    fd: OwnedFd,
+    crtc: u32,
+    conn: u32,
+    mode: Mode,
+    pub largeur: i32,
+    pub hauteur: i32,
+    pub mm: (i32, i32),
+    pub periode: i64,
+    pub echange: bool,
+    pub pilote: String,
+    tampons: Vec<Tampon>,
+    cache: usize,
+    allume: bool,
+    en_attente: bool,
+    flips: bool,
+}
+unsafe impl Send for Ecran {}
+
+impl Ecran {
+    pub fn ouvrir() -> Option<Ecran> {
+        // le vrai pilote d'abord : simpledrm peut encore exister a cote
+        let mut l: Vec<(bool, String)> = (0..8).map(|i| format!("card{i}")).filter(|c| fs::metadata(format!("/dev/dri/{c}")).is_ok())
+            .map(|c| { let p = fs::read_link(format!("/sys/class/drm/{c}/device/driver")).ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default(); (p.contains("simple") || p.is_empty(), c) }).collect();
+        l.sort();
+        l.into_iter().find_map(|(_, c)| Self::carte(&c))
+    }
+    fn carte(c: &str) -> Option<Ecran> {
+        let f = fs::OpenOptions::new().read(true).write(true).open(format!("/dev/dri/{c}")).map_err(|e| trace(&format!("{c} : {e}"))).ok()?;
+        let fd = f.as_raw_fd();
+        unsafe { libc::ioctl(fd, 0x641e) }; // SET_MASTER
+        let mut r = Ressources::default();
+        if ioc(fd, 0xA0, &mut r) != 0 { return None; }
+        let (mut cr, mut co) = (vec![0u32; r.ncrtc as usize], vec![0u32; r.nconn as usize]);
+        r = Ressources { crtc: cr.as_mut_ptr() as u64, conn: co.as_mut_ptr() as u64, ncrtc: r.ncrtc, nconn: r.nconn, ..Default::default() };
+        if ioc(fd, 0xA0, &mut r) != 0 { return None; }
+        for id in co {
+            let mut k = Connecteur { id, ..Default::default() };
+            if ioc(fd, 0xA7, &mut k) != 0 || k.nmodes == 0 || k.etat == 2 { continue; }
+            let (mut m, mut e) = (vec![Mode::default(); k.nmodes as usize], vec![0u32; k.nenc as usize]);
+            let mut q = Connecteur { id, modes: m.as_mut_ptr() as u64, enc: e.as_mut_ptr() as u64, nmodes: k.nmodes, nenc: k.nenc, ..Default::default() };
+            if ioc(fd, 0xA7, &mut q) != 0 { continue; }
+            let mode = *m.iter().find(|m| m.typ & 8 != 0).or(m.first())?;
+            let mut crtc = 0;
+            if q.enc_id != 0 { let mut x = Encodeur { id: q.enc_id, ..Default::default() }; if ioc(fd, 0xA6, &mut x) == 0 { crtc = x.crtc; } }
+            if crtc == 0 {
+                for i in &e { let mut x = Encodeur { id: *i, ..Default::default() }; if ioc(fd, 0xA6, &mut x) == 0 { if let Some(n) = (0..cr.len()).find(|n| x.possibles >> n & 1 == 1) { crtc = cr[n]; break; } } }
+            }
+            if crtc == 0 { crtc = *cr.first()?; }
+            let (w, h) = (mode.h[0] as i32, mode.v[0] as i32);
+            let total = mode.h[3] as u64 * mode.v[3] as u64;
+            let hz = if mode.clock > 0 && total > 0 { mode.clock as f64 * 1000.0 / total as f64 } else { mode.vrefresh as f64 };
+            let hz = if (20.0..=240.0).contains(&hz) { hz } else { 60.0 };
+            let pilote = fs::read_link(format!("/sys/class/drm/{c}/device/driver")).ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default();
+            let mut s = Ecran { fd: f.into(), crtc, conn: id, mode, largeur: w, hauteur: h, mm: (q.mmw as i32, q.mmh as i32), periode: (1e9 / hz) as i64, echange: false, pilote, tampons: vec![], cache: 0, allume: false, en_attente: false, flips: true };
+            // XBGR evite une permutation par pixel ; sinon XRGB, accepte partout
+            if !s.creer(XBGR) || !s.montrer(0) { s.tampons.clear(); s.echange = true; if !s.creer(XRGB) || !s.montrer(0) { trace(&format!("{c} : affichage refuse")); return None; } }
+            s.cache = 1;
+            s.allume = true;
+            trace(&format!("ecran {c} ({}) {w}x{h} a {hz:.1} Hz, permutation {}", s.pilote, s.echange));
+            return Some(s);
+        }
+        None
+    }
+    fn creer(&mut self, format: u32) -> bool {
+        let fd = self.fd.as_raw_fd();
+        for _ in 0..2 {
+            let mut c = Creer { w: self.largeur as u32, h: self.hauteur as u32, bpp: 32, ..Default::default() };
+            if ioc(fd, 0xB2, &mut c) != 0 { return false; }
+            let mut f = Fb2 { w: c.w, h: c.h, format, handles: [c.handle, 0, 0, 0], pitches: [c.pitch, 0, 0, 0], ..Default::default() };
+            let mut m = Mapper { handle: c.handle, ..Default::default() };
+            if ioc(fd, 0xB8, &mut f) != 0 || ioc(fd, 0xB3, &mut m) != 0 { return false; }
+            let b = unsafe { libc::mmap64(ptr::null_mut(), c.size as usize, libc::PROT_READ | libc::PROT_WRITE, libc::MAP_SHARED, fd, m.offset as i64) };
+            if b == libc::MAP_FAILED { return false; }
+            unsafe { ptr::write_bytes(b as *mut u8, 0, c.size as usize) };
+            self.tampons.push(Tampon { fb: f.id, pas: c.pitch as usize / 4, base: b as *mut u32, retard: vec![] });
+        }
+        true
+    }
+    fn montrer(&mut self, i: usize) -> bool {
+        let mut k = self.conn;
+        let mut c = Crtc { conns: &mut k as *mut u32 as u64, nconns: 1, id: self.crtc, fb: self.tampons[i].fb, valide: 1, mode: self.mode, ..Default::default() };
+        let r = ioc(self.fd.as_raw_fd(), 0xA2, &mut c);
+        if r != 0 { trace(&format!("SETCRTC : erreur {}", -r)); }
+        r == 0
+    }
+    fn attendre(&mut self) {
+        if !self.en_attente { return; }
+        let mut p = libc::pollfd { fd: self.fd.as_raw_fd(), events: libc::POLLIN, revents: 0 };
+        if unsafe { libc::poll(&mut p, 1, 200) } > 0 {
+            let mut b = [0u8; 256];
+            unsafe { libc::read(p.fd, b.as_mut_ptr() as *mut c_void, b.len()) };
+        }
+        self.en_attente = false;
+    }
+    pub fn alimenter(&mut self, marche: bool) {
+        self.attendre();
+        if !marche && self.allume {
+            let mut c = Crtc { id: self.crtc, ..Default::default() };
+            ioc(self.fd.as_raw_fd(), 0xA2, &mut c);
+        } else if marche && !self.allume {
+            let i = 1 - self.cache;
+            self.montrer(i);
+        }
+        self.allume = marche;
+    }
+    /// Copie les zones modifiees de l'image composee, puis affiche.
+    pub fn presenter(&mut self, image: &[u32], zones: &[super::hwc::Rect]) {
+        if !self.allume || zones.is_empty() { return; }
+        self.attendre();
+        let l = self.largeur as usize;
+        let i = self.cache;
+        let mut a_copier = std::mem::take(&mut self.tampons[i].retard);
+        a_copier.extend_from_slice(zones);
+        super::hwc::reduire(&mut a_copier);
+        for r in &a_copier {
+            for y in r.haut as usize..r.bas as usize {
+                let (g, n) = (r.gauche as usize, (r.droite - r.gauche) as usize);
+                let d = unsafe { std::slice::from_raw_parts_mut(self.tampons[i].base.add(y * self.tampons[i].pas + g), n) };
+                crate::pixels::vers_ecran(d, &image[y * l + g..][..n], self.echange);
+            }
+        }
+        self.tampons[1 - i].retard.extend_from_slice(zones);
+        super::hwc::reduire(&mut self.tampons[1 - i].retard);
+        if self.flips {
+            let mut f = Flip { crtc: self.crtc, fb: self.tampons[i].fb, flags: 1, ..Default::default() };
+            let r = ioc(self.fd.as_raw_fd(), 0xB0, &mut f);
+            if r == 0 { self.en_attente = true; } else if r == -libc::EBUSY { self.montrer(i); } else { trace(&format!("PAGE_FLIP : erreur {}, passage a SETCRTC", -r)); self.flips = false; }
+        }
+        if !self.flips {
+            self.montrer(i);
+            let mut s = Sale { fb: self.tampons[i].fb, ..Default::default() };
+            ioc(self.fd.as_raw_fd(), 0xB1, &mut s);
+        }
+        self.cache = 1 - i;
+    }
+}

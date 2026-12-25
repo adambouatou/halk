@@ -1,0 +1,19 @@
+[package]
+name = "halk-affichage"
+version = "0.1.0"
+edition = "2021"
+description = "halk-hwc et halk-gralloc : composition d'Android 12L par le processeur"
+[lib]
+name = "halk_affichage"
+crate-type = ["cdylib", "rlib"]
+[features]
+hwc = []
+gralloc = []
+[dependencies]
+libc = "0.2"
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
