@@ -7,6 +7,9 @@ echo "theme apres $i tours : $(settings get secure theme_customization_overlay_p
 echo "== reglages"; settings list secure | grep -vE "^android_id"; settings list global; echo "== proprietes"; getprop | grep '\[persist'
 echo "== donnees"; du -sk /data/* /data/system/* /data/misc/* 2>/dev/null; pm list packages -d
 for t in secure:android_id secure:bluetooth_address secure:bluetooth_name secure:advertising_id; do settings delete ${t%:*} ${t#*:}; done
+cmd overlay list android | grep -iE 'accent|neutral'
+# le theme HALK est enregistre : on coupe son recalcul (Monet, option 800 de SystemUI), qui redessinait tout a chaque demarrage
+settings put secure systemui/flags/800 '{"type":"boolean","value":false}'; settings get secure systemui/flags/800
 locksettings set-disabled true; echo "verrouillage desactive : $(locksettings get-disabled)"
 sleep 3; echo PRET; sync
 ( sleep 90; sync; echo o > /proc/sysrq-trigger ) &
