@@ -266,7 +266,7 @@ fn composer(dst: &mut [u32], w: i32, z: &Rect, d: &[(Geo, Option<Image>)]) {
                         }));
                     }
                     // chaque ligne source n'est interpolee qu'une fois
-                    let mut etirer = |l: &mut (i32, Vec<u32>), ys: i32| {
+                    let etirer = |l: &mut (i32, Vec<u32>), ys: i32| {
                         if l.0 == ys { return; }
                         let s = im.base.add(ys as usize * im.pas);
                         l.0 = ys;

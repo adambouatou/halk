@@ -32,7 +32,7 @@ rm -f img/system.img; sudo mkfs.erofs -zlz4hc,9 -C65536 img/system.img arbre >/d
 sudo apt-get install -y -q grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin dosfstools mtools >/dev/null
 truncate -s 5G img/halk.img
 printf 'label: dos\nstart=2048, size=409600, type=c, bootable\nstart=411648, type=83\n' | sudo sfdisk -q img/halk.img
-L=$(sudo losetup -Pf --show img/halk.img); sudo mkfs.vfat -F32 -n HALKBOOT ${L}p1 >/dev/null; sudo mkfs.ext4 -q -L HALK ${L}p2
+L=$(sudo losetup -Pf --show img/halk.img); sudo mkfs.vfat -F32 -n HALKBOOT ${L}p1 >/dev/null; sudo mkfs.ext4 -q -L HALK -O project,quota -E quotatype=usrquota:grpquota:prjquota ${L}p2
 mkdir -p b d; sudo mount ${L}p1 b; sudo mount ${L}p2 d; sudo mkdir -p d/HALK/data b/halk b/EFI/BOOT b/grub
 sudo mv img/system.img d/HALK/; sudo cp sortie/bzImage b/halk/kernel; sudo cp initrd-halk.img b/halk/initrd.img; sudo cp scripts/grub.cfg b/grub/grub.cfg
 sudo grub-install --target=i386-pc --boot-directory=b --no-floppy --modules="part_msdos fat" "$L"
