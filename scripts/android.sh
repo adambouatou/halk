@@ -31,6 +31,7 @@ essai(){ # nom processeur memoire noyau initrd delai
     { $A uname -a; $A getprop ro.build.version.release; $A getprop ro.build.version.sdk; $A cat /proc/meminfo; $A cat /sys/module/halk_sse4/parameters/count /sys/module/halk_sse4/parameters/exceptions; $A cat /sys/module/halk_sse4/parameters/histo; $A cat /proc/vmstat; $A dumpsys meminfo; $A ps -A -o RSS,NAME; } > rapport/$n-android.txt 2>&1
     $A cat /data/local/tmp/lmkd.txt > rapport/$n-lmkd.txt 2>&1; $A cat /data/local/tmp/temps.txt > rapport/$n-temps.txt; $A cat /data/local/tmp/amorcage.txt > rapport/$n-amorcage.txt
     note "$n : empreinte de l'identifiant $($A settings get secure android_id | sha256sum | cut -c1-10)"
+    note "$n : interface redessinee $($A logcat -d | grep -c 'Config changes=80000000') fois"
     note "$n : chien de garde $($A logcat -d | grep -c 'WATCHDOG KILLING'), services tues par lmkd $($A logcat -d | grep 'lowmemorykiller: Kill' | grep -cE 'oom_score_adj (-|[0-9] |[0-9][0-9] |1[0-9][0-9] )')"
     [ -n "${BRIDE:-}" ] && { for x in 1 2; do note "$n : Parametres ouverts en $(timeout 90 adb -s 127.0.0.1:5555 shell 'am force-stop com.android.settings; am start -W -a android.settings.SETTINGS' | grep -E 'TotalTime' | tr -d '\r')"; done; $A sync; }
     $A cat /proc/uptime /proc/loadavg /proc/pressure/memory > rapport/$n-charge.txt 2>&1
@@ -65,7 +66,7 @@ n450(){
 if [ -f scripts/mode-rapide ]; then # mise au point : un seul essai, rien n'est livre
 lscpu | grep -E "Model name|MHz" | tee -a rapport/resume.md
   if [ -f scripts/essai-premier ]; then W="$V,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER"
-    for i in 1 2 3; do BRIDE=1400 essai n450-premier$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done; note "Mode rapide : aucune image livree"; exit 0; fi
+    for i in 1 2 3 4 5; do BRIDE=1400 essai n450-premier$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done; note "Mode rapide : aucune image livree"; exit 0; fi
   if [ -f scripts/essai-wifi ]; then
   bash scripts/wifi-hote.sh wifi && bash scripts/disque-essai.sh wifi img/wifi.img 200M
   essai wifi Nehalem 2048 disque - 200 "" "$V -device ide-hd,drive=h $E -drive file=img/wifi.img,format=raw,if=virtio,cache=unsafe"
