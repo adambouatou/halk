@@ -29,7 +29,8 @@ sudo rm -rf arbre/system/lib/modules/* ; sudo mkdir -p arbre/system/lib/modules;
 sudo cp scripts/halk.rc arbre/system/etc/init/halk.rc; sudo cp scripts/halk-zram.sh arbre/system/bin/halk-zram; sudo chown 0:2000 arbre/system/bin/halk-zram; sudo chmod 755 arbre/system/bin/halk-zram; sudo chmod 644 arbre/system/etc/init/halk.rc; sudo install -o 0 -g 2000 -m 755 scripts/lmkd.sh arbre/system/bin/halk-lmkd; sudo install -o 0 -g 2000 -m 755 scripts/essai.sh arbre/system/bin/halk-essai; sudo install -o 0 -g 2000 -m 755 scripts/rapport.sh arbre/system/bin/halk-rapport
 bash scripts/firmware.sh
 # 64 bits seulement : un seul Android en memoire au lieu de deux
-if [ -e arbre/system/etc/init/hw/init.zygote64.rc ]; then sudo find arbre -name '*.prop' -exec sed -i -E 's/^ro.zygote=.*/ro.zygote=zygote64/; s/^(ro\.[a-z_.]*cpu\.abilist)=.*/\1=x86_64/; s/^(ro\.[a-z_.]*cpu\.abilist32)=.*/\1=/' {} +; else echo "zygote64 absent"; fi
+sudo python3 scripts/zygote64.py arbre/system/etc/init/hw
+sudo find arbre -name '*.prop' -exec sed -i -E 's/^ro.zygote=.*/ro.zygote=zygote64/; s/^(ro\.[a-z_.]*cpu\.abilist)=.*/\1=x86_64,arm64-v8a/; s/^(ro\.[a-z_.]*cpu\.abilist32)=.*/\1=/' {} +
 sudo grep -rhE '^ro.zygote|abilist' --include='*.prop' arbre | sort | uniq -c || true
 # les proprietes ro. ne se fixent qu'une fois : on retire les definitions precedentes
 grep -oE '^[a-z][A-Za-z0-9_.]*=' scripts/halk.prop | while read -r k; do sudo find arbre -name '*.prop' -exec sed -i "/^$(echo "$k" | sed 's/\./\\./g')/d" {} +; done
