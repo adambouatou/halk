@@ -3,6 +3,8 @@ on post-fs-data
     mkdir /data/local/tmp 0771 shell shell
     exec_background - root root -- /system/bin/halk-lmkd
 
+    exec_background - root root -- /system/bin/halk-rapport
+
 on property:sys.boot_completed=1
     exec_background - root root -- /system/bin/halk-essai
     stop statsd

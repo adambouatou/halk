@@ -1,0 +1,26 @@
+#!/system/bin/sh
+# Ecrit un compte rendu materiel sur la partition HALKBOOT de la cle (dossier rapport).
+# Sans mot de passe, sans nom de reseau, sans adresse MAC.
+faire(){
+  p=$(blkid /dev/block/[hmnsv]* | grep 'LABEL="HALKBOOT"' | cut -d: -f1 | head -1); [ -n "$p" ] || return
+  mkdir -p /mnt/halkboot; mount -t vfat "$p" /mnt/halkboot 2>/dev/null || return
+  mkdir -p /mnt/halkboot/rapport
+  {
+    echo "HALK $(getprop ro.halk.version) - $1 - $(cat /proc/uptime)"; uname -a; cat /proc/cmdline
+    echo "machine : $(cat /sys/class/dmi/id/sys_vendor) $(cat /sys/class/dmi/id/product_name) / $(cat /sys/class/dmi/id/board_name) / BIOS $(cat /sys/class/dmi/id/bios_version)"
+    grep -m4 -E "model name|flags|bugs" /proc/cpuinfo; head -5 /proc/meminfo; cat /proc/loadavg /proc/pressure/cpu /proc/pressure/memory
+    echo "Android demarre : $(getprop sys.boot_completed) ; SSE4 : $(cat /sys/module/halk_sse4/parameters/count) ; exceptions : $(cat /sys/module/halk_sse4/parameters/exceptions)"
+    echo "== peripheriques PCI (classe, identifiant, pilote)"
+    for d in /sys/bus/pci/devices/*; do echo "${d##*/} $(cat $d/class) $(cat $d/vendor) $(cat $d/device) $(basename $(readlink $d/driver) 2>/dev/null)"; done
+    echo "== peripheriques USB"; for d in /sys/bus/usb/devices/*/idVendor; do x=${d%/idVendor}; echo "$(cat $x/idVendor):$(cat $x/idProduct) $(cat $x/product)"; done
+    echo "== cartes"; cat /proc/asound/cards; ls /sys/class/net /sys/class/drm /sys/class/power_supply /sys/class/backlight; cat /sys/power/mem_sleep
+    echo "Wi-Fi : $(for i in /sys/class/net/wl*; do echo "$i $(basename $(readlink $i/device/driver))"; done)"
+    echo "== modules"; lsmod | cut -d' ' -f1 | tr '\n' ' '
+    echo; echo "== noyau"; dmesg | grep -v 'avc:' | tail -n 1500
+    echo "== plantages"; logcat -b crash -d | tail -n 200; logcat -d -s halk-affichage:V | tail -n 20
+  } 2>&1 | sed -E 's/([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}/xx:xx:xx:xx:xx:xx/g; s/(SSID|ssid)[= ][^ ]*/\1=masque/g' > "/mnt/halkboot/rapport/$1.txt"
+  sync; umount /mnt/halkboot
+}
+sleep 60; faire 1-demarrage
+i=0; while [ "$(getprop sys.boot_completed)" != 1 ] && [ $i -lt 60 ]; do sleep 10; i=$((i+1)); done
+sleep 60; faire 2-android

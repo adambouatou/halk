@@ -19,17 +19,24 @@ essai(){ # nom processeur memoire noyau initrd delai
   local n=$1 s; s=$(date +%s); rm -f mon ser; echo "--- essai $n"
   local amorce=(-kernel "$4" -initrd "$5" -append "root=/dev/ram0 console=ttyS0 HWACCEL=0 androidboot.selinux=permissive androidboot.enable_console=1 halk.essai=1 SLEEP_STATE=none sysrq_always_enabled ignore_loglevel DEBUG= ${7:-}")
   [ "$4" = disque ] && amorce=(-boot c)
-  qemu-system-x86_64 -accel ${ACC_ESSAI:-$ACC} -cpu "$2" -smp 2 -m "$3" -display none -vga ${VGA:-virtio} -chardev socket,id=ser,path=ser,server=on,wait=off,logfile=rapport/$n-serie.txt -serial chardev:ser -monitor unix:mon,server,nowait \
+  qemu-system-x86_64 -name halk,debug-threads=on -accel ${ACC_ESSAI:-$ACC} -cpu "$2" -smp 2 -m "$3" -display none -vga ${VGA:-virtio} -chardev socket,id=ser,path=ser,server=on,wait=off,logfile=rapport/$n-serie.txt -serial chardev:ser -monitor unix:mon,server,nowait \
     -nic user,model=e1000,hostfwd=tcp::5555-:5555 -device virtio-tablet-pci -audiodev ${SON:-none,id=a} ${CARTE:--device intel-hda -device hda-duplex,audiodev=a} ${8:--cdrom bliss.iso} "${amorce[@]}" & local p=$! ok=non
+  if [ -n "${BRIDE:-}" ]; then sleep 1; C=/sys/fs/cgroup/halk; echo +cpu | sudo tee /sys/fs/cgroup/cgroup.subtree_control >/dev/null; sudo mkdir -p $C; echo $p | sudo tee $C/cgroup.procs >/dev/null; sudo mkdir -p $C/v; echo threaded | sudo tee $C/v/cgroup.type >/dev/null; echo +cpu | sudo tee $C/cgroup.subtree_control >/dev/null
+    for t in /proc/$p/task/*; do grep -q "^CPU [0-9]" $t/comm && echo ${t##*/} | sudo tee $C/v/cgroup.threads; done; echo "$BRIDE 10000" | sudo tee $C/v/cpu.max; fi
   while [ $(( $(date +%s) - s )) -lt "$6" ] && kill -0 $p 2>/dev/null; do sleep 10; adb connect 127.0.0.1:5555 >/dev/null 2>&1
-    [ "$(timeout 8 adb -s 127.0.0.1:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { ok=oui; break; }; done
+    [ "$(timeout 20 adb -s 127.0.0.1:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { ok=oui; break; }; done
   note "| $n | $2 | $3 Mo | demarre : $ok | $(( $(date +%s) - s )) s |"
-  if [ $ok = oui ]; then sleep 60; A="timeout 25 adb -s 127.0.0.1:5555 shell"
-    { $A uname -a; $A getprop ro.build.version.release; $A getprop ro.build.version.sdk; $A cat /proc/meminfo; $A cat /sys/module/halk_sse4/parameters/count; $A dumpsys meminfo; $A ps -A -o RSS,NAME; } > rapport/$n-android.txt 2>&1
-    $A cat /data/local/tmp/lmkd.txt > rapport/$n-lmkd.txt 2>&1
+  [ $n = wifi ] && sleep 250
+  if [ $ok = oui ]; then sleep ${ATTENTE:-60}; A="timeout 25 adb -s 127.0.0.1:5555 shell"
+    { $A uname -a; $A getprop ro.build.version.release; $A getprop ro.build.version.sdk; $A cat /proc/meminfo; $A cat /sys/module/halk_sse4/parameters/count /sys/module/halk_sse4/parameters/exceptions; $A cat /sys/module/halk_sse4/parameters/histo; $A cat /proc/vmstat; $A dumpsys meminfo; $A ps -A -o RSS,NAME; } > rapport/$n-android.txt 2>&1
+    $A cat /data/local/tmp/lmkd.txt > rapport/$n-lmkd.txt 2>&1; $A cat /data/local/tmp/temps.txt > rapport/$n-temps.txt; $A cat /data/local/tmp/amorcage.txt > rapport/$n-amorcage.txt
+    [ -n "${BRIDE:-}" ] && { for x in 1 2; do note "$n : Parametres ouverts en $(timeout 90 adb -s 127.0.0.1:5555 shell 'am force-stop com.android.settings; am start -W -a android.settings.SETTINGS' | grep -E 'TotalTime' | tr -d '\r')"; done; $A sync; }
     $A cat /proc/uptime /proc/loadavg /proc/pressure/memory > rapport/$n-charge.txt 2>&1
     $A dumpsys SurfaceFlinger > rapport/$n-sf.txt 2>&1
-    $A top -b -n 2 -d 5 -m 12 >> rapport/$n-charge.txt 2>&1
+    $A top -b -n 2 -d 5 -m 20 >> rapport/$n-charge.txt 2>&1
+    note "$n : defauts de page $($A cat /proc/vmstat | tr -d "\r" | grep -E "^(pgmajfault|pswpin|pswpout|workingset_refault_file|workingset_refault_anon) " | tr "\n" " ")"
+    note "$n : $($A logcat -d | grep -c 'ANR in') ANR, $($A logcat -d | grep -c 'Fatal signal\|FATAL EXC') plantages, SSE4 $($A cat /sys/module/halk_sse4/parameters/count)"
+    grep -a 'halk_sse4: ech' rapport/$n-serie.txt > rapport/$n-ech.txt
     $A logcat -d > rapport/$n-logcat.txt 2>&1; note "MemAvailable : $(grep -m1 MemAvailable rapport/$n-android.txt)"; fi
   [ $ok = oui ] && [ -n "${USAGE:-}" ] && { timeout 1500 python3 scripts/usage.py $n; cat rapport/$n-usage.md >> rapport/resume.md; $A logcat -d > rapport/$n-logcat-usage.txt 2>&1; $A cat /data/local/tmp/pilotes.txt > rapport/$n-pilotes.txt; }
   if [ $ok = oui ]; then timeout 20 adb -s 127.0.0.1:5555 shell true || { note "$n : FIGE apres le demarrage"; python3 scripts/gel.py rapport/$n-gel.txt; }; fi
@@ -48,12 +55,27 @@ bash scripts/image.sh > rapport/image.log 2>&1 || { note "ECHEC : fabrication de
 V="-drive file=img/halk.img,format=raw,if=none,id=h,cache=unsafe,snapshot=on"
 cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd
 E="-smbios type=1,product=HALK-ESSAI"
+n450(){
+  qemu-img create -q -f qcow2 -b halk.img -F raw img/n450.qcow2
+  W="-drive file=img/n450.qcow2,format=qcow2,if=none,id=h,cache=unsafe,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER"
+  for i in 1 2; do BRIDE=1400 essai n450-demarrage$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done
+  sudo modprobe nbd max_part=8; sudo qemu-nbd -r -c /dev/nbd0 img/n450.qcow2; sleep 3; mkdir -p t; sudo mount -o ro /dev/nbd0p1 t && { for r in t/rapport/*.txt; do sudo cp "$r" "rapport/cle-$(basename "$r")"; done; ls t/rapport; sudo umount t; }; sudo qemu-nbd -d /dev/nbd0; sudo chmod a+r rapport/*; note "Rapport ecrit sur la cle : $(ls rapport/cle-* 2>/dev/null | wc -l) fichier(s)"; rm -f img/n450.qcow2; }
 if [ -f scripts/mode-rapide ]; then # mise au point : un seul essai, rien n'est livre
-  USAGE=1 SON=wav,id=a,path=rapide.wav essai rapide Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"; note "Mode rapide : aucune image livree"; exit 0; fi
+lscpu | grep -E "Model name|MHz" | tee -a rapport/resume.md
+  if [ -f scripts/essai-wifi ]; then
+  bash scripts/wifi-hote.sh wifi && bash scripts/disque-essai.sh wifi img/wifi.img 200M
+  essai wifi Nehalem 2048 disque - 200 "" "$V -device ide-hd,drive=h $E -drive file=img/wifi.img,format=raw,if=virtio,cache=unsafe"
+  mkdir -p t; for i in 1 2; do :; done; sudo mount -o loop img/wifi.img t && { sudo cp t/sortie.txt rapport/wifi-sortie.txt; sudo cp t/ap/hostapd.log rapport/wifi-hostapd.txt; sudo chmod a+r rapport/*; sudo umount t; }
+  fi
+  n450
+  [ -f scripts/essai-tcg ] && ACC_ESSAI=tcg,thread=multi essai n450-tcg n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 1500 "" "$V -device ide-hd,drive=h $E"
+  note "Mode rapide : aucune image livree"; exit 0
+fi
 USAGE=1 SON=wav,id=a,path=bios-ide-1go.wav essai bios-ide-1go Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"
 VGA=std USAGE=1 SON=wav,id=a,path=virtualbox-secours-1go.wav CARTE="-device AC97,audiodev=a" essai virtualbox-secours-1go Nehalem 1024 disque - 200 "" "$V -device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0 -smbios type=1,product=HALK-ESSAI-SECOURS"
 VGA=std essai uefi-usb-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 $E -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"
 VGA=std essai uefi-secours-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 -smbios type=1,product=HALK-ESSAI-SECOURS -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"
+n450
 ACC_ESSAI=tcg,thread=multi essai n450-bios-usb n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 1500 "" "$V -device usb-ehci,id=u -device usb-storage,bus=u.0,drive=h,bootindex=1 $E"
 essai port-adb-ferme Nehalem 1024 disque - 90 "" "$V -device ide-hd,drive=h"; ECHECS=$((ECHECS-1)) # adb doit rester muet : "non" attendu
 note "Echecs : $ECHECS"; [ $ECHECS -eq 0 ] || { note "IMAGE NON LIVREE"; exit 0; }

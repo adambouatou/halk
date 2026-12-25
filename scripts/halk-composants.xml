@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- composants inutiles au demarrage : dechiffrement ancien, reseau mobile opportuniste -->
+<config>
+    <component-override package="com.android.settings"><component class=".CryptKeeper" enabled="false" /></component-override>
+    <component-override package="com.android.ons"><component class=".ONSAutoBoot" enabled="false" /></component-override>
+</config>

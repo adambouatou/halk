@@ -19,24 +19,39 @@ sudo cp arbre/system/vendor/etc/vintf/manifest.xml "$R/manifest_vendor.xml" 2>/d
 sudo python3 scripts/sans_omx.py arbre/system/vendor/etc/vintf | tee -a "$R/omx.txt"
 sudo cp arbre/system/bin/lmkd "$R/lmkd.bin"; sudo chmod a+r "$R/lmkd.bin"
 sudo cp arbre/system/etc/init.sh "$R/init_iso.sh"; sudo chmod a+r "$R/init_iso.sh"
+sudo find arbre/system/vendor/etc/init arbre/system/etc/init -name '*thermal*intel*.rc' -print -delete
 # affichage HALK : choisi par Android des que l'acceleration graphique est coupee
 sudo find arbre/system -path '*/hw/*' \( -name 'gralloc*' -o -name 'hwcomposer*' -o -name '*mapper*' -o -name '*composer*' \) > "$R/affichage_iso.txt"
 if [ ! -f scripts/sans-affichage-halk ]; then for l in lib64 lib; do
   for f in sortie-composants/$l/*.so; do sudo install -o 0 -g 0 -m 644 "$f" "arbre/system/vendor/$l/hw/$(basename "$f")"; done; done; fi
 # modules du noyau HALK a la place de ceux de BlissOS
 sudo rm -rf arbre/system/lib/modules/* ; sudo mkdir -p arbre/system/lib/modules; sudo tar -C arbre/system/lib/modules --zstd -xf sortie/modules.tar.zst; sudo find arbre/system/lib/modules -name build -delete
-sudo cp scripts/halk.rc arbre/system/etc/init/halk.rc; sudo cp scripts/halk-zram.sh arbre/system/bin/halk-zram; sudo chown 0:2000 arbre/system/bin/halk-zram; sudo chmod 755 arbre/system/bin/halk-zram; sudo chmod 644 arbre/system/etc/init/halk.rc; sudo install -o 0 -g 2000 -m 755 scripts/lmkd.sh arbre/system/bin/halk-lmkd; sudo install -o 0 -g 2000 -m 755 scripts/essai.sh arbre/system/bin/halk-essai
+sudo cp scripts/halk.rc arbre/system/etc/init/halk.rc; sudo cp scripts/halk-zram.sh arbre/system/bin/halk-zram; sudo chown 0:2000 arbre/system/bin/halk-zram; sudo chmod 755 arbre/system/bin/halk-zram; sudo chmod 644 arbre/system/etc/init/halk.rc; sudo install -o 0 -g 2000 -m 755 scripts/lmkd.sh arbre/system/bin/halk-lmkd; sudo install -o 0 -g 2000 -m 755 scripts/essai.sh arbre/system/bin/halk-essai; sudo install -o 0 -g 2000 -m 755 scripts/rapport.sh arbre/system/bin/halk-rapport
+bash scripts/firmware.sh
+# 64 bits seulement : un seul Android en memoire au lieu de deux
+sudo python3 scripts/zygote64.py arbre/system/etc/init/hw
+sudo find arbre -name '*.prop' -exec sed -i -E 's/^ro.zygote=.*/ro.zygote=zygote64/; s/^(ro\.[a-z_.]*cpu\.abilist)=.*/\1=x86_64,arm64-v8a/; s/^(ro\.[a-z_.]*cpu\.abilist32)=.*/\1=/' {} +
+sudo grep -rhE '^ro.zygote|abilist' --include='*.prop' arbre | sort | uniq -c || true
+# les proprietes ro. ne se fixent qu'une fois : on retire les definitions precedentes
+grep -oE '^[a-z][A-Za-z0-9_.]*=' scripts/halk.prop | while read -r k; do sudo find arbre -name '*.prop' -exec sed -i "/^$(echo "$k" | sed 's/\./\\./g')/d" {} +; done
+convert -size 1024x640 gradient:'#17465a'-'#0a1a24' -quality 88 fond.jpg; sudo install -m 644 fond.jpg arbre/system/etc/halk-fond.jpg; sudo install -m 644 scripts/halk-composants.xml arbre/system/etc/sysconfig/halk-composants.xml
+sudo install -o 0 -g 2000 -m 755 scripts/temps.sh arbre/system/bin/halk-temps
 sudo tee -a arbre/system/build.prop < scripts/halk.prop >/dev/null
-rm -f img/system.img; sudo mkfs.erofs -zlz4hc,9 -C65536 img/system.img arbre >/dev/null; ls -la img | tee -a "$R/taille_avant.txt"; sudo rm -rf arbre
+rm -f img/system.img; sudo mkfs.erofs -zlz4hc,9 -C16384 img/system.img arbre >/dev/null; ls -la img | tee -a "$R/taille_avant.txt"
 # disque amorcable : MBR, FAT32 (GRUB pour BIOS, UEFI 64 et UEFI 32, noyau), ext4 (Android et donnees)
 sudo apt-get install -y -q grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin dosfstools mtools >/dev/null
 truncate -s 5G img/halk.img
-printf 'label: dos\nstart=2048, size=409600, type=c, bootable\nstart=411648, type=83\n' | sudo sfdisk -q img/halk.img
+# 1 : demarrage (FAT32), 2 : donnees (ext4), 3 : systeme (EROFS, lu directement, sans double cache)
+T=$(( ($(stat -c %s img/system.img)/1048576 + 260) * 2048 )); D=$(( 5*1024*2048 - 411648 - T ))
+printf 'label: dos\nstart=2048, size=409600, type=c, bootable\nstart=411648, size=%d, type=83\nstart=%d, type=83\n' $D $((411648+D)) | sudo sfdisk -q img/halk.img
 L=$(sudo losetup -Pf --show img/halk.img); sudo mkfs.vfat -F32 -n HALKBOOT ${L}p1 >/dev/null; sudo mkfs.ext4 -q -L HALK -O project,quota -E quotatype=usrquota:grpquota:prjquota ${L}p2
-mkdir -p b d; sudo mount ${L}p1 b; sudo mount ${L}p2 d; sudo mkdir -p d/HALK/data b/halk b/EFI/BOOT b/grub
-sudo mv img/system.img d/HALK/; sudo cp sortie/bzImage b/halk/kernel; sudo cp initrd-halk.img b/halk/initrd.img; sudo cp scripts/grub.cfg b/grub/grub.cfg
+python3 scripts/initrd.py; mkdir -p b d; sudo mount ${L}p1 b; sudo mount ${L}p2 d; sudo mkdir -p d/HALK/data b/halk b/EFI/BOOT b/grub; sudo mkdir -m 771 d/HALK/data/dalvik-cache; sudo mkdir -m 711 d/HALK/data/dalvik-cache/x86_64 d/HALK/data/dalvik-cache/x86
+sudo dd if=img/system.img of=${L}p3 bs=4M status=none; rm img/system.img; sudo touch d/HALK/partition; sudo cp sortie/bzImage b/halk/kernel; sudo cp initrd-disque.img b/halk/initrd.img; sudo cp scripts/grub.cfg b/grub/grub.cfg
 sudo grub-install --target=i386-pc --boot-directory=b --no-floppy --modules="part_msdos fat" "$L"
 echo 'search --no-floppy --file --set=root /halk/kernel
 configfile /grub/grub.cfg' > g.cfg
 for x in x86_64-efi:BOOTX64 i386-efi:BOOTIA32; do grub-mkstandalone -O ${x%:*} --install-modules="part_msdos part_gpt fat search search_fs_file configfile linux normal all_video gfxterm font echo test sleep reboot halt smbios video video_bochs video_cirrus" --modules="part_msdos fat" -o ${x#*:}.EFI "boot/grub/grub.cfg=g.cfg"; sudo cp ${x#*:}.EFI b/EFI/BOOT/; done
 df -h b d; sudo umount b d; sudo losetup -d "$L"; ls -la img
+
+[ -f scripts/sans-preparation ] || bash scripts/preparer.sh || echo "PREPARATION EN ECHEC : image non preparee"
+sudo rm -rf arbre
