@@ -1,0 +1,20 @@
+name: Analyse
+on: { push: { branches: [analyse] } }
+permissions: { contents: write }
+jobs:
+  a:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: { path: bliss.iso, key: bliss-15-foss }
+      - run: |
+          sudo apt-get install -y -q xorriso erofs-utils squashfs-tools >/dev/null
+          F=$(xorriso -osirrox on -indev bliss.iso -find / -maxdepth 1 2>/dev/null | grep -oE 'system\.(sfs|efs|img)' | head -1)
+          xorriso -osirrox on -indev bliss.iso -extract "/$F" "$F" 2>/dev/null; mkdir m1 m2; sudo mount -o loop,ro $F m1; S=m1; [ -f m1/system.img ] && { sudo mount -o loop,ro m1/system.img m2; S=m2; }
+          sudo cp $(sudo find $S -name SystemUI.apk) s.apk; sudo chmod a+r s.apk
+          curl -sLo j.zip https://github.com/skylot/jadx/releases/download/v1.5.0/jadx-1.5.0.zip; unzip -q j.zip -d j; j/bin/jadx -q -r -d o s.apk || true
+          mkdir r; cd o/sources; for f in com/android/systemui/theme com/android/systemui/navigationbar/NavigationBarInflaterView.java com/android/systemui/SystemUIService.java com/android/systemui/SystemUIApplication.java com/android/systemui/statusbar/FeatureFlags.java com/android/systemui/flags; do cp -r --parents $f ../../r/ || true; done
+          grep -rlE "IOverlayManager|OverlayManagerTransaction|setEnabledExclusive" . | tee ../../r/overlays.txt | grep -v theme | while read f; do cp --parents "$f" ../../r/ || true; done
+          cd ../../r; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm analyse
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:rapports-analyse
