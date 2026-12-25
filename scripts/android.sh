@@ -40,7 +40,7 @@ essai(){ # nom processeur memoire noyau initrd delai
     note "$n : $($A logcat -d | grep -c 'ANR in') ANR, $($A logcat -d | grep -c 'Fatal signal\|FATAL EXC') plantages, SSE4 $($A cat /sys/module/halk_sse4/parameters/count)"
     grep -a 'halk_sse4: ech' rapport/$n-serie.txt > rapport/$n-ech.txt
     $A logcat -d > rapport/$n-logcat.txt 2>&1; note "MemAvailable : $(grep -m1 MemAvailable rapport/$n-android.txt)"; fi
-  [ $ok = oui ] && [ -n "${USAGE:-}" ] && { timeout 1500 python3 scripts/usage.py $n; cat rapport/$n-usage.md >> rapport/resume.md; $A logcat -d > rapport/$n-logcat-usage.txt 2>&1; $A cat /data/local/tmp/pilotes.txt > rapport/$n-pilotes.txt; }
+  [ $ok = oui ] && [ -n "${USAGE:-}" ] && { timeout 1500 python3 scripts/usage.py $n; cat rapport/$n-usage.md >> rapport/resume.md; for m in "Clavier : texte recu" "Page web : affichee"; do grep -q "$m" rapport/$n-usage.md || { note "$n : ECHEC ($m)"; ECHECS=$((ECHECS+1)); }; done; grep -qE "ECHEC \||\| OUI \|" rapport/$n-usage.md && { note "$n : une application a echoue"; ECHECS=$((ECHECS+1)); }; $A logcat -d > rapport/$n-logcat-usage.txt 2>&1; $A cat /data/local/tmp/pilotes.txt > rapport/$n-pilotes.txt; }
   if [ $ok = oui ]; then timeout 20 adb -s 127.0.0.1:5555 shell true || { note "$n : FIGE apres le demarrage"; python3 scripts/gel.py rapport/$n-gel.txt; }; fi
   [ $ok = non ] && python3 scripts/console.py ser rapport/$n-diagnostic.txt
   python3 - "$n" <<'P'

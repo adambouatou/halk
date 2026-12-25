@@ -43,3 +43,5 @@ ro.config.wallpaper=/system/etc/halk-fond.jpg
 ro.hw_timeout_multiplier=4
 # lmkd : la seule lenteur du disque ne doit pas faire tuer des services utiles ; le manque de memoire reste surveille
 ro.lmk.psi_complete_stall_ms=0
+# un service encore utile n est tue que si la memoire manque vraiment, pas pour de simples relectures du disque
+ro.lmk.thrashing_limit_critical=10000

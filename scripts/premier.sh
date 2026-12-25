@@ -7,6 +7,7 @@ echo "theme apres $i tours : $(settings get secure theme_customization_overlay_p
 echo "== reglages"; settings list secure | grep -vE "^android_id"; settings list global; echo "== proprietes"; getprop | grep '\[persist'
 echo "== donnees"; du -sk /data/* /data/system/* /data/misc/* 2>/dev/null; pm list packages -d
 for t in secure:android_id secure:bluetooth_address secure:bluetooth_name secure:advertising_id; do settings delete ${t%:*} ${t#*:}; done
+locksettings set-disabled true; echo "verrouillage desactive : $(locksettings get-disabled)"
 sleep 3; echo PRET; sync
 ( sleep 90; sync; echo o > /proc/sysrq-trigger ) &
 svc power shutdown
@@ -21,10 +22,11 @@ sudo modprobe nbd max_part=8; sudo qemu-nbd -c /dev/nbd1 img/premier.qcow2; slee
 fin() { mountpoint -q e && sudo umount e; sudo qemu-nbd -d /dev/nbd1 >/dev/null; rm -f img/premier.qcow2; }; trap fin EXIT
 sudo mount /dev/nbd1p2 e; D=e/HALK/data; sudo test -s $D/system/packages.xml
 # identifiants, cles, journaux et statistiques : Android les recree
-for x in system/users/0/settings_ssaid.xml system/entropy.dat system/locksettings.db system/locksettings.db-shm system/locksettings.db-wal system/dropbox system/usagestats system/procstats system/graphicsstats system/netstats \
+for x in system/users/0/settings_ssaid.xml system/entropy.dat system/dropbox system/usagestats system/procstats system/graphicsstats system/netstats \
   system/batterystats.bin system/batterystats-daily.xml system/battery-history system/heapdump misc/keystore misc/gatekeeper misc/bluedroid misc/wifi misc/adb misc/logd misc/net misc/stats-data misc/stats-active-metric misc/stats-metadata \
   misc/apexdata/com.android.wifi anr tombstones bootchart local/tmp; do
   if sudo test -d "$D/$x"; then sudo find "$D/$x" -mindepth 1 -delete; elif sudo test -e "$D/$x"; then sudo rm "$D/$x"; fi; done
+sudo cp $D/system/locksettings.db* t/; sudo python3 -c "import sqlite3; print('verrouillage :', sqlite3.connect('t/locksettings.db').execute('select name,user,length(value) from locksettings').fetchall())"
 sudo find $D/system/users/0 -name '*.fallback' -delete; sudo find $D/ssh $D/adb -type f | sed 's/^/a verifier : /'
 if sudo grep -rqa android_id $D/system/users/0/; then echo "IDENTIFIANT RESTANT"; exit 1; fi
 sudo ls -la $D $D/system $D/system/users/0 > "$R/premier-donnees.txt"; sudo du -sm $D
