@@ -15,7 +15,7 @@ def mem(): m=re.search(r'MemAvailable:\s+(\d+)',sh('cat /proc/meminfo')); return
 def cpu():
     v=[int(x) for x in sh('head -1 /proc/stat').split()[1:9]]; return sum(v)-v[3]-v[4]
 sh('mkdir -p /sdcard/Music')
-open(R+'-pilotes.txt','w').write(sh('su 0 sh -c "lsmod; echo; cat /proc/asound/cards; ls /dev/snd; echo; cat /proc/sys/kernel/modprobe; cat /sys/bus/hdaudio/devices/*/modalias; echo; dmesg | grep -iE \'snd|hda|ac97|e1000|module\'"'))
+open(R+'-pilotes.txt','w').write(sh('cat /data/local/tmp/pilotes.txt'))
 dit('Carte son : '+sh('cat /proc/asound/cards').strip().replace('\n',' / '))
 dit('Reseau : '+sh('ping -c 1 -W 3 10.0.2.2 | grep -E "bytes from|loss"').strip().replace('\n',' / '))
 dit('Reseau valide par Android : '+str('VALIDATED' in sh('dumpsys connectivity | grep -m3 NetworkAgentInfo')))
@@ -38,12 +38,24 @@ for i,a in enumerate(sorted(set(re.findall(r'^\s*([\w.]+/[\w.$]+)\s*$',l,re.M)))
     pl='OUI' if re.search(r'Process: |>>> ',c) else 'non'
     if pl=='OUI': open(R+'-plantages.txt','a').write(f'##### {a}\n{c[:5000]}\n')
     dit(f"| {p} | {m[1]+' ms' if m else 'ECHEC'} | {pl} | {mem()} Mo |"); photo(f'1{i:02d}-{p}'); sh('input keyevent HOME'); sh(f'am force-stop {p}' if 'launcher' not in p else 'true'); time.sleep(1)
-# cout de l'affichage : defilement identique, travail total des processeurs
-sh('am start -W -a android.settings.SETTINGS'); time.sleep(8); sh('dumpsys gfxinfo com.android.settings reset')
-a=cpu(); t=time.time()
-for i in range(10): sh('input swipe 600 600 600 150 300; input swipe 600 150 600 600 300')
-d=cpu()-a; e=time.time()-t; g=sh('dumpsys gfxinfo com.android.settings')
-dit(f"\nDefilement : {d/100:.1f} s de processeur en {e:.1f} s ; "+' ; '.join(re.findall(r'(?:Total frames rendered|Janky frames|50th percentile|90th percentile): [^\n]*',g)[:4]))
+# cout de l'affichage : defilement identique, travail des processeurs par processus
+def procs():
+    r={}
+    for l in sh('cat /proc/[0-9]*/stat 2>/dev/null').splitlines():
+        m=re.match(r'(\d+) \((.*)\) \S (.*)',l)
+        if m: f=m[3].split(); r[m[1]]=(m[2],int(f[10])+int(f[11]))
+    return r
+def defile(nom):
+    sh('am force-stop com.android.settings; am start -W -a android.settings.SETTINGS'); time.sleep(8); sh('dumpsys gfxinfo com.android.settings reset')
+    p=procs(); a=cpu(); t=time.time()
+    for i in range(10): sh('input swipe 500 500 500 150 300; input swipe 500 150 500 500 300')
+    d=cpu()-a; e=time.time()-t; q=procs(); g=sh('dumpsys gfxinfo com.android.settings')
+    l=sorted(((v[1]-p.get(k,(0,0))[1],v[0]) for k,v in q.items()),reverse=True)[:5]
+    f=re.search(r'Total frames rendered: (\d+)',g); f=int(f[1]) if f else 0
+    dit(f"| {nom} | {d/100:.1f} s | {f} | {d*10/max(f,1):.1f} ms | "+', '.join(f'{b} {a/100:.1f}' for a,b in l)+' |'); return g
+dit('\n| Affichage (defilement) | Processeur | Images | Par image | Detail |\n|---|---|---|---|---|')
+g=defile('reglage actuel'); sh('wm size 1024x600'); time.sleep(3); defile('1024x600'); sh('wm size reset')
+sh('settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0'); time.sleep(2); defile('sans animations')
 open(R+'-gfx.txt','w').write(g[:20000]+sh('dumpsys SurfaceFlinger | head -150')+sh('getprop | grep -iE "egl|hwui|gralloc|hwcomposer|render"'))
 # son
 sh('input keyevent HOME'); sh('settings put system volume_music_speaker 15; cmd media_session volume --stream 3 --set 15; cmd media_session volume --stream 2 --set 7')
@@ -51,5 +63,5 @@ s=sh('find /system/media/audio /system/product/media/audio /product/media/audio 
 if r:
     sh(f'cp {r[0]} /sdcard/Music/essai.ogg; am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Music/essai.ogg')
     open(R+'-son.txt','w').write(sh('ls /system/bin | grep -iE "tiny|stagefright|alsa"')+sh('stagefright -a -o /sdcard/Music/essai.ogg 2>&1 | tail -5',60)+sh('su 0 dumpsys media.audio_flinger | head -120'))
-    sh("am start -W -a android.intent.action.VIEW -t audio/ogg -d file:///sdcard/Music/essai.ogg"); time.sleep(12); photo('90-son')
+    sh('pm grant player.phonograph.plus android.permission.READ_EXTERNAL_STORAGE; pm grant player.phonograph.plus android.permission.WRITE_EXTERNAL_STORAGE'); sh("am start -W -p player.phonograph.plus -a android.intent.action.VIEW -t audio/ogg -d file:///sdcard/Music/essai.ogg; alsa_aplay -l; alsa_aplay -d 3 -f S16_LE -r 48000 -c 2 /dev/urandom"); time.sleep(12); photo('90-son')
 dit('Fin')

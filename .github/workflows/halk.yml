@@ -16,6 +16,9 @@ jobs:
         uses: actions/cache@v4
         with: { path: sortie, key: "noyau-${{ hashFiles('noyau/**') }}" }
       - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache@v4
+        with: { path: ccache, key: "ccache-${{ github.run_id }}", restore-keys: ccache- }
+      - if: steps.cache.outputs.cache-hit != 'true'
         run: bash scripts/noyau.sh
       - uses: actions/upload-artifact@v4
         with: { name: noyau, path: sortie, retention-days: 7 }

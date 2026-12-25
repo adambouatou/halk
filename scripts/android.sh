@@ -30,7 +30,7 @@ essai(){ # nom processeur memoire noyau initrd delai
     $A cat /proc/uptime /proc/loadavg /proc/pressure/memory > rapport/$n-charge.txt 2>&1
     $A top -b -n 2 -d 5 -m 12 >> rapport/$n-charge.txt 2>&1
     $A logcat -d > rapport/$n-logcat.txt 2>&1; note "MemAvailable : $(grep -m1 MemAvailable rapport/$n-android.txt)"; fi
-  [ $ok = oui ] && [ -n "${USAGE:-}" ] && { timeout 1500 python3 scripts/usage.py $n; cat rapport/$n-usage.md >> rapport/resume.md; $A logcat -d > rapport/$n-logcat-usage.txt 2>&1; }
+  [ $ok = oui ] && [ -n "${USAGE:-}" ] && { timeout 1500 python3 scripts/usage.py $n; cat rapport/$n-usage.md >> rapport/resume.md; $A logcat -d > rapport/$n-logcat-usage.txt 2>&1; $A cat /data/local/tmp/pilotes.txt > rapport/$n-pilotes.txt; }
   if [ $ok = oui ]; then timeout 20 adb -s 127.0.0.1:5555 shell true || { note "$n : FIGE apres le demarrage"; python3 scripts/gel.py rapport/$n-gel.txt; }; fi
   [ $ok = non ] && python3 scripts/console.py ser rapport/$n-diagnostic.txt
   python3 - "$n" <<'P'
@@ -48,7 +48,7 @@ cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd
 E="-smbios type=1,product=HALK-ESSAI"
 if [ -f scripts/mode-usage ]; then # mise au point : essais d'usage seulement, rien n'est livre
   USAGE=1 SON=wav,id=a,path=usage-hda.wav essai usage-hda Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"
-  USAGE=1 SON=wav,id=a,path=usage-llvmpipe-ac97.wav CARTE="-device AC97,audiodev=a" essai usage-llvmpipe-ac97 Nehalem 1024 sortie/bzImage initrd-halk.img 300 "SRC=HALK MESA_LLVMPIPE=1" "$V -device ide-hd,drive=h"
+  USAGE=1 SON=wav,id=a,path=usage-llvmpipe-ac97.wav CARTE="-device AC97,audiodev=a" essai usage-llvmpipe-ac97 Nehalem 1024 sortie/bzImage initrd-halk.img 300 "SRC=HALK EGL=mesa MESA_LLVMPIPE=1" "$V -device ide-hd,drive=h"
   note "Essai d'usage : aucune image livree"; exit 0
 fi
 essai bios-ide-1go Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"
