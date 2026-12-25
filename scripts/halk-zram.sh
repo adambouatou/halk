@@ -9,7 +9,8 @@ echo lz4 > /sys/block/zram0/comp_algorithm
 echo $((m * 3 / 4))K > /sys/block/zram0/disksize
 z=/dev/block/zram0; [ -e $z ] || z=/dev/zram0
 mkswap $z && swapon $z
-echo 100 > /proc/sys/vm/swappiness
+# la memoire compressee est bien plus rapide qu une cle USB : on compresse avant de relire des fichiers
+echo 180 > /proc/sys/vm/swappiness
 echo 0 > /proc/sys/vm/compaction_proactiveness
 echo 16384 > /proc/sys/vm/min_free_kbytes
 echo 100 > /proc/sys/vm/watermark_scale_factor

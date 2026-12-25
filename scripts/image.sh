@@ -12,6 +12,9 @@ while read -r p; do [ -n "$p" ] || continue; case $p in \#*) continue;; esac
   awk -v p="$p" '$1==p{print $3}' "$R/applications.txt" | while read -r a; do d=$(dirname "$a"); case $d in */app/*|*/priv-app/*) sudo rm -rf "$d"; echo "retire $p";; esac; done; done < scripts/retirer.txt | tee "$R/retires.txt"
 # applications installees au premier demarrage : on garde seulement le gestionnaire de fichiers
 sudo find arbre/system/etc/user_app -name '*.apk' ! -name 'amaze*' -print -delete | tee -a "$R/retires.txt"
+# sonneries : Android les analyse toutes au demarrage ; on garde celles par defaut, trois de chaque et les sons de l'interface
+G=$(sudo grep -rhoE '^ro.config.(ringtone|notification_sound|alarm_alert)=.*' --include='*.prop' arbre | cut -d= -f2 | sort -u | paste -sd'|' || true); echo "sons par defaut : $G"
+for d in ringtones notifications alarms; do i=0; sudo find arbre -path "*/media/audio/$d/*" -type f | sort > sons.txt; while read -r f; do b=$(basename "$f"); if echo "$b" | grep -qxE "${G:-aucun}"; then continue; fi; i=$((i+1)); [ $i -le 3 ] || sudo rm "$f"; done < sons.txt; echo "$d : $(wc -l < sons.txt) puis $(sudo find arbre -path "*/media/audio/$d/*" -type f | wc -l)"; done
 # codec OMX 32 bits : s'arrete toutes les 5 s faute de gralloc 32 bits ; Codec2 le remplace
 sudo grep -rlE 'media\.omx|omx-ffmpeg' arbre/system/etc arbre/system/vendor/etc arbre/system/system_ext/etc > "$R/omx.txt" 2>/dev/null || true
 sudo find arbre -name '*.rc' -path '*init*' -exec grep -lE '^service .*(media\.omx|omx@)' {} + 2>/dev/null | while read -r f; do sudo grep -H '' "$f" >> "$R/omx.txt"; sudo rm "$f"; done || true
