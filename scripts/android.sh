@@ -30,6 +30,7 @@ essai(){ # nom processeur memoire noyau initrd delai
   if [ $ok = oui ]; then sleep ${ATTENTE:-60}; A="timeout 25 adb -s 127.0.0.1:5555 shell"
     { $A uname -a; $A getprop ro.build.version.release; $A getprop ro.build.version.sdk; $A cat /proc/meminfo; $A cat /sys/module/halk_sse4/parameters/count /sys/module/halk_sse4/parameters/exceptions; $A cat /sys/module/halk_sse4/parameters/histo; $A cat /proc/vmstat; $A dumpsys meminfo; $A ps -A -o RSS,NAME; } > rapport/$n-android.txt 2>&1
     $A cat /data/local/tmp/lmkd.txt > rapport/$n-lmkd.txt 2>&1; $A cat /data/local/tmp/temps.txt > rapport/$n-temps.txt; $A cat /data/local/tmp/amorcage.txt > rapport/$n-amorcage.txt
+    note "$n : empreinte de l'identifiant $($A settings get secure android_id | sha256sum | cut -c1-10)"
     note "$n : chien de garde $($A logcat -d | grep -c 'WATCHDOG KILLING'), services tues par lmkd $($A logcat -d | grep 'lowmemorykiller: Kill' | grep -cE 'oom_score_adj (-|[0-9] |[0-9][0-9] |1[0-9][0-9] )')"
     [ -n "${BRIDE:-}" ] && { for x in 1 2; do note "$n : Parametres ouverts en $(timeout 90 adb -s 127.0.0.1:5555 shell 'am force-stop com.android.settings; am start -W -a android.settings.SETTINGS' | grep -E 'TotalTime' | tr -d '\r')"; done; $A sync; }
     $A cat /proc/uptime /proc/loadavg /proc/pressure/memory > rapport/$n-charge.txt 2>&1
