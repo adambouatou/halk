@@ -41,3 +41,5 @@ persist.log.tag=I
 ro.config.wallpaper=/system/etc/halk-fond.jpg
 # delais d'alerte multiplies pour les machines lentes (reglage prevu par Android)
 ro.hw_timeout_multiplier=4
+# lmkd : ne tue un service en cours d'usage que si la machine est vraiment figee (seuil prevu pour des telephones rapides)
+ro.lmk.psi_complete_stall_ms=950
