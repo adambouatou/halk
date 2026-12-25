@@ -16,7 +16,14 @@ xorriso -osirrox on -indev bliss.iso -extract /initrd.img initrd.img -extract /k
 mkdir -p a/lib/modules; tar -C a/lib/modules --zstd -xf sortie/modules.tar.zst; (cd a; find . | cpio -o -H newc 2>/dev/null | gzip) > mod.gz; cat initrd.img mod.gz > initrd-halk.img
 ECHECS=0
 # part d'un coeur donnee a chaque fil pour obtenir la vitesse d'un Atom N450 (PassMark mono-fil 279, 352 avec ses deux fils), selon le processeur du serveur
-case "$(lscpu)" in *7763*) N450=1400;; *9V74*) N450=1200;; *9V45*) N450=900;; *6975P*) N450=1000;; *) N450=1200;; esac
+case "$(lscpu)" in *7763*) N450=1400;; *9V74*) N450=1200;; *9V45*) N450=900;; *6975P*) N450=1000;; *8573C*) N450=1350;; *) N450=1200;; esac
+note "Banc d'essai du serveur : $(python3 -c "
+import time
+def f():
+    a=time.perf_counter(); s=0
+    for i in range(20000000): s+=i*i%7
+    return time.perf_counter()-a
+print(round(min(f() for _ in range(3)),2),'s')")"
 note "Atom N450 simule : $N450/10000 de $(lscpu | sed -n 's/^Model name: *//p')"
 essai(){ # nom processeur memoire noyau initrd delai
   local n=$1 s; s=$(date +%s); rm -f mon ser; echo "--- essai $n"
@@ -34,6 +41,7 @@ essai(){ # nom processeur memoire noyau initrd delai
     { $A uname -a; $A getprop ro.build.version.release; $A getprop ro.build.version.sdk; $A cat /proc/meminfo; $A cat /sys/module/halk_sse4/parameters/count /sys/module/halk_sse4/parameters/exceptions; $A cat /sys/module/halk_sse4/parameters/histo; $A cat /proc/vmstat; $A dumpsys meminfo; $A ps -A -o RSS,NAME; } > rapport/$n-android.txt 2>&1
     $A cat /data/local/tmp/lmkd.txt > rapport/$n-lmkd.txt 2>&1; $A cat /data/local/tmp/temps.txt > rapport/$n-temps.txt; $A cat /data/local/tmp/amorcage.txt > rapport/$n-amorcage.txt
     note "$n : empreinte de l'identifiant $($A settings get secure android_id | sha256sum | cut -c1-10)"
+    note "$n : lancements d'Android rates $($A logcat -d | grep -c 'JNI_CreateJavaVM failed'), delai $($A getprop ro.hw_timeout_multiplier | tr -d '\r')"
     note "$n : interface redessinee $($A logcat -d | grep -c 'Config changes=80000000') fois"
     note "$n : chien de garde $($A logcat -d | grep -c 'WATCHDOG KILLING'), services tues par lmkd $($A logcat -d | grep 'lowmemorykiller: Kill' | grep -cE 'oom_score_adj (-|[0-9] |[0-9][0-9] |1[0-9][0-9] )')"
     [ -n "${BRIDE:-}" ] && { for x in 1 2; do note "$n : Parametres ouverts en $(timeout 90 adb -s 127.0.0.1:5555 shell 'am force-stop com.android.settings; am start -W -a android.settings.SETTINGS' | grep -E 'TotalTime' | tr -d '\r')"; done; $A sync; }

@@ -33,6 +33,7 @@ sudo cp scripts/halk.rc arbre/system/etc/init/halk.rc; sudo cp scripts/halk-zram
 bash scripts/firmware.sh
 # 64 bits seulement : un seul Android en memoire au lieu de deux
 sudo python3 scripts/zygote64.py arbre/system/etc/init/hw
+sudo python3 scripts/demarrage.py arbre; sudo install -o 0 -g 2000 -m 755 scripts/vitesse.sh arbre/system/bin/halk-vitesse
 sudo find arbre -name '*.prop' -exec sed -i -E 's/^ro.zygote=.*/ro.zygote=zygote64/; s/^(ro\.[a-z_.]*cpu\.abilist)=.*/\1=x86_64,arm64-v8a/; s/^(ro\.[a-z_.]*cpu\.abilist32)=.*/\1=/' {} +
 sudo grep -rhE '^ro.zygote|abilist' --include='*.prop' arbre | sort | uniq -c || true
 # les proprietes ro. ne se fixent qu'une fois : on retire les definitions precedentes

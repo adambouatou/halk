@@ -12,3 +12,12 @@ on property:sys.boot_completed=1
     stop traced
     stop traced_probes
     stop storaged
+
+on post-fs
+    exec - root root -- /system/bin/halk-vitesse
+
+on property:halk.zygote.relance=1 && property:init.svc.zygote=running
+    restart zygote
+
+on property:halk.zygote.relance=1
+    setprop halk.zygote.relance 0
