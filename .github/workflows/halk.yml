@@ -2,10 +2,10 @@ name: HALK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, essai]
 permissions:
   contents: read
-concurrency: { group: halk, cancel-in-progress: true }
+concurrency: { group: "halk-${{ github.ref }}", cancel-in-progress: true }
 jobs:
   noyau:
     runs-on: ubuntu-24.04
@@ -48,4 +48,4 @@ jobs:
           mkdir -p rapport; cd rapport; find . -type f -size +8M -exec truncate -s 8M {} +
           git init -q -b rapports; git config user.name HALK; git config user.email halk@localhost
           git add -A; git commit -qm "essai ${{ github.run_id }} ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" rapports
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "rapports:rapports${{ github.ref_name == 'essai' && '-essai' || '' }}"
