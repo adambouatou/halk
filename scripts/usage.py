@@ -20,14 +20,18 @@ dit('Carte son : '+sh('cat /proc/asound/cards').strip().replace('\n',' / '))
 dit('Reseau : '+sh('ping -c 1 -W 3 10.0.2.2 | grep -E "bytes from|loss"').strip().replace('\n',' / '))
 dit('Reseau valide par Android : '+str('VALIDATED' in sh('dumpsys connectivity | grep -m3 NetworkAgentInfo')))
 sh('settings put secure immersive_mode_confirmations confirmed; input keyevent WAKEUP; wm dismiss-keyguard; input keyevent HOME'); time.sleep(5); photo('00-accueil')
+def attend(motif,essais=6):
+    for _ in range(essais):
+        sh('uiautomator dump /sdcard/u.xml',60)
+        if re.search(motif,sh('cat /sdcard/u.xml'),re.I): return True
+        time.sleep(5)
+    return False
 # clavier : vraies touches envoyees par la machine virtuelle
-sh('am start -W -a android.settings.SETTINGS'); time.sleep(5); sh('am start -W -a android.settings.APP_SEARCH_SETTINGS'); time.sleep(6)
-mon(*['sendkey '+c for c in 'wifi'],d=.4); time.sleep(4); photo('01-clavier')
-sh('uiautomator dump /sdcard/u.xml',60); dit('Clavier : '+('texte recu' if re.search(r'text="[^"]*wifi',sh('cat /sdcard/u.xml'),re.I) else 'texte NON trouve'))
+sh('am start -W -a android.settings.SETTINGS'); attend('Network'); sh('am start -W -a android.settings.APP_SEARCH_SETTINGS'); time.sleep(12)
+mon(*['sendkey '+c for c in 'wifi'],d=.4); dit('Clavier : '+('texte recu' if attend(r'text="[^"]*wifi') else 'texte NON trouve')); photo('01-clavier')
 sh('input keyevent HOME')
 # navigateur
-sh('am start -W -a android.intent.action.VIEW -d http://example.com'); time.sleep(20); photo('02-internet')
-sh('uiautomator dump /sdcard/u.xml',60); dit('Page web : '+('affichee' if 'Example Domain' in sh('cat /sdcard/u.xml') else 'NON trouvee dans l ecran'))
+sh('am start -W -a android.intent.action.VIEW -d http://example.com'); dit('Page web : '+('affichee' if attend('Example Domain',10) else 'NON trouvee')); photo('02-internet')
 sh('input keyevent HOME'); time.sleep(3)
 # toutes les applications
 dit('\n| Application | Ouverture | Plantage | Memoire disponible |\n|---|---|---|---|')
@@ -57,11 +61,14 @@ dit('\n| Affichage (defilement) | Processeur | Images | Par image | Detail |\n|-
 g=defile('reglage actuel'); sh('wm size 1024x600'); time.sleep(3); defile('1024x600'); sh('wm size reset')
 sh('settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0'); time.sleep(2); defile('sans animations')
 open(R+'-gfx.txt','w').write(g[:20000]+sh('dumpsys SurfaceFlinger | head -150')+sh('getprop | grep -iE "egl|hwui|gralloc|hwcomposer|render"'))
-# son
-sh('input keyevent HOME'); sh('settings put system volume_music_speaker 15; cmd media_session volume --stream 3 --set 15; cmd media_session volume --stream 2 --set 7')
-s=sh('find /system/media/audio /system/product/media/audio /product/media/audio -name "*.ogg" 2>/dev/null').split(); r=[x for x in s if 'ringtone' in x] or s
+# son : une notification, puis un morceau dans le lecteur
+sh('input keyevent HOME; cmd media_session volume --stream 3 --set 15; cmd media_session volume --stream 2 --set 7; cmd media_session volume --stream 5 --set 7')
+sh("cmd notification post -t Essai halk 'son de notification'"); time.sleep(5)
+r=sh('find /system/media/audio /system/product/media/audio -name "*.ogg" 2>/dev/null').split(); r=[x for x in r if 'ringtone' in x] or r
 if r:
-    sh(f'cp {r[0]} /sdcard/Music/essai.ogg; am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Music/essai.ogg')
-    open(R+'-son.txt','w').write(sh('ls /system/bin | grep -iE "tiny|stagefright|alsa"')+sh('stagefright -a -o /sdcard/Music/essai.ogg 2>&1 | tail -5',60)+sh('su 0 dumpsys media.audio_flinger | head -120'))
-    sh('pm grant player.phonograph.plus android.permission.READ_EXTERNAL_STORAGE; pm grant player.phonograph.plus android.permission.WRITE_EXTERNAL_STORAGE'); sh("am start -W -p player.phonograph.plus -a android.intent.action.VIEW -t audio/ogg -d file:///sdcard/Music/essai.ogg; alsa_aplay -l; alsa_aplay -d 3 -f S16_LE -r 48000 -c 2 /dev/urandom"); time.sleep(12); photo('90-son')
+    sh(f"cp {r[0]} /sdcard/Music/essai.ogg; content call --uri content://media/ --method scan_volume --arg external_primary; pm grant player.phonograph.plus android.permission.READ_EXTERNAL_STORAGE"); time.sleep(4)
+    i=re.search(r'_id=(\d+)',sh('content query --uri content://media/external/audio/media --projection _id:_data'))
+    if i: sh(f"am start -W -a android.intent.action.VIEW -t audio/ogg -d content://media/external/audio/media/{i[1]} -p player.phonograph.plus"); time.sleep(15); photo('90-son')
+    else: dit('Morceau NON repertorie')
+open(R+'-son.txt','w').write(sh('dumpsys media.audio_flinger | head -150')+sh('dumpsys audio | head -120')+sh('cat /proc/asound/card0/pcm0p/sub0/status /proc/asound/card0/pcm0p/sub0/hw_params'))
 dit('Fin')

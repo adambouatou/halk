@@ -46,13 +46,8 @@ bash scripts/image.sh > rapport/image.log 2>&1 || { note "ECHEC : fabrication de
 V="-drive file=img/halk.img,format=raw,if=none,id=h,cache=unsafe,snapshot=on"
 cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd
 E="-smbios type=1,product=HALK-ESSAI"
-if [ -f scripts/mode-usage ]; then # mise au point : essais d'usage seulement, rien n'est livre
-  USAGE=1 SON=wav,id=a,path=usage-hda.wav essai usage-hda Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"
-  USAGE=1 SON=wav,id=a,path=usage-angle-ac97.wav CARTE="-device AC97,audiodev=a" essai usage-angle-ac97 Nehalem 1024 sortie/bzImage initrd-halk.img 300 "SRC=HALK ANGLE=1 FORCE_RENDERENGINE=gles" "$V -device ide-hd,drive=h"
-  note "Essai d'usage : aucune image livree"; exit 0
-fi
-essai bios-ide-1go Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"
-VGA=std essai virtualbox-secours-1go Nehalem 1024 disque - 200 "" "$V -device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0 -smbios type=1,product=HALK-ESSAI-SECOURS"
+USAGE=1 SON=wav,id=a,path=bios-ide-1go.wav essai bios-ide-1go Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"
+VGA=std USAGE=1 SON=wav,id=a,path=virtualbox-secours-1go.wav CARTE="-device AC97,audiodev=a" essai virtualbox-secours-1go Nehalem 1024 disque - 200 "" "$V -device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0 -smbios type=1,product=HALK-ESSAI-SECOURS"
 VGA=std essai uefi-usb-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 $E -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"
 VGA=std essai uefi-secours-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 -smbios type=1,product=HALK-ESSAI-SECOURS -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"
 ACC_ESSAI=tcg,thread=multi essai n450-bios-usb n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 1500 "" "$V -device usb-ehci,id=u -device usb-storage,bus=u.0,drive=h,bootindex=1 $E"
