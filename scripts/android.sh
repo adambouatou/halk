@@ -27,11 +27,12 @@ essai(){ # nom processeur memoire noyau initrd delai
   note "| $n | $2 | $3 Mo | demarre : $ok | $(( $(date +%s) - s )) s |"
   [ $n = wifi ] && sleep 150
   if [ $ok = oui ]; then sleep 60; A="timeout 25 adb -s 127.0.0.1:5555 shell"
-    { $A uname -a; $A getprop ro.build.version.release; $A getprop ro.build.version.sdk; $A cat /proc/meminfo; $A cat /sys/module/halk_sse4/parameters/count /sys/module/halk_sse4/parameters/exceptions; $A cat /sys/module/halk_sse4/parameters/histo; $A dumpsys meminfo; $A ps -A -o RSS,NAME; } > rapport/$n-android.txt 2>&1
+    { $A uname -a; $A getprop ro.build.version.release; $A getprop ro.build.version.sdk; $A cat /proc/meminfo; $A cat /sys/module/halk_sse4/parameters/count /sys/module/halk_sse4/parameters/exceptions; $A cat /sys/module/halk_sse4/parameters/histo; $A cat /proc/vmstat; $A dumpsys meminfo; $A ps -A -o RSS,NAME; } > rapport/$n-android.txt 2>&1
     $A cat /data/local/tmp/lmkd.txt > rapport/$n-lmkd.txt 2>&1
     $A cat /proc/uptime /proc/loadavg /proc/pressure/memory > rapport/$n-charge.txt 2>&1
     $A dumpsys SurfaceFlinger > rapport/$n-sf.txt 2>&1
     $A top -b -n 2 -d 5 -m 12 >> rapport/$n-charge.txt 2>&1
+    note "$n : defauts de page $($A cat /proc/vmstat | tr -d "\r" | grep -E "^(pgmajfault|pswpin|pswpout|workingset_refault_file|workingset_refault_anon) " | tr "\n" " ")"
     note "$n : $($A logcat -d | grep -c 'ANR in') ANR, $($A logcat -d | grep -c 'Fatal signal\|FATAL EXC') plantages, SSE4 $($A cat /sys/module/halk_sse4/parameters/count)"
     $A logcat -d > rapport/$n-logcat.txt 2>&1; note "MemAvailable : $(grep -m1 MemAvailable rapport/$n-android.txt)"; fi
   [ $ok = oui ] && [ -n "${USAGE:-}" ] && { timeout 1500 python3 scripts/usage.py $n; cat rapport/$n-usage.md >> rapport/resume.md; $A logcat -d > rapport/$n-logcat-usage.txt 2>&1; $A cat /data/local/tmp/pilotes.txt > rapport/$n-pilotes.txt; }

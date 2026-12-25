@@ -26,3 +26,7 @@ debug.ui.default_gralloc=2
 # code genere sans SSE4 ni POPCNT : evite l'emulation sur les Atom 64 bits
 dalvik.vm.isa.x86_64.variant=atom
 dalvik.vm.isa.x86.variant=atom
+# pas de limite memoire par application : sa recuperation forcee fait brasser la memoire au demarrage
+ro.config.per_app_memcg=false
+# adb limite a la machine elle-meme
+service.adb.listen_addrs=tcp:localhost:5555
