@@ -22,7 +22,7 @@ getenforce; cat /proc/mounts | grep halktest
 modprobe mac80211_hwsim radios=2; echo "modprobe : $?"; sleep 3; ls /sys/class/net; ls /sys/class/ieee80211; lsmod | grep -E "80211|ccm"
 P=$(ls -d /sys/class/net/wlan1/phy80211 && basename $(readlink /sys/class/net/wlan1/phy80211)); P=$(echo "$P" | tail -1); echo "carte de la box : $P"
 unshare -n sleep 100000 & N=$!; sleep 1; x iw phy $P set netns $N; echo "deplacement : $?"
-ns(){ nsenter -n -t $N "$@"; }
+ns(){ nsenter -n -t $N -- "$@"; }
 ns ip link set lo up; ns ip link set wlan1 up; ns ip addr add 192.168.77.1/24 dev wlan1
 ns $A/ld-linux-x86-64.so.2 --library-path $A $A/hostapd -t $A/hostapd.conf > $A/hostapd.log 2>&1 &
 sleep 4; ns $A/busybox udhcpd -f $A/udhcpd.conf > $A/udhcpd.log 2>&1 &

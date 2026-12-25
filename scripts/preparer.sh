@@ -22,5 +22,5 @@ n=0; for isa in x86_64 x86; do for f in $(sudo ls cache/$isa); do
   c=$(echo "${f%@classes.*}" | tr '@' '/'); src=arbre/$c; sudo test -f "$src" || { echo "source absente : $c"; continue; }
   d=$(dirname "$src")/oat/$isa; b=$(basename "$src"); sudo mkdir -p "$d"; sudo install -o 0 -g 0 -m 644 "cache/$isa/$f" "$d/${b%.*}.$e"; n=$((n+1)); done; done
 echo "$n fichiers prepares"; sudo du -sm cache; sudo rm -rf cache
-sudo mkfs.erofs -zlz4hc,9 -C65536 img/system.img arbre >/dev/null
-L=$(sudo losetup -Pf --show img/halk.img); mkdir -p d; sudo mount ${L}p2 d; sudo rm d/HALK/system.img; sudo mv img/system.img d/HALK/; df -h d; sudo umount d; sudo losetup -d "$L"
+sudo mkfs.erofs -zlz4hc,9 -C16384 img/system.img arbre >/dev/null
+L=$(sudo losetup -Pf --show img/halk.img); ls -la img/system.img; sudo dd if=img/system.img of=${L}p3 bs=4M conv=fsync; rm img/system.img; sudo losetup -d "$L"

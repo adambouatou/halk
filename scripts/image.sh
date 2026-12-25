@@ -27,15 +27,21 @@ if [ ! -f scripts/sans-affichage-halk ]; then for l in lib64 lib; do
 # modules du noyau HALK a la place de ceux de BlissOS
 sudo rm -rf arbre/system/lib/modules/* ; sudo mkdir -p arbre/system/lib/modules; sudo tar -C arbre/system/lib/modules --zstd -xf sortie/modules.tar.zst; sudo find arbre/system/lib/modules -name build -delete
 sudo cp scripts/halk.rc arbre/system/etc/init/halk.rc; sudo cp scripts/halk-zram.sh arbre/system/bin/halk-zram; sudo chown 0:2000 arbre/system/bin/halk-zram; sudo chmod 755 arbre/system/bin/halk-zram; sudo chmod 644 arbre/system/etc/init/halk.rc; sudo install -o 0 -g 2000 -m 755 scripts/lmkd.sh arbre/system/bin/halk-lmkd; sudo install -o 0 -g 2000 -m 755 scripts/essai.sh arbre/system/bin/halk-essai; sudo install -o 0 -g 2000 -m 755 scripts/rapport.sh arbre/system/bin/halk-rapport
+bash scripts/firmware.sh
+# 64 bits seulement : un seul Android en memoire au lieu de deux
+if [ -e arbre/system/etc/init/hw/init.zygote64.rc ]; then sudo find arbre -name '*.prop' -exec sed -i -E 's/^ro.zygote=.*/ro.zygote=zygote64/; s/^(ro\.[a-z_.]*cpu\.abilist)=.*/\1=x86_64/; s/^(ro\.[a-z_.]*cpu\.abilist32)=.*/\1=/' {} +; else echo "zygote64 absent"; fi
+sudo grep -rhE '^ro.zygote|abilist' --include='*.prop' arbre | sort | uniq -c || true
 sudo tee -a arbre/system/build.prop < scripts/halk.prop >/dev/null
-rm -f img/system.img; sudo mkfs.erofs -zlz4hc,9 -C65536 img/system.img arbre >/dev/null; ls -la img | tee -a "$R/taille_avant.txt"
+rm -f img/system.img; sudo mkfs.erofs -zlz4hc,9 -C16384 img/system.img arbre >/dev/null; ls -la img | tee -a "$R/taille_avant.txt"
 # disque amorcable : MBR, FAT32 (GRUB pour BIOS, UEFI 64 et UEFI 32, noyau), ext4 (Android et donnees)
 sudo apt-get install -y -q grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin dosfstools mtools >/dev/null
 truncate -s 5G img/halk.img
-printf 'label: dos\nstart=2048, size=409600, type=c, bootable\nstart=411648, type=83\n' | sudo sfdisk -q img/halk.img
+# 1 : demarrage (FAT32), 2 : donnees (ext4), 3 : systeme (EROFS, lu directement, sans double cache)
+T=$(( ($(stat -c %s img/system.img)/1048576 + 260) * 2048 )); D=$(( 5*1024*2048 - 411648 - T ))
+printf 'label: dos\nstart=2048, size=409600, type=c, bootable\nstart=411648, size=%d, type=83\nstart=%d, type=83\n' $D $((411648+D)) | sudo sfdisk -q img/halk.img
 L=$(sudo losetup -Pf --show img/halk.img); sudo mkfs.vfat -F32 -n HALKBOOT ${L}p1 >/dev/null; sudo mkfs.ext4 -q -L HALK -O project,quota -E quotatype=usrquota:grpquota:prjquota ${L}p2
-mkdir -p b d; sudo mount ${L}p1 b; sudo mount ${L}p2 d; sudo mkdir -p d/HALK/data b/halk b/EFI/BOOT b/grub; sudo mkdir -m 771 d/HALK/data/dalvik-cache; sudo mkdir -m 711 d/HALK/data/dalvik-cache/x86_64 d/HALK/data/dalvik-cache/x86
-sudo mv img/system.img d/HALK/; sudo cp sortie/bzImage b/halk/kernel; sudo cp initrd-halk.img b/halk/initrd.img; sudo cp scripts/grub.cfg b/grub/grub.cfg
+python3 scripts/initrd.py; mkdir -p b d; sudo mount ${L}p1 b; sudo mount ${L}p2 d; sudo mkdir -p d/HALK/data b/halk b/EFI/BOOT b/grub; sudo mkdir -m 771 d/HALK/data/dalvik-cache; sudo mkdir -m 711 d/HALK/data/dalvik-cache/x86_64 d/HALK/data/dalvik-cache/x86
+sudo dd if=img/system.img of=${L}p3 bs=4M status=none; rm img/system.img; sudo touch d/HALK/partition; sudo cp sortie/bzImage b/halk/kernel; sudo cp initrd-disque.img b/halk/initrd.img; sudo cp scripts/grub.cfg b/grub/grub.cfg
 sudo grub-install --target=i386-pc --boot-directory=b --no-floppy --modules="part_msdos fat" "$L"
 echo 'search --no-floppy --file --set=root /halk/kernel
 configfile /grub/grub.cfg' > g.cfg

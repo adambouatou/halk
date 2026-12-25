@@ -30,3 +30,6 @@ dalvik.vm.isa.x86.variant=atom
 ro.config.per_app_memcg=false
 # adb limite a la machine elle-meme
 service.adb.listen_addrs=tcp:localhost:5555
+# pas de processus de reserve (20 processus inutiles sur 1 Go)
+persist.device_config.runtime_native.usap_pool_enabled=false
+dalvik.vm.usap_pool_enabled=false
