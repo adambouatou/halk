@@ -1,0 +1,18 @@
+name: VirtualBox
+on:
+  push: { branches: [vbox] }
+permissions: { contents: write, actions: read }
+concurrency: { group: vbox, cancel-in-progress: true }
+jobs:
+  virtualbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/virtualbox.sh
+      - if: always()
+        run: |
+          mkdir -p rapport; cd rapport; find . -type f -size +8M -exec truncate -s 8M {} +
+          git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm "virtualbox ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:rapports-vbox
