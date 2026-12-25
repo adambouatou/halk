@@ -33,3 +33,9 @@ service.adb.listen_addrs=tcp:localhost:5555
 # pas de processus de reserve (20 processus inutiles sur 1 Go)
 persist.device_config.runtime_native.usap_pool_enabled=false
 dalvik.vm.usap_pool_enabled=false
+# journal reduit
+ro.logd.kernel=false
+ro.logd.auditd=false
+persist.log.tag=I
+# fond d'ecran HALK, leger a decoder
+ro.config.wallpaper=/system/etc/halk-fond.jpg

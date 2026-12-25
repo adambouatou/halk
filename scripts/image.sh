@@ -31,6 +31,10 @@ bash scripts/firmware.sh
 # 64 bits seulement : un seul Android en memoire au lieu de deux
 if [ -e arbre/system/etc/init/hw/init.zygote64.rc ]; then sudo find arbre -name '*.prop' -exec sed -i -E 's/^ro.zygote=.*/ro.zygote=zygote64/; s/^(ro\.[a-z_.]*cpu\.abilist)=.*/\1=x86_64/; s/^(ro\.[a-z_.]*cpu\.abilist32)=.*/\1=/' {} +; else echo "zygote64 absent"; fi
 sudo grep -rhE '^ro.zygote|abilist' --include='*.prop' arbre | sort | uniq -c || true
+# les proprietes ro. ne se fixent qu'une fois : on retire les definitions precedentes
+grep -oE '^[a-z][A-Za-z0-9_.]*=' scripts/halk.prop | while read -r k; do sudo find arbre -name '*.prop' -exec sed -i "/^$(echo "$k" | sed 's/\./\\./g')/d" {} +; done
+convert -size 1024x640 gradient:'#17465a'-'#0a1a24' -quality 88 fond.jpg; sudo install -m 644 fond.jpg arbre/system/etc/halk-fond.jpg; sudo install -m 644 scripts/halk-composants.xml arbre/system/etc/sysconfig/halk-composants.xml
+sudo install -o 0 -g 2000 -m 755 scripts/temps.sh arbre/system/bin/halk-temps
 sudo tee -a arbre/system/build.prop < scripts/halk.prop >/dev/null
 rm -f img/system.img; sudo mkfs.erofs -zlz4hc,9 -C16384 img/system.img arbre >/dev/null; ls -la img | tee -a "$R/taille_avant.txt"
 # disque amorcable : MBR, FAT32 (GRUB pour BIOS, UEFI 64 et UEFI 32, noyau), ext4 (Android et donnees)
