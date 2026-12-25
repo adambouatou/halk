@@ -1,0 +1,32 @@
+#!/bin/bash
+# Premier demarrage complet d'Android fait d'avance sur l'image finale, puis retrait de tout ce qui est propre a une machine.
+set -euo pipefail; cd "$(dirname "$0")/.."; R=$PWD/rapport
+rm -rf hote2; mkdir hote2; cat > hote2/essai.sh <<'S'
+i=0; while [ $i -lt 24 ]; do [ "$(settings get secure theme_customization_overlay_packages)" != null ] && break; i=$((i+1)); sleep 5; done
+echo "theme apres $i tours : $(settings get secure theme_customization_overlay_packages)"; sleep 100
+echo "== reglages"; settings list secure | grep -vE "^android_id"; settings list global; echo "== proprietes"; getprop | grep '\[persist'
+echo "== donnees"; du -sk /data/* /data/system/* /data/misc/* 2>/dev/null; pm list packages -d
+for t in secure:android_id secure:bluetooth_address secure:bluetooth_name secure:advertising_id; do settings delete ${t%:*} ${t#*:}; done
+sleep 3; echo PRET; sync
+( sleep 90; sync; echo o > /proc/sysrq-trigger ) &
+svc power shutdown
+S
+bash scripts/disque-essai.sh hote2 img/hote2.img 200M
+qemu-img create -q -f qcow2 -b halk.img -F raw img/premier.qcow2
+timeout 700 qemu-system-x86_64 -accel kvm -cpu Nehalem -smp 4 -m 2048 -display none -vga virtio -serial file:rapport/premier-serie.txt -nic none -smbios type=1,product=HALK-ESSAI \
+  -drive file=img/premier.qcow2,format=qcow2,if=none,id=h,cache=unsafe -device ide-hd,drive=h -drive file=img/hote2.img,format=raw,if=virtio,cache=unsafe || true
+mkdir -p t e; sudo mount -o loop img/hote2.img t; sudo cp t/sortie.txt "$R/premier.txt" || true; sudo chmod a+r "$R/premier.txt" || true; sudo umount t; rm -f img/hote2.img
+grep -q PRET "$R/premier.txt" || { echo "PREMIER DEMARRAGE SANS RESULTAT"; rm -f img/premier.qcow2; exit 1; }
+sudo modprobe nbd max_part=8; sudo qemu-nbd -c /dev/nbd1 img/premier.qcow2; sleep 3
+fin() { mountpoint -q e && sudo umount e; sudo qemu-nbd -d /dev/nbd1 >/dev/null; rm -f img/premier.qcow2; }; trap fin EXIT
+sudo mount /dev/nbd1p2 e; D=e/HALK/data; sudo test -s $D/system/packages.xml
+# identifiants, cles, journaux et statistiques : Android les recree
+for x in system/users/0/settings_ssaid.xml system/entropy.dat system/locksettings.db system/locksettings.db-shm system/locksettings.db-wal system/dropbox system/usagestats system/procstats system/graphicsstats system/netstats \
+  system/batterystats.bin system/batterystats-daily.xml system/battery-history system/heapdump misc/keystore misc/gatekeeper misc/bluedroid misc/wifi misc/adb misc/logd misc/net misc/stats-data misc/stats-active-metric misc/stats-metadata \
+  misc/apexdata/com.android.wifi anr tombstones bootchart local/tmp; do
+  if sudo test -d "$D/$x"; then sudo find "$D/$x" -mindepth 1 -delete; elif sudo test -e "$D/$x"; then sudo rm "$D/$x"; fi; done
+sudo grep -rlaE "android_id" $D/system/users/0/ | sed 's/^/contient android_id : /' || true
+sudo ls -la $D $D/system $D/system/users/0 > "$R/premier-donnees.txt"; sudo du -sm $D
+sudo umount e; sudo e2fsck -fy /dev/nbd1p2 | tail -3 || true
+L=$(sudo losetup -Pf --show img/halk.img); sudo dd if=/dev/nbd1p2 of=${L}p2 bs=4M conv=fsync status=none; sudo mount ${L}p2 e; sudo fstrim e || true; sudo umount e; sudo losetup -d "$L"
+echo "PREMIER DEMARRAGE FAIT D'AVANCE"

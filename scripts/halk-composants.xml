@@ -3,4 +3,5 @@
 <config>
     <component-override package="com.android.settings"><component class=".CryptKeeper" enabled="false" /></component-override>
     <component-override package="com.android.ons"><component class=".ONSAutoBoot" enabled="false" /></component-override>
+    <component-override package="com.android.systemui"><component class=".dump.SystemUIAuxiliaryDumpService" enabled="false" /></component-override>
 </config>

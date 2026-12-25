@@ -54,4 +54,5 @@ for x in x86_64-efi:BOOTX64 i386-efi:BOOTIA32; do grub-mkstandalone -O ${x%:*} -
 df -h b d; sudo umount b d; sudo losetup -d "$L"; ls -la img
 
 [ -f scripts/sans-preparation ] || bash scripts/preparer.sh || echo "PREPARATION EN ECHEC : image non preparee"
+[ -f scripts/sans-preparation ] || bash scripts/premier.sh || echo "PREMIER DEMARRAGE NON FAIT : image livree telle quelle"
 sudo rm -rf arbre
