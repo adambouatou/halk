@@ -26,10 +26,11 @@ essai(){ # nom processeur memoire noyau initrd delai
   while [ $(( $(date +%s) - s )) -lt "$6" ] && kill -0 $p 2>/dev/null; do sleep 10; adb connect 127.0.0.1:5555 >/dev/null 2>&1
     [ "$(timeout 20 adb -s 127.0.0.1:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { ok=oui; break; }; done
   note "| $n | $2 | $3 Mo | demarre : $ok | $(( $(date +%s) - s )) s |"
-  [ $n = wifi ] && sleep 150
-  if [ $ok = oui ]; then sleep 60; A="timeout 25 adb -s 127.0.0.1:5555 shell"
+  [ $n = wifi ] && sleep 250
+  if [ $ok = oui ]; then sleep ${ATTENTE:-60}; A="timeout 25 adb -s 127.0.0.1:5555 shell"
     { $A uname -a; $A getprop ro.build.version.release; $A getprop ro.build.version.sdk; $A cat /proc/meminfo; $A cat /sys/module/halk_sse4/parameters/count /sys/module/halk_sse4/parameters/exceptions; $A cat /sys/module/halk_sse4/parameters/histo; $A cat /proc/vmstat; $A dumpsys meminfo; $A ps -A -o RSS,NAME; } > rapport/$n-android.txt 2>&1
-    $A cat /data/local/tmp/lmkd.txt > rapport/$n-lmkd.txt 2>&1
+    $A cat /data/local/tmp/lmkd.txt > rapport/$n-lmkd.txt 2>&1; $A cat /data/local/tmp/temps.txt > rapport/$n-temps.txt; $A cat /data/local/tmp/amorcage.txt > rapport/$n-amorcage.txt
+    [ -n "${BRIDE:-}" ] && { for x in 1 2; do note "$n : Parametres ouverts en $($A 'am force-stop com.android.settings; am start -W -a android.settings.SETTINGS' | grep -E 'TotalTime' | tr -d '\r')"; done; $A sync; }
     $A cat /proc/uptime /proc/loadavg /proc/pressure/memory > rapport/$n-charge.txt 2>&1
     $A dumpsys SurfaceFlinger > rapport/$n-sf.txt 2>&1
     $A top -b -n 2 -d 5 -m 12 >> rapport/$n-charge.txt 2>&1
@@ -59,7 +60,9 @@ lscpu | grep -E "Model name|MHz" | tee -a rapport/resume.md
   bash scripts/wifi-hote.sh wifi && bash scripts/disque-essai.sh wifi img/wifi.img 200M
   essai wifi Nehalem 2048 disque - 200 "" "$V -device ide-hd,drive=h $E -drive file=img/wifi.img,format=raw,if=virtio,cache=unsafe"
   mkdir -p t; for i in 1 2; do :; done; sudo mount -o loop img/wifi.img t && { sudo cp t/sortie.txt rapport/wifi-sortie.txt; sudo cp t/ap/hostapd.log rapport/wifi-hostapd.txt; sudo chmod a+r rapport/*; sudo umount t; }
-  BRIDE=1400 USAGE=1 essai n450-vitesse n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$V,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device ide-hd,drive=h $E"
+  qemu-img create -q -f qcow2 -b halk.img -F raw img/n450.qcow2
+  W="-drive file=img/n450.qcow2,format=qcow2,if=none,id=h,cache=unsafe,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h $E"
+  for i in 1 2; do BRIDE=1400 essai n450-demarrage$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done
   ACC_ESSAI=tcg,thread=multi essai n450-tcg n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 1500 "" "$V -device ide-hd,drive=h $E"
   note "Mode rapide : aucune image livree"; exit 0
 fi
