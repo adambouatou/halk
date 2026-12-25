@@ -11,9 +11,9 @@ sync; sleep 2; echo o > /proc/sysrq-trigger
 S
 bash scripts/disque-essai.sh hote img/hote.img 1500M
 qemu-img create -q -f qcow2 -b halk.img -F raw img/prepa.qcow2
-timeout 900 qemu-system-x86_64 -accel kvm -cpu Nehalem -smp 4 -m 3072 -display none -vga virtio -serial file:rapport/preparation-serie.txt -nic none -smbios type=1,product=HALK-ESSAI \
+timeout 600 qemu-system-x86_64 -accel kvm -cpu Nehalem -smp 4 -m 3072 -display none -vga virtio -serial file:rapport/preparation-serie.txt -nic none -smbios type=1,product=HALK-ESSAI \
   -drive file=img/prepa.qcow2,format=qcow2,if=none,id=h,cache=unsafe -device ide-hd,drive=h -drive file=img/hote.img,format=raw,if=virtio,cache=unsafe || true
-mkdir -p t; sudo mount -o loop img/hote.img t; sudo cp t/sortie.txt "$R/preparation.txt"; sudo chmod a+r "$R/preparation.txt"
+mkdir -p t; sudo mount -o loop img/hote.img t; sudo cp t/sortie.txt "$R/preparation.txt" || echo vide > "$R/preparation.txt"; sudo chmod a+r "$R/preparation.txt"
 if ! sudo test -s t/cache.tar || ! grep -q PRET "$R/preparation.txt"; then echo "PREPARATION SANS RESULTAT"; sudo umount t; rm -f img/prepa.qcow2 img/hote.img; exit 0; fi
 mkdir -p cache; sudo tar -C cache -xf t/cache.tar; sudo umount t; rm -f img/prepa.qcow2 img/hote.img
 # system@priv-app@X@X.apk@classes.dex -> /system/priv-app/X/oat/x86_64/X.odex

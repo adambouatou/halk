@@ -2,7 +2,7 @@
 # Ecrit un compte rendu materiel sur la partition HALKBOOT de la cle (dossier rapport).
 # Sans mot de passe, sans nom de reseau, sans adresse MAC.
 faire(){
-  p=$(blkid | grep 'LABEL="HALKBOOT"' | cut -d: -f1 | head -1); [ -n "$p" ] || return
+  p=$(blkid /dev/block/[hmnsv]* | grep 'LABEL="HALKBOOT"' | cut -d: -f1 | head -1); [ -n "$p" ] || return
   mkdir -p /mnt/halkboot; mount -t vfat "$p" /mnt/halkboot 2>/dev/null || return
   mkdir -p /mnt/halkboot/rapport
   {

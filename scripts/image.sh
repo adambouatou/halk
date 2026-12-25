@@ -42,5 +42,5 @@ configfile /grub/grub.cfg' > g.cfg
 for x in x86_64-efi:BOOTX64 i386-efi:BOOTIA32; do grub-mkstandalone -O ${x%:*} --install-modules="part_msdos part_gpt fat search search_fs_file configfile linux normal all_video gfxterm font echo test sleep reboot halt smbios video video_bochs video_cirrus" --modules="part_msdos fat" -o ${x#*:}.EFI "boot/grub/grub.cfg=g.cfg"; sudo cp ${x#*:}.EFI b/EFI/BOOT/; done
 df -h b d; sudo umount b d; sudo losetup -d "$L"; ls -la img
 
-[ -f scripts/sans-preparation ] || bash scripts/preparer.sh
+[ -f scripts/sans-preparation ] || bash scripts/preparer.sh || echo "PREPARATION EN ECHEC : image non preparee"
 sudo rm -rf arbre
