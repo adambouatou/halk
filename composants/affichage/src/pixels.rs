@@ -132,6 +132,28 @@ pub fn entre(a: u32, b: u32, f: u32) -> u32 {
     rb | ga
 }
 
+/// Melange deux lignes : dst = a + (b - a) * f / 256, f de 0 a 256.
+pub fn entre_lignes(dst: &mut [u32], a: &[u32], b: &[u32], f: u32) {
+    let n = dst.len().min(a.len()).min(b.len());
+    if f == 0 { dst[..n].copy_from_slice(&a[..n]); return; }
+    let mut i = 0;
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    unsafe {
+        let zero = _mm_setzero_si128();
+        let (vf, vg) = (_mm_set1_epi16(f as i16), _mm_set1_epi16(256 - f as i16));
+        while i + 4 <= n {
+            let x = _mm_loadu_si128(a.as_ptr().add(i) as *const __m128i);
+            let y = _mm_loadu_si128(b.as_ptr().add(i) as *const __m128i);
+            let m = |p, q| _mm_srli_epi16(_mm_add_epi16(_mm_mullo_epi16(p, vg), _mm_mullo_epi16(q, vf)), 8);
+            let l = m(_mm_unpacklo_epi8(x, zero), _mm_unpacklo_epi8(y, zero));
+            let h = m(_mm_unpackhi_epi8(x, zero), _mm_unpackhi_epi8(y, zero));
+            _mm_storeu_si128(dst.as_mut_ptr().add(i) as *mut __m128i, _mm_packus_epi16(l, h));
+            i += 4;
+        }
+    }
+    while i < n { dst[i] = entre(a[i], b[i], f); i += 1; }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -153,6 +175,13 @@ mod tests {
                 assert_eq!(r[i], sur(d[i], mul(s[i], pa)), "pixel {i} alpha {pa}");
             }
         }
+    }
+    #[test]
+    fn lignes_identiques_a_la_reference() {
+        let mut g = 0x9876_5432_10FE_DCBAu64;
+        let a: Vec<u32> = (0..1027).map(|_| alea(&mut g)).collect();
+        let b: Vec<u32> = (0..1027).map(|_| alea(&mut g)).collect();
+        for f in 0..=256 { let mut d = vec![0; 1027]; entre_lignes(&mut d, &a, &b, f); for i in 0..1027 { assert_eq!(d[i], entre(a[i], b[i], f)); } }
     }
     #[test]
     fn permutation_et_formats() {

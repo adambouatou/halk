@@ -68,7 +68,12 @@ r=sh('find /system/media/audio /system/product/media/audio -name "*.ogg" 2>/dev/
 if r:
     sh(f"cp {r[0]} /sdcard/Music/essai.ogg; content call --uri content://media/ --method scan_volume --arg external_primary; pm grant player.phonograph.plus android.permission.READ_EXTERNAL_STORAGE"); time.sleep(4)
     i=re.search(r'_id=(\d+)',sh('content query --uri content://media/external/audio/media --projection _id:_data'))
-    if i: sh(f"am start -W -a android.intent.action.VIEW -t audio/ogg -d content://media/external/audio/media/{i[1]} -p player.phonograph.plus"); time.sleep(15); photo('90-son')
+    if i: sh(f"am start -W -a android.intent.action.VIEW -t audio/ogg -d content://media/external/audio/media/{i[1]} -p player.phonograph.plus"); time.sleep(6)
+    if i:
+        for t in ('Play the song right now','OK'):
+            attend(re.escape(t),3); b=re.search(r'text="'+re.escape(t)+r'[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',sh('cat /sdcard/u.xml'))
+            if b: v=[int(x) for x in b.groups()]; sh(f'input tap {(v[0]+v[2])//2} {(v[1]+v[3])//2}'); time.sleep(2)
+        time.sleep(12); photo('90-son')
     else: dit('Morceau NON repertorie')
 open(R+'-son.txt','w').write(sh('dumpsys media.audio_flinger | head -150')+sh('dumpsys audio | head -120')+sh('cat /proc/asound/card0/pcm0p/sub0/status /proc/asound/card0/pcm0p/sub0/hw_params'))
 dit('Fin')

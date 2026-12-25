@@ -237,6 +237,7 @@ fn composer(dst: &mut [u32], w: i32, z: &Rect, d: &[(Geo, Option<Image>)]) {
         let (sx, sy) = (g.crop.g.round() as i32 + c.gauche - g.cadre.gauche, g.crop.h.round() as i32 - g.cadre.haut);
         let direct = simple && sx >= 0 && sx + n as i32 <= im.w && sy + c.haut >= 0 && sy + c.bas <= im.h;
         let (fx, fy) = ((g.crop.d - g.crop.g) / (g.cadre.droite - g.cadre.gauche) as f32, (g.crop.b - g.crop.h) / (g.cadre.bas - g.cadre.haut) as f32);
+        let (mut la, mut lb, mut colonnes) = ((-1, vec![]), (-1, vec![]), Vec::<(u32, u32)>::new());
         for y in c.haut..c.bas {
             let o = (y * w + c.gauche) as usize;
             let ligne = &mut dst[o..o + n];
@@ -257,14 +258,27 @@ fn composer(dst: &mut [u32], w: i32, z: &Rect, d: &[(Geo, Option<Image>)]) {
                     // mise a l'echelle bilineaire
                     let v = (g.crop.h + (y - g.cadre.haut) as f32 * fy + fy * 0.5 - 0.5).clamp(0.0, (im.h - 1) as f32);
                     let (y0, vy) = (v as i32, ((v - v.floor()) * 256.0) as u32);
-                    let (l0, l1) = (im.base.add(y0 as usize * im.pas), im.base.add((y0 + 1).min(im.h - 1) as usize * im.pas));
-                    for (x, t) in tmp[..n].iter_mut().enumerate() {
-                        let u = (g.crop.g + (c.gauche - g.cadre.gauche + x as i32) as f32 * fx + fx * 0.5 - 0.5).clamp(0.0, (im.w - 1) as f32);
-                        let (x0, ux) = (u as usize, ((u - u.floor()) * 256.0) as u32);
-                        let x1 = (x0 + 1).min(im.w as usize - 1);
-                        let p = |l, x| pixels::pixel(l, x, im.format);
-                        *t = pixels::entre(pixels::entre(p(l0, x0), p(l0, x1), ux), pixels::entre(p(l1, x0), p(l1, x1), ux), vy);
+                    let y1 = (y0 + 1).min(im.h - 1);
+                    if colonnes.is_empty() {
+                        colonnes.extend((0..n as i32).map(|x| {
+                            let u = (g.crop.g + (c.gauche - g.cadre.gauche + x) as f32 * fx + fx * 0.5 - 0.5).clamp(0.0, (im.w - 1) as f32);
+                            (u as u32, ((u - u.floor()) * 256.0) as u32)
+                        }));
                     }
+                    // chaque ligne source n'est interpolee qu'une fois
+                    let mut etirer = |l: &mut (i32, Vec<u32>), ys: i32| {
+                        if l.0 == ys { return; }
+                        let s = im.base.add(ys as usize * im.pas);
+                        l.0 = ys;
+                        l.1.clear();
+                        l.1.extend(colonnes.iter().map(|&(x0, ux)| {
+                            let p = pixels::pixel(s, x0 as usize, im.format);
+                            if ux == 0 { p } else { pixels::entre(p, pixels::pixel(s, (x0 as usize + 1).min(im.w as usize - 1), im.format), ux) }
+                        }));
+                    };
+                    if lb.0 == y0 { std::mem::swap(&mut la, &mut lb); }
+                    etirer(&mut la, y0);
+                    if vy > 0 { etirer(&mut lb, y1); pixels::entre_lignes(&mut tmp[..n], &la.1, &lb.1, vy); } else { tmp[..n].copy_from_slice(&la.1); }
                 }
             }
             if g.melange == 1 { for t in &mut tmp[..n] { *t |= 0xFF00_0000; } }
@@ -489,5 +503,9 @@ mod tests {
         let t = Instant::now();
         for _ in 0..200 { e.couches.get_mut(&f).unwrap().neuf = true; e.valider(); e.presenter(); }
         eprintln!("{:.3} ms par image complete 1024x600", t.elapsed().as_secs_f64() * 5.0);
+        e.couches.get_mut(&f).unwrap().geo.crop = RectF { g: 0.0, h: 0.0, d: 700.0, b: 400.0 };
+        let t = Instant::now();
+        for _ in 0..200 { e.couches.get_mut(&f).unwrap().neuf = true; e.valider(); e.presenter(); }
+        eprintln!("{:.3} ms avec mise a l'echelle", t.elapsed().as_secs_f64() * 5.0);
     }
 }
