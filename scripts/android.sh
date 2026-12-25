@@ -20,7 +20,7 @@ essai(){ # nom processeur memoire noyau initrd delai
   local amorce=(-kernel "$4" -initrd "$5" -append "root=/dev/ram0 console=ttyS0 HWACCEL=0 androidboot.selinux=permissive androidboot.enable_console=1 halk.essai=1 SLEEP_STATE=none sysrq_always_enabled ignore_loglevel DEBUG= ${7:-}")
   [ "$4" = disque ] && amorce=(-boot c)
   qemu-system-x86_64 -accel ${ACC_ESSAI:-$ACC} -cpu "$2" -smp 2 -m "$3" -display none -vga ${VGA:-virtio} -chardev socket,id=ser,path=ser,server=on,wait=off,logfile=rapport/$n-serie.txt -serial chardev:ser -monitor unix:mon,server,nowait \
-    -nic user,model=e1000,hostfwd=tcp::5555-:5555 -device virtio-tablet-pci -audiodev none,id=a -device intel-hda -device hda-duplex,audiodev=a ${8:--cdrom bliss.iso} "${amorce[@]}" & local p=$! ok=non
+    -nic user,model=e1000,hostfwd=tcp::5555-:5555 -device virtio-tablet-pci -audiodev ${SON:-none,id=a} ${CARTE:--device intel-hda -device hda-duplex,audiodev=a} ${8:--cdrom bliss.iso} "${amorce[@]}" & local p=$! ok=non
   while [ $(( $(date +%s) - s )) -lt "$6" ] && kill -0 $p 2>/dev/null; do sleep 10; adb connect 127.0.0.1:5555 >/dev/null 2>&1
     [ "$(timeout 8 adb -s 127.0.0.1:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { ok=oui; break; }; done
   note "| $n | $2 | $3 Mo | demarre : $ok | $(( $(date +%s) - s )) s |"
@@ -30,6 +30,7 @@ essai(){ # nom processeur memoire noyau initrd delai
     $A cat /proc/uptime /proc/loadavg /proc/pressure/memory > rapport/$n-charge.txt 2>&1
     $A top -b -n 2 -d 5 -m 12 >> rapport/$n-charge.txt 2>&1
     $A logcat -d > rapport/$n-logcat.txt 2>&1; note "MemAvailable : $(grep -m1 MemAvailable rapport/$n-android.txt)"; fi
+  [ $ok = oui ] && [ -n "${USAGE:-}" ] && { timeout 1500 python3 scripts/usage.py $n; cat rapport/$n-usage.md >> rapport/resume.md; $A logcat -d > rapport/$n-logcat-usage.txt 2>&1; }
   if [ $ok = oui ]; then timeout 20 adb -s 127.0.0.1:5555 shell true || { note "$n : FIGE apres le demarrage"; python3 scripts/gel.py rapport/$n-gel.txt; }; fi
   [ $ok = non ] && python3 scripts/console.py ser rapport/$n-diagnostic.txt
   python3 - "$n" <<'P'
@@ -39,12 +40,17 @@ try:
 except Exception as e: print(e)
 P
   convert $n.ppm rapport/$n.png 2>/dev/null; local lum; lum=$(convert $n.ppm -colorspace Gray -format '%[fx:int(1000*standard_deviation)]' info: 2>/dev/null || echo 0)
-  if [ "${lum:-0}" -ge 15 ]; then note "$n : affichage correct ($lum)"; else note "$n : ECRAN NOIR ($lum)"; ECHECS=$((ECHECS+1)); fi; [ $ok = oui ] || ECHECS=$((ECHECS+1)); kill $p 2>/dev/null; wait $p 2>/dev/null; grep -aE "Kernel panic|not syncing|Call Trace" rapport/$n-serie.txt | head -5 | tee -a rapport/resume.md; }
+  if [ "${lum:-0}" -ge 15 ]; then note "$n : affichage correct ($lum)"; else note "$n : ECRAN NOIR ($lum)"; ECHECS=$((ECHECS+1)); fi; [ $ok = oui ] || ECHECS=$((ECHECS+1)); kill $p 2>/dev/null; wait $p 2>/dev/null; [ -s $n.wav ] && python3 scripts/son.py $n.wav | tee -a rapport/resume.md; rm -f $n.wav; grep -aE "Kernel panic|not syncing|Call Trace" rapport/$n-serie.txt | head -5 | tee -a rapport/resume.md; }
 note "| Essai | Processeur | Memoire | Resultat | Duree |"; note "|---|---|---|---|---|"
 bash scripts/image.sh > rapport/image.log 2>&1 || { note "ECHEC : fabrication de l'image"; tail -20 rapport/image.log; exit 0; }
 V="-drive file=img/halk.img,format=raw,if=none,id=h,cache=unsafe,snapshot=on"
 cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd
 E="-smbios type=1,product=HALK-ESSAI"
+if [ -f scripts/mode-usage ]; then # mise au point : essais d'usage seulement, rien n'est livre
+  USAGE=1 SON=wav,id=a,path=usage-hda.wav essai usage-hda Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"
+  USAGE=1 SON=wav,id=a,path=usage-llvmpipe-ac97.wav CARTE="-device AC97,audiodev=a" essai usage-llvmpipe-ac97 Nehalem 1024 sortie/bzImage initrd-halk.img 300 "SRC=HALK MESA_LLVMPIPE=1" "$V -device ide-hd,drive=h"
+  note "Essai d'usage : aucune image livree"; exit 0
+fi
 essai bios-ide-1go Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"
 VGA=std essai virtualbox-secours-1go Nehalem 1024 disque - 200 "" "$V -device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0 -smbios type=1,product=HALK-ESSAI-SECOURS"
 VGA=std essai uefi-usb-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 $E -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"
