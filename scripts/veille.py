@@ -1,5 +1,6 @@
 # Essai de veille : cycles complets S3, reveil par la machine virtuelle, mesure du retour de l'ecran
-import subprocess as sp, socket, sys, time, re
+import subprocess as sp, socket, sys, time, re, os
+VB=os.environ.get('VBOX') # nom de la machine VirtualBox, sinon QEMU
 n,tours=sys.argv[1],int(sys.argv[2]); leger=len(sys.argv)>3 and sys.argv[3]=='leger'; R='rapport/'+n; o=open(R+'-veille.md','w')
 T0=time.time()
 def dit(t): t=f'{t} [{time.time()-T0:.0f} s]'; print(t,flush=True); o.write(t+'\n'); o.flush()
@@ -11,6 +12,11 @@ def sh(c,t=25):
             garde['x']=1; reveille(); time.sleep(8); y=sh(c,t); garde['x']=0; return y
         return ''
 def mon(c,d=.3):
+    if VB:
+        q={'sendkey shift':['keyboardputscancode','2a','aa'],'system_powerdown':['acpipowerbutton'],'screendump v.ppm':['screenshotpng','v.png']}.get(c)
+        if q: sp.run(['VBoxManage','controlvm',VB,*q],stdout=sp.DEVNULL,stderr=sp.DEVNULL); time.sleep(d)
+        if 'v.png' in (q or ''): sp.run(['convert','v.png','v.ppm'])
+        return ''
     s=socket.socket(socket.AF_UNIX); s.connect('mon'); s.settimeout(1); time.sleep(.1); s.sendall((c+'\n').encode()); time.sleep(d); r=b''
     try:
         while True:
