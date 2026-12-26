@@ -6,6 +6,9 @@ RUN=${RUN:-$(gh run list -w halk.yml -b main -s success -L 1 --json databaseId -
 sudo df -h / | tail -1; sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
 gh run download "$RUN" -n HALK-VirtualBox -D vb || { note "ECHEC : telechargement de l'image"; exit 0; }
 curl -fsSL https://www.virtualbox.org/download/oracle_vbox_2016.asc | sudo gpg --dearmor -o /usr/share/keyrings/vb.gpg
+FP=B9F8D658297AF3EFC18D5CDFA2F683C52980AECF; ok(){ gpg --show-keys --with-colons /usr/share/keyrings/vb.gpg 2>/dev/null | grep -q "^fpr.*:$FP:"; }
+ok || { sudo rm -f /usr/share/keyrings/vb.gpg; curl -fsSL --retry 5 "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x$FP" | sudo gpg --dearmor -o /usr/share/keyrings/vb.gpg; sudo chmod a+r /usr/share/keyrings/vb.gpg; }
+ok || { note "SERVEUR SANS VIRTUALBOX (cle)"; exit 0; }
 echo "deb [arch=amd64 signed-by=/usr/share/keyrings/vb.gpg] https://download.virtualbox.org/virtualbox/debian noble contrib" | sudo tee /etc/apt/sources.list.d/vb.list
 for k in 1 2 3 4 5 6; do sudo apt-get update -q 2>&1 | tee -a "$R/installation0.txt" | tail -2; apt-cache search '^virtualbox-7' | grep -q . && break; sleep 30; done; P=$(apt-cache search '^virtualbox-7' | sort -V | tail -1 | cut -d' ' -f1); note "Paquet : $P, noyau $(uname -r)"
 sudo apt-get install -y -q "linux-headers-$(uname -r)" gcc make perl adb imagemagick "$P" > "$R/installation.txt" 2>&1
