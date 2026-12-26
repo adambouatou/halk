@@ -8,10 +8,10 @@ case $1 in
     if [ -e $M ]; then n=$((n+1)); echo $n > $N; rm $M; fi
     c=; grep -q -w nomodeset /proc/cmdline && c="affichage de secours"; [ "$n" -ge 2 ] && c="$n reveils manques de suite"
     [ -e $D/veille-coupee ] && c="coupee a la main"
-    if [ -n "$c" ]; then setprop sleep.state none; echo halk-veille > /sys/power/wake_lock; fi
+    if [ -n "$c" ]; then setprop sleep.state none; fi
     setprop halk.veille "${c:-active}"; log -t halk "veille : ${c:-active} ($(cat /sys/power/mem_sleep))";;
-  eteint) [ "$(getprop halk.veille)" = active ] && { touch $M; sync $M; };;
-  allume) if [ -e $M ]; then rm $M; [ -e $N ] && rm $N; fi;;
+  eteint) [ "$(getprop halk.veille)" = active ] && { touch $M; sync $M; log -t halk "marque posee"; };;
+  allume) if [ -e $M ]; then rm $M; log -t halk "marque retiree"; [ -e $N ] && rm $N; fi;;
   arret) [ -e $M ] && rm $M; sync;;
 esac
 exit 0

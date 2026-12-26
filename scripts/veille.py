@@ -25,11 +25,14 @@ sp.run('timeout 30 adb -s 127.0.0.1:5555 root; sleep 6; timeout 20 adb connect 1
 sh('settings put system screen_off_timeout 600000; svc wifi disable')
 dit('Etat : '+sh('getprop halk.veille; cat /sys/power/state /sys/power/mem_sleep; getprop debug.tracing.screen_state').strip().replace('\n',' / '))
 sh('echo halk > /sys/power/wake_unlock'); dit('Verrous : '+sh('cat /sys/power/wake_lock').strip())
+if tours==0:
+    sh('input keyevent SLEEP'); time.sleep(45); v='suspended' in mon('info status'); e=sh('dumpsys power | grep -m1 mWakefulness=').strip(); sh('input keyevent WAKEUP'); time.sleep(3)
+    dit('Veille interdite : machine '+('ENDORMIE' if v else 'restee eveillee')+f', ecran {e}'); dit('VEILLE : '+('ECHEC' if v or photo('reveil')<15 else 'BON')); sys.exit()
 sh('am start -W -a android.settings.SETTINGS'); time.sleep(5); photo('avant'); duree=[]; dort=[]; rate=0
 for i in range(tours):
     t=time.time(); sp.Popen(['adb','-s','127.0.0.1:5555','shell','input keyevent SLEEP'],stdout=sp.DEVNULL,stderr=sp.DEVNULL)
     ok=False
-    while time.time()-t<40:
+    while time.time()-t<(40 if '-debug' not in n else 260):
         if 'suspended' in mon('info status',.2): ok=True; break
         time.sleep(.5)
     if not ok:
@@ -39,7 +42,7 @@ for i in range(tours):
         if rate>=5: break
         continue
     dort.append(time.time()-t); time.sleep(2)
-    if i==0: dit('Marque de securite posee avant la veille (voir plus bas)')
+    if i==0: pass
     t=time.time(); mon('system_wakeup',.1); rev=False
     while time.time()-t<60:
         if 'Awake' in sh('dumpsys power | grep -m1 mWakefulness=',8): rev=True; break
@@ -59,15 +62,17 @@ dit('Alertes %s, plantages %s'%(sh('logcat -d | grep -c "ANR in"').strip(),sh('l
 k=sh('dmesg',60); a=[float(x) for x in re.findall(r'\[\s*([\d.]+)\] ACPI: PM: Low-level resume complete',k)]; b=[float(x) for x in re.findall(r'\[\s*([\d.]+)\] PM: suspend exit',k)]
 c=[min(y-x for y in b if y>x) for x in a if any(y>x for y in b)]
 if c: dit('Reveil du noyau, mesure interne : %.2f s en moyenne, %.2f s au pire'%(sum(c)/len(c),max(c)))
-# la suite se fait sans vraie veille : verrou remis
-dit('Verrou remis : '+sh('echo halk > /sys/power/wake_lock 2>&1; cat /sys/power/wake_lock; cat /sys/power/wakeup_count & sleep 1; kill $!; grep -E "halk|name" /sys/kernel/debug/wakeup_sources').strip().replace('\n',' / ')); etat=lambda: sh('dumpsys power | grep -m1 mWakefulness=').strip().split('=')[-1]; bon=True
+bon=True
 def verifie(nom,ok):
     global bon
     bon&=bool(ok); dit(nom+' : '+('BON' if ok else 'ECHEC'))
-sh('input keyevent SLEEP'); time.sleep(5); m1='veille-en-cours' in sh('ls /data/halk'); sh('input keyevent WAKEUP'); time.sleep(4); m2='veille-en-cours' in sh('ls /data/halk'); verifie('Marque posee ecran eteint, retiree ecran allume',m1 and not m2)
+etat=lambda: sh('dumpsys power | grep -m1 mWakefulness=').strip().split('=')[-1]
+l=sh('logcat -d -s halk',60); p1,p2=l.count('marque posee'),l.count('marque retiree'); verifie(f'Marque de securite : posee {p1} fois, retiree {p2} fois',p1>=len(duree) and p1==p2)
 j='{"id":1,"command":"register","name":"Capot essai","vid":1,"pid":1,"bus":"usb","configuration":[{"type":100,"data":[5]},{"type":109,"data":[0]}]}{"id":1,"command":"delay","duration":4000}{"id":1,"command":"inject","events":[5,0,1,0,0,0]}{"id":1,"command":"delay","duration":9000}{"id":1,"command":"inject","events":[5,0,0,0,0,0]}{"id":1,"command":"delay","duration":9000}'
 open('capot.json','w').write(j); sp.run(['adb','-s','127.0.0.1:5555','push','capot.json','/data/local/tmp/capot.json'],stdout=sp.DEVNULL,timeout=30)
-q=sp.Popen(['adb','-s','127.0.0.1:5555','shell','uinput /data/local/tmp/capot.json'],stdout=open(R+'-uinput.txt','w'),stderr=sp.STDOUT); time.sleep(2); e0=etat(); time.sleep(6); e1=etat(); time.sleep(10); e2=etat(); q.kill(); verifie(f'Capot : {e0}, ferme {e1}, rouvert {e2}',e0=='Awake' and e1 in('Asleep','Dozing') and e2=='Awake')
+q=sp.Popen(['adb','-s','127.0.0.1:5555','shell','uinput /data/local/tmp/capot.json'],stdout=open(R+'-uinput.txt','w'),stderr=sp.STDOUT); time.sleep(1); e0=etat(); t=time.time(); f=False
+while time.time()-t<30 and not f: f='suspended' in mon('info status',.2); time.sleep(.3)
+time.sleep(2); mon('system_wakeup',.1); time.sleep(12); e2=etat(); q.kill(); verifie(f'Capot : {e0}, ferme : veille {"oui" if f else "non"}, rouvert : {e2}',e0=='Awake' and f and e2=='Awake')
 sh('touch /data/halk/veille-en-cours; halk-veille demarrage'); x=sh('getprop halk.veille').strip(); sh('touch /data/halk/veille-en-cours; halk-veille demarrage'); y=sh('getprop halk.veille').strip(); verifie(f'Securite : apres 1 echec "{x}", apres 2 echecs "{y}"',x=='active' and 'manques' in y)
 dit('Marque restante : '+(sh('ls /data/halk').strip().replace('\n',' ')))
 open(R+'-dmesg.txt','w').write(sh('dmesg',60)); open(R+'-logcat.txt','w').write(sh('logcat -d',90))
