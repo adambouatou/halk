@@ -43,6 +43,8 @@ for i in range(tours):
     while time.time()-t<60:
         if 'Awake' in sh('dumpsys power | grep -m1 mWakefulness=',8): rev=True; break
         time.sleep(.2)
+    if not rev and not sh('echo vivant').strip():
+        rate+=1; dit(f'cycle {i+1} : la machine ne repond plus apres le reveil ; '+' '.join(mon('info status').split())[-60:]); dit('contraste %d'%photo('mort')); dit('VEILLE : ECHEC'); sys.exit()
     if not rev: rate+=1; dit(f'cycle {i+1} : pas de reveil de l ecran, '+sh('dumpsys power | grep -m1 mWakefulness=').strip()); sh('input keyevent WAKEUP')
     else: duree.append(time.time()-t)
     time.sleep(1.5)
