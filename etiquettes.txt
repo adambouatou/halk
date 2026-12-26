@@ -1,0 +1,87 @@
+m2:
+               u:object_r:cgroup:s0 acct
+         u:object_r:apex_mnt_dir:s0 apex
+               u:object_r:rootfs:s0 bin
+               u:object_r:rootfs:s0 bugreports
+           u:object_r:cache_file:s0 cache
+               u:object_r:rootfs:s0 config
+               u:object_r:rootfs:s0 d
+u:object_r:system_data_root_file:s0 data
+     u:object_r:mirror_data_file:s0 data_mirror
+                u:object_r:tmpfs:s0 debug_ramdisk
+               u:object_r:device:s0 dev
+               u:object_r:rootfs:s0 etc
+               u:object_r:rootfs:s0 fstab.bliss_x86_64
+            u:object_r:grub_file:s0 grub
+            u:object_r:init_exec:s0 init
+               u:object_r:rootfs:s0 init.bliss_x86_64.rc
+               u:object_r:rootfs:s0 init.environ.rc
+               u:object_r:rootfs:s0 lib
+    u:object_r:linkerconfig_file:s0 linkerconfig
+               u:object_r:rootfs:s0 lost+found
+                u:object_r:tmpfs:s0 mnt
+          u:object_r:vendor_file:s0 odm
+          u:object_r:vendor_file:s0 odm_dlkm
+                u:object_r:oemfs:s0 oem
+  u:object_r:postinstall_mnt_dir:s0 postinstall
+               u:object_r:rootfs:s0 proc
+          u:object_r:system_file:s0 product
+               u:object_r:rootfs:s0 sdcard
+                u:object_r:tmpfs:s0 second_stage_resources
+        u:object_r:sepolicy_file:s0 sepolicy
+         u:object_r:storage_file:s0 storage
+                u:object_r:sysfs:s0 sys
+          u:object_r:system_file:s0 system
+          u:object_r:system_file:s0 system_ext
+          u:object_r:vendor_file:s0 vendor
+          u:object_r:vendor_file:s0 vendor_dlkm
+
+m2/system/bin:
+                 u:object_r:system_file:s0 [
+                 u:object_r:system_file:s0 abb
+                 u:object_r:system_file:s0 abx
+                 u:object_r:system_file:s0 abx2xml
+                 u:object_r:system_file:s0 acpi
+                 u:object_r:system_file:s0 alsa-info.sh
+                 u:object_r:system_file:s0 alsa_amixer
+                 u:object_r:system_file:s0 alsa_aplay
+                 u:object_r:system_file:s0 alsa_ctl
+                 u:object_r:system_file:s0 alsa_iecset
+                 u:object_r:system_file:s0 alsa_mixer
+                 u:object_r:system_file:s0 alsa_ucm
+                 u:object_r:system_file:s0 alsactl
+                 u:object_r:system_file:s0 alsamixer
+                 u:object_r:system_file:s0 alsaucm
+                 u:object_r:system_file:s0 am
+                 u:object_r:system_file:s0 amixer
+                  u:object_r:apexd_exec:s0 apexd
+                 u:object_r:system_file:s0 aplay
+                 u:object_r:system_file:s0 app_process
+                 u:object_r:zygote_exec:s0 app_process32
+                 u:object_r:zygote_exec:s0 app_process64
+                 u:object_r:system_file:s0 appops
+                 u:object_r:system_file:s0 appwidget
+                 u:object_r:system_file:s0 arecord
+                 u:object_r:system_file:s0 arm
+                 u:object_r:system_file:s0 arm64
+                 u:object_r:system_file:s0 arping
+                 u:object_r:atrace_exec:s0 atrace
+            u:object_r:audioserver_exec:s0 audioserver
+               u:object_r:auditctl_exec:s0 auditctl
+                 u:object_r:system_file:s0 awk
+                 u:object_r:system_file:s0 backuptool_ab.functions
+                 u:object_r:system_file:s0 backuptool_ab.sh
+                 u:object_r:system_file:s0 backuptool_postinstall.sh
+                 u:object_r:system_file:s0 badblocks
+                 u:object_r:system_file:s0 base64
+                 u:object_r:system_file:s0 basename
+                 u:object_r:system_file:s0 bc
+                     u:object_r:rs_exec:s0 bcc
+           u:object_r:blank_screen_exec:s0 blank_screen
+m2/init: security.selinux: No such file or directory
+# file: m2/system/bin/init
+security.selinux="u:object_r:init_exec:s0"
+
+# file: m2/system/bin/surfaceflinger
+security.selinux="u:object_r:surfaceflinger_exec:s0"
+
