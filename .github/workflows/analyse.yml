@@ -10,13 +10,10 @@ jobs:
       - run: |
           sudo apt-get install -y -q xorriso erofs-utils squashfs-tools >/dev/null
           F=$(xorriso -osirrox on -indev bliss.iso -find / -maxdepth 1 2>/dev/null | grep -oE 'system\.(sfs|efs|img)' | head -1)
-          xorriso -osirrox on -indev bliss.iso -extract "/$F" "$F" 2>/dev/null; mkdir m1 m2; sudo mount -o loop,ro $F m1; S=m1; [ -f m1/system.img ] && { sudo mount -o loop,ro m1/system.img m2; S=m2; }
-          B=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1); mkdir r
-          curl -sLo ap.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar
-          for p in Launcher3QuickStep Launcher3 SystemUI Settings framework-res; do for a in $(sudo find $S -name "$p*.apk"); do echo "== $a"; ls -la $a; sudo ls -R $(dirname $a) | head -20; sudo $B/apksigner verify --print-certs --min-sdk-version 32 $a 2>&1 | head -5; $B/aapt2 dump badging $a 2>/dev/null | head -2; done; done > r/apks.txt 2>&1 || true
-          A=$(sudo find $S -name "Launcher3*.apk" | head -1); sudo cp $A l.apk; sudo chmod a+r l.apk; java -jar ap.jar d -r -q l.apk -o l || true
-          G=$(find l -name SystemUiProxy.smali); echo $G >> r/apks.txt; cp $G r/ || true; unzip -l l.apk | grep -E "dex|META" >> r/apks.txt
-          sudo ls $S/system/bin $S/system/xbin > r/bin.txt 2>/dev/null || true; sudo find $S -name "libcurl*" >> r/bin.txt
-          curl -sL https://android.googlesource.com/platform/build/+/refs/heads/android12L-release/target/product/security/platform.x509.pem?format=TEXT | base64 -d | openssl x509 -outform DER | sha256sum >> r/apks.txt
-          cd r; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm accueil
+          xorriso -osirrox on -indev bliss.iso -extract "/$F" "$F" 2>/dev/null; mkdir m1 m2 r; sudo mount -o loop,ro $F m1; S=m1; [ -f m1/system.img ] && { sudo mount -o loop,ro m1/system.img m2; S=m2; }
+          sudo cp $(sudo find $S -name Launcher3QuickStep.apk) l.apk; sudo chmod a+r l.apk
+          curl -sLo ap.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar; java -jar ap.jar d -r -q l.apk -o l || true
+          curl -sLo j.zip https://github.com/skylot/jadx/releases/download/v1.5.0/jadx-1.5.0.zip; unzip -q j.zip -d j; j/bin/jadx -q -r -d o l.apk || true
+          cp -r o/sources/com/android/launcher3/taskbar r/java; mkdir r/smali; cp $(find l -path '*launcher3/taskbar/Taskbar*.smali') r/smali/; cd r
+          git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm barre
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:rapports-analyse
