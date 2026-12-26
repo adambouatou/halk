@@ -11,9 +11,8 @@ jobs:
           sudo apt-get install -y -q xorriso erofs-utils squashfs-tools >/dev/null
           F=$(xorriso -osirrox on -indev bliss.iso -find / -maxdepth 1 2>/dev/null | grep -oE 'system\.(sfs|efs|img)' | head -1)
           xorriso -osirrox on -indev bliss.iso -extract "/$F" "$F" 2>/dev/null; mkdir m1 m2 r; sudo mount -o loop,ro $F m1; S=m1; [ -f m1/system.img ] && { sudo mount -o loop,ro m1/system.img m2; S=m2; }
-          sudo cp $(sudo find $S -name Launcher3QuickStep.apk) l.apk; sudo chmod a+r l.apk
-          curl -sLo ap.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar; java -jar ap.jar d -r -q l.apk -o l || true
-          curl -sLo j.zip https://github.com/skylot/jadx/releases/download/v1.5.0/jadx-1.5.0.zip; unzip -q j.zip -d j; j/bin/jadx -q -r -d o l.apk || true
-          cp -r o/sources/com/android/launcher3/taskbar r/java; mkdir r/smali; cp $(find l -path '*launcher3/taskbar/Taskbar*.smali') r/smali/; cd r
-          git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm barre
+          for b in $(sudo find $S -name 'android.system.suspend@1.0-service' -o -name 'libpower.so' -path '*lib64*' -o -name 'power.*.so' -path '*lib64*' -o -name '*hardware.power*service*' -type f -o -name '*light*service*' -type f -o -name 'lights.*.so' -path '*lib64*' -o -name 'memtrack*.so'); do n=$(basename $b); sudo cp $b r/$n; strings -n 5 $b 2>/dev/null > /dev/null; sudo strings -n 5 $b > r/$n.str; done
+          sudo find $S -name '*.kl' | xargs sudo grep -lE "POWER|SLEEP|WAKEUP" > r/kl.txt || true; sudo cat $S/system/usr/keylayout/Generic.kl | grep -nE "POWER|SLEEP|WAKE|116|142|143|LID|BRIGHT" >> r/kl.txt || true
+          sudo cp $(sudo find $S -name framework-res.apk) f.apk; sudo chmod a+r f.apk; B=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1); $B/aapt2 dump resources f.apk > d.txt; grep -E -A1 "(bool|integer)/config_(lid|short|long|power|suspend|dream|wake|autoPowerMode|enableAutoPower|screenOff|minimumScreenOff|sleep|deskDock|supportAuto|screenBright|doubleTap|unplug)" d.txt > r/conf.txt || true; grep -A1 "def_screen_off\|def_stay_on" d.txt >> r/conf.txt || true
+          cd r; sudo chown -R $USER .; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm veille
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:rapports-analyse
