@@ -1,0 +1,211 @@
+QEMU 8.2.2 monitor - type 'help' for more information
+(qemu) i[K[Din[K[D[Dinf[K[D[D[Dinfo[K[D[D[D[Dinfo [K[D[D[D[D[Dinfo r[K[D[D[D[D[D[Dinfo re[K[D[D[D[D[D[D[Dinfo reg[K[D[D[D[D[D[D[D[Dinfo regi[K[D[D[D[D[D[D[D[D[Dinfo regis[K[D[D[D[D[D[D[D[D[D[Dinfo regist[K[D[D[D[D[D[D[D[D[D[D[Dinfo registe[K[D[D[D[D[D[D[D[D[D[D[D[Dinfo register[K[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo registers[K[D[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo registers [K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo registers -[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo registers -a[K
+
+CPU#0
+RAX=0000000000000020 RBX=ffffffff891a6bc0 RCX=0000000000000000 RDX=00000000000003f8
+RSI=00000000000003f8 RDI=ffffffff8a7142c0 RBP=0000000000000000 RSP=ffffb1d440003908
+R8 =322e33373320205b R9 =205d353331363832 R10=5842522061646666 R11=ffffffff891a73c0
+R12=0000000000000051 R13=000000000000000e R14=ffffffff8a6eb5a5 R15=ffffffff8a7142c0
+RIP=ffffffff891a73d0 RFL=00000002 [-------] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 0000000000000000 ffffffff 00c00000
+CS =0010 0000000000000000 ffffffff 00a09b00 DPL=0 CS64 [-RA]
+SS =0018 0000000000000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0000 0000000000000000 ffffffff 00c00000
+FS =0000 0000000000000000 ffffffff 00c00000
+GS =0000 ffff9fb1b4581000 ffffffff 00c00000
+LDT=0000 0000000000000000 ffffffff 00c00000
+TR =0040 fffffe3212926000 00004087 00008b00 DPL=0 TSS64-busy
+GDT=     fffffe3212924000 0000007f
+IDT=     fffffe0000000000 00000fff
+CR0=80050033 CR2=00007af0b9200c46 CR3=0000000008c68000 CR4=000006b0
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+EFER=0000000000000d01
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=e61151dfa2e0bbcf 29ba7b74cdea14c2 XMM01=244e3f1d772ee075 0671f3c8f422c9e8
+XMM02=80df5e703bcbdf93 ec722d3a0023ef13 XMM03=e90998096a7894bf 476ea178992dc6fc
+XMM04=0000000000000000 000000001cacdd0e XMM05=0000000000000000 b5ed64c9b0a39fc1
+XMM06=0000000000000000 00000000b5ed64c9 XMM07=b5ed64c9b0a39fc1 1cacdd0e1bdc3dd7
+XMM08=c400000026000000 0c00000042000000 XMM09=0000000000000000 0000000000000000
+XMM10=7af55bded084372d e67735c46f2ab781 XMM11=080742b93a27fb2b 4caa52ac2ead2d85
+XMM12=0d0c0f0e09080b0a 0504070601000302 XMM13=0c0f0e0d080b0a09 0407060500030201
+XMM14=0000000000000000 0000000000000080 XMM15=0000000000000000 0000000000000040
+
+CPU#1
+EAX=000f42aa EBX=00000000 ECX=000002ff EDX=00000001
+ESI=00000000 EDI=00000000 EBP=00000000 ESP=00000fa8
+EIP=000fd0a9 EFL=00000002 [-------] CPL=0 II=0 A20=1 SMM=0 HLT=1
+ES =0010 00000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+CS =0008 00000000 ffffffff 00c09b00 DPL=0 CS32 [-RA]
+SS =0010 00000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0010 00000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+FS =0010 00000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+GS =0010 00000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+LDT=0000 00000000 0000ffff 00008200 DPL=0 LDT
+TR =0000 00000000 0000ffff 00008b00 DPL=0 TSS32-busy
+GDT=     000f61e0 00000037
+IDT=     000f621e 00000000
+CR0=00000011 CR2=00000000 CR3=00000000 CR4=00000000
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+EFER=0000000000000000
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=0000000000000000 0000000000000000 XMM01=0000000000000000 0000000000000000
+XMM02=0000000000000000 0000000000000000 XMM03=0000000000000000 0000000000000000
+XMM04=0000000000000000 0000000000000000 XMM05=0000000000000000 0000000000000000
+XMM06=0000000000000000 0000000000000000 XMM07=0000000000000000 0000000000000000
+(qemu) i[K[Din[K[D[Dinf[K[D[D[Dinfo[K[D[D[D[Dinfo [K[D[D[D[D[Dinfo b[K[D[D[D[D[D[Dinfo bl[K[D[D[D[D[D[D[Dinfo blo[K[D[D[D[D[D[D[D[Dinfo bloc[K[D[D[D[D[D[D[D[D[Dinfo block[K[D[D[D[D[D[D[D[D[D[Dinfo blocks[K[D[D[D[D[D[D[D[D[D[D[Dinfo blockst[K[D[D[D[D[D[D[D[D[D[D[D[Dinfo blocksta[K[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo blockstat[K[D[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo blockstats[K
+h: rd_bytes=967104512 wr_bytes=20079616 rd_operations=49991 wr_operations=1001 flush_operations=515 wr_total_time_ns=75480615 rd_total_time_ns=1538659143 flush_total_time_ns=18296519 rd_merged=0 wr_merged=0 idle_time_ns=123716735342
+ide1-cd0: rd_bytes=30 wr_bytes=0 rd_operations=1 wr_operations=0 flush_operations=0 wr_total_time_ns=0 rd_total_time_ns=57846 flush_total_time_ns=0 rd_merged=0 wr_merged=0 idle_time_ns=374195967602
+floppy0: rd_bytes=0 wr_bytes=0 rd_operations=0 wr_operations=0 flush_operations=0 wr_total_time_ns=0 rd_total_time_ns=0 flush_total_time_ns=0 rd_merged=0 wr_merged=0 idle_time_ns=0
+sd0: rd_bytes=0 wr_bytes=0 rd_operations=0 wr_operations=0 flush_operations=0 wr_total_time_ns=0 rd_total_time_ns=0 flush_total_time_ns=0 rd_merged=0 wr_merged=0 idle_time_ns=0
+(qemu) i[K[Din[K[D[Dinf[K[D[D[Dinfo[K[D[D[D[Dinfo [K[D[D[D[D[Dinfo r[K[D[D[D[D[D[Dinfo re[K[D[D[D[D[D[D[Dinfo reg[K[D[D[D[D[D[D[D[Dinfo regi[K[D[D[D[D[D[D[D[D[Dinfo regis[K[D[D[D[D[D[D[D[D[D[Dinfo regist[K[D[D[D[D[D[D[D[D[D[D[Dinfo registe[K[D[D[D[D[D[D[D[D[D[D[D[Dinfo register[K[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo registers[K[D[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo registers [K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo registers -[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo registers -a[K
+
+CPU#0
+RAX=00000000001fca60 RBX=0000000000000020 RCX=0000000000000000 RDX=00000000000003fd
+RSI=0000000000000005 RDI=ffffffff8a7142c0 RBP=0000000000000000 RSP=ffffb1d440003910
+R8 =322e37373320205b R9 =205d373430313932 R10=2b646165725f6b63 R11=ffffffff891a7390
+R12=0000000000000030 R13=0000000000000011 R14=ffffffff8a7142c0 R15=0000000000000823
+RIP=ffffffff891a739e RFL=00000002 [-------] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 0000000000000000 ffffffff 00c00100
+CS =0010 0000000000000000 ffffffff 00a09b00 DPL=0 CS64 [-RA]
+SS =0018 0000000000000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0000 0000000000000000 ffffffff 00c00100
+FS =0000 0000000000000000 ffffffff 00c00100
+GS =0000 ffff9fb1b4581000 ffffffff 00c00100
+LDT=0000 0000000000000000 ffffffff 00c00000
+TR =0040 fffffe3212926000 00004087 00008b00 DPL=0 TSS64-busy
+GDT=     fffffe3212924000 0000007f
+IDT=     fffffe0000000000 00000fff
+CR0=80050033 CR2=00007af0b9200c46 CR3=0000000008c68000 CR4=000006b0
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+EFER=0000000000000d01
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=e61151dfa2e0bbcf 29ba7b74cdea14c2 XMM01=244e3f1d772ee075 0671f3c8f422c9e8
+XMM02=80df5e703bcbdf93 ec722d3a0023ef13 XMM03=e90998096a7894bf 476ea178992dc6fc
+XMM04=0000000000000000 000000001cacdd0e XMM05=0000000000000000 b5ed64c9b0a39fc1
+XMM06=0000000000000000 00000000b5ed64c9 XMM07=b5ed64c9b0a39fc1 1cacdd0e1bdc3dd7
+XMM08=c400000026000000 0c00000042000000 XMM09=0000000000000000 0000000000000000
+XMM10=7af55bded084372d e67735c46f2ab781 XMM11=080742b93a27fb2b 4caa52ac2ead2d85
+XMM12=0d0c0f0e09080b0a 0504070601000302 XMM13=0c0f0e0d080b0a09 0407060500030201
+XMM14=0000000000000000 0000000000000080 XMM15=0000000000000000 0000000000000040
+
+CPU#1
+EAX=000f42aa EBX=00000000 ECX=000002ff EDX=00000001
+ESI=00000000 EDI=00000000 EBP=00000000 ESP=00000fa8
+EIP=000fd0a9 EFL=00000002 [-------] CPL=0 II=0 A20=1 SMM=0 HLT=1
+ES =0010 00000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+CS =0008 00000000 ffffffff 00c09b00 DPL=0 CS32 [-RA]
+SS =0010 00000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0010 00000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+FS =0010 00000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+GS =0010 00000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+LDT=0000 00000000 0000ffff 00008200 DPL=0 LDT
+TR =0000 00000000 0000ffff 00008b00 DPL=0 TSS32-busy
+GDT=     000f61e0 00000037
+IDT=     000f621e 00000000
+CR0=00000011 CR2=00000000 CR3=00000000 CR4=00000000
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+EFER=0000000000000000
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=0000000000000000 0000000000000000 XMM01=0000000000000000 0000000000000000
+XMM02=0000000000000000 0000000000000000 XMM03=0000000000000000 0000000000000000
+XMM04=0000000000000000 0000000000000000 XMM05=0000000000000000 0000000000000000
+XMM06=0000000000000000 0000000000000000 XMM07=0000000000000000 0000000000000000
+(qemu) i[K[Din[K[D[Dinf[K[D[D[Dinfo[K[D[D[D[Dinfo [K[D[D[D[D[Dinfo b[K[D[D[D[D[D[Dinfo bl[K[D[D[D[D[D[D[Dinfo blo[K[D[D[D[D[D[D[D[Dinfo bloc[K[D[D[D[D[D[D[D[D[Dinfo block[K[D[D[D[D[D[D[D[D[D[Dinfo blocks[K[D[D[D[D[D[D[D[D[D[D[Dinfo blockst[K[D[D[D[D[D[D[D[D[D[D[D[Dinfo blocksta[K[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo blockstat[K[D[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo blockstats[K
+h: rd_bytes=967104512 wr_bytes=20079616 rd_operations=49991 wr_operations=1001 flush_operations=515 wr_total_time_ns=75480615 rd_total_time_ns=1538659143 flush_total_time_ns=18296519 rd_merged=0 wr_merged=0 idle_time_ns=127721898029
+ide1-cd0: rd_bytes=30 wr_bytes=0 rd_operations=1 wr_operations=0 flush_operations=0 wr_total_time_ns=0 rd_total_time_ns=57846 flush_total_time_ns=0 rd_merged=0 wr_merged=0 idle_time_ns=378201132021
+floppy0: rd_bytes=0 wr_bytes=0 rd_operations=0 wr_operations=0 flush_operations=0 wr_total_time_ns=0 rd_total_time_ns=0 flush_total_time_ns=0 rd_merged=0 wr_merged=0 idle_time_ns=0
+sd0: rd_bytes=0 wr_bytes=0 rd_operations=0 wr_operations=0 flush_operations=0 wr_total_time_ns=0 rd_total_time_ns=0 flush_total_time_ns=0 rd_merged=0 wr_merged=0 idle_time_ns=0
+(qemu) i[K[Din[K[D[Dinf[K[D[D[Dinfo[K[D[D[D[Dinfo [K[D[D[D[D[Dinfo r[K[D[D[D[D[D[Dinfo re[K[D[D[D[D[D[D[Dinfo reg[K[D[D[D[D[D[D[D[Dinfo regi[K[D[D[D[D[D[D[D[D[Dinfo regis[K[D[D[D[D[D[D[D[D[D[Dinfo regist[K[D[D[D[D[D[D[D[D[D[D[Dinfo registe[K[D[D[D[D[D[D[D[D[D[D[D[Dinfo register[K[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo registers[K[D[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo registers [K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo registers -[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo registers -a[K
+
+CPU#0
+RAX=00000000001fca60 RBX=0000000000000020 RCX=0000000000000000 RDX=00000000000003fd
+RSI=0000000000000005 RDI=ffffffff8a7142c0 RBP=0000000000000000 RSP=ffffb1d4400038b0
+R8 =322e31383320205b R9 =205d363830353932 R10=5842522061646666 R11=ffffffff891a7390
+R12=0000000000000051 R13=0000000000000039 R14=ffffffff8a7142c0 R15=0000000000000823
+RIP=ffffffff891a739e RFL=00000002 [-------] CPL=0 II=0 A20=1 SMM=0 HLT=0
+ES =0000 0000000000000000 ffffffff 00c00100
+CS =0010 0000000000000000 ffffffff 00a09b00 DPL=0 CS64 [-RA]
+SS =0018 0000000000000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0000 0000000000000000 ffffffff 00c00100
+FS =0000 0000000000000000 ffffffff 00c00100
+GS =0000 ffff9fb1b4581000 ffffffff 00c00100
+LDT=0000 0000000000000000 ffffffff 00c00000
+TR =0040 fffffe3212926000 00004087 00008b00 DPL=0 TSS64-busy
+GDT=     fffffe3212924000 0000007f
+IDT=     fffffe0000000000 00000fff
+CR0=80050033 CR2=00007af0b9200c46 CR3=0000000008c68000 CR4=000006b0
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+EFER=0000000000000d01
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=e61151dfa2e0bbcf 29ba7b74cdea14c2 XMM01=244e3f1d772ee075 0671f3c8f422c9e8
+XMM02=80df5e703bcbdf93 ec722d3a0023ef13 XMM03=e90998096a7894bf 476ea178992dc6fc
+XMM04=0000000000000000 000000001cacdd0e XMM05=0000000000000000 b5ed64c9b0a39fc1
+XMM06=0000000000000000 00000000b5ed64c9 XMM07=b5ed64c9b0a39fc1 1cacdd0e1bdc3dd7
+XMM08=c400000026000000 0c00000042000000 XMM09=0000000000000000 0000000000000000
+XMM10=7af55bded084372d e67735c46f2ab781 XMM11=080742b93a27fb2b 4caa52ac2ead2d85
+XMM12=0d0c0f0e09080b0a 0504070601000302 XMM13=0c0f0e0d080b0a09 0407060500030201
+XMM14=0000000000000000 0000000000000080 XMM15=0000000000000000 0000000000000040
+
+CPU#1
+EAX=000f42aa EBX=00000000 ECX=000002ff EDX=00000001
+ESI=00000000 EDI=00000000 EBP=00000000 ESP=00000fa8
+EIP=000fd0a9 EFL=00000002 [-------] CPL=0 II=0 A20=1 SMM=0 HLT=1
+ES =0010 00000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+CS =0008 00000000 ffffffff 00c09b00 DPL=0 CS32 [-RA]
+SS =0010 00000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+DS =0010 00000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+FS =0010 00000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+GS =0010 00000000 ffffffff 00c09300 DPL=0 DS   [-WA]
+LDT=0000 00000000 0000ffff 00008200 DPL=0 LDT
+TR =0000 00000000 0000ffff 00008b00 DPL=0 TSS32-busy
+GDT=     000f61e0 00000037
+IDT=     000f621e 00000000
+CR0=00000011 CR2=00000000 CR3=00000000 CR4=00000000
+DR0=0000000000000000 DR1=0000000000000000 DR2=0000000000000000 DR3=0000000000000000 
+DR6=00000000ffff0ff0 DR7=0000000000000400
+EFER=0000000000000000
+FCW=037f FSW=0000 [ST=0] FTW=00 MXCSR=00001f80
+FPR0=0000000000000000 0000 FPR1=0000000000000000 0000
+FPR2=0000000000000000 0000 FPR3=0000000000000000 0000
+FPR4=0000000000000000 0000 FPR5=0000000000000000 0000
+FPR6=0000000000000000 0000 FPR7=0000000000000000 0000
+XMM00=0000000000000000 0000000000000000 XMM01=0000000000000000 0000000000000000
+XMM02=0000000000000000 0000000000000000 XMM03=0000000000000000 0000000000000000
+XMM04=0000000000000000 0000000000000000 XMM05=0000000000000000 0000000000000000
+XMM06=0000000000000000 0000000000000000 XMM07=0000000000000000 0000000000000000
+(qemu) i[K[Din[K[D[Dinf[K[D[D[Dinfo[K[D[D[D[Dinfo [K[D[D[D[D[Dinfo b[K[D[D[D[D[D[Dinfo bl[K[D[D[D[D[D[D[Dinfo blo[K[D[D[D[D[D[D[D[Dinfo bloc[K[D[D[D[D[D[D[D[D[Dinfo block[K[D[D[D[D[D[D[D[D[D[Dinfo blocks[K[D[D[D[D[D[D[D[D[D[D[Dinfo blockst[K[D[D[D[D[D[D[D[D[D[D[D[Dinfo blocksta[K[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo blockstat[K[D[D[D[D[D[D[D[D[D[D[D[D[D[Dinfo blockstats[K
+h: rd_bytes=967104512 wr_bytes=20079616 rd_operations=49991 wr_operations=1001 flush_operations=515 wr_total_time_ns=75480615 rd_total_time_ns=1538659143 flush_total_time_ns=18296519 rd_merged=0 wr_merged=0 idle_time_ns=131727396698
+ide1-cd0: rd_bytes=30 wr_bytes=0 rd_operations=1 wr_operations=0 flush_operations=0 wr_total_time_ns=0 rd_total_time_ns=57846 flush_total_time_ns=0 rd_merged=0 wr_merged=0 idle_time_ns=382206631111
+floppy0: rd_bytes=0 wr_bytes=0 rd_operations=0 wr_operations=0 flush_operations=0 wr_total_time_ns=0 rd_total_time_ns=0 flush_total_time_ns=0 rd_merged=0 wr_merged=0 idle_time_ns=0
+sd0: rd_bytes=0 wr_bytes=0 rd_operations=0 wr_operations=0 flush_operations=0 wr_total_time_ns=0 rd_total_time_ns=0 flush_total_time_ns=0 rd_merged=0 wr_merged=0 idle_time_ns=0
+(qemu) s[K[Dse[K[D[Dsen[K[D[D[Dsend[K[D[D[D[Dsendk[K[D[D[D[D[Dsendke[K[D[D[D[D[D[Dsendkey[K[D[D[D[D[D[D[Dsendkey [K[D[D[D[D[D[D[D[Dsendkey a[K[D[D[D[D[D[D[D[D[Dsendkey al[K[D[D[D[D[D[D[D[D[D[Dsendkey alt[K[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-[K[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-s[K[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sy[K[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sys[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysr[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysrq[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysrq-[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysrq-m[K
+(qemu) s[K[Dse[K[D[Dsen[K[D[D[Dsend[K[D[D[D[Dsendk[K[D[D[D[D[Dsendke[K[D[D[D[D[D[Dsendkey[K[D[D[D[D[D[D[Dsendkey [K[D[D[D[D[D[D[D[Dsendkey a[K[D[D[D[D[D[D[D[D[Dsendkey al[K[D[D[D[D[D[D[D[D[D[Dsendkey alt[K[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-[K[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-s[K[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sy[K[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sys[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysr[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysrq[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysrq-[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysrq-w[K
+(qemu) s[K[Dse[K[D[Dsen[K[D[D[Dsend[K[D[D[D[Dsendk[K[D[D[D[D[Dsendke[K[D[D[D[D[D[Dsendkey[K[D[D[D[D[D[D[Dsendkey [K[D[D[D[D[D[D[D[Dsendkey a[K[D[D[D[D[D[D[D[D[Dsendkey al[K[D[D[D[D[D[D[D[D[D[Dsendkey alt[K[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-[K[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-s[K[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sy[K[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sys[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysr[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysrq[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysrq-[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysrq-l[K
+(qemu) s[K[Dse[K[D[Dsen[K[D[D[Dsend[K[D[D[D[Dsendk[K[D[D[D[D[Dsendke[K[D[D[D[D[D[Dsendkey[K[D[D[D[D[D[D[Dsendkey [K[D[D[D[D[D[D[D[Dsendkey a[K[D[D[D[D[D[D[D[D[Dsendkey al[K[D[D[D[D[D[D[D[D[D[Dsendkey alt[K[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-[K[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-s[K[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sy[K[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sys[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysr[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysrq[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysrq-[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysrq-t[K
+(qemu) s[K[Dse[K[D[Dsen[K[D[D[Dsend[K[D[D[D[Dsendk[K[D[D[D[D[Dsendke[K[D[D[D[D[D[Dsendkey[K[D[D[D[D[D[D[Dsendkey [K[D[D[D[D[D[D[D[Dsendkey a[K[D[D[D[D[D[D[D[D[Dsendkey al[K[D[D[D[D[D[D[D[D[D[Dsendkey alt[K[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-[K[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-s[K[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sy[K[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sys[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysr[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysrq[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysrq-[K[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[Dsendkey alt-sysrq-w[K
+(qemu) 

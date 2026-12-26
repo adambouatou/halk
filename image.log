@@ -1,0 +1,254 @@
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart docker.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart systemd-logind.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ runner @ user manager service: systemd[1108]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+'/'
+'/.disk'
+'/boot'
+'/efi'
+'/initrd.img'
+'/install.img'
+'/isolinux'
+'/kernel'
+'/system.sfs'
+3933	arbre
+retire eu.faircode.email
+retire at.bitfire.davdroid
+retire com.android.contacts
+retire com.android.dialer
+retire com.android.messaging
+retire com.android.camera2
+retire player.phonograph.plus
+retire com.android.talkback
+retire com.android.managedprovisioning
+retire com.android.cellbroadcastreceiver
+retire com.android.imsserviceentitlement
+retire com.android.statementservice
+retire com.google.android.settings.intelligence
+retire org.blissroms.aboutbliss
+retire com.farmerbb.taskbar
+retire cu.axel.smartdock
+retire com.android.bips
+retire com.android.printspooler
+retire com.android.printservice.recommendation
+retire com.android.wallpaper.livepicker
+retire com.android.dreams.basic
+retire com.android.egg
+retire com.android.nfc
+retire com.android.stk
+retire com.android.simappdialog
+retire com.android.carrierconfig
+retire com.android.carrierdefaultapp
+retire com.android.calllogbackup
+retire com.android.wallpaperbackup
+retire com.android.bookmarkprovider
+retire com.farmerbb.taskbar.support
+retire org.lineageos.etar
+retire io.chaldeaprjkt.gamespace
+retire com.google.android.gms
+retire com.google.android.gsf
+retire com.android.vending
+retire com.reecedunn.espeak
+retire yetzio.yetcalc
+retire com.android.dynsystem
+retire com.android.emergency
+retire com.android.se
+retire com.android.localtransport
+retire com.googlecode.eyesfree.setorientation
+retire com.android.onetimeinitializer
+arbre/system/etc/user_app/com.termux_118.apk
+arbre/system/etc/user_app/kernelsu.apk
+arbre/system/etc/user_app/net.sourceforge.opencamera.apk
+arbre/system/etc/user_app/xtmapper.apk
+sons par defaut : Alarm_Classic.ogg|Argon.ogg|Hassium.ogg|OnTheHunt.ogg|Orion.ogg
+ringtones : 100 puis 4
+notifications : 77 puis 5
+alarms : 19 puis 4
+declarations retirees de arbre/system/vendor/etc/vintf/manifest.xml
+declarations retirees de arbre/system/vendor/etc/vintf/manifest/android.hardware.thermal@2.0-service.intel.xml
+arbre/system/vendor/etc/init/android.hardware.thermal@2.0-service.intel.rc
+226
+deja presents : 3270
+wifi cfg80211 : 2 sur 2
+wifi ath9k_htc : 2 sur 2
+wifi ath10k_pci : 15 sur 21
+wifi rt2800usb : 1 sur 1
+wifi rt2800pci : 1 sur 1
+wifi brcmfmac : 25 sur 33
+wifi brcmsmac : 2 sur 2
+wifi b43 : 0 sur 17
+wifi rtw88_8723d : 1 sur 1
+wifi rtw88_8821c : 1 sur 1
+wifi rtl8xxxu : 13 sur 14
+wifi rtl8192ce : 3 sur 3
+wifi rtl8723ae : 2 sur 2
+wifi rtl8188ee : 1 sur 1
+wifi rtl8192se : 1 sur 1
+wifi iwl3945 : 1 sur 1
+wifi iwl4965 : 1 sur 1
+wifi iwlwifi : 30 sur 61
+ajoutes : 461, introuvables : 93
+58	/home/runner/work/halk/halk/arbre/system/lib/firmware
+zygote 64 bits seul
+service zygote /system/bin/app_process64 -Xzygote /system/bin --zygote --start-system-server --socket-name=zygote
+    class main
+    priority -20
+    user root
+    group root readproc reserved_disk
+    socket zygote stream 660 root system
+    socket usap_pool_primary stream 660 root system
+    onrestart exec_background - system system -- /system/bin/vdc volume abort_fuse
+    onrestart write /sys/power/state on
+    onrestart restart audioserver
+    onrestart restart cameraserver
+    onrestart restart media
+    onrestart restart netd
+    onrestart restart wificond
+    task_profiles ProcessCapacityHigh MaxPerformance
+    critical window=${zygote.critical_window.minute:-off} target=zygote-fatal
+
+
+relances corrigees : 2
+      1 # use ro.product.cpu.abilist instead.
+      1 ro.odm.product.cpu.abilist32=
+      1 ro.odm.product.cpu.abilist64=x86_64,arm64-v8a
+      1 ro.odm.product.cpu.abilist=x86_64,arm64-v8a
+      1 ro.system.product.cpu.abilist32=
+      1 ro.system.product.cpu.abilist64=x86_64,arm64-v8a
+      1 ro.system.product.cpu.abilist=x86_64,arm64-v8a
+      1 ro.vendor.product.cpu.abilist32=
+      1 ro.vendor.product.cpu.abilist64=x86_64,arm64-v8a
+      1 ro.vendor.product.cpu.abilist=x86_64,arm64-v8a
+      1 ro.zygote=zygote64
+-rw-r--r-- 1 root root 8613 Dec 26 15:11 arbre/system/product/overlay/HalkDemarre.apk
+/tmp/tmp.aumQD6hPje/apktool.jar: OK
+controle ajoute
+ACCUEIL CORRIGE : 17870370 -> 10620065 octets
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from fwcutter.c:33:
+/usr/include/features.h:196:3: warning: #warning "_BSD_SOURCE and _SVID_SOURCE are deprecated, use _DEFAULT_SOURCE" [-Wcpp]
+  196 | # warning "_BSD_SOURCE and _SVID_SOURCE are deprecated, use _DEFAULT_SOURCE"
+      |   ^~~~~~~
+In file included from fwcutter.c:50:
+fwcutter.h:10: warning: "FWCUTTER_VERSION" redefined
+   10 | #define FWCUTTER_VERSION        fwcutter_stringify(FWCUTTER_VERSION_)
+      | 
+<command-line>: note: this is the location of the previous definition
+fwcutter.c: In function ‘print_file’:
+fwcutter.c:655:57: warning: ‘..’ directive output may be truncated writing 2 bytes into a region of size between 1 and 30 [-Wformat-truncation=]
+  655 |                 snprintf(filename, sizeof(filename), "%s..", shortname);
+      |                                                         ^~
+In file included from /usr/include/stdio.h:980,
+                 from fwcutter.c:36:
+In function ‘snprintf’,
+    inlined from ‘print_file’ at fwcutter.c:655:3:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 3 and 32 bytes into a destination of size 30
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In file included from /usr/include/memory.h:25,
+                 from md5.c:24:
+/usr/include/features.h:196:3: warning: #warning "_BSD_SOURCE and _SVID_SOURCE are deprecated, use _DEFAULT_SOURCE" [-Wcpp]
+  196 | # warning "_BSD_SOURCE and _SVID_SOURCE are deprecated, use _DEFAULT_SOURCE"
+      |   ^~~~~~~
+-rw-r--r-- 1 root root 8524 Dec 26 15:12 arbre/system/product/overlay/HalkCapot.apk
+total 1895644
+drwxr-xr-x  2 runner runner       4096 Dec 26 15:12 .
+drwxr-xr-x 16 runner runner       4096 Dec 26 15:12 ..
+-rw-r--r--  1 root   root   1941127168 Dec 26 15:13 system.img
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart docker.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart systemd-logind.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ runner @ user manager service: systemd[1108]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Installing for i386-pc platform.
+Installation finished. No error reported.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop2p1    197M   40M  158M  21% /home/runner/work/halk/halk/b
+/dev/loop2p2    2.7G   68K  2.5G   1% /home/runner/work/halk/halk/d
+total 2006352
+drwxr-xr-x  2 runner runner       4096 Dec 26 15:14 .
+drwxr-xr-x 20 runner runner       4096 Dec 26 15:14 ..
+-rw-r--r--  1 runner runner 5368709120 Dec 26 15:14 halk.img
+ignore x86_64/apex@com.android.appsearch@javalib@service-appsearch.jar@classes.dex
+ignore x86_64/apex@com.android.appsearch@javalib@service-appsearch.jar@classes.vdex
+ignore x86_64/apex@com.android.extservices@priv-app@ExtServices@ExtServices.apk@classes.dex
+ignore x86_64/apex@com.android.extservices@priv-app@ExtServices@ExtServices.apk@classes.vdex
+ignore x86_64/apex@com.android.media@javalib@service-media-s.jar@classes.dex
+ignore x86_64/apex@com.android.media@javalib@service-media-s.jar@classes.vdex
+ignore x86_64/apex@com.android.mediaprovider@priv-app@MediaProvider@MediaProvider.apk@classes.dex
+ignore x86_64/apex@com.android.mediaprovider@priv-app@MediaProvider@MediaProvider.apk@classes.vdex
+ignore x86_64/apex@com.android.permission@javalib@service-permission.jar@classes.dex
+ignore x86_64/apex@com.android.permission@javalib@service-permission.jar@classes.vdex
+ignore x86_64/apex@com.android.permission@priv-app@PermissionController@PermissionController.apk@classes.dex
+ignore x86_64/apex@com.android.permission@priv-app@PermissionController@PermissionController.apk@classes.vdex
+ignore x86_64/apex@com.android.tethering@priv-app@InProcessTethering@InProcessTethering.apk@classes.dex
+ignore x86_64/apex@com.android.tethering@priv-app@InProcessTethering@InProcessTethering.apk@classes.vdex
+ignore x86_64/apex@com.android.wifi@app@OsuLogin@OsuLogin.apk@classes.dex
+ignore x86_64/apex@com.android.wifi@app@OsuLogin@OsuLogin.apk@classes.vdex
+30 fichiers prepares
+172	cache
+-rw-r--r-- 1 root root 1996763136 Dec 26 15:17 img/system.img
+476+1 records in
+476+1 records out
+1996763136 bytes (2.0 GB, 1.9 GiB) copied, 10.4616 s, 191 MB/s
+d/HALK/data
+d/HALK/data/dalvik-cache
+d/HALK/data/dalvik-cache/x86_64
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.mediaprovider@priv-app@MediaProvider@MediaProvider.apk@classes.dex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.media@javalib@service-media-s.jar@classes.dex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.permission@priv-app@PermissionController@PermissionController.apk@classes.dex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.tethering@priv-app@InProcessTethering@InProcessTethering.apk@classes.vdex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.permission@priv-app@PermissionController@PermissionController.apk@classes.vdex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.media@javalib@service-media-s.jar@classes.vdex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.wifi@app@OsuLogin@OsuLogin.apk@classes.vdex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.appsearch@javalib@service-appsearch.jar@classes.dex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.mediaprovider@priv-app@MediaProvider@MediaProvider.apk@classes.vdex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.appsearch@javalib@service-appsearch.jar@classes.vdex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.tethering@priv-app@InProcessTethering@InProcessTethering.apk@classes.dex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.extservices@priv-app@ExtServices@ExtServices.apk@classes.vdex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.extservices@priv-app@ExtServices@ExtServices.apk@classes.dex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.permission@javalib@service-permission.jar@classes.vdex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.permission@javalib@service-permission.jar@classes.dex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.wifi@app@OsuLogin@OsuLogin.apk@classes.dex
+d/HALK/data/dalvik-cache/x86
+d/HALK/data/system
+d/HALK/data/system/package_cache
+d/HALK/data/system/package_cache/17c1b6495bc222d4ae88b5b8e681e2c5b4f4801e
+18	d/HALK/data
+verrouillage : [('migrated', 0, 4), ('migrated_user_specific', 0, 4), ('lockscreen.password_type_alternate', 0, 1), ('migrated_biometric_weak', 0, 4), ('migrated_lockscreen_disabled', 0, 4), ('migrated_keystore_namespace', 0, 4), ('migrated_frp', 0, 1), ('lockscreen.enabledtrustagents', 0, 0), ('lockscreen.disabled', 0, 1)]
+59	e/HALK/data
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+HALK: 3080/179872 files (1.4% non-contiguous), 44686/718848 blocks
+PREMIER DEMARRAGE FAIT D'AVANCE

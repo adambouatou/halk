@@ -1,0 +1,5 @@
+Etat : active / freeze mem / s2idle [deep] [8 s]
+Verrous :  [8 s]
+cycle 1 : la machine ne repond plus apres le reveil ; [D[D[D[D[D[D[Dinfo status[K VM status: running (qemu) [257 s]
+contraste 0 [259 s]
+VEILLE : ECHEC [264 s]

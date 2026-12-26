@@ -1,0 +1,80 @@
+com.android.systemui Success
+com.android.launcher3 Success
+com.android.settings Success
+com.android.inputmethod.latin Success
+com.android.phone Success
+com.android.providers.media.module Success
+com.android.permissioncontroller Success
+com.android.networkstack.inprocess Success
+com.android.bluetooth Success
+android.ext.services Success
+com.android.documentsui Success
+org.eu.droid_ng.jellyfish Success
+com.android.server.telecom Success
+com.android.providers.contacts Success
+com.android.providers.calendar Success
+com.android.se Failure: package com.android.se could not be compiled
+com.android.shell Success
+.:
+total 32
+drwxrwx--x  4 root   root   4096 2026-12-26 15:13 .
+drwxrwx--x 51 system system 4096 2026-12-26 15:14 ..
+drwx--x--x  2 root   root   4096 2026-12-26 15:13 x86
+drwx--x--x  2 root   root   4096 2026-12-26 15:15 x86_64
+
+./x86:
+total 16
+drwx--x--x 2 root root 4096 2026-12-26 15:13 .
+drwxrwx--x 4 root root 4096 2026-12-26 15:13 ..
+
+./x86_64:
+total 175168
+drwx--x--x 2 root   root          4096 2026-12-26 15:15 .
+drwxrwx--x 4 root   root          4096 2026-12-26 15:13 ..
+-rw-r----- 1 system system       21344 2026-12-26 15:14 apex@com.android.appsearch@javalib@service-appsearch.jar@classes.dex
+-rw-r----- 1 system system       15928 2026-12-26 15:14 apex@com.android.appsearch@javalib@service-appsearch.jar@classes.vdex
+-rw-r--r-- 1 system all_a216    937416 2026-12-26 15:15 apex@com.android.extservices@priv-app@ExtServices@ExtServices.apk@classes.dex
+-rw-r--r-- 1 system all_a216      8936 2026-12-26 15:15 apex@com.android.extservices@priv-app@ExtServices@ExtServices.apk@classes.vdex
+-rw-r----- 1 system system       17248 2026-12-26 15:14 apex@com.android.media@javalib@service-media-s.jar@classes.dex
+-rw-r----- 1 system system         320 2026-12-26 15:14 apex@com.android.media@javalib@service-media-s.jar@classes.vdex
+-rw-r--r-- 1 system all_a215   4031736 2026-12-26 15:15 apex@com.android.mediaprovider@priv-app@MediaProvider@MediaProvider.apk@classes.dex
+-rw-r--r-- 1 system all_a215     30664 2026-12-26 15:15 apex@com.android.mediaprovider@priv-app@MediaProvider@MediaProvider.apk@classes.vdex
+-rw-r----- 1 system system       17248 2026-12-26 15:14 apex@com.android.permission@javalib@service-permission.jar@classes.dex
+-rw-r----- 1 system system        1140 2026-12-26 15:14 apex@com.android.permission@javalib@service-permission.jar@classes.vdex
+-rw-r--r-- 1 system all_a214  11020552 2026-12-26 15:15 apex@com.android.permission@priv-app@PermissionController@PermissionController.apk@classes.dex
+-rw-r--r-- 1 system all_a214     74712 2026-12-26 15:15 apex@com.android.permission@priv-app@PermissionController@PermissionController.apk@classes.vdex
+-rw-r--r-- 1 system system       21344 2026-12-26 15:14 apex@com.android.tethering@priv-app@InProcessTethering@InProcessTethering.apk@classes.dex
+-rw-r--r-- 1 system system        7796 2026-12-26 15:14 apex@com.android.tethering@priv-app@InProcessTethering@InProcessTethering.apk@classes.vdex
+-rw-r--r-- 1 system all_a212     17248 2026-12-26 15:14 apex@com.android.wifi@app@OsuLogin@OsuLogin.apk@classes.dex
+-rw-r--r-- 1 system all_a212      3832 2026-12-26 15:14 apex@com.android.wifi@app@OsuLogin@OsuLogin.apk@classes.vdex
+-rw-r--r-- 1 system bluetooth 15774304 2026-12-26 15:15 system@app@Bluetooth@Bluetooth.apk@classes.dex
+-rw-r--r-- 1 system bluetooth   125364 2026-12-26 15:15 system@app@Bluetooth@Bluetooth.apk@classes.vdex
+-rw-r----- 1 system system       17248 2026-12-26 15:14 system@framework@com.android.location.provider.jar@classes.dex
+-rw-r----- 1 system system         528 2026-12-26 15:14 system@framework@com.android.location.provider.jar@classes.vdex
+-rw-r----- 1 system system       17248 2026-12-26 15:14 system@framework@ethernet-service.jar@classes.dex
+-rw-r----- 1 system system         920 2026-12-26 15:14 system@framework@ethernet-service.jar@classes.vdex
+-rw-r--r-- 1 system all_a168   1033496 2026-12-26 15:15 system@priv-app@CalendarProvider@CalendarProvider.apk@classes.dex
+-rw-r--r-- 1 system all_a168      7800 2026-12-26 15:15 system@priv-app@CalendarProvider@CalendarProvider.apk@classes.vdex
+-rw-r--r-- 1 system all_a167   1894296 2026-12-26 15:15 system@priv-app@ContactsProvider@ContactsProvider.apk@classes.dex
+-rw-r--r-- 1 system all_a167     13232 2026-12-26 15:15 system@priv-app@ContactsProvider@ContactsProvider.apk@classes.vdex
+-rw-r--r-- 1 system all_a176   8211080 2026-12-26 15:15 system@priv-app@DocumentsUI@DocumentsUI.apk@classes.dex
+-rw-r--r-- 1 system all_a176     65316 2026-12-26 15:15 system@priv-app@DocumentsUI@DocumentsUI.apk@classes.vdex
+-rw-r--r-- 1 system system     2075336 2026-12-26 15:15 system@priv-app@InProcessNetworkStack@InProcessNetworkStack.apk@classes.dex
+-rw-r--r-- 1 system system       14980 2026-12-26 15:15 system@priv-app@InProcessNetworkStack@InProcessNetworkStack.apk@classes.vdex
+-rw-r--r-- 1 system shell       322664 2026-12-26 15:15 system@priv-app@Shell@Shell.apk@classes.dex
+-rw-r--r-- 1 system shell         3888 2026-12-26 15:15 system@priv-app@Shell@Shell.apk@classes.vdex
+-rw-r--r-- 1 system radio      5953832 2026-12-26 15:15 system@priv-app@TeleService@TeleService.apk@classes.dex
+-rw-r--r-- 1 system radio        55800 2026-12-26 15:15 system@priv-app@TeleService@TeleService.apk@classes.vdex
+-rw-r--r-- 1 system system     8249920 2026-12-26 15:15 system@priv-app@Telecom@Telecom.apk@classes.dex
+-rw-r--r-- 1 system system       62092 2026-12-26 15:15 system@priv-app@Telecom@Telecom.apk@classes.vdex
+-rw-r--r-- 1 system all_a196  12679720 2026-12-26 15:15 system@product@app@Jellyfish@Jellyfish.apk@classes.dex
+-rw-r--r-- 1 system all_a196    116660 2026-12-26 15:15 system@product@app@Jellyfish@Jellyfish.apk@classes.vdex
+-rw-r--r-- 1 system all_a202   2006936 2026-12-26 15:15 system@product@app@LatinIME@LatinIME.apk@classes.dex
+-rw-r--r-- 1 system all_a202     15176 2026-12-26 15:15 system@product@app@LatinIME@LatinIME.apk@classes.vdex
+-rw-r--r-- 1 system all_a205  23266488 2026-12-26 15:15 system@system_ext@priv-app@Launcher3QuickStep@Launcher3QuickStep.apk@classes.dex
+-rw-r--r-- 1 system all_a205  13254416 2026-12-26 15:15 system@system_ext@priv-app@Launcher3QuickStep@Launcher3QuickStep.apk@classes.vdex
+-rw-r--r-- 1 system system    31348160 2026-12-26 15:15 system@system_ext@priv-app@Settings@Settings.apk@classes.dex
+-rw-r--r-- 1 system system      313524 2026-12-26 15:15 system@system_ext@priv-app@Settings@Settings.apk@classes.vdex
+-rw-r--r-- 1 system all_a209  35792304 2026-12-26 15:15 system@system_ext@priv-app@SystemUI@SystemUI.apk@classes.dex
+-rw-r--r-- 1 system all_a209    337608 2026-12-26 15:15 system@system_ext@priv-app@SystemUI@SystemUI.apk@classes.vdex
+PRET
