@@ -41,7 +41,8 @@ for i,a in enumerate(sorted(set(re.findall(r'^\s*([\w.]+/[\w.$]+)\s*$',l,re.M)))
     m=re.search(r'TotalTime: (\d+)',t); c=sh('logcat -b crash -d')
     pl='OUI' if re.search(r'Process: |>>> ',c) else 'non'
     if pl=='OUI': open(R+'-plantages.txt','a').write(f'##### {a}\n{c[:5000]}\n')
-    dit(f"| {p} | {m[1]+' ms' if m else 'ECHEC'} | {pl} | {mem()} Mo |"); photo(f'1{i:02d}-{p}'); sh('input keyevent HOME'); sh(f'am force-stop {p}' if 'launcher' not in p else 'true'); time.sleep(1)
+    devant=p in sh('dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity"')
+    dit(f"| {p} | {m[1]+' ms' if m else 'ouverte, duree non mesuree' if devant else 'ECHEC'} | {pl} | {mem()} Mo |"); photo(f'1{i:02d}-{p}'); sh('input keyevent HOME'); sh(f'am force-stop {p}' if 'launcher' not in p else 'true'); time.sleep(1)
 # cout de l'affichage : defilement identique, travail des processeurs par processus
 def procs():
     r={}
