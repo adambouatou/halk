@@ -182,6 +182,9 @@ impl Ecran {
             }
         }
         if self.direct {
+            // le noyau reprend l'ecran de force quand une console repasse en mode texte : dans ce cas on le reprend
+            let mut q = Crtc { id: self.crtc, ..Default::default() };
+            if ioc(self.fd.as_raw_fd(), 0xA1, &mut q) == 0 && q.fb != self.tampons[i].fb { trace("ecran repris a la console"); self.montrer(i); return; }
             let mut c: Vec<[u16; 4]> = a_copier.iter().filter(|r| r.droite > r.gauche && r.bas > r.haut).map(|r| [r.gauche as u16, r.haut as u16, r.droite as u16, r.bas as u16]).collect();
             if c.is_empty() { return; }
             c.truncate(256);
