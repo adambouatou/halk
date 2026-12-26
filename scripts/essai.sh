@@ -7,6 +7,8 @@ if [ ! -e /data/halk-regle ]; then
   for a in com.android.gallery3d com.android.music; do for d in READ WRITE; do pm grant $a android.permission.${d}_EXTERNAL_STORAGE; done; done
   # couleur du theme fixee d'avance (fond HALK) : sinon Android refait tout le theme deux fois a chaque demarrage
   settings put secure theme_customization_overlay_packages '{"android.theme.customization.system_palette":"11303F","android.theme.customization.accent_color":"11303F","android.theme.customization.color_source":"preset"}'
+  # liste de surveillance reseau de Google : calculait l'empreinte de toutes les applications au demarrage
+  settings put global network_watchlist_enabled 0
   touch /data/halk-regle
 fi
 # Hors essai automatique : ferme le port adb reseau, ouvert par defaut dans BlissOS

@@ -72,6 +72,7 @@ pub struct Ecran {
     allume: bool,
     en_attente: bool,
     flips: bool,
+    direct: bool,
 }
 unsafe impl Send for Ecran {}
 
@@ -110,11 +111,13 @@ impl Ecran {
             let hz = if mode.clock > 0 && total > 0 { mode.clock as f64 * 1000.0 / total as f64 } else { mode.vrefresh as f64 };
             let hz = if (20.0..=240.0).contains(&hz) { hz } else { 60.0 };
             let pilote = fs::read_link(format!("/sys/class/drm/{c}/device/driver")).ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default();
-            let mut s = Ecran { fd: f.into(), crtc, conn: id, mode, largeur: w, hauteur: h, mm: (q.mmw as i32, q.mmh as i32), periode: (1e9 / hz) as i64, echange: false, pilote, tampons: vec![], cache: 0, allume: false, en_attente: false, flips: true };
+            let mut s = Ecran { fd: f.into(), crtc, conn: id, mode, largeur: w, hauteur: h, mm: (q.mmw as i32, q.mmh as i32), periode: (1e9 / hz) as i64, echange: false, pilote, tampons: vec![], cache: 0, allume: false, en_attente: false, flips: true, direct: false };
             // XBGR evite une permutation par pixel ; sinon XRGB, accepte partout
             if !s.creer(XBGR) || !s.montrer(0) { s.tampons.clear(); s.echange = true; if !s.creer(XRGB) || !s.montrer(0) { trace(&format!("{c} : affichage refuse")); return None; } }
             s.cache = 1;
             s.allume = true;
+            // simpledrm recopie tout l'ecran a chaque PAGE_FLIP : on dessine dans l'image affichee et on ne signale que les zones changees
+            s.direct = s.pilote.contains("simple");
             trace(&format!("ecran {c} ({}) {w}x{h} a {hz:.1} Hz, permutation {}", s.pilote, s.echange));
             return Some(s);
         }
@@ -167,7 +170,7 @@ impl Ecran {
         if !self.allume || zones.is_empty() { return; }
         self.attendre();
         let l = self.largeur as usize;
-        let i = self.cache;
+        let i = if self.direct { 1 - self.cache } else { self.cache };
         let mut a_copier = std::mem::take(&mut self.tampons[i].retard);
         a_copier.extend_from_slice(zones);
         super::hwc::reduire(&mut a_copier);
@@ -177,6 +180,20 @@ impl Ecran {
                 let d = unsafe { std::slice::from_raw_parts_mut(self.tampons[i].base.add(y * self.tampons[i].pas + g), n) };
                 crate::pixels::vers_ecran(d, &image[y * l + g..][..n], self.echange);
             }
+        }
+        if self.direct {
+            let mut c: Vec<[u16; 4]> = a_copier.iter().filter(|r| r.droite > r.gauche && r.bas > r.haut).map(|r| [r.gauche as u16, r.haut as u16, r.droite as u16, r.bas as u16]).collect();
+            if c.is_empty() { return; }
+            c.truncate(256);
+            let mut s = Sale { fb: self.tampons[i].fb, n: c.len() as u32, clips: c.as_mut_ptr() as u64, ..Default::default() };
+            let r = ioc(self.fd.as_raw_fd(), 0xB1, &mut s);
+            if r == 0 { return; }
+            trace(&format!("DIRTYFB : erreur {}, passage a PAGE_FLIP", -r));
+            self.direct = false;
+            let tout = super::hwc::Rect { gauche: 0, haut: 0, droite: self.largeur, bas: self.hauteur };
+            self.tampons[1 - i].retard = vec![tout];
+            self.montrer(i);
+            return;
         }
         self.tampons[1 - i].retard.extend_from_slice(zones);
         super::hwc::reduire(&mut self.tampons[1 - i].retard);

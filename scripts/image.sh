@@ -38,6 +38,7 @@ sudo find arbre -name '*.prop' -exec sed -i -E 's/^ro.zygote=.*/ro.zygote=zygote
 sudo grep -rhE '^ro.zygote|abilist' --include='*.prop' arbre | sort | uniq -c || true
 # les proprietes ro. ne se fixent qu'une fois : on retire les definitions precedentes
 grep -oE '^[a-z][A-Za-z0-9_.]*=' scripts/halk.prop | while read -r k; do sudo find arbre -name '*.prop' -exec sed -i "/^$(echo "$k" | sed 's/\./\\./g')/d" {} +; done
+bash scripts/demarre.sh
 convert -size 1024x640 gradient:'#17465a'-'#0a1a24' -quality 88 fond.jpg; sudo install -m 644 fond.jpg arbre/system/etc/halk-fond.jpg; sudo install -m 644 scripts/halk-composants.xml arbre/system/etc/sysconfig/halk-composants.xml
 sudo install -o 0 -g 2000 -m 755 scripts/temps.sh arbre/system/bin/halk-temps
 sudo tee -a arbre/system/build.prop < scripts/halk.prop >/dev/null

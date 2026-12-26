@@ -17,6 +17,8 @@ faire(){
     echo "Wi-Fi : $(for i in /sys/class/net/wl*; do echo "$i $(basename $(readlink $i/device/driver))"; done)"
     echo "== modules"; lsmod | cut -d' ' -f1 | tr '\n' ' '
     echo; echo "== noyau"; dmesg | grep -v 'avc:' | tail -n 1500
+    echo "== alertes et etapes"; logcat -d | grep -aE "ANR in|Reason: exec|WATCHDOG KILLING|Boot is finished|SystemUIService: Init|lowmemorykiller: Kill|JNI_CreateJavaVM failed" | tail -n 60
+    echo "alertes : $(logcat -d | grep -acE 'ANR in|WATCHDOG KILLING')"; ps -A -o TIME,NAME | sort -r | head -n 15
     echo "== plantages"; logcat -b crash -d | tail -n 200; logcat -d -s halk-affichage:V | tail -n 20
   } 2>&1 | sed -E 's/([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}/xx:xx:xx:xx:xx:xx/g; s/(SSID|ssid)[= ][^ ]*/\1=masque/g' > "/mnt/halkboot/rapport/$1.txt"
   sync; umount /mnt/halkboot
