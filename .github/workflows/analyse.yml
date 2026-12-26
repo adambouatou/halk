@@ -1,18 +1,19 @@
 name: Analyse
 on: { push: { branches: [analyse] } }
-permissions: { contents: write }
+permissions: { contents: write, actions: read }
 jobs:
   a:
     runs-on: ubuntu-24.04
+    env: { GH_TOKEN: "${{ github.token }}" }
     steps:
-      - uses: actions/cache/restore@v4
-        with: { path: bliss.iso, key: bliss-15-foss }
+      - uses: actions/checkout@v4
       - run: |
-          sudo apt-get install -y -q xorriso erofs-utils squashfs-tools >/dev/null
-          F=$(xorriso -osirrox on -indev bliss.iso -find / -maxdepth 1 2>/dev/null | grep -oE 'system\.(sfs|efs|img)' | head -1)
-          xorriso -osirrox on -indev bliss.iso -extract "/$F" "$F" 2>/dev/null; mkdir m1 m2 r; sudo mount -o loop,ro $F m1; S=m1; [ -f m1/system.img ] && { sudo mount -o loop,ro m1/system.img m2; S=m2; }
-          for b in $(sudo find $S -name 'android.system.suspend@1.0-service' -o -name 'libpower.so' -path '*lib64*' -o -name 'power.*.so' -path '*lib64*' -o -name '*hardware.power*service*' -type f -o -name '*light*service*' -type f -o -name 'lights.*.so' -path '*lib64*' -o -name 'memtrack*.so'); do n=$(basename $b); sudo cp $b r/$n; strings -n 5 $b 2>/dev/null > /dev/null; sudo strings -n 5 $b > r/$n.str; done
-          sudo find $S -name '*.kl' | xargs sudo grep -lE "POWER|SLEEP|WAKEUP" > r/kl.txt || true; sudo cat $S/system/usr/keylayout/Generic.kl | grep -nE "POWER|SLEEP|WAKE|116|142|143|LID|BRIGHT" >> r/kl.txt || true
-          sudo cp $(sudo find $S -name framework-res.apk) f.apk; sudo chmod a+r f.apk; B=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1); $B/aapt2 dump resources f.apk > d.txt; grep -E -A1 "(bool|integer)/config_(lid|short|long|power|suspend|dream|wake|autoPowerMode|enableAutoPower|screenOff|minimumScreenOff|sleep|deskDock|supportAuto|screenBright|doubleTap|unplug)" d.txt > r/conf.txt || true; grep -A1 "def_screen_off\|def_stay_on" d.txt >> r/conf.txt || true
-          cd r; sudo chown -R $USER .; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm veille
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q qemu-system-x86 busybox-static zstd >/dev/null; sudo chmod 666 /dev/kvm; mkdir -p r; lscpu | grep Model
+          gh run download 51936894224 -n noyau -D n; find n | head; K=$(find n -name bzImage | head -1)
+          sudo cp /boot/vmlinuz-$(uname -r) ub; sudo chmod a+r ub; i=0; mkdir mm; for m in usbcore xhci-hcd xhci-pci-renesas xhci-pci usb-storage uas; do f=$(modinfo -n $m 2>/dev/null) || continue; [ -f "$f" ] || continue; i=$((i+1)); zstd -dqf $f -o mm/$i-$m.ko; done; ls mm
+          U="-device usb-storage,drive=h"; A="-nic user,model=e1000 -device virtio-tablet-pci -device intel-hda -device hda-duplex"
+          t(){ echo "### $NOM"; timeout 200 bash s3.sh "$@" 2>/dev/null | grep -aE "^AVANT|REVEIL|FIN|DORT|bytes"; }
+          { NOM=halk-kvm t "-device qemu-xhci $U" $K; NOM=halk-kvm-tout t "$A -device qemu-xhci $U" $K; NOM=halk-kvm-cpuoff t "$A -device qemu-xhci $U" $K cpuoff; NOM=halk-tcg ACC=tcg t "$A -device qemu-xhci $U" $K; NOM=halk-q35 t "-M q35 $A -device qemu-xhci $U" $K; NOM=halk-host CPU=host t "$A -device qemu-xhci $U" $K
+          export MODS="$(echo mm/*.ko)"; NOM=ubuntu-kvm t "$A -device qemu-xhci $U" ub; NOM=ubuntu-kvm-cpuoff t "$A -device qemu-xhci $U" ub cpuoff; } 2>&1 | tee r/resume.txt
+          cd r; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm s3
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:rapports-analyse
