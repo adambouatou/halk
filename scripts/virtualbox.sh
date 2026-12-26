@@ -10,7 +10,7 @@ echo "deb [arch=amd64 signed-by=/usr/share/keyrings/vb.gpg] https://download.vir
 for k in 1 2 3 4 5 6; do sudo apt-get update -q 2>&1 | tee -a "$R/installation0.txt" | tail -2; apt-cache search '^virtualbox-7' | grep -q . && break; sleep 30; done; P=$(apt-cache search '^virtualbox-7' | sort -V | tail -1 | cut -d' ' -f1); note "Paquet : $P, noyau $(uname -r)"
 sudo apt-get install -y -q "linux-headers-$(uname -r)" gcc make perl adb imagemagick "$P" > "$R/installation.txt" 2>&1
 sudo /sbin/vboxconfig >> "$R/installation.txt" 2>&1; sudo cp /var/log/vbox-setup.log "$R/" 2>/dev/null; sudo chmod a+r "$R"/*
-sudo rmmod kvm_intel kvm_amd kvm 2>/dev/null; lsmod | grep -E "vbox|kvm" | tee -a "$R/installation.txt"; note "VirtualBox $(VBoxManage --version 2>&1 | tail -1)"
+sudo rmmod kvm_intel kvm_amd kvm 2>/dev/null; lsmod | grep -E "vbox|kvm" | tee -a "$R/installation.txt"; command -v VBoxManage >/dev/null || { note "SERVEUR SANS VIRTUALBOX ($(uname -r))"; exit 0; }; note "VirtualBox $(VBoxManage --version 2>&1 | tail -1)"
 lum(){ convert "$1" -colorspace Gray -format '%[fx:int(1000*standard_deviation)]' info: 2>/dev/null || echo 0; }
 essai(){ # nom memoire produit
   local n=$1 V=halk-$1 s; cp vb/HALK.vdi $n.vdi; VBoxManage internalcommands sethduuid $n.vdi >/dev/null
