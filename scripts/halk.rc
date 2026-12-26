@@ -9,6 +9,7 @@ on post-fs-data
 on property:sys.boot_completed=1
     exec_background - root root -- /system/bin/halk-essai
     exec_background - root root -- /system/bin/halk-b43 installe
+    exec_background - root root -- /system/bin/halk-barre
     stop statsd
     stop incidentd
     stop traced
