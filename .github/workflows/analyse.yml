@@ -8,11 +8,12 @@ jobs:
       - uses: actions/cache/restore@v4
         with: { path: bliss.iso, key: bliss-15-foss }
       - run: |
-          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q xorriso erofs-utils squashfs-tools secilc setools attr >/dev/null
+          set +e; sudo apt-get update -q >/dev/null; sudo apt-get install -y -q xorriso erofs-utils squashfs-tools secilc setools attr >/dev/null
           F=$(xorriso -osirrox on -indev bliss.iso -find / -maxdepth 1 2>/dev/null | grep -oE 'system\.(sfs|efs|img)' | head -1)
           xorriso -osirrox on -indev bliss.iso -extract "/$F" "$F" 2>/dev/null; mkdir m1 m2 r; sudo mount -o loop,ro $F m1; S=m1; [ -f m1/system.img ] && { sudo mount -o loop,ro m1/system.img m2; S=m2; }
           mount | grep " $PWD" > r/montage.txt; cd $S; sudo find . -path '*etc/selinux*' -type f | while read f; do sudo cp --parents "$f" ../r/; done; cd ..
           sudo ls -Z $S $S/system/bin $S/system/etc | head -80 > r/etiquettes.txt 2>&1; sudo getfattr -n security.selinux $S/system/bin/init $S/init $S/system/bin/surfaceflinger >> r/etiquettes.txt 2>&1
+          (cd $S; sudo find . -xdev -printf '%y %m %u %g %p %l\n') > r/arbre.txt
           sudo chown -R $USER r; cd r; mkfs.erofs --help 2>&1 | grep -i context > outils.txt; find . -type f | xargs ls -la > liste.txt
           git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm selinux
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:rapports-analyse
