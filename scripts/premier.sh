@@ -4,6 +4,9 @@ set -euo pipefail; cd "$(dirname "$0")/.."; R=$PWD/rapport
 rm -rf hote2; mkdir hote2; cat > hote2/essai.sh <<'S'
 i=0; while [ $i -lt 4 ]; do [ "$(settings get secure theme_customization_overlay_packages)" != null ] && break; i=$((i+1)); sleep 5; done
 echo "theme apres $i tours : $(settings get secure theme_customization_overlay_packages)"; sleep 100
+# premiere ouverture des applications de base : le dessin de leurs ecrans est prepare une fois pour toutes (tres lent sur un Atom)
+for a in "-a android.settings.SETTINGS" "-n com.android.calculator2/.Calculator" "-n com.android.deskclock/.DeskClock" "-a android.settings.WIFI_SETTINGS"; do am start -W $a | grep -E "Activity|TotalTime"; sleep 8; input keyevent HOME; sleep 4; done
+for p in com.android.settings com.android.calculator2 com.android.deskclock; do am kill $p; done
 echo "== reglages"; settings list secure | grep -vE "^android_id"; settings list global; echo "== proprietes"; getprop | grep '\[persist'
 echo "== donnees"; du -sk /data/* /data/system/* /data/misc/* 2>/dev/null; pm list packages -d
 for t in secure:android_id secure:bluetooth_address secure:bluetooth_name secure:advertising_id; do settings delete ${t%:*} ${t#*:}; done
@@ -27,7 +30,7 @@ sudo mount /dev/nbd1p2 e; D=e/HALK/data; sudo test -s $D/system/packages.xml
 # identifiants, cles, journaux et statistiques : Android les recree
 for x in system/users/0/settings_ssaid.xml system/entropy.dat system/dropbox system/usagestats system/procstats system/graphicsstats system/netstats \
   system/batterystats.bin system/batterystats-daily.xml system/battery-history system/heapdump misc/keystore misc/gatekeeper misc/bluedroid misc/wifi misc/adb misc/logd misc/net misc/stats-data misc/stats-active-metric misc/stats-metadata \
-  misc/apexdata/com.android.wifi anr tombstones bootchart local/tmp; do
+  misc/apexdata/com.android.wifi system_ce/0/recent_tasks system_ce/0/snapshots system/recent_tasks anr tombstones bootchart local/tmp; do
   if sudo test -d "$D/$x"; then sudo find "$D/$x" -mindepth 1 -delete; elif sudo test -e "$D/$x"; then sudo rm "$D/$x"; fi; done
 sudo cp $D/system/locksettings.db* t/; sudo python3 -c "import sqlite3; print('verrouillage :', sqlite3.connect('t/locksettings.db').execute('select name,user,length(value) from locksettings').fetchall())"
 sudo find $D/system/users/0 -name '*.fallback' -delete; sudo find $D/ssh $D/adb -type f | sed 's/^/a verifier : /'
