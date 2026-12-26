@@ -1,18 +1,18 @@
 name: Analyse
 on: { push: { branches: [analyse] } }
-permissions: { contents: write, actions: read }
+permissions: { contents: write }
 jobs:
   a:
     runs-on: ubuntu-24.04
-    env: { GH_TOKEN: "${{ github.token }}" }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: { path: bliss.iso, key: bliss-15-foss }
       - run: |
-          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q qemu-system-x86 busybox-static zstd >/dev/null; sudo chmod 666 /dev/kvm; mkdir -p r; lscpu | grep Model
-          gh run download 51936894224 -n noyau -D n; find n | head; K=$(find n -name bzImage | head -1)
-          sudo cp /boot/vmlinuz-$(uname -r) ub; sudo chmod a+r ub; i=0; mkdir mm; for m in usbcore xhci-hcd xhci-pci-renesas xhci-pci usb-storage uas; do f=$(modinfo -n $m 2>/dev/null) || continue; [ -f "$f" ] || continue; i=$((i+1)); zstd -dqf $f -o mm/$i-$m.ko; done; ls mm
-          U="-device usb-storage,drive=h"; A="-nic user,model=e1000 -device virtio-tablet-pci -device intel-hda -device hda-duplex"
-          t(){ echo "### $NOM"; timeout 200 bash s3.sh "$@" 2>/dev/null | grep -aE "^AVANT|REVEIL|FIN|DORT|bytes"; }
-          { NOM=halk-msi t "$A -device nec-usb-xhci,msix=off,msi=on $U" $K; NOM=halk-intx t "$A -device nec-usb-xhci,msix=off,msi=off $U" $K; NOM=halk-msix t "$A -device nec-usb-xhci,msix=on $U" $K; NOM=halk-msi-cpuoff t "$A -device nec-usb-xhci,msix=off,msi=on $U" $K cpuoff; } 2>&1 | tee r/resume.txt
-          cd r; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm s3
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q xorriso erofs-utils squashfs-tools secilc setools attr >/dev/null
+          F=$(xorriso -osirrox on -indev bliss.iso -find / -maxdepth 1 2>/dev/null | grep -oE 'system\.(sfs|efs|img)' | head -1)
+          xorriso -osirrox on -indev bliss.iso -extract "/$F" "$F" 2>/dev/null; mkdir m1 m2 r; sudo mount -o loop,ro $F m1; S=m1; [ -f m1/system.img ] && { sudo mount -o loop,ro m1/system.img m2; S=m2; }
+          mount | grep " $PWD" > r/montage.txt; cd $S; sudo find . -path '*etc/selinux*' -type f | while read f; do sudo cp --parents "$f" ../r/; done; cd ..
+          sudo ls -Z $S $S/system/bin $S/system/etc | head -80 > r/etiquettes.txt 2>&1; sudo getfattr -n security.selinux $S/system/bin/init $S/init $S/system/bin/surfaceflinger >> r/etiquettes.txt 2>&1
+          sudo chown -R $USER r; cd r; mkfs.erofs --help 2>&1 | grep -i context > outils.txt; find . -type f | xargs ls -la > liste.txt
+          git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm selinux
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:rapports-analyse
