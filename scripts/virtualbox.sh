@@ -23,7 +23,7 @@ essai(){ # nom memoire produit
   local ok=non i=0 p; while [ $(( $(date +%s)-s )) -lt 300 ]; do sleep 15; i=$((i+1)); VBoxManage controlvm $V screenshotpng "$R/$n-$(printf %02d $i).png" 2>/dev/null; adb connect 127.0.0.1:5555 >/dev/null 2>&1
     [ "$(timeout 8 adb -s 127.0.0.1:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { ok=oui; break; }; [ -z "$3" ] && [ $i -ge 13 ] && break; done
   note "| $n | $2 Mo | adb : $ok | $(( $(date +%s)-s )) s |"
-  if [ $ok = oui ]; then adb -s 127.0.0.1:5555 logcat -b all -d > "$R/$n-debut.txt" 2>&1; sleep 30; A="timeout 40 adb -s 127.0.0.1:5555 shell"
+  if [ $ok = oui ]; then timeout 40 adb -s 127.0.0.1:5555 shell "cat /proc/uptime; head -1 /proc/stat; ps -A -o TIME,NAME | sort -r | head -40; ps -AT -o TIME,NAME,CMD | sort -r | head -40; dumpsys SurfaceFlinger | grep -iE \"refresh|frames|missed|total\" | head -20" > "$R/$n-cpu.txt" 2>&1; adb -s 127.0.0.1:5555 logcat -b all -d > "$R/$n-debut.txt" 2>&1; sleep 30; A="timeout 40 adb -s 127.0.0.1:5555 shell"
     { $A uname -a; $A cat /proc/meminfo; $A cat /proc/asound/cards; $A ping -c 2 -W 3 10.0.2.2; $A cat /data/local/tmp/pilotes.txt; $A dumpsys SurfaceFlinger; } > "$R/$n-android.txt" 2>&1
     $A "input keyevent WAKEUP; am start -W -a android.settings.SETTINGS"; sleep 10; $A am start -W -a android.settings.APP_SEARCH_SETTINGS; sleep 12; VBoxManage controlvm $V keyboardputstring wifi; sleep 8; VBoxManage controlvm $V screenshotpng "$R/$n-clavier.png"
     $A "am start -W -a android.intent.action.VIEW -d http://example.com"; sleep 25; VBoxManage controlvm $V screenshotpng "$R/$n-internet.png"; $A logcat -d > "$R/$n-logcat.txt" 2>&1
@@ -33,7 +33,5 @@ essai(){ # nom memoire produit
 note "| Essai | Memoire | Resultat | Duree |"
 froid(){ sync; echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null; }
 sudo apt-get install -y -q qemu-utils >/dev/null 2>&1; lscpu | grep Model
-froid; essai adb-froid 1024 "VirtualBox HALK-ESSAI"
-froid; essai tel-quel-1go 1024 ""
-essai adb-chaud 1024 "VirtualBox HALK-ESSAI"
+essai secours-adb 1024 "HALK-ESSAI-SECOURS"
 exit 0
