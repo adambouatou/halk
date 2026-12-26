@@ -1,0 +1,1730 @@
+[    0.000000] Linux version 6.18.71+ (halk@halk) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 2026-12-24
+[    0.000000] Command line: BOOT_IMAGE=/halk/kernel root=/dev/ram0 SRC=HALK androidboot.selinux=permissive SLEEP_STATE=none audit=0 console=ttyS0 console=tty0 androidboot.enable_console=1 ignore_loglevel quiet HWACCEL=0
+[    0.000000] Atom PSE erratum detected, BIOS microcode update recommended
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000003ffddfff] usable
+[    0.000000] BIOS-e820: [mem 0x000000003ffde000-0x000000003fffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+[    0.000000] printk: debug: ignoring loglevel setting.
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] SMBIOS 3.0.0 present.
+[    0.000000] DMI: QEMU HALK-ESSAI, BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] tsc: Fast TSC calibration using PIT
+[    0.000000] tsc: Detected 2596.088 MHz processor
+[    0.008827] e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+[    0.009024] e820: remove [mem 0x000a0000-0x000fffff] usable
+[    0.009225] last_pfn = 0x3ffde max_arch_pfn = 0x400000000
+[    0.009962] MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+[    0.010149] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.026343] found SMP MP-table at [mem 0x000f5460-0x000f546f]
+[    0.030794] RAMDISK: [mem 0x35839000-0x36c13fff]
+[    0.031217] ACPI: Early table checksum verification disabled
+[    0.031590] ACPI: RSDP 0x00000000000F5290 000014 (v00 BOCHS )
+[    0.031913] ACPI: RSDT 0x000000003FFE1CA4 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.032655] ACPI: FACP 0x000000003FFE1B50 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.033261] ACPI: DSDT 0x000000003FFE0040 001B10 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.033343] ACPI: FACS 0x000000003FFE0000 000040
+[    0.033394] ACPI: APIC 0x000000003FFE1BC4 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.033414] ACPI: HPET 0x000000003FFE1C44 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.033432] ACPI: WAET 0x000000003FFE1C7C 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.033525] ACPI: Reserving FACP table memory at [mem 0x3ffe1b50-0x3ffe1bc3]
+[    0.033552] ACPI: Reserving DSDT table memory at [mem 0x3ffe0040-0x3ffe1b4f]
+[    0.033558] ACPI: Reserving FACS table memory at [mem 0x3ffe0000-0x3ffe003f]
+[    0.033564] ACPI: Reserving APIC table memory at [mem 0x3ffe1bc4-0x3ffe1c43]
+[    0.033569] ACPI: Reserving HPET table memory at [mem 0x3ffe1c44-0x3ffe1c7b]
+[    0.033575] ACPI: Reserving WAET table memory at [mem 0x3ffe1c7c-0x3ffe1ca3]
+[    0.040082] Zone ranges:
+[    0.040103]   DMA32    [mem 0x0000000000001000-0x000000003ffddfff]
+[    0.040176]   Normal   empty
+[    0.040194] Movable zone start for each node
+[    0.040210] Early memory node ranges
+[    0.040245]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.040430]   node   0: [mem 0x0000000000100000-0x000000003ffddfff]
+[    0.040598] Initmem setup node 0 [mem 0x0000000000001000-0x000000003ffddfff]
+[    0.041855] On node 0, zone DMA32: 1 pages in unavailable ranges
+[    0.069979] On node 0, zone DMA32: 97 pages in unavailable ranges
+[    0.070710] On node 0, zone DMA32: 34 pages in unavailable ranges
+[    0.071329] ACPI: PM-Timer IO Port: 0x608
+[    0.071903] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.072355] IOAPIC[0]: apic_id 0, version 32, address 0xfec00000, GSI 0-23
+[    0.072473] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.072728] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.072764] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.072852] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.072860] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.073080] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.073119] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.073521] CPU topo: Max. logical packages:   1
+[    0.073536] CPU topo: Max. logical dies:       1
+[    0.073546] CPU topo: Max. dies per package:   1
+[    0.073603] CPU topo: Max. threads per core:   1
+[    0.073790] CPU topo: Num. cores per package:     2
+[    0.073806] CPU topo: Num. threads per package:   2
+[    0.073815] CPU topo: Allowing 2 present CPUs plus 0 hotplug CPUs
+[    0.074566] [mem 0x40000000-0xfffbffff] available for PCI devices
+[    0.074652] Booting paravirtualized kernel on bare hardware
+[    0.074868] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.084129] setup_percpu: NR_CPUS:8 nr_cpumask_bits:2 nr_cpu_ids:2 nr_node_ids:1
+[    0.085407] percpu: Embedded 53 pages/cpu s178392 r8192 d30504 u1048576
+[    0.085808] pcpu-alloc: s178392 r8192 d30504 u1048576 alloc=1*2097152
+[    0.085894] pcpu-alloc: [0] 0 1 
+[    0.087417] Kernel command line: BOOT_IMAGE=/halk/kernel root=/dev/ram0 SRC=HALK androidboot.selinux=permissive SLEEP_STATE=none audit=0 console=ttyS0 console=tty0 androidboot.enable_console=1 ignore_loglevel quiet HWACCEL=0
+[    0.088512] audit: disabled (until reboot)
+[    0.089586] Unknown kernel command line parameters "SRC=HALK SLEEP_STATE=none HWACCEL=0", will be passed to user space.
+[    0.089875] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.091752] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.092845] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.095645] Built 1 zonelists, mobility grouping on.  Total pages: 262012
+[    0.095884] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.152890] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.166340] rcu: Preemptible hierarchical RCU implementation.
+[    0.166377] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=2.
+[    0.166514] 	Trampoline variant of Tasks RCU enabled.
+[    0.166522] 	Tracing variant of Tasks RCU enabled.
+[    0.166602] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.166645] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.167909] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.167939] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.183260] NR_IRQS: 4352, nr_irqs: 440, preallocated irqs: 16
+[    0.193931] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.194639] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.199603] Console: colour dummy device 80x25
+[    0.200113] printk: legacy console [tty0] enabled
+[    0.204972] printk: legacy console [ttyS0] enabled
+[    0.221745] ACPI: Core revision 20250807
+[    0.230046] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.235112] APIC: Switch to symmetric I/O mode setup
+[    0.239932] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.259774] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x256bccbb2c4, max_idle_ns: 440795325023 ns
+[    0.260546] Calibrating delay loop (skipped), value calculated using timer frequency.. 5192.17 BogoMIPS (lpj=10384352)
+[    0.261413] Atom PSE erratum detected, BIOS microcode update recommended
+[    0.262419] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.262599] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.263050] mitigations: Enabled attack vectors: user_kernel, user_user, SMT mitigations: auto
+[    0.265803] x86/fpu: x87 FPU will use FXSAVE
+[    0.420370] Freeing SMP alternatives memory: 44K
+[    0.421571] pid_max: default: 32768 minimum: 301
+[    0.434984] LSM: initializing lsm=capability,landlock,lockdown,yama,selinux
+[    0.442545] landlock: Up and running.
+[    0.442729] Yama: becoming mindful.
+[    0.443021] SELinux:  Initializing.
+[    0.451283] VFS: Disk quotas dquot_6.6.0
+[    0.451822] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.453707] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.454104] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.605471] smpboot: CPU0: Intel(R) Atom(TM) CPU N270   @ 1.60GHz (family: 0x6, model: 0x1c, stepping: 0x2)
+[    0.616605] Performance Events: unsupported CPU family 6 model 28 no PMU driver, software events only.
+[    0.617565] signal: max sigframe size: 1440
+[    0.618937] rcu: Hierarchical SRCU implementation.
+[    0.619116] rcu: 	Max phase no-delay instances is 1000.
+[    0.620852] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.627629] smp: Bringing up secondary CPUs ...
+[    0.634232] smpboot: x86: Booting SMP configuration:
+[    0.634431] .... node  #0, CPUs:      #1
+[    0.041763] Atom PSE erratum detected, BIOS microcode update recommended
+[    0.656986] smp: Brought up 1 node, 2 CPUs
+[    0.657366] smpboot: Total of 2 processors activated (10384.35 BogoMIPS)
+[    0.666371] Memory: 972280K/1048048K available (15070K kernel code, 1774K rwdata, 6068K rodata, 2416K init, 1320K bss, 72156K reserved, 0K cma-reserved)
+[    0.677367] devtmpfs: initialized
+[    0.689629] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.689629] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.708117] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.717086] thermal_sys: Registered thermal governor 'step_wise'
+[    0.717517] cpuidle: using governor menu
+[    0.722516] PCI: Using configuration type 1 for base access
+[    0.723731] mtrr: your CPUs had inconsistent fixed MTRR settings
+[    0.723951] mtrr: your CPUs had inconsistent variable MTRR settings
+[    0.724134] mtrr: your CPUs had inconsistent MTRRdefType settings
+[    0.724290] mtrr: probably your BIOS does not setup all CPUs.
+[    0.724450] mtrr: corrected configuration.
+[    0.725185] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.769925] ACPI: Added _OSI(Module Device)
+[    0.770158] ACPI: Added _OSI(Processor Device)
+[    0.770286] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.790175] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.815491] ACPI: Interpreter enabled
+[    0.816686] ACPI: PM: (supports S0 S3 S5)
+[    0.816866] ACPI: Using IOAPIC for interrupt routing
+[    0.817479] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.817773] PCI: Using E820 reservations for host bridge windows
+[    0.819506] ACPI: Enabled 2 GPEs in block 00 to 0F
+[    0.858158] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.859389] acpi PNP0A03:00: _OSC: OS supports [ASPM ClockPM Segments MSI HPX-Type3]
+[    0.859801] acpi PNP0A03:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+[    0.860677] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    0.864529] PCI host bridge to bus 0000:00
+[    0.864969] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.865246] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.865427] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.865653] pci_bus 0000:00: root bus resource [mem 0x40000000-0xfebfffff window]
+[    0.865850] pci_bus 0000:00: root bus resource [mem 0x100000000-0x17fffffff window]
+[    0.866164] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.867721] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+[    0.872440] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100 conventional PCI endpoint
+[    0.873373] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180 conventional PCI endpoint
+[    0.874610] pci 0000:00:01.1: BAR 4 [io  0xc040-0xc04f]
+[    0.874869] pci 0000:00:01.1: BAR 0 [io  0x01f0-0x01f7]: legacy IDE quirk
+[    0.875072] pci 0000:00:01.1: BAR 1 [io  0x03f6]: legacy IDE quirk
+[    0.875270] pci 0000:00:01.1: BAR 2 [io  0x0170-0x0177]: legacy IDE quirk
+[    0.875464] pci 0000:00:01.1: BAR 3 [io  0x0376]: legacy IDE quirk
+[    0.876521] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+[    0.877157] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    0.877390] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    0.878307] pci 0000:00:02.0: [1af4:1050] type 00 class 0x030000 conventional PCI endpoint
+[    0.880300] pci 0000:00:02.0: BAR 0 [mem 0xfe000000-0xfe7fffff pref]
+[    0.880592] pci 0000:00:02.0: BAR 2 [mem 0xfe800000-0xfe803fff 64bit pref]
+[    0.880796] pci 0000:00:02.0: BAR 4 [mem 0xfebb4000-0xfebb4fff]
+[    0.880956] pci 0000:00:02.0: ROM [mem 0xfeba0000-0xfebaffff pref]
+[    0.881533] pci 0000:00:02.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.882560] pci 0000:00:03.0: [8086:100e] type 00 class 0x020000 conventional PCI endpoint
+[    0.884301] pci 0000:00:03.0: BAR 0 [mem 0xfeb80000-0xfeb9ffff]
+[    0.884600] pci 0000:00:03.0: BAR 1 [io  0xc000-0xc03f]
+[    0.884754] pci 0000:00:03.0: ROM [mem 0xfeb00000-0xfeb7ffff pref]
+[    0.892708] pci 0000:00:04.0: [1af4:1052] type 00 class 0x098000 conventional PCI endpoint
+[    0.893961] pci 0000:00:04.0: BAR 1 [mem 0xfebb5000-0xfebb5fff]
+[    0.894181] pci 0000:00:04.0: BAR 4 [mem 0xfe804000-0xfe807fff 64bit pref]
+[    0.899000] pci 0000:00:05.0: [8086:2668] type 00 class 0x040300 conventional PCI endpoint
+[    0.899842] pci 0000:00:05.0: BAR 0 [mem 0xfebb0000-0xfebb3fff]
+[    0.904848] pci 0000:00:06.0: [8086:24cd] type 00 class 0x0c0320 conventional PCI endpoint
+[    0.906130] pci 0000:00:06.0: BAR 0 [mem 0xfebb6000-0xfebb6fff]
+[    0.911459] pci_bus 0000:00: on NUMA node 0
+[    0.916699] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    0.917620] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    0.918325] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    0.919063] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    0.919479] ACPI: PCI: Interrupt link LNKS configured for IRQ 9
+[    0.924957] SCSI subsystem initialized
+[    0.925296] libata version 3.00 loaded.
+[    0.925296] ACPI: bus type USB registered
+[    0.925980] usbcore: registered new interface driver usbfs
+[    0.925980] usbcore: registered new interface driver hub
+[    0.925980] usbcore: registered new device driver usb
+[    0.925980] pps_core: LinuxPPS API ver. 1 registered
+[    0.925980] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.925980] PTP clock support registered
+[    0.927409] Advanced Linux Sound Architecture Driver Initialized.
+[    0.944909] PCI: Using ACPI for IRQ routing
+[    0.945129] PCI: pci_cache_line_size set to 64 bytes
+[    0.945709] e820: reserve RAM buffer [mem 0x0009fc00-0x0009ffff]
+[    0.946101] e820: reserve RAM buffer [mem 0x3ffde000-0x3fffffff]
+[    0.946640] pci 0000:00:02.0: vgaarb: setting as boot VGA device
+[    0.946640] pci 0000:00:02.0: vgaarb: bridge control possible
+[    0.946640] pci 0000:00:02.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    0.946640] vgaarb: loaded
+[    0.947320] hpet: 3 channels of 0 reserved for per-cpu timers
+[    0.949214] clocksource: Switched to clocksource tsc-early
+[    0.958608] pnp: PnP ACPI init
+[    0.961175] pnp 00:02: [dma 2]
+[    0.963466] pnp: PnP ACPI: found 5 devices
+[    0.994002] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    0.996460] NET: Registered PF_INET protocol family
+[    0.997861] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    1.006636] tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    1.007193] TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    1.007969] TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+[    1.008680] TCP: Hash tables configured (established 8192 bind 8192)
+[    1.009889] UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    1.010360] UDP-Lite hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    1.011869] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    1.013294] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    1.013516] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    1.013686] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    1.013864] pci_bus 0000:00: resource 7 [mem 0x40000000-0xfebfffff window]
+[    1.014042] pci_bus 0000:00: resource 8 [mem 0x100000000-0x17fffffff window]
+[    1.014848] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    1.015108] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    1.189229] ACPI: \_SB_.LNKA: Enabled at IRQ 10
+[    1.359669] pci 0000:00:06.0: quirk_usb_early_handoff+0x0/0x6f0 took 336149 usecs
+[    1.360326] PCI: CLS 0 bytes, default 64
+[    1.366692] Unpacking initramfs...
+[    1.369455] Initialise system trusted keyrings
+[    1.374875] workingset: timestamp_bits=46 max_order=18 bucket_order=0
+[    1.388906] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    1.392460] fuse: init (API version 7.45)
+[    1.490131] Key type asymmetric registered
+[    1.490491] Asymmetric key parser 'x509' registered
+[    1.491152] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[    1.491513] io scheduler mq-deadline registered
+[    1.491728] io scheduler kyber registered
+[    1.492360] io scheduler bfq registered
+[    1.496466] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    1.497599] ACPI: button: Power Button [PWRF]
+[    1.672219] ACPI: \_SB_.LNKB: Enabled at IRQ 11
+[    1.848987] ACPI: \_SB_.LNKD: Enabled at IRQ 11
+[    1.860769] input: QEMU Virtio Tablet as /devices/pci0000:00/0000:00:04.0/virtio1/input/input1
+[    1.944230] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    1.949007] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    1.953972] ACPI: bus type drm_connector registered
+[    1.955927] [drm] pci: virtio-vga detected at 0000:00:02.0
+[    1.956427] virtio-pci 0000:00:02.0: vgaarb: deactivate vga console
+[    1.957336] [drm] features: -virgl +edid -resource_blob -host_visible
+[    1.957385] [drm] features: -context_init
+[    1.959072] [drm] number of scanouts: 1
+[    1.959229] [drm] number of cap sets: 0
+[    1.969039] [drm] Initialized virtio_gpu 0.1.0 for 0000:00:02.0 on minor 0
+[    1.993144] fbcon: virtio_gpudrmfb (fb0) is primary device
+[    2.005439] Console: switching to colour frame buffer device 160x50
+[    2.016951] virtio-pci 0000:00:02.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+[    2.037689] loop: module loaded
+[    2.040072] zram: Added device: zram0
+[    2.052284] scsi host0: ata_piix
+[    2.055396] scsi host1: ata_piix
+[    2.056447] ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc040 irq 14 lpm-pol 0
+[    2.056925] ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc048 irq 15 lpm-pol 0
+[    2.061035] tun: Universal TUN/TAP device driver, 1.6
+[    2.062567] e1000: Intel(R) PRO/1000 Network Driver
+[    2.062932] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    2.222397] ata2: found unknown device (class 0)
+[    2.228320] ata2.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+[    2.238748] ACPI: \_SB_.LNKC: Enabled at IRQ 10
+[    2.249093] scsi 1:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+[    2.297408] Freeing initrd memory: 20332K
+[    2.314133] sr 1:0:0:0: [sr0] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray
+[    2.350774] cdrom: Uniform CD-ROM driver Revision: 3.20
+[    2.366140] sr 1:0:0:0: Attached scsi CD-ROM sr0
+[    2.378054] tsc: Refined TSC clocksource calibration: 2596.091 MHz
+[    2.378833] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x256bcf7757c, max_idle_ns: 440795203507 ns
+[    2.379410] clocksource: Switched to clocksource tsc
+[    2.544553] e1000 0000:00:03.0 eth0: (PCI:33MHz:32-bit) 52:54:00:12:34:56
+[    2.545967] e1000 0000:00:03.0 eth0: Intel(R) PRO/1000 Network Connection
+[    2.546598] PPP generic driver version 2.4.2
+[    2.550479] PPP BSD Compression module registered
+[    2.552359] PPP Deflate Compression module registered
+[    2.554303] PPP MPPE Compression module registered
+[    2.556044] NET: Registered PF_PPPOX protocol family
+[    2.557747] PPTP driver version 0.8.5
+[    2.560944] usbcore: registered new interface driver usb-storage
+[    2.564838] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    2.569998] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    2.572476] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    2.578160] mousedev: PS/2 mouse device common for all mice
+[    2.581482] usbcore: registered new interface driver xpad
+[    2.733930] rtc_cmos PNP0B00:00: RTC can wake from S4
+[    2.736306] ehci-pci 0000:00:06.0: EHCI Host Controller
+[    2.738959] ehci-pci 0000:00:06.0: new USB bus registered, assigned bus number 1
+[    2.741350] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input2
+[    2.742846] ehci-pci 0000:00:06.0: irq 10, io mem 0xfebb6000
+[    2.746336] rtc_cmos PNP0B00:00: registered as rtc0
+[    2.749213] rtc_cmos PNP0B00:00: setting system clock to 2026-12-26T11:30:53 UTC (1798284653)
+[    2.755248] rtc_cmos PNP0B00:00: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    2.760077] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    2.762235] ehci-pci 0000:00:06.0: USB 2.0 started, EHCI 1.00
+[    2.763305] intel_pstate: CPU model not supported
+[    2.766570] sdhci: Secure Digital Host Controller Interface driver
+[    2.768288] sdhci: Copyright(c) Pierre Ossman
+[    2.770697] hid: raw HID events driver (C) Jiri Kosina
+[    2.773506] usbcore: registered new interface driver usbhid
+[    2.773738] hub 1-0:1.0: USB hub found
+[    2.777604] usbhid: USB HID core driver
+[    2.778358] hub 1-0:1.0: 6 ports detected
+[    2.781936] ashmem: initialized
+[    2.783700] rust_binder: Loaded Rust Binder.
+[    2.784680] u32 classifier
+[    2.787863]     input device check on
+[    2.789681]     Actions configured
+[    2.797018] xt_time: kernel timezone is -0000
+[    2.799374] gre: GRE over IPv4 demultiplexer driver
+[    2.801013] IPv4 over IPsec tunneling driver
+[    2.806548] Initializing XFRM netlink socket
+[    2.808597] IPsec XFRM device driver
+[    2.815770] NET: Registered PF_INET6 protocol family
+[    2.826360] Segment Routing with IPv6
+[    2.828541] In-situ OAM (IOAM) with IPv6
+[    2.831279] mip6: Mobile IPv6
+[    2.835941] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    2.841289] NET: Registered PF_PACKET protocol family
+[    2.843502] NET: Registered PF_KEY protocol family
+[    2.845396] l2tp_core: L2TP core driver, V2.0
+[    2.847326] l2tp_ppp: PPPoL2TP kernel driver, V2.0
+[    2.850166] IPI shorthand broadcast: enabled
+[    2.870477] sched_clock: Marking stable (2832042743, 37763529)->(2870177133, -370861)
+[    2.874579] registered taskstats version 1
+[    2.877574] Loading compiled-in X.509 certificates
+[    2.906504] Loaded X.509 cert 'Build time autogenerated kernel key: b3d7e05f708297360d42eb9c78c23d40854f4204'
+[    2.931967] Key type .fscrypt registered
+[    2.933924] Key type fscrypt-provisioning registered
+[    2.941375] ALSA device list:
+[    2.943389]   No soundcards found.
+[    3.034355] usb 1-1: new high-speed USB device number 2 using ehci-pci
+[    3.042615] Freeing unused kernel image (initmem) memory: 2416K
+[    3.044846] Write protecting the kernel read-only data: 22528k
+[    3.049108] Freeing unused kernel image (text/rodata gap) memory: 1312K
+[    3.051699] Freeing unused kernel image (rodata/data gap) memory: 76K
+[    3.054213] Run /init as init process
+[    3.055795]   with arguments:
+[    3.057137]     /init
+[    3.058726]   with environment:
+[    3.060159]     HOME=/
+[    3.061537]     TERM=linux
+[    3.063006]     SRC=HALK
+[    3.064302]     SLEEP_STATE=none
+[    3.065572]     HWACCEL=0
+[    3.167597] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input4
+[    3.205035] usb-storage 1-1:1.0: USB Mass Storage device detected
+[    3.218536] scsi host2: usb-storage 1-1:1.0
+[    4.279618] scsi 2:0:0:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+[    4.300727] sd 2:0:0:0: [sda] 10485760 512-byte logical blocks: (5.37 GB/5.00 GiB)
+[    4.306436] sd 2:0:0:0: [sda] Write Protect is off
+[    4.308517] sd 2:0:0:0: [sda] Mode Sense: 63 00 00 08
+[    4.312496] sd 2:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[    4.376435]  sda: sda1 sda2 sda3
+[    4.384815] sd 2:0:0:0: [sda] Attached SCSI disk
+[    6.439003] EXT4-fs (sda2): mounted filesystem d58582a6-6f2c-4163-8d35-0732e74791f4 ro with ordered data mode. Quota mode: journalled.
+[    6.506350] EXT4-fs (sda2): re-mounted d58582a6-6f2c-4163-8d35-0732e74791f4 r/w.
+[    6.592403] erofs (device sda3): mounted with root inode @ nid 69.
+[    7.446074] EXT4-fs (sda2): re-mounted d58582a6-6f2c-4163-8d35-0732e74791f4.
+[    7.761921] halk_sse4: premiere emulation, processus init
+[    8.426289] init: init first stage started!
+[    9.156315] init: [libfs_mgr]ReadFstabFromDt(): failed to read fstab from dt
+[    9.161373] init: [libfs_mgr]ReadDefaultFstab(): failed to find device default fstab
+[    9.163740] init: failed to read default fstab for first stage mount
+[    9.167038] init: Using Android DT directory /proc/device-tree/firmware/android/
+[    9.175526] init: [libfs_mgr]ReadDefaultFstab(): failed to find device default fstab
+[    9.186621] init: First stage mount skipped (missing/incompatible/empty fstab in device tree)
+[    9.190060] init: Skipped setting INIT_AVB_VERSION (not in recovery mode)
+[    9.858455] random: crng init done
+[   10.136014] init: [libfs_mgr]ReadDefaultFstab(): failed to find device default fstab
+[   10.139527] init: Could not read default fstab
+[   10.153092] init: Could not find mount entry for /system
+[   10.156410] init: Opening SELinux policy
+[   10.211278] init: Loading SELinux policy
+[   10.317547] SELinux:  Permission firmware_load in class system not defined in policy.
+[   10.320318] SELinux:  Permission kexec_image_load in class system not defined in policy.
+[   10.322544] SELinux:  Permission kexec_initramfs_load in class system not defined in policy.
+[   10.324279] SELinux:  Permission policy_load in class system not defined in policy.
+[   10.326125] SELinux:  Permission x509_certificate_load in class system not defined in policy.
+[   10.327951] SELinux:  Permission watch_mountns in class file not defined in policy.
+[   10.329647] SELinux:  Permission watch_mountns in class dir not defined in policy.
+[   10.331767] SELinux:  Permission watch_mountns in class lnk_file not defined in policy.
+[   10.334833] SELinux:  Permission watch_mountns in class chr_file not defined in policy.
+[   10.336602] SELinux:  Permission watch_mountns in class blk_file not defined in policy.
+[   10.338747] SELinux:  Permission watch_mountns in class sock_file not defined in policy.
+[   10.340517] SELinux:  Permission watch_mountns in class fifo_file not defined in policy.
+[   10.342324] SELinux:  Permission nlmsg in class netlink_route_socket not defined in policy.
+[   10.343852] SELinux:  Permission nlmsg in class netlink_tcpdiag_socket not defined in policy.
+[   10.345371] SELinux:  Permission nlmsg in class netlink_xfrm_socket not defined in policy.
+[   10.347014] SELinux:  Permission nlmsg in class netlink_audit_socket not defined in policy.
+[   10.348567] SELinux:  Permission bpf in class capability2 not defined in policy.
+[   10.350397] SELinux:  Permission checkpoint_restore in class capability2 not defined in policy.
+[   10.353010] SELinux:  Permission bpf in class cap2_userns not defined in policy.
+[   10.355047] SELinux:  Permission checkpoint_restore in class cap2_userns not defined in policy.
+[   10.356961] SELinux:  Class mctp_socket not defined in policy.
+[   10.358773] SELinux:  Permission watch_mountns in class anon_inode not defined in policy.
+[   10.360322] SELinux:  Class io_uring not defined in policy.
+[   10.361970] SELinux:  Class user_namespace not defined in policy.
+[   10.363506] SELinux: the above unknown classes and permissions will be denied
+[   10.375501] SELinux:  policy capability network_peer_controls=1
+[   10.377671] SELinux:  policy capability open_perms=1
+[   10.379605] SELinux:  policy capability extended_socket_class=1
+[   10.381089] SELinux:  policy capability always_check_network=0
+[   10.382862] SELinux:  policy capability cgroup_seclabel=0
+[   10.385377] SELinux:  policy capability nnp_nosuid_transition=1
+[   10.387361] SELinux:  policy capability genfs_seclabel_symlinks=0
+[   10.388974] SELinux:  policy capability ioctl_skip_cloexec=0
+[   10.390586] SELinux:  policy capability userspace_initial_context=0
+[   10.391977] SELinux:  policy capability netlink_xperm=0
+[   10.393347] SELinux:  policy capability netif_wildcard=0
+[   10.394911] SELinux:  policy capability genfs_seclabel_wildcard=0
+[   10.396265] SELinux:  policy capability functionfs_seclabel=0
+[   10.467176] SELinux: init (1) wrote to checkreqprot. This is no longer supported.
+[   10.510602] selinux: SELinux: Loaded file_contexts
+[   10.512393] selinux: 
+[   10.808897] init: init second stage started!
+[   11.050147] init: Using Android DT directory /proc/device-tree/firmware/android/
+[   11.093617] init: Couldn't load property file '/vendor/default.prop': open() failed: No such file or directory: No such file or directory
+[   11.105017] init: Overriding previous property 'dalvik.vm.heapgrowthlimit':'128m' with new value '192m'
+[   11.107680] init: Overriding previous property 'dalvik.vm.heapsize':'256m' with new value '512m'
+[   11.128703] init: Couldn't load property file '/odm_dlkm/etc/build.prop': open() failed: No such file or directory: No such file or directory
+[   11.145497] init: Overriding previous property 'ro.config.notification_sound':'OnTheHunt.ogg' with new value 'Argon.ogg'
+[   11.148550] init: Overriding previous property 'ro.config.alarm_alert':'Alarm_Classic.ogg' with new value 'Hassium.ogg'
+[   11.159823] init: Could not set 'ro.build.tags' to 'test-keys' while loading .prop filesRead-only property was already set
+[   11.163228] init: Could not set 'ro.build.type' to 'userdebug' while loading .prop filesRead-only property was already set
+[   12.860428] ueventd: ueventd started!
+[   12.880153] selinux: SELinux: Loaded file_contexts
+[   12.882477] selinux: 
+[   12.891716] ueventd: Parsing file /system/etc/ueventd.rc...
+[   12.896194] ueventd: Added '/vendor/etc/ueventd.rc' to import list
+[   12.899225] ueventd: Added '/odm/etc/ueventd.rc' to import list
+[   12.908379] ueventd: Parsing file /vendor/etc/ueventd.rc...
+[   12.911946] ueventd: Parsing file /odm/etc/ueventd.rc...
+[   12.914789] ueventd: Unable to read config file '/odm/etc/ueventd.rc': open() failed: No such file or directory
+[   13.295531] ueventd: multiple options lines present for module btusb
+[   14.305587] usbcore: registered new interface driver uas
+[   15.854437] snd_hda_codec_generic hdaudioC0D0: autoconfig for Generic: line_outs=1 (0x3/0x0/0x0/0x0/0x0) type:line
+[   15.857014] snd_hda_codec_generic hdaudioC0D0:    speaker_outs=0 (0x0/0x0/0x0/0x0/0x0)
+[   15.859186] snd_hda_codec_generic hdaudioC0D0:    hp_outs=0 (0x0/0x0/0x0/0x0/0x0)
+[   15.861164] snd_hda_codec_generic hdaudioC0D0:    mono: mono_out=0x0
+[   15.863190] snd_hda_codec_generic hdaudioC0D0:    inputs:
+[   15.865181] snd_hda_codec_generic hdaudioC0D0:      Line=0x5
+[   16.224821] init: starting service 'vendor.hwcomposer-2-1'...
+[   16.231768] init: failed to write pid to files: couldn't write 180 to /dev/cpuset/system-background/tasks: No such file or directory
+[   16.253501] init: Control message: Processed ctl.start for 'vendor.hwcomposer-2-1' from pid: 179 (start vendor.hwcomposer-2-1)
+[   17.009527] init: Service 'vendor.hwcomposer-2-1' (pid 180) received signal 6
+[   17.018429] init: Sending signal 9 to service 'vendor.hwcomposer-2-1' (pid 180) process group...
+[   17.021613] libprocessgroup: Successfully killed process cgroup uid 1000 pid 180 in 0ms
+[   17.043479] init: starting service 'surfaceflinger'...
+[   17.048151] init: Could not create socket 'pdx/system/vr/display/client': Failed to bind socket 'pdx/system/vr/display/client': No such file or directory
+[   17.051486] init: Could not create socket 'pdx/system/vr/display/manager': Failed to bind socket 'pdx/system/vr/display/manager': No such file or directory
+[   17.054762] init: Could not create socket 'pdx/system/vr/display/vsync': Failed to bind socket 'pdx/system/vr/display/vsync': No such file or directory
+[   21.302409] init: starting service 'vendor.hwcomposer-2-1'...
+[   21.459108] init: starting service 'vendor.gralloc-2-0'...
+[   21.571534] init: Control message: Processed ctl.interface_start for 'android.hardware.graphics.allocator@2.0::IAllocator/default' from pid: 196 (/system/bin/hwservicemanager)
+[   21.587503] init: Control message: Processed ctl.interface_start for 'android.hardware.graphics.allocator@2.0::IAllocator/default' from pid: 196 (/system/bin/hwservicemanager)
+[   24.863071] init: Unable to set property 'ro.config.low_ram' from uid:0 gid:0 pid:245: Read-only property was already set
+[   26.728606] init: starting service 'bootanim'...
+[   26.779820] init: Control message: Processed ctl.start for 'bootanim' from pid: 189 (/system/bin/surfaceflinger)
+[   28.676668] init: File /vendor/bin/hw/android.hardware.bluetooth@1.1-service.vbt(labeled "u:object_r:vendor_file:s0") has incorrect label or no domain transition from u:r:init:s0 to another SELinux domain defined.
+[   28.678050] init: starting service 'vendor.bluetooth-1-1'...
+[   28.687888] init: failed to write pid to files: couldn't write 272 to /dev/stune/foreground/tasks: No such file or directory
+[   28.705348] init: Control message: Processed ctl.start for 'vendor.bluetooth-1-1' from pid: 271 (start vendor.bluetooth-1-1)
+[   30.247159] init: Control message: Processed ctl.start for 'vendor.gralloc-2-0' from pid: 279 (start vendor.gralloc-2-0)
+[   31.080156] init: Service 'bootanim' (pid 267) exited with status 0 oneshot service took 4.346000 seconds in background
+[   31.080717] init: Sending signal 9 to service 'bootanim' (pid 267) process group...
+[   31.082009] libprocessgroup: Successfully killed process cgroup uid 1003 pid 267 in 0ms
+[   31.973736] init: Unable to set property 'ro.hardware.vulkan' from uid:0 gid:0 pid:289: Read-only property was already set
+[   38.319914] init: Service 'exec 4 (/system/bin/logwrapper /system/bin/sh /system/etc/init.sh)' (pid 212) exited with status 0 waiting took 18.249001 seconds
+[   38.323962] init: Sending signal 9 to service 'exec 4 (/system/bin/logwrapper /system/bin/sh /system/etc/init.sh)' (pid 212) process group...
+[   38.332085] libprocessgroup: Successfully killed process cgroup uid 0 pid 212 in 6ms
+[   38.340139] init: processing action (post-fs) from (/init.bliss_x86_64.rc:38)
+[   38.343566] init: processing action (post-fs) from (/system/etc/init/atrace_userdebug.rc:7)
+[   38.348906] init: processing action (post-fs) from (/system/etc/init/gsid.rc:8)
+[   38.364833] init: processing action (post-fs) from (/system/etc/init/halk.rc:18)
+[   38.391981] init: File /system/bin/halk-vitesse(labeled "u:object_r:unlabeled:s0") has incorrect label or no domain transition from u:r:init:s0 to another SELinux domain defined.
+[   38.392964] init: starting service 'exec 5 (/system/bin/halk-vitesse)'...
+[   38.425475] init: SVC_EXEC service 'exec 5 (/system/bin/halk-vitesse)' pid 336 (uid 0 gid 0+0 context default) started; waiting...
+[   40.100498] input: Android Power Button as /devices/virtual/input/input5
+[   40.180456] ueventd: LoadWithAliases was unable to load input:b0000v0000p0000e0000-e0,1,k74,8F,ramlsfw
+[   42.340264] apexd: This device does not support updatable APEX. Exiting
+[   42.341360] apexd: Marking APEXd as activated
+[   42.928874] vdc: Waited 0ms for vold
+[   43.529441] init: Service 'derive_classpath' (pid 367) exited with status 0 waiting took 0.261000 seconds
+[   43.530067] init: Sending signal 9 to service 'derive_classpath' (pid 367) process group...
+[   43.531162] libprocessgroup: Successfully killed process cgroup uid 1000 pid 367 in 0ms
+[   43.536803] init: starting service 'odsign'...
+[   43.864479] init: Wait for property 'odsign.key.done=1' took 297ms
+[   43.866565] init: starting service 'exec 11 (/system/bin/fsverity_init --lock)'...
+[   43.886776] init: SVC_EXEC service 'exec 11 (/system/bin/fsverity_init --lock)' pid 369 (uid 0 gid 0+0 context default) started; waiting...
+[   43.888703] init: Sending signal 9 to service 'odsign' (pid 368) process group...
+[   43.897222] libprocessgroup: Successfully killed process cgroup uid 0 pid 368 in 8ms
+[   43.899658] init: Control message: Processed ctl.stop for 'odsign' from pid: 368 (/system/bin/odsign)
+[   44.316959] apexd: This device does not support updatable APEX. Exiting
+[   44.317961] apexd: Marking APEXd as ready
+[   45.931022] halk_sse4: ech cat linker64+10cff3
+[   45.933721] halk_sse4: ech mkdir linker64+117fa7
+[   46.260122] halk_sse4: ech logd linker64+10d686
+[   46.260123] halk_sse4: ech cat linker64+10db56
+[   46.359610] zram0: detected capacity change from 0 to 1500048
+[   46.360184] logd: logd reinit
+[   46.382989] logd: FrameworkListener: read() failed (Connection reset by peer)
+[   46.692359] halk_sse4: ech mkswap linker64+10d9f1
+[   47.064352] halk_sse4: ech setsid linker64+10cad6
+[   47.082175] logd: logdr: UID=0 GID=0 PID=396 b tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   47.248871] halk_sse4: ech bpfloader linker64+10d856
+[   47.729676] Adding 750020k swap on /dev/block/zram0.  Priority:-2 extents:1 across:750020k SS
+[   47.731488] halk_sse4: ech cat linker64+10cfde
+[   47.828743] logd: logdr: UID=0 GID=0 PID=398 b tail=0 logMask=d pid=0 start=0ns deadline=0ns
+[   48.228563] halk_sse4: ech grep libc.so+95cce
+[   48.228563] halk_sse4: ech cat linker64+10cff3
+[   48.551912] halk_sse4: ech cat linker64+10dda1
+[   48.750217] halk_sse4: ech grep libc.so+95c50
+[   49.131318] halk_sse4: ech grep linker64+59c81
+[   49.131315] halk_sse4: ech grep libc.so+95c65
+[   49.278611] halk_sse4: ech grep linker64+10cfc9
+[   49.618931] init: Service 'exec 14 (/system/bin/halk-b43 charge)' (pid 373) exited with status 0 oneshot service took 5.061000 seconds in background
+[   49.619593] init: Sending signal 9 to service 'exec 14 (/system/bin/halk-b43 charge)' (pid 373) process group...
+[   49.621016] libprocessgroup: Successfully killed process cgroup uid 0 pid 373 in 0ms
+[   49.670586] halk_sse4: ech tr linker64+10d9bb
+[   49.670586] halk_sse4: ech grep libc.so+95d14
+[   49.879116] halk_sse4: ech grep libc.so+95d14
+[   49.879116] halk_sse4: ech tr linker64+10df71
+[   50.114580] init: Service 'bpfloader' (pid 403) exited with status 0 waiting took 3.337000 seconds
+[   50.115118] init: Sending signal 9 to service 'bpfloader' (pid 403) process group...
+[   50.116075] libprocessgroup: Successfully killed process cgroup uid 0 pid 403 in 0ms
+[   50.126418] init: processing action (ro.crypto.state=unsupported && zygote-start) from (/system/etc/init/hw/init.rc:1024)
+[   50.127092] init: start_waiting_for_property("odsign.verification.done", "1"): already set
+[   50.132318] init: starting service 'update_verifier_nonencrypted'...
+[   50.165510] init: SVC_EXEC service 'update_verifier_nonencrypted' pid 427 (uid 0 gid 2001+1 context default) started; waiting...
+[   50.177374] halk_sse4: ech grep libc.so+95d14
+[   50.295882] halk_sse4: ech update_verifier linker64+10d213
+[   50.295882] halk_sse4: ech sleep linker64+10d038
+[   50.493647] halk_sse4: ech statsd linker64+51c08
+[   50.493829] halk_sse4: ech netd linker64+46ebc
+[   50.494091] halk_sse4: ech grep libc.so+95cce
+[   50.714029] halk_sse4: ech grep libc.so+95c8f
+[   50.714034] halk_sse4: ech app_process64 linker64+51c08
+[   50.969134] halk_sse4: ech grep libc.so+95d29
+[   50.969152] halk_sse4: ech app_process64 linker64+5025f
+[   51.279214] halk_sse4: ech android.hardwar linker64+4e5e8
+[   51.486598] halk_sse4: ech android.hardwar linker64+10ca7c
+[   51.671169] halk_sse4: ech android.hardwar linker64+10d102
+[   51.908711] halk_sse4: ech pidof linker64+10dbf1
+[   52.245678] halk_sse4: ech android.hardwar linker64+10d0d8
+[   52.245679] halk_sse4: ech android.hardwar linker64+51c08
+[   52.522624] halk_sse4: ech android.hardwar linker64+10cfc9
+[   52.689131] halk_sse4: ech audioserver linker64+5140a
+[   52.689131] halk_sse4: ech android.hardwar linker64+10d008
+[   52.960284] halk_sse4: ech grep libc.so+95d29
+[   53.268653] halk_sse4: ech credstore linker64+10cfc9
+[   53.339796] healthd: No battery devices found
+[   53.371942] HealthLoop: StartLoop called...
+[   53.372251] HealthLoop: InitInternal called...
+[   53.458757] halk_sse4: ech credstore linker64+10d0ae
+[   53.656826] healthd: battery none chg=
+[   53.852854] halk_sse4: ech app_process64 linker64+10ca7c
+[   53.852901] halk_sse4: ech ip6tables-resto linker64+51c08
+[   54.127374] halk_sse4: ech gpuservice linker64+10df71
+[   54.127425] halk_sse4: ech android.hardwar linker64+5025f
+[   54.367794] halk_sse4: ech app_process64 linker64+10d9f1
+[   54.367794] halk_sse4: ech gpuservice linker64+10cad6
+[   54.547128] halk_sse4: ech gpuservice linker64+10d856
+[   54.795986] halk_sse4: ech app_process64 linker64+10cff3
+[   54.888394] init: Service 'boringssl_self_test_apex64' (pid 455) exited with status 0 waiting took 1.163000 seconds
+[   54.888905] init: Sending signal 9 to service 'boringssl_self_test_apex64' (pid 455) process group...
+[   54.911651] libprocessgroup: Successfully killed process cgroup uid 0 pid 455 in 21ms
+[   54.935596] init: processing action (bootreceiver.enable=1 && ro.product.cpu.abilist64=*) from (/system/etc/init/hw/init.rc:659)
+[   55.007722] init: processing action (net.tcp_def_init_rwnd=*) from (/system/etc/init/hw/init.rc:1212)
+[   55.009110] init: processing action (sys.init.perf_lsm_hooks=1) from (/system/etc/init/hw/init.rc:1223)
+[   55.010519] init: processing action (security.perf_harden=1) from (/system/etc/init/hw/init.rc:1237)
+[   55.012781] init: processing action (persist.device_config.mglru_native.lru_gen_config=all) from (/system/etc/init/hw/init.rc:1331)
+[   55.019875] init: processing action (sys.usb.config=adb && sys.usb.configfs=0) from (/system/etc/init/hw/init.usb.rc:40)
+[   55.033574] init: starting service 'adbd'...
+[   55.111542] halk_sse4: ech android.hardwar linker64+10d008
+[   55.111708] halk_sse4: ech init libc.so+9a657
+[   55.475668] halk_sse4: ech android.hardwar linker64+10d650
+[   55.475890] halk_sse4: ech drmserver linker+134405
+[   55.714728] halk_sse4: ech app_process64 linker64+10d30f
+[   56.099326] halk_sse4: ech app_process64 linker64+10dbf1
+[   56.367612] halk_sse4: ech grep libc.so+95c50
+[   56.367612] halk_sse4: ech android.hardwar linker64+10ca7c
+[   56.701328] halk_sse4: ech android.hardwar linker64+10d008
+[   56.972594] halk_sse4: ech android.hardwar linker64+10dfd7
+[   56.972826] halk_sse4: ech idmap2d linker64+6227c
+[   57.154535] halk_sse4: ech android.hardwar linker64+10de16
+[   57.154535] halk_sse4: ech incidentd linker64+10d0c3
+[   57.380400] halk_sse4: ech wificond linker64+10ded1
+[   57.572735] halk_sse4: ech app_process64 linker64+10cff3
+[   57.862148] halk_sse4: ech init libc.so+96ab1
+[   57.862324] halk_sse4: ech wificond linker64+4e5e8
+[   58.143965] halk_sse4: ech mediaextractor linker64+10dc4b
+[   58.143955] halk_sse4: ech gatekeeperd linker64+5140a
+[   58.368499] halk_sse4: ech idmap2d libandroidfw.so+6353d
+[   58.368604] halk_sse4: ech mediaextractor linker64+10d038
+[   58.539281] halk_sse4: ech gatekeeperd linker64+10d038
+[   58.704555] halk_sse4: ech gatekeeperd linker64+10deb6
+[   58.704555] halk_sse4: ech usbd linker64+10dd86
+[   58.845633] halk_sse4: ech profcollectctl linker64+10cfde
+[   58.846040] halk_sse4: ech mediaextractor linker64+10cad6
+[   58.846195] halk_sse4: ech android.hardwar linker64+10d66b
+[   58.969043] halk_sse4: ech gatekeeperd linker64+10dbf1
+[   58.969043] halk_sse4: ech profcollectctl linker64+10ca7c
+[   59.115649] halk_sse4: ech rild linker64+10cbba
+[   59.287730] halk_sse4: ech profcollectctl linker64+10ca7c
+[   59.639748] halk_sse4: ech audioserver linker64+10d0c3
+[   59.639798] halk_sse4: ech modprobe linker64+4e5e8
+[   59.810192] halk_sse4: ech android.hardwar linker64+10ca7c
+[   59.810247] halk_sse4: ech mediaextractor linker64+10dad6
+[   60.000604] halk_sse4: ech mediaextractor linker64+10dcf6
+[   60.241127] halk_sse4: ech mediaswcodec linker64+10db3b
+[   60.241180] halk_sse4: ech mediametrics linker64+10dbd6
+[   60.479318] halk_sse4: ech mediaswcodec linker64+10cac1
+[   60.930602] halk_sse4: ech grep libc.so+95b3c
+[   60.930602] halk_sse4: ech mediaextractor linker64+10d12c
+[   61.106730] halk_sse4: ech mediaswcodec linker64+10dad6
+[   61.106830] halk_sse4: ech android.hardwar libc.so+9a657
+[   61.271676] halk_sse4: ech grep libc.so+95c8f
+[   61.419572] halk_sse4: ech audioserver linker64+10d2a3
+[   61.419572] halk_sse4: ech mediaextractor linker64+10d172
+[   61.579064] halk_sse4: ech audioserver linker64+10d099
+[   61.768186] halk_sse4: ech modprobe toolbox+127d1
+[   62.120679] halk_sse4: ech grep linker64+51c08
+[   62.120671] halk_sse4: ech cat linker64+10cfde
+[   62.373352] halk_sse4: ech cut linker64+10d038
+[   62.711494] halk_sse4: ech audioserver linker64+10df71
+[   63.390873] halk_sse4: ech grep libc.so+95d29
+[   63.394756] halk_sse4: ech wc linker64+5025f
+[   63.395983] halk_sse4: ech ls linker64+10d971
+[   63.492531] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[   63.528349] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[   63.529660] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[   63.696443] halk_sse4: ech grep libc.so+95b3c
+[   63.696443] halk_sse4: ech mediaextractor linker64+10d971
+[   64.381262] halk_sse4: ech storaged linker64+10dbd6
+[   64.381947] halk_sse4: ech tr linker64+10d9d6
+[   64.382346] halk_sse4: ech grep libc.so+95c50
+[   64.686502] init: Service 'exec 21 (/system/bin/profcollectctl reset)' (pid 454) exited with status 0 oneshot service took 11.049000 seconds in background
+[   64.687638] init: Sending signal 9 to service 'exec 21 (/system/bin/profcollectctl reset)' (pid 454) process group...
+[   64.726550] libprocessgroup: Successfully killed process cgroup uid 0 pid 454 in 24ms
+[   64.887444] halk_sse4: ech audioserver linker64+10da71
+[   64.887468] halk_sse4: ech logcat logcat+20f35
+[   65.085027] halk_sse4: ech grep libc.so+95cce
+[   65.085027] halk_sse4: ech sleep linker64+10d038
+[   65.395746] halk_sse4: ech grep libc.so+95ce3
+[   65.660359] halk_sse4: ech grep libc.so+95cce
+[   65.875970] halk_sse4: ech grep libc.so+95b3c
+[   66.069262] halk_sse4: ech grep libc.so+95c65
+[   66.213319] halk_sse4: ech audioserver linker64+10d099
+[   66.213319] halk_sse4: ech grep libc.so+95b3c
+[   66.462546] halk_sse4: ech cameraserver linker64+10dbf1
+[   66.798555] halk_sse4: ech cut linker64+10d856
+[   67.048527] halk_sse4: ech grep libc.so+95c65
+[   67.395162] halk_sse4: ech audioserver libc.so+9a97c
+[   67.644289] halk_sse4: ech ls linker64+5025f
+[   67.644289] halk_sse4: ech wc linker64+10d971
+[   67.922455] halk_sse4: ech zygote64 libart.so+3496e4
+[   68.113542] halk_sse4: ech zygote64 libart.so+3496c2
+[   68.287504] halk_sse4: ech cameraserver linker64+10cfc9
+[   68.523739] halk_sse4: ech sleep linker64+10d0c3
+[   68.523800] halk_sse4: ech cameraserver linker64+10ca7c
+[   68.736645] halk_sse4: ech zygote64 libart.so+3496d1
+[   68.885375] halk_sse4: ech zygote64 libart.so+34970d
+[   68.885375] halk_sse4: ech grep libc.so+95cb9
+[   69.025621] halk_sse4: ech zygote64 libart.so+3496db
+[   69.188354] halk_sse4: ech logcat logcat+20f7a
+[   69.347764] halk_sse4: ech grep libc.so+95c50
+[   69.532982] halk_sse4: ech zygote64 libart.so+3496c2
+[   69.762994] halk_sse4: ech pidof linker64+511d1
+[   70.022118] halk_sse4: ech zygote64 libart.so+34970d
+[   70.022305] halk_sse4: ech cut linker64+4e5e8
+[   70.184352] halk_sse4: ech cameraserver linker64+10cac1
+[   70.184554] halk_sse4: ech cat linker64+51c08
+[   70.341556] halk_sse4: ech zygote64 libart.so+3496d1
+[   70.342252] halk_sse4: ech servicemanager libc.so+969fb
+[   70.522499] halk_sse4: ech zygote64 libart.so+349703
+[   70.522500] halk_sse4: ech wc linker64+10ca7c
+[   70.745378] halk_sse4: ech cameraserver linker64+10cfde
+[   71.057335] halk_sse4: ech sleep linker64+5933e
+[   71.199051] halk_sse4: ech cameraserver linker64+10d023
+[   71.397725] halk_sse4: ech zygote64 libart.so+34a066
+[   71.397725] halk_sse4: ech cameraserver linker64+10df56
+[   71.614806] halk_sse4: ech cameraserver linker64+10cbba
+[   71.862490] halk_sse4: ech zygote64 libart.so+3496db
+[   72.035311] halk_sse4: ech zygote64 libart.so+3496db
+[   72.035509] halk_sse4: ech cameraserver libc.so+9a657
+[   72.199878] halk_sse4: ech grep libc.so+95c7a
+[   72.201139] init: Control message: Could not find 'android.hardware.camera.provider@2.4::ICameraProvider/legacy/0' for ctl.interface_start from pid: 196 (/system/bin/hwservicemanager)
+[   72.334311] halk_sse4: ech pidof linker64+10cff3
+[   72.642047] halk_sse4: ech cat linker64+511d1
+[   72.642047] halk_sse4: ech zygote64 libart.so+349703
+[   72.798914] halk_sse4: ech zygote64 libart.so+3496e4
+[   72.798944] halk_sse4: ech ls linker64+590f1
+[   73.136052] halk_sse4: ech grep linker64+10dd11
+[   74.546750] halk_sse4: ech pidof linker64+10cfc9
+[   75.152537] halk_sse4: ech wc linker64+10daf1
+[   75.152576] halk_sse4: ech ls linker64+50394
+[   75.547832] halk_sse4: ech cat linker64+10dd11
+[   75.547885] halk_sse4: ech grep linker64+4e5e8
+[   75.987322] halk_sse4: ech tr linker64+10da71
+[   75.987322] halk_sse4: ech cut linker64+10dbf1
+[   76.472755] halk_sse4: ech tr linker64+10cff3
+[   76.472827] halk_sse4: ech main libartbase.so+1d520
+[   76.929518] halk_sse4: ech Jit thread pool libart.so+6e63a0
+[   77.596447] halk_sse4: ech Jit thread pool libart.so+572889
+[   78.228471] halk_sse4: ech grep linker64+511d1
+[   78.570883] halk_sse4: ech Jit thread pool libc.so+96c60
+[   78.945020] halk_sse4: ech main libdexfile.so+1ef24
+[   78.945227] halk_sse4: ech Jit thread pool libc.so+96d41
+[   79.259281] halk_sse4: ech Jit thread pool libart.so+6e63a9
+[   79.631453] halk_sse4: ech pidof linker64+511d1
+[   79.903759] halk_sse4: ech main libart.so+6fe727
+[   80.187296] halk_sse4: ech main libart.so+51a390
+[   80.187296] halk_sse4: ech ls linker64+10de31
+[   80.498720] halk_sse4: ech Jit thread pool libart.so+228a93
+[   80.794535] halk_sse4: ech main libdexfile.so+1eff4
+[   80.794735] halk_sse4: ech sleep linker64+10d099
+[   81.072264] halk_sse4: ech main libdexfile.so+1ef64
+[   81.072452] halk_sse4: ech Jit thread pool libc.so+96c31
+[   81.832594] halk_sse4: ech main libart.so+51b4a7
+[   82.434161] halk_sse4: ech main libart.so+572889
+[   83.045006] halk_sse4: ech sleep linker64+10dbf1
+[   83.045007] halk_sse4: ech main libart.so+572889
+[   83.364597] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[   83.364772] halk_sse4: ech main libart.so+51a3d3
+[   83.578931] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[   83.579342] halk_sse4: ech main libart.so+572889
+[   84.206754] halk_sse4: ech pidof linker64+10d008
+[   84.536443] halk_sse4: ech cat linker64+59c81
+[   84.819854] halk_sse4: ech ls linker64+10d756
+[   84.819854] halk_sse4: ech main linker64+10df20
+[   85.089276] halk_sse4: ech grep linker64+10cfde
+[   85.544561] halk_sse4: ech main linker64+10dbf1
+[   86.046888] halk_sse4: ech main libdexfile.so+1ef34
+[   86.047776] halk_sse4: ech servicemanager libc.so+969fb
+[   86.486279] halk_sse4: ech main libdexfile.so+1efa4
+[   86.486657] halk_sse4: ech pidof libc.so+9a657
+[   86.805133] halk_sse4: ech grep libc.so+95c65
+[   87.099293] halk_sse4: ech main libdexfile.so+1ee30
+[   87.365718] halk_sse4: ech grep linker64+46ebc
+[   87.365716] halk_sse4: ech main libdexfile.so+1efa4
+[   87.723814] halk_sse4: ech grep linker64+10df71
+[   87.723819] halk_sse4: ech main libart.so+572889
+[   87.947630] halk_sse4: ech tr libc.so+970ae
+[   88.220665] halk_sse4: ech cut linker64+10d686
+[   88.220665] halk_sse4: ech tr linker64+10daf1
+[   89.074600] halk_sse4: ech pidof linker64+10d023
+[   89.683532] halk_sse4: ech wc linker64+10de31
+[   91.728008] halk_sse4: ech ls linker64+511d1
+[   91.728008] halk_sse4: ech wc linker64+10de31
+[   92.038665] halk_sse4: ech grep linker64+10ca7c
+[   92.038704] halk_sse4: ech main libart.so+572889
+[   92.299220] halk_sse4: ech main libc.so+96ef1
+[   92.617061] halk_sse4: ech main libdexfile.so+1ef84
+[   92.617335] halk_sse4: ech servicemanager libc.so+969fb
+[   92.879590] halk_sse4: ech main libdexfile.so+1ef94
+[   93.183649] halk_sse4: ech main libdexfile.so+1efd4
+[   93.183649] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[   93.339860] halk_sse4: ech main libdexfile.so+1ef94
+[   93.339860] halk_sse4: ech pidof linker64+5140a
+[   94.004257] halk_sse4: ech wc linker64+590f1
+[   94.004257] halk_sse4: ech grep libc.so+95b3c
+[   94.259549] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[   94.629433] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[   94.816970] halk_sse4: ech grep libc.so+95d29
+[   95.043251] halk_sse4: ech main libart.so+2e5560
+[   95.241177] halk_sse4: ech main libart.so+2e5560
+[   95.428882] halk_sse4: ech main libart.so+2e5560
+[   95.652250] halk_sse4: ech main libart.so+2e5560
+[   95.831237] halk_sse4: ech main libart.so+2e5560
+[   95.831237] halk_sse4: ech cut linker64+590f1
+[   95.992757] halk_sse4: ech main libart.so+2e5560
+[   96.151466] halk_sse4: ech main libart.so+2e5560
+[   96.334468] halk_sse4: ech ls linker64+10d971
+[   96.543897] halk_sse4: ech main libart.so+2e5560
+[   96.721610] halk_sse4: ech main libart.so+2e5560
+[   96.928965] halk_sse4: ech main libart.so+2e5560
+[   97.126707] halk_sse4: ech main libart.so+2e5560
+[   97.797566] halk_sse4: ech pidof linker64+10de31
+[   98.430386] halk_sse4: ech ls linker64+10cff3
+[   98.430536] halk_sse4: ech wc linker64+51c08
+[   98.872719] halk_sse4: ech cat linker64+10cfc9
+[   99.270413] halk_sse4: ech grep linker64+10ca7c
+[   99.270413] halk_sse4: ech tr linker64+10dfee
+[   99.696180] halk_sse4: ech tr linker64+10ca7c
+[  100.410288] halk_sse4: ech cut linker64+10dd11
+[  100.410447] halk_sse4: ech servicemanager libc.so+969fb
+[  101.024134] halk_sse4: ech grep linker64+511d1
+[  102.669163] halk_sse4: ech cut linker64+10ded1
+[  103.267929] halk_sse4: ech grep linker64+590f1
+[  104.689096] halk_sse4: ech pidof linker64+10d756
+[  104.689129] halk_sse4: ech Binder:473_1 libc.so+9a657
+[  105.293025] halk_sse4: ech ls linker64+10dcc0
+[  105.293077] halk_sse4: ech wc linker64+10da71
+[  105.871691] halk_sse4: ech sleep linker64+10de31
+[  106.403411] halk_sse4: ech mkdir linker64+10da71
+[  107.111958] halk_sse4: ech sed linker64+10d023
+[  107.532045] halk_sse4: ech dex2oat libart.so+232fcb
+[  107.929701] halk_sse4: ech cat linker64+10dbd6
+[  108.458047] halk_sse4: ech cat linker64+4e5e8
+[  108.926820] halk_sse4: ech grep linker64+10d93b
+[  109.566103] halk_sse4: ech grep libc.so+95c8f
+[  110.164083] halk_sse4: ech cat linker64+10dda1
+[  110.164352] halk_sse4: ech getprop linker64+4e5e8
+[  110.621499] halk_sse4: ech cat linker64+10df56
+[  111.096459] halk_sse4: ech cat linker64+10d099
+[  111.414699] halk_sse4: ech dex2oat32 linker+4cd22
+[  111.859926] halk_sse4: ech grep linker64+10cff3
+[  112.265130] halk_sse4: ech sleep linker64+10dc66
+[  112.748655] halk_sse4: ech cat linker64+10df71
+[  113.394955] halk_sse4: ech dex2oat32 libart.so+628947
+[  113.936581] halk_sse4: ech cat linker64+10d0c3
+[  114.451570] halk_sse4: ech basename linker64+10cfc9
+[  114.905443] halk_sse4: ech grep linker64+52851
+[  114.905443] halk_sse4: ech init libc.so+96bb1
+[  115.266455] halk_sse4: ech sleep linker64+10cfc9
+[  115.681643] halk_sse4: ech system_server linker64+10de31
+[  115.856946] halk_sse4: ech system_server linker64+10df56
+[  116.025460] halk_sse4: ech system_server linker64+10dbd6
+[  116.220638] halk_sse4: ech system_server linker64+10dbd6
+[  116.220654] halk_sse4: ech readlink linker64+590f1
+[  116.569041] halk_sse4: ech cat linker64+10d73b
+[  117.024854] halk_sse4: ech cat linker64+10d9a0
+[  117.524559] halk_sse4: ech readlink linker64+10cfc9
+[  117.819505] halk_sse4: ech system_server libart.so+6fe72d
+[  118.321767] halk_sse4: ech cat linker64+10d008
+[  118.322009] halk_sse4: ech system_server libart.so+6feaad
+[  118.881021] halk_sse4: ech basename linker64+511d1
+[  118.881112] halk_sse4: ech system_server libminikin.so+2a35d
+[  119.388861] halk_sse4: ech cat linker64+10d102
+[  119.791305] halk_sse4: ech readlink linker64+511d1
+[  120.178158] halk_sse4: ech basename linker64+10d93b
+[  120.638171] halk_sse4: ech cat linker64+10daf1
+[  120.638387] halk_sse4: ech sleep linker64+5025f
+[  121.196203] halk_sse4: ech basename linker64+10d971
+[  121.794678] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  122.111628] halk_sse4: ech cat linker64+10d9d6
+[  122.542597] halk_sse4: ech grep libc.so+95b3c
+[  122.542783] halk_sse4: ech cat linker64+4e5e8
+[  122.782688] halk_sse4: ech getprop linker64+10cfde
+[  123.078284] halk_sse4: ech grep libc.so+95cb9
+[  123.078353] halk_sse4: ech ls linker64+4e5e8
+[  123.267712] halk_sse4: ech grep libc.so+95c50
+[  123.267723] halk_sse4: ech ls libc.so+9a657
+[  123.875589] halk_sse4: ech grep linker64+10df56
+[  124.171025] halk_sse4: ech cat linker64+10df56
+[  124.171217] halk_sse4: ech servicemanager libc.so+969fb
+[  124.744559] halk_sse4: ech tr linker64+10de31
+[  124.744567] halk_sse4: ech grep libc.so+95ca4
+[  124.748156] halk_sse4: ech sleep linker64+10ca7c
+[  124.755688] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  125.074926] halk_sse4: ech cut linker64+5140a
+[  125.074926] halk_sse4: ech grep libc.so+95c7a
+[  125.284166] halk_sse4: ech readlink linker64+10d102
+[  125.635250] halk_sse4: ech grep libc.so+95c7a
+[  125.635250] halk_sse4: ech sleep linker64+5025f
+[  125.952533] halk_sse4: ech grep libc.so+95c65
+[  126.217236] halk_sse4: ech grep libc.so+95c50
+[  126.515124] halk_sse4: ech grep libc.so+95cce
+[  126.515124] halk_sse4: ech dmesg linker64+4e5e8
+[  126.858228] halk_sse4: ech cut linker64+10cfde
+[  127.377687] logd: logdr: UID=0 GID=0 PID=924 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  127.584055] halk_sse4: ech grep libc.so+95d29
+[  127.584222] halk_sse4: ech grep libc.so+95b3c
+[  127.774725] halk_sse4: ech grep libc.so+95bf0
+[  128.007313] halk_sse4: ech grep libc.so+95c8f
+[  128.007375] halk_sse4: ech system_server libmeminfo.so+a087
+[  128.208078] halk_sse4: ech grep libc.so+95b81
+[  128.429136] halk_sse4: ech grep libc.so+95bdb
+[  128.605163] halk_sse4: ech grep libc.so+95b81
+[  128.766983] halk_sse4: ech grep libc.so+95bc0
+[  128.766995] halk_sse4: ech system_server libart.so+6feaad
+[  128.966755] halk_sse4: ech grep libc.so+95c8f
+[  128.966992] halk_sse4: ech CpuTracker libart.so+51a3d3
+[  129.142285] halk_sse4: ech grep libc.so+95b3c
+[  129.334794] halk_sse4: ech grep libc.so+95cb9
+[  129.334796] halk_sse4: ech grep libc.so+95b81
+[  129.507442] halk_sse4: ech grep libc.so+95bdb
+[  129.507442] halk_sse4: ech grep libc.so+95c8f
+[  129.835469] halk_sse4: ech grep libc.so+95bc0
+[  130.060546] halk_sse4: ech grep libc.so+95b3c
+[  130.284939] halk_sse4: ech wc linker64+51c08
+[  130.285091] halk_sse4: ech system_server libc.so+96dd1
+[  130.468480] halk_sse4: ech grep libc.so+95bab
+[  130.717490] halk_sse4: ech grep libc.so+96b31
+[  130.771207] healthd: battery none chg=
+[  130.982855] halk_sse4: ech grep libc.so+95bc0
+[  131.186990] halk_sse4: ech grep libc.so+95bdb
+[  131.356781] halk_sse4: ech grep libc.so+95b81
+[  131.356781] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  131.681646] halk_sse4: ech grep libc.so+95c50
+[  131.681804] halk_sse4: ech system_server libc.so+9a657
+[  131.682207] halk_sse4: ech grep libc.so+95b81
+[  131.844889] halk_sse4: ech grep libc.so+95c8f
+[  131.845097] halk_sse4: ech system_server libc.so+9a657
+[  132.014955] halk_sse4: ech grep libc.so+96b31
+[  132.430339] halk_sse4: ech grep libc.so+96b31
+[  132.430402] halk_sse4: ech cut linker64+59ed2
+[  132.546760] halk_sse4: ech grep libc.so+95d14
+[  132.681732] halk_sse4: ech grep libc.so+95bf0
+[  132.842858] halk_sse4: ech grep libc.so+95ce3
+[  132.842941] halk_sse4: ech cat linker64+6227c
+[  132.999002] halk_sse4: ech grep libc.so+95cb9
+[  133.359770] halk_sse4: ech grep libc.so+95bdb
+[  133.359797] halk_sse4: ech system_server libart.so+6fe727
+[  133.551370] halk_sse4: ech Jit thread pool libart-compiler.so+265225
+[  133.551933] halk_sse4: ech grep libc.so+95b81
+[  133.724411] halk_sse4: ech grep linker64+626bd
+[  133.880066] halk_sse4: ech grep libc.so+95cb9
+[  134.067611] halk_sse4: ech grep libc.so+96b31
+[  134.219642] halk_sse4: ech sleep linker64+10dc81
+[  134.383037] halk_sse4: ech grep libc.so+96b31
+[  134.383250] halk_sse4: ech grep libc.so+95c65
+[  134.519668] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  134.519668] halk_sse4: ech grep libc.so+95bdb
+[  134.664754] halk_sse4: ech grep libc.so+95bf0
+[  134.927736] halk_sse4: ech grep libc.so+95b96
+[  134.927736] halk_sse4: ech grep libc.so+95cb9
+[  135.121455] halk_sse4: ech system_server libart.so+51a3a9
+[  135.121455] halk_sse4: ech grep libc.so+95b3c
+[  135.267656] halk_sse4: ech grep libc.so+95cb9
+[  135.267739] halk_sse4: ech grep libc.so+95b96
+[  135.418414] halk_sse4: ech grep libc.so+95c7a
+[  135.418414] halk_sse4: ech grep libc.so+95bab
+[  135.566251] halk_sse4: ech grep libc.so+95bab
+[  135.921133] logd: logdr: UID=0 GID=0 PID=965 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  135.956957] halk_sse4: ech system_server libart.so+51a390
+[  135.956957] halk_sse4: ech logcat logcat+20f35
+[  136.295300] halk_sse4: ech logcat logcat+20f69
+[  136.505458] halk_sse4: ech cat linker64+10de31
+[  136.505458] halk_sse4: ech cat linker64+10cfde
+[  136.931812] halk_sse4: ech grep linker64+59c81
+[  136.932306] halk_sse4: ech cut linker64+117fa7
+[  137.316618] halk_sse4: ech grep libc.so+95d29
+[  138.397587] logd: logdr: UID=0 GID=0 PID=985 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[  138.437783] halk_sse4: ech system_server libart.so+51a3a9
+[  138.438436] halk_sse4: ech sleep linker64+51c08
+[  138.701132] logd: logdr: UID=0 GID=0 PID=990 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  139.354305] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  139.746148] halk_sse4: ech package-parsing libandroidfw.so+5e71d
+[  140.328879] halk_sse4: ech wc linker64+10dbd6
+[  140.328920] halk_sse4: ech ls linker64+59c81
+[  140.870903] halk_sse4: ech grep libc.so+95c65
+[  141.304437] halk_sse4: ech grep libc.so+95b3c
+[  141.304520] halk_sse4: ech system_server libc.so+96dd1
+[  141.712734] halk_sse4: ech grep libc.so+95cb9
+[  141.712996] halk_sse4: ech system_server libart.so+6fe727
+[  142.007580] init: Control message: Processed ctl.start for 'idmap2d' from pid: 685 (system_server)
+[  142.427108] halk_sse4: ech cat linker64+10cff3
+[  143.024472] halk_sse4: ech grep linker64+10de31
+[  144.461699] halk_sse4: ech pidof linker64+10d93b
+[  144.931565] halk_sse4: ech cat linker64+590f1
+[  144.956646] healthd: battery none chg=
+[  145.396177] halk_sse4: ech wc linker64+10cff3
+[  145.748013] halk_sse4: ech grep linker64+10d93b
+[  146.384222] halk_sse4: ech logcat logcat+20f35
+[  146.384531] halk_sse4: ech system_server libart.so+572889
+[  146.701001] halk_sse4: ech system_server libandroidfw.so+45c9e
+[  146.974541] halk_sse4: ech grep libc.so+95c65
+[  146.974739] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  147.296597] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  147.837368] halk_sse4: ech cat linker64+10d9d6
+[  148.392106] halk_sse4: ech grep libc.so+95d29
+[  148.612976] halk_sse4: ech grep libc.so+95c7a
+[  148.613154] halk_sse4: ech grep libc.so+9a657
+[  149.560808] halk_sse4: ech grep libc.so+95c8f
+[  149.681506] init: processing action (sys.sysctl.extra_free_kbytes=*) from (/system/etc/init/hw/init.rc:1203)
+[  149.927139] halk_sse4: ech tr linker64+10d93b
+[  150.337394] halk_sse4: ech tr linker64+10d856
+[  151.182688] halk_sse4: ech cut linker64+10ca7c
+[  151.692054] halk_sse4: ech ls linker64+10dad6
+[  152.137458] halk_sse4: ech grep libc.so+95c7a
+[  152.402830] halk_sse4: ech grep libc.so+95ca4
+[  152.402830] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  152.625587] halk_sse4: ech system_server libart.so+6fe76b
+[  153.103348] halk_sse4: ech system_server libminikin.so+18c71
+[  153.482227] halk_sse4: ech pidof linker64+10dbf1
+[  154.299717] halk_sse4: ech grep linker64+4e5e8
+[  154.299716] halk_sse4: ech system_server libc.so+96b7b
+[  154.444761] init: Sending signal 9 to service 'idmap2d' (pid 468) process group...
+[  154.465567] libprocessgroup: Successfully killed process cgroup uid 1000 pid 468 in 19ms
+[  154.473665] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 685 (system_server)
+[  154.475245] init: Service 'idmap2d' (pid 468) received signal 9
+[  154.561388] halk_sse4: ech system_server libart.so+6ea63a
+[  154.887156] halk_sse4: ech system_server libart.so+6e6375
+[  154.887185] halk_sse4: ech Verification th libart.so+273347
+[  155.235258] halk_sse4: ech Verification th libc.so+96916
+[  155.235266] halk_sse4: ech system_server libart.so+572889
+[  155.644975] halk_sse4: ech system_server libc.so+96db6
+[  155.645253] halk_sse4: ech Verification th libart.so+572889
+[  155.971183] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  155.971396] halk_sse4: ech cat linker64+117fa7
+[  156.278339] halk_sse4: ech grep libc.so+95ce3
+[  156.278500] halk_sse4: ech system_server libc.so+96a31
+[  156.647304] halk_sse4: ech Verification th libc.so+96c96
+[  156.647486] halk_sse4: ech sleep linker64+5933e
+[  157.013643] halk_sse4: ech DeviceStorageMo libart.so+384308
+[  157.013643] halk_sse4: ech grep libc.so+95c65
+[  157.791900] init: processing action (sys.audio.restart.hal=1) from (/system/etc/init/audioserver.rc:46)
+[  157.792616] init: Sending signal 9 to service 'vendor.audio-hal' (pid 432) process group...
+[  157.808841] libprocessgroup: Successfully killed process cgroup uid 1041 pid 432 in 15ms
+[  157.831230] init: Command 'stop vendor.audio-hal-4-0-msd' action=sys.audio.restart.hal=1 (/system/etc/init/audioserver.rc:50) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[  157.832576] init: Command 'stop audio_proxy_service' action=sys.audio.restart.hal=1 (/system/etc/init/audioserver.rc:51) took 0ms and failed: service audio_proxy_service not found
+[  157.833352] init: Command 'stop vendor.audio-hal-2-0' action=sys.audio.restart.hal=1 (/system/etc/init/audioserver.rc:52) took 0ms and failed: service vendor.audio-hal-2-0 not found
+[  157.834678] init: Service 'vendor.audio-hal' (pid 432) received signal 9
+[  157.838474] init: Command 'stop audio-hal-2-0' action=sys.audio.restart.hal=1 (/system/etc/init/audioserver.rc:53) took 0ms and failed: service audio-hal-2-0 not found
+[  157.843421] init: starting service 'vendor.audio-hal'...
+[  157.889030] halk_sse4: ech grep libc.so+95cce
+[  157.889280] halk_sse4: ech system_server libart.so+666284
+[  157.918814] init: Command 'start vendor.audio-hal' action=sys.audio.restart.hal=1 (/system/etc/init/audioserver.rc:54) took 79ms and succeeded
+[  158.190185] halk_sse4: ech grep libc.so+95cb9
+[  158.190383] halk_sse4: ech system-server-i libart.so+6feaad
+[  158.448059] halk_sse4: ech grep libc.so+95c8f
+[  158.625638] halk_sse4: ech grep libc.so+95c65
+[  158.975450] halk_sse4: ech wc linker64+10d686
+[  158.975478] halk_sse4: ech audioserver linker64+6227c
+[  159.281506] halk_sse4: ech Verification th libc.so+96d9b
+[  159.281712] halk_sse4: ech grep linker64+117fa7
+[  159.579794] halk_sse4: ech grep libc.so+95ce3
+[  159.579846] halk_sse4: ech Verification th libc.so+96cb1
+[  159.803992] halk_sse4: ech system_server libart.so+51a3d3
+[  159.803991] halk_sse4: ech Verification th libc.so+960c8
+[  159.994812] halk_sse4: ech Verification th libart.so+6ea63a
+[  159.994807] halk_sse4: ech audioserver linker64+10cfde
+[  160.188098] halk_sse4: ech grep libc.so+95c7a
+[  160.328759] halk_sse4: ech audioserver linker64+10dad6
+[  160.472728] halk_sse4: ech audioserver linker64+10d172
+[  160.472728] halk_sse4: ech grep libc.so+95c50
+[  160.633019] halk_sse4: ech audioserver linker64+10d008
+[  160.633073] halk_sse4: ech system_server libart.so+6feaad
+[  161.331723] halk_sse4: ech pidof linker64+10dd86
+[  161.334108] halk_sse4: ech servicemanager libc.so+969fb
+[  161.696612] halk_sse4: ech grep libc.so+95cb9
+[  162.127074] halk_sse4: ech cut linker64+10d0d8
+[  162.127074] halk_sse4: ech tr linker64+10cfc9
+[  162.389529] halk_sse4: ech grep libc.so+95b3c
+[  162.727339] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  162.770666] halk_sse4: ech tr linker64+10d038
+[  163.190599] halk_sse4: ech sleep linker64+51c08
+[  163.547000] halk_sse4: ech grep libc.so+95c50
+[  163.780088] halk_sse4: ech grep libc.so+95ca4
+[  164.042929] halk_sse4: ech modprobe toolbox+12657
+[  164.043007] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  164.212116] halk_sse4: ech grep libc.so+95cb9
+[  164.212116] halk_sse4: ech modprobe toolbox+12716
+[  164.364054] halk_sse4: ech modprobe toolbox+1277c
+[  164.364055] halk_sse4: ech grep libc.so+95ca4
+[  164.678369] halk_sse4: ech grep libc.so+95c8f
+[  164.678566] halk_sse4: ech logcat logcat+20f35
+[  165.017749] halk_sse4: ech pidof linker64+10dc66
+[  165.019854] halk_sse4: ech logd.writer logd+39f63
+[  165.020005] halk_sse4: ech audio.service linker+134405
+[  165.478455] halk_sse4: ech cat linker64+10df20
+[  165.478455] halk_sse4: ech grep libc.so+95ce3
+[  166.267415] halk_sse4: ech grep libc.so+95c7a
+[  166.525168] halk_sse4: ech grep libc.so+95c50
+[  166.525412] halk_sse4: ech logcat logcat+20f35
+[  166.714773] halk_sse4: ech grep libc.so+95c65
+[  167.001396] halk_sse4: ech grep libc.so+95b3c
+[  167.209560] halk_sse4: ech grep libc.so+95b3c
+[  167.421803] halk_sse4: ech grep libc.so+95c8f
+[  167.648997] halk_sse4: ech grep libc.so+95c65
+[  167.650073] halk_sse4: ech Binder:1130_1 libc.so+96b31
+[  167.924513] halk_sse4: ech logcat logcat+20f35
+[  168.155388] halk_sse4: ech grep libc.so+95c65
+[  168.408097] halk_sse4: ech ls linker64+10dc30
+[  168.408266] halk_sse4: ech wc linker64+6227c
+[  168.639606] halk_sse4: ech grep libc.so+95c65
+[  168.885008] halk_sse4: ech grep libc.so+95ce3
+[  169.094227] halk_sse4: ech grep libc.so+95b3c
+[  169.094506] halk_sse4: ech Binder:1130_2 libc.so+967e0
+[  169.341608] halk_sse4: ech grep libc.so+95b3c
+[  169.531933] halk_sse4: ech grep libc.so+95cce
+[  169.531935] halk_sse4: ech system_server libart.so+6fe727
+[  169.785196] halk_sse4: ech grep libc.so+95c7a
+[  169.969671] halk_sse4: ech re-initialized> libart.so+488057
+[  169.969669] halk_sse4: ech grep libc.so+95cce
+[  170.220276] halk_sse4: ech grep libc.so+95cce
+[  170.469350] halk_sse4: ech grep libc.so+95ce3
+[  171.046038] halk_sse4: ech cat linker64+10cfc9
+[  171.472583] halk_sse4: ech grep libc.so+95cce
+[  171.749667] halk_sse4: ech grep libc.so+95c8f
+[  171.749987] halk_sse4: ech grep linker64+10daf1
+[  172.043345] halk_sse4: ech grep libc.so+95b3c
+[  172.043436] halk_sse4: ech sleep linker64+5025f
+[  172.336341] halk_sse4: ech grep libc.so+95d14
+[  172.600009] halk_sse4: ech grep libc.so+95cb9
+[  172.823939] halk_sse4: ech grep libc.so+95c8f
+[  173.084948] halk_sse4: ech grep libc.so+95c8f
+[  173.366268] halk_sse4: ech grep libc.so+95c7a
+[  173.366575] halk_sse4: ech logcat logcat+20f35
+[  173.696420] halk_sse4: ech NetworkPolicy libart.so+6feaad
+[  173.696420] halk_sse4: ech getprop linker64+10da56
+[  174.012807] halk_sse4: ech grep libc.so+95c65
+[  174.013009] halk_sse4: ech webview_zygote libart.so+51a390
+[  174.331935] halk_sse4: ech grep libc.so+95ca4
+[  174.332308] halk_sse4: ech grep linker64+51c08
+[  174.581368] halk_sse4: ech tr linker64+10d008
+[  174.581681] halk_sse4: ech cat linker64+4e5e8
+[  174.850035] halk_sse4: ech grep libc.so+95c7a
+[  174.861710] halk_sse4: ech cat linker64+10dc81
+[  175.221248] halk_sse4: ech grep linker64+10d971
+[  175.221248] halk_sse4: ech grep libc.so+95b3c
+[  175.467478] halk_sse4: ech wc linker64+10dfee
+[  175.798592] halk_sse4: ech grep libc.so+95c8f
+[  176.037346] halk_sse4: ech grep linker64+10ca7c
+[  176.328222] halk_sse4: ech sleep linker64+10cfde
+[  176.328320] halk_sse4: ech logd.writer logd+2c21d
+[  176.536383] halk_sse4: ech grep libc.so+95c8f
+[  176.536428] halk_sse4: ech NetworkPolicy libart.so+6feaad
+[  176.794696] halk_sse4: ech NetworkPolicy libart.so+6feab3
+[  176.794696] halk_sse4: ech mediaswcodec linker64+10da71
+[  177.303955] halk_sse4: ech grep libc.so+95c65
+[  177.678314] halk_sse4: ech grep libc.so+95d29
+[  178.271025] halk_sse4: ech grep libc.so+95cce
+[  178.271054] halk_sse4: ech cat linker64+51c08
+[  178.625128] halk_sse4: ech grep libc.so+95ce3
+[  178.625140] halk_sse4: ech ls linker64+51c08
+[  178.996265] halk_sse4: ech grep linker64+10cff3
+[  179.445979] halk_sse4: ech grep libc.so+95ce3
+[  180.096937] halk_sse4: ech grep libc.so+95c65
+[  180.426921] halk_sse4: ech grep libc.so+95ce3
+[  180.426932] halk_sse4: ech pidof linker64+51c08
+[  180.720034] halk_sse4: ech grep libc.so+95c50
+[  180.720034] halk_sse4: ech cut linker64+51c08
+[  180.947756] halk_sse4: ech id.ext.service libart-compiler.so+12e58a
+[  181.200944] halk_sse4: ech cat linker64+10d971
+[  181.200942] halk_sse4: ech grep libc.so+95b3c
+[  181.511082] halk_sse4: ech mediaswcodec linker64+10de16
+[  181.511293] halk_sse4: ech ls linker64+5025f
+[  181.753552] halk_sse4: ech grep libc.so+95c8f
+[  182.008088] halk_sse4: ech grep libc.so+95c8f
+[  182.270059] halk_sse4: ech grep libc.so+95ce3
+[  182.270059] halk_sse4: ech sleep linker64+5025f
+[  182.712311] halk_sse4: ech grep libc.so+95cce
+[  182.712378] halk_sse4: ech ssioncontroller linker64+511d1
+[  183.080601] halk_sse4: ech grep libc.so+95c50
+[  183.554659] halk_sse4: ech grep libc.so+95c8f
+[  183.554870] halk_sse4: ech ls linker64+5025f
+[  184.014465] halk_sse4: ech cat linker64+51c08
+[  184.477405] halk_sse4: ech cat linker64+10da71
+[  185.037381] halk_sse4: ech grep libc.so+95ce3
+[  185.596011] halk_sse4: ech cat linker64+10cfc9
+[  186.169670] halk_sse4: ech cat linker64+590f1
+[  186.942348] halk_sse4: ech cut linker64+10d0c3
+[  186.942348] halk_sse4: ech grep linker64+10dd6b
+[  187.293120] halk_sse4: ech getprop libc.so+96a31
+[  187.293316] halk_sse4: ech grep linker64+117fa7
+[  187.670787] halk_sse4: ech lsmod linker64+10da71
+[  188.168057] halk_sse4: ech ls linker64+51c08
+[  188.168073] halk_sse4: ech system_server libc.so+96cb1
+[  188.554796] halk_sse4: ech cat linker64+10cfc9
+[  189.217493] halk_sse4: ech modprobe linker64+10ded1
+[  189.643986] halk_sse4: ech modprobe toolbox+127d1
+[  190.239612] halk_sse4: ech dmesg linker64+10dd6b
+[  190.239797] halk_sse4: ech system_server libandroidfw.so+5e71d
+[  190.594930] init: Service 'exec 15 (/system/bin/halk-lmkd)' (pid 374) exited with status 0 oneshot service took 145.998001 seconds in background
+[  190.595834] init: Sending signal 9 to service 'exec 15 (/system/bin/halk-lmkd)' (pid 374) process group...
+[  190.614764] libprocessgroup: Successfully killed process cgroup uid 0 pid 374 in 17ms
+[  190.616693] init: Killed 6 additional processes from a oneshot process group for service 'exec 15 (/system/bin/halk-lmkd)'. This is new behavior, previously child processes would not be killed in this case.
+[  190.618556] init: Untracked pid 396 received signal 9
+[  190.618868] init: Untracked pid 397 received signal 9
+[  190.619119] init: Untracked pid 398 received signal 9
+[  190.619581] init: Untracked pid 399 received signal 9
+[  190.619890] init: Untracked pid 400 received signal 9
+[  190.620176] init: Untracked pid 1404 received signal 9
+[  191.675020] halk_sse4: ech jobscheduler.bg libart.so+6feaf0
+[  192.487716] halk_sse4: ech m.android.phone libartbase.so+210c4
+[  195.888032] halk_sse4: ech system_server libartbase.so+1d520
+[  195.888138] halk_sse4: ech m.android.phone libart.so+6fe727
+[  198.016631] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  201.730274] halk_sse4: ech RenderThread libhwui.so+71188d
+[  201.732612] halk_sse4: ech ndroid.systemui libc.so+96c96
+[  202.096276] halk_sse4: ech RenderThread linker64+10ca7c
+[  202.637726] halk_sse4: ech RenderThread linker64+10d099
+[  202.835108] halk_sse4: ech RenderThread linker64+10d0ae
+[  202.835241] halk_sse4: ech ndroid.systemui libart.so+384308
+[  204.624856] halk_sse4: ech surfaceflinger surfaceflinger+20aa65
+[  204.626181] halk_sse4: ech ImageManager libc.so+9a657
+[  206.374331] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  208.067443] halk_sse4: ech EthernetService libart.so+6fe76b
+[  208.801324] halk_sse4: ech RenderThread libc.so+96089
+[  208.801674] halk_sse4: ech Binder:429_4 libc.so+96816
+[  210.650538] halk_sse4: ech ndroid.systemui libart.so+6fe72d
+[  211.038737] halk_sse4: ech ndroid.systemui libart.so+6feaad
+[  211.038739] halk_sse4: ech EthernetService libartbase.so+1d541
+[  211.278451] halk_sse4: ech ndroid.systemui libart.so+6feaf0
+[  212.532578] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  214.041678] halk_sse4: ech getprop linker64+10ddfb
+[  214.041912] halk_sse4: ech Binder:685_2 libart.so+488057
+[  216.251785] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  218.865562] halk_sse4: ech ndroid.systemui libdexfile.so+1f924
+[  220.011081] halk_sse4: ech ndroid.systemui libhwui.so+71e029
+[  221.633049] halk_sse4: ech Binder:685_3 libc.so+97080
+[  222.355380] halk_sse4: ech ndroid.systemui libhwui.so+71d5ef
+[  222.518943] halk_sse4: ech ndroid.systemui libpng.so+3811b
+[  223.121618] halk_sse4: ech ndroid.systemui libc.so+97031
+[  224.178656] halk_sse4: ech surfaceflinger libui.so+46de1
+[  224.179017] halk_sse4: ech InsetsAnimation libopenjdk.so+2b780
+[  225.110388] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  225.110560] halk_sse4: ech pool-2-thread-6 libart.so+488010
+[  226.171347] init: starting service 'idmap2d'...
+[  226.206907] halk_sse4: ech pool-2-thread-5 libart.so+488010
+[  226.207303] halk_sse4: ech ndroid.systemui libdexfile.so+1ef24
+[  226.225556] init: Control message: Processed ctl.start for 'idmap2d' from pid: 685 (system_server)
+[  226.468103] halk_sse4: ech idmap2d linker64+10db56
+[  226.468103] halk_sse4: ech RenderThread linker64+10ca7c
+[  226.748891] halk_sse4: ech RenderThread linker64+10db20
+[  226.748914] halk_sse4: ech pool-2-thread-5 libart.so+488010
+[  226.964177] halk_sse4: ech RenderThread linker64+10db20
+[  226.964631] halk_sse4: ech TimerDispatch surfaceflinger+1b98be
+[  226.964829] halk_sse4: ech surfaceflinger surfaceflinger+1ce600
+[  227.178774] halk_sse4: ech RenderThread linker64+10d0ed
+[  227.351853] halk_sse4: ech RenderThread linker64+10d023
+[  227.953814] halk_sse4: ech Binder:685_1 libandroidfw.so+5e71d
+[  228.337043] halk_sse4: ech IpClient.eth0 libart.so+6fe727
+[  229.297673] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  229.301056] halk_sse4: ech Binder:685_1 libc.so+96ef1
+[  229.694680] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+ad2fb8
+[  229.694697] halk_sse4: ech ImageWallpaper libGLESv2_swiftshader.so+a39d0f
+[  230.545785] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  231.266909] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  232.476796] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  232.476796] halk_sse4: ech jobscheduler.bg libart.so+6fe76b
+[  232.818341] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  232.818354] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+e0da02
+[  234.778245] halk_sse4: ech getprop linker64+51c08
+[  235.759965] halk_sse4: ech android.display libart.so+6fe727
+[  236.755218] init: processing action (sys.boot_completed=1) from (/system/etc/init/hw/init.rc:1194)
+[  236.783754] init: starting service 'exec 23 (/bin/rm -rf /data/per_boot)'...
+[  236.803421] init: SVC_EXEC service 'exec 23 (/bin/rm -rf /data/per_boot)' pid 1627 (uid 1000 gid 1000+0 context default) started; waiting...
+[  237.125608] init: Service 'exec 23 (/bin/rm -rf /data/per_boot)' (pid 1627) exited with status 0 waiting took 0.336000 seconds
+[  237.126448] init: Sending signal 9 to service 'exec 23 (/bin/rm -rf /data/per_boot)' (pid 1627) process group...
+[  237.129676] libprocessgroup: Successfully killed process cgroup uid 1000 pid 1627 in 2ms
+[  237.166504] init: processing action (sys.boot_completed=1) from (/init.bliss_x86_64.rc:150)
+[  237.174202] init: starting service 'exec 24 (/system/bin/logwrapper /system/bin/sh /system/etc/init.sh bootcomplete)'...
+[  237.195646] init: SVC_EXEC service 'exec 24 (/system/bin/logwrapper /system/bin/sh /system/etc/init.sh bootcomplete)' pid 1628 (uid 0 gid 0+0 context u:r:init:s0) started; waiting...
+[  237.518112] halk_sse4: ech sh linker64+10d038
+[  238.315166] selinux: SELinux: Skipping restorecon on directory(/data/system_ce/0)
+[  238.469580] halk_sse4: ech vold_prepare_su linker64+590f1
+[  238.469580] halk_sse4: ech cat linker64+10d008
+[  239.214877] halk_sse4: ech hciconfig linker64+511d1
+[  239.921415] halk_sse4: ech modprobe toolbox+12657
+[  240.370781] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  240.521717] Bluetooth: Core ver 2.22
+[  240.523678] NET: Registered PF_BLUETOOTH protocol family
+[  240.523886] Bluetooth: HCI device and connection manager initialized
+[  240.524923] Bluetooth: HCI socket layer initialized
+[  240.525168] Bluetooth: L2CAP socket layer initialized
+[  240.525424] Bluetooth: SCO socket layer initialized
+[  242.556955] halk_sse4: ech getprop linker64+51c08
+[  243.778640] halk_sse4: ech alsa_ctl linker64+511d1
+[  244.799104] halk_sse4: ech cp linker64+10dbf1
+[  245.438254] halk_sse4: ech chmod linker64+10ded1
+[  245.438486] halk_sse4: ech sleep linker64+52851
+[  246.129407] halk_sse4: ech pm linker64+10deb6
+[  246.853410] init: Sending signal 9 to service 'idmap2d' (pid 1592) process group...
+[  246.862946] libprocessgroup: Successfully killed process cgroup uid 1000 pid 1592 in 8ms
+[  246.868722] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 685 (system_server)
+[  246.871694] init: Service 'idmap2d' (pid 1592) received signal 9
+[  247.219991] init: Service 'exec 24 (/system/bin/logwrapper /system/bin/sh /system/etc/init.sh bootcomplete)' (pid 1628) exited with status 0 waiting took 10.040000 seconds
+[  247.220542] init: Sending signal 9 to service 'exec 24 (/system/bin/logwrapper /system/bin/sh /system/etc/init.sh bootcomplete)' (pid 1628) process group...
+[  247.221579] libprocessgroup: Successfully killed process cgroup uid 0 pid 1628 in 0ms
+[  247.223652] init: processing action (sys.boot_completed=1 && sys.bootstat.first_boot_completed=0) from (/system/etc/init/bootstat.rc:77)
+[  247.225694] init: starting service 'exec 25 (/system/bin/bootstat --record_boot_complete --record_boot_reason --record_time_since_factory_reset -l)'...
+[  247.250438] init: processing action (sys.boot_completed=1) from (/system/etc/init/flags_health_check.rc:7)
+[  247.666049] halk_sse4: ech bootstat linker64+10d856
+[  248.187280] halk_sse4: ech grep linker64+51c08
+[  248.187551] halk_sse4: ech putmethod.latin libart.so+572889
+[  248.551614] halk_sse4: ech dumpsys linker64+10d93b
+[  249.035383] halk_sse4: ech modprobe toolbox+12679
+[  249.335511] halk_sse4: ech modprobe toolbox+12679
+[  249.591301] halk_sse4: ech modprobe toolbox+127d1
+[  249.853468] halk_sse4: ech modprobe toolbox+12668
+[  250.075597] halk_sse4: ech modprobe toolbox+127af
+[  250.075872] halk_sse4: ech cat linker64+117fa7
+[  250.590421] halk_sse4: ech head linker64+51de1
+[  250.590421] halk_sse4: ech cat linker64+10db3b
+[  250.968867] halk_sse4: ech adbd linker64+10dd11
+[  250.968867] halk_sse4: ech grep linker64+10ca7c
+[  251.923712] init: Service 'exec 27 (/system/bin/halk-b43 installe)' (pid 1686) exited with status 0 oneshot service took 4.472000 seconds in background
+[  251.924271] init: Sending signal 9 to service 'exec 27 (/system/bin/halk-b43 installe)' (pid 1686) process group...
+[  251.925683] libprocessgroup: Successfully killed process cgroup uid 0 pid 1686 in 0ms
+[  252.398366] halk_sse4: ech Binder:685_C libart.so+6fe727
+[  252.984539] halk_sse4: ech sleep linker64+10de16
+[  255.283423] halk_sse4: ech sh linker64+51c08
+[  255.985952] halk_sse4: ech pool-8-thread-1 linker64+10d008
+[  255.986147] halk_sse4: ech composer@2.1-se android.hardware.graphics.composer@2.1-service+f040
+[  256.017358] halk_sse4: ech ndroid.systemui libart.so+228a93
+[  256.651599] halk_sse4: ech dumpsys linker64+10cff3
+[  258.328554] halk_sse4: ech ndroid.systemui libandroidfw.so+474c2
+[  258.331017] halk_sse4: ech pool-8-thread-1 libicuuc.so+15fe02
+[  259.387510] halk_sse4: ech droid.launcher3 libhwui.so+310366
+[  259.387583] halk_sse4: ech ndroid.systemui libart.so+6fe727
+[  260.239332] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  260.239391] halk_sse4: ech rs.media.module libc.so+96e61
+[  260.679574] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  261.498404] halk_sse4: ech RenderThread libc.so+96c31
+[  261.498395] halk_sse4: ech Binder:1230_7 libc.so+95bc0
+[  262.064354] halk_sse4: ech RenderThread libc.so+96a16
+[  262.064501] halk_sse4: ech RenderThread libc.so+97080
+[  262.750240] halk_sse4: ech RenderThread libc.so+96a31
+[  262.750265] halk_sse4: ech RenderThread libc.so+96a31
+[  263.095825] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  263.647535] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  264.780692] halk_sse4: ech blkid linker64+10d9f1
+[  264.780692] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  264.902548] EXT4-fs: Ignoring removed nomblk_io_submit option
+[  265.374965] halk_sse4: ech blkid linker64+10de31
+[  265.630259] halk_sse4: ech RenderThread linker64+10dd86
+[  266.007619] halk_sse4: ech modprobe toolbox+127e2
+[  266.172456] halk_sse4: ech RenderThread linker64+10d023
+[  266.172456] halk_sse4: ech modprobe toolbox+12749
+[  266.321336] halk_sse4: ech RenderThread linker64+10d66b
+[  266.321336] halk_sse4: ech modprobe toolbox+1275a
+[  266.502634] halk_sse4: ech RenderThread linker64+10dc66
+[  266.723544] halk_sse4: ech sleep linker64+51c08
+[  267.644722] halk_sse4: ech AsyncTask #1 libart.so+6feaf6
+[  267.644722] halk_sse4: ech ndroid.systemui libhwui.so+3da424
+[  268.174743] halk_sse4: ech RenderThread libc.so+96a31
+[  268.174864] halk_sse4: ech droid.launcher3 libartbase.so+1d541
+[  268.536556] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+1283a12
+[  269.362155] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  269.730343] halk_sse4: ech launcher-loader libhwui.so+729123
+[  270.093468] halk_sse4: ech droid.launcher3 libart.so+228a93
+[  270.093485] halk_sse4: ech grep linker64+10d9d6
+[  270.479813] halk_sse4: ech droid.launcher3 libdexfile.so+1fbf6
+[  270.763094] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  270.763755] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  270.764337] rust_binder: 685:1023 reply to 1848 failed: BR_DEAD_REPLY
+[  270.817382] halk_sse4: ech sleep linker64+10daf1
+[  270.817803] halk_sse4: ech droid.launcher3 libart.so+6fe727
+[  270.818421] halk_sse4: ech Jit thread pool libc.so+96cb1
+[  271.516781] halk_sse4: ech RenderThread libc.so+969e0
+[  271.516781] halk_sse4: ech launcher-loader libart.so+6feaf0
+[  272.114842] halk_sse4: ech RenderThread libc.so+96c31
+[  272.479742] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  272.479761] halk_sse4: ech RenderThread libc.so+96e2b
+[  273.266365] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  273.696283] halk_sse4: ech AsyncTask #1 libart.so+6fe76b
+[  274.518442] halk_sse4: ech RenderEngine libc.so+96c31
+[  275.435312] halk_sse4: ech RenderEngine libGLESv2_swiftshader.so+53923c
+[  275.922533] halk_sse4: ech RenderEngine libGLESv2_swiftshader.so+53923c
+[  276.590025] halk_sse4: ech RenderEngine libc.so+97097
+[  276.590397] halk_sse4: ech Binder:685_9 libart.so+488010
+[  276.756671] init: Service 'exec 28 (/system/bin/halk-barre)' (pid 1687) exited with status 0 oneshot service took 29.261999 seconds in background
+[  276.757706] init: Sending signal 9 to service 'exec 28 (/system/bin/halk-barre)' (pid 1687) process group...
+[  276.786344] libprocessgroup: Successfully killed process cgroup uid 0 pid 1687 in 12ms
+[  277.135861] halk_sse4: ech droid.launcher3 libc.so+96e61
+[  277.135862] halk_sse4: ech RenderEngine libc.so+97080
+[  278.192699] halk_sse4: ech launcher-loader libartbase.so+1d520
+[  278.192867] halk_sse4: ech Binder:1230_1 libart.so+488057
+[  278.664954] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  278.664954] halk_sse4: ech droid.launcher3 libandroidfw.so+45c9e
+[  279.421354] halk_sse4: ech RenderThread libc.so+96dd1
+[  279.421366] halk_sse4: ech droid.launcher3 libhwui.so+41fd48
+[  279.894391] halk_sse4: ech RenderThread libc.so+96bfb
+[  280.685530] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  281.009980] halk_sse4: ech android.display libart.so+2e5560
+[  281.010065] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+a39d0f
+[  281.368378] halk_sse4: ech ndroid.systemui libft2.so+3c6ff
+[  281.894932] halk_sse4: ech ndroid.systemui libhwui.so+71efd0
+[  282.183982] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  282.453763] halk_sse4: ech android.display libart.so+2e5560
+[  282.454687] halk_sse4: ech ndroid.systemui libhwui.so+1974f4
+[  282.905705] halk_sse4: ech android.display libart.so+2e5560
+[  283.484401] halk_sse4: ech launcher-loader libpng.so+380d5
+[  283.889562] halk_sse4: ech android.display libart.so+2e5560
+[  283.890166] halk_sse4: ech pool-3-thread-1 libandroidfw.so+5e71d
+[  284.222536] halk_sse4: ech ImageWallpaper libGLESv2_swiftshader.so+53923c
+[  284.725042] halk_sse4: ech RenderThread libhwui.so+1f83e5
+[  285.254685] halk_sse4: ech android.display libart.so+2e5560
+[  285.858716] halk_sse4: ech SysUiBg libdexfile.so+1f924
+[  285.858764] halk_sse4: ech Binder:189_4 surfaceflinger+1d875c
+[  286.989432] halk_sse4: ech droid.launcher3 libhwui.so+71efd0
+[  287.831013] halk_sse4: ech Binder:685_C libinputflinger.so+626da
+[  287.831042] halk_sse4: ech Binder:685_9 libgui.so+107946
+[  288.311851] halk_sse4: ech launcher-loader libpng.so+380df
+[  288.541670] halk_sse4: ech launcher-loader libhwui.so+70b2c9
+[  289.214661] halk_sse4: ech launcher-loader libhwui.so+7240d9
+[  289.214812] halk_sse4: ech bg libc.so+97097
+[  289.580036] halk_sse4: ech launcher-loader libhwui.so+72139b
+[  290.038309] halk_sse4: ech Binder:1735_1 libart.so+488010
+[  290.428829] halk_sse4: ech android.ui libc.so+97097
+[  290.715241] halk_sse4: ech launcher-loader libpng.so+3623d
+[  290.715241] halk_sse4: ech ndroid.systemui libhwui.so+71ef92
+[  291.203313] halk_sse4: ech Binder:685_2 libart.so+488029
+[  292.072150] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  292.339707] halk_sse4: ech launcher-loader libhwui.so+71f29c
+[  292.339916] halk_sse4: ech SysUiBg libandroidfw.so+474c2
+[  292.565345] halk_sse4: ech launcher-loader libhwui.so+70b2c9
+[  292.565554] halk_sse4: ech ndroid.systemui libandroidfw.so+45c9e
+[  292.827401] halk_sse4: ech launcher-loader libhwui.so+72127a
+[  292.827401] halk_sse4: ech ndroid.systemui libft2.so+3c0d9
+[  293.072197] halk_sse4: ech ndroid.systemui libhwui.so+71f090
+[  293.072197] halk_sse4: ech launcher-loader libpng.so+3621d
+[  293.350998] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  293.635664] halk_sse4: ech launcher-loader libpng.so+36213
+[  293.635709] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+a39d0f
+[  293.949706] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  294.189752] halk_sse4: ech RenderThread libGLESv2_swiftshader.so+53923c
+[  294.189752] halk_sse4: ech launcher-loader libhwui.so+229a3d
+[  294.426602] halk_sse4: ech launcher-loader libpng.so+36204
+[  294.426770] halk_sse4: ech RenderThread libc.so+96c31
+[  294.733617] halk_sse4: ech launcher-loader libpng.so+36213
+[  295.155963] halk_sse4: ech launcher-loader libpng.so+36234
+[  295.156279] halk_sse4: ech ndroid.systemui libhwui.so+71ef92
+[  295.440652] halk_sse4: ech launcher-loader libpng.so+36234
+[  295.696287] halk_sse4: ech launcher-loader libpng.so+36213
+[  297.643698] halk_sse4: ech HeapTaskDaemon libart.so+2e5560
+[  298.536266] halk_sse4: ech m.android.phone libdexfile.so+1f0e1
+[  298.536486] halk_sse4: ech Binder:685_C libart.so+6feaad
+[  300.076302] halk_sse4: ech Binder:685_C libpng.so+36204
+[  305.717552] halk_sse4: ech grep linker64+511d1
+[  305.717613] halk_sse4: ech blkid linker64+51c08
+[  305.718152] halk_sse4: ech cut linker64+5140a
+[  305.718273] halk_sse4: ech head linker64+511d1
+[  306.200659] halk_sse4: ech mkdir linker64+496e8
+[  306.712692] halk_sse4: ech cat linker64+10d856
+[  306.712691] halk_sse4: ech sed libc.so+dbb85
+[  307.433698] halk_sse4: ech cat linker64+10d856
+[  307.996042] halk_sse4: ech grep linker64+117fa7
+[  308.671549] halk_sse4: ech cat linker64+590f1
+[  309.312853] halk_sse4: ech ndroid.systemui libart.so+488057
+[  309.313138] halk_sse4: ech readlink linker64+117fa7
+[  309.882223] halk_sse4: ech cat linker64+4e5e8
+[  310.506166] halk_sse4: ech cat linker64+590f1
+[  311.131911] halk_sse4: ech basename linker64+51c08
+[  311.773753] halk_sse4: ech readlink linker64+10d756
+[  312.314402] halk_sse4: ech cat linker64+10ca7c
+[  312.939989] halk_sse4: ech cat linker64+10dc81
+[  313.909047] halk_sse4: ech basename linker64+10dbf1
+[  314.557617] halk_sse4: ech readlink linker64+10dba0
+[  315.165955] halk_sse4: ech cat linker64+10d9f1
+[  315.795064] halk_sse4: ech cat linker64+10d856
+[  316.144837] halk_sse4: ech uname linker64+10cb30
+[  316.359230] healthd: battery none chg=
+[  316.632181] halk_sse4: ech cat linker64+51c08
+[  316.970570] halk_sse4: ech cat linker64+51c08
+[  317.328227] halk_sse4: ech cat linker64+51c08
+[  317.328400] halk_sse4: ech cat linker64+117fa7
+[  317.711163] halk_sse4: ech cat linker64+10dbf1
+[  318.034536] halk_sse4: ech cat linker64+10d038
+[  318.349807] halk_sse4: ech dumpsys linker64+10ded1
+[  318.794204] halk_sse4: ech tail linker64+10d856
+[  318.794204] halk_sse4: ech grep linker64+50f2a
+[  319.356907] halk_sse4: ech grep linker64+51c08
+[  319.356964] halk_sse4: ech logcat linker64+51c08
+[  319.614519] logd: logdr: UID=0 GID=0 PID=2092 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  319.683995] halk_sse4: ech logcat logcat+20f35
+[  319.824665] halk_sse4: ech grep libc.so+96b31
+[  319.824665] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  319.976167] halk_sse4: ech grep libc.so+95bdb
+[  319.976241] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  320.126421] halk_sse4: ech Binder:685_9 libc.so+96a31
+[  320.126421] halk_sse4: ech grep libc.so+95bab
+[  320.286325] halk_sse4: ech grep libc.so+95bc0
+[  320.286329] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  320.437204] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  320.437201] halk_sse4: ech grep libc.so+96b31
+[  320.737307] halk_sse4: ech grep libc.so+95bab
+[  320.737348] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  320.887738] halk_sse4: ech grep libc.so+95bf0
+[  320.887741] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  321.036781] halk_sse4: ech grep libc.so+95bf0
+[  321.036781] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  321.183654] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  321.183648] halk_sse4: ech grep libc.so+95b81
+[  321.332196] halk_sse4: ech logcat logcat+20f7a
+[  321.332196] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  321.485164] halk_sse4: ech grep libc.so+95b3c
+[  321.485193] halk_sse4: ech Binder:685_9 libc.so+96a31
+[  321.634910] halk_sse4: ech grep libc.so+95bdb
+[  321.634920] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  321.789544] halk_sse4: ech grep libc.so+95b96
+[  321.789627] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  321.943756] halk_sse4: ech grep libc.so+95b3c
+[  322.093385] halk_sse4: ech grep libc.so+95b96
+[  322.093385] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  322.243348] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  322.243348] halk_sse4: ech grep libc.so+95bc0
+[  322.393675] halk_sse4: ech Binder:685_9 libc.so+96a31
+[  322.393661] halk_sse4: ech grep libc.so+96b31
+[  322.552616] halk_sse4: ech grep libc.so+95bc0
+[  322.552674] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  322.706000] halk_sse4: ech grep libc.so+96b31
+[  322.706035] halk_sse4: ech Binder:685_9 libc.so+96a31
+[  322.857235] halk_sse4: ech grep libc.so+95bf0
+[  322.857237] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  323.009140] halk_sse4: ech grep libc.so+95b3c
+[  323.009164] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  323.160531] halk_sse4: ech logcat logcat+20f7a
+[  323.160535] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  323.312046] halk_sse4: ech grep libc.so+95bc0
+[  323.312046] halk_sse4: ech Binder:685_9 libc.so+96a31
+[  323.467594] halk_sse4: ech grep libc.so+95b81
+[  323.622857] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  323.622857] halk_sse4: ech grep libc.so+95b96
+[  323.771128] halk_sse4: ech grep libc.so+96b31
+[  323.771128] halk_sse4: ech Binder:685_9 libc.so+96a31
+[  324.071318] halk_sse4: ech grep libc.so+96b31
+[  324.071318] halk_sse4: ech Binder:685_9 libmeminfo.so+a087
+[  324.219527] halk_sse4: ech grep libc.so+95bf0
+[  324.219560] halk_sse4: ech Binder:685_9 libc.so+96a31
+[  324.535554] halk_sse4: ech logcat logcat+20f35
+[  324.706210] halk_sse4: ech grep libc.so+95bc0
+[  324.872207] halk_sse4: ech grep libc.so+95bab
+[  325.038499] halk_sse4: ech grep libc.so+96b31
+[  325.171819] halk_sse4: ech grep libc.so+95bf0
+[  325.171822] halk_sse4: ech ps linker64+50f2a
+[  325.311415] halk_sse4: ech grep libc.so+96b31
+[  325.504935] halk_sse4: ech grep libc.so+95bab
+[  325.505026] halk_sse4: ech sh linker64+5025f
+[  325.642979] halk_sse4: ech grep libc.so+95b81
+[  325.643041] halk_sse4: ech cat linker64+5025f
+[  325.796288] halk_sse4: ech grep libc.so+95bab
+[  326.080359] halk_sse4: ech grep libc.so+95bab
+[  326.220860] halk_sse4: ech grep libc.so+95bab
+[  326.346454] halk_sse4: ech grep libc.so+95b96
+[  326.533474] halk_sse4: ech grep libc.so+95b81
+[  326.681133] halk_sse4: ech grep libc.so+95b3c
+[  326.681212] halk_sse4: ech settings linker64+117fa7
+[  326.820248] halk_sse4: ech grep libc.so+96b31
+[  326.820329] halk_sse4: ech cmd linker64+51c08
+[  326.929598] halk_sse4: ech grep libc.so+95b96
+[  327.110692] halk_sse4: ech grep libc.so+95bf0
+[  327.110727] halk_sse4: ech sh linker64+59c81
+[  327.248761] halk_sse4: ech logcat linker64+511d1
+[  327.248759] halk_sse4: ech grep libc.so+95b96
+[  327.332840] logd: logdr: UID=2000 GID=2000 PID=2110 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  327.584052] halk_sse4: ech grep libc.so+95bdb
+[  327.584052] halk_sse4: ech logcat logcat+20f7a
+[  327.772106] halk_sse4: ech grep libc.so+95b81
+[  327.772785] halk_sse4: ech logcat logcat+20f46
+[  327.956534] halk_sse4: ech logcat logcat+20f35
+[  327.956598] halk_sse4: ech adbd adbd+d1982
+[  328.141015] halk_sse4: ech logcat logcat+20f7a
+[  328.141015] halk_sse4: ech grep libc.so+95bdb
+[  328.319252] halk_sse4: ech grep libc.so+95bf0
+[  328.319432] halk_sse4: ech logcat logcat+20f35
+[  328.683691] halk_sse4: ech logcat logcat+20f69
+[  328.983242] halk_sse4: ech logcat logcat+20f69
+[  328.983333] halk_sse4: ech grep libc.so+95bab
+[  329.355389] halk_sse4: ech grep libc.so+95b3c
+[  329.355389] halk_sse4: ech logcat logcat+20f35
+[  329.609211] halk_sse4: ech grep libc.so+95bdb
+[  329.821966] halk_sse4: ech grep libc.so+95bc0
+[  329.822072] halk_sse4: ech sh linker64+5933e
+[  329.955948] halk_sse4: ech grep libc.so+95b3c
+[  330.090870] halk_sse4: ech grep libc.so+95bf0
+[  330.242624] halk_sse4: ech grep libc.so+95bdb
+[  330.368090] halk_sse4: ech grep libc.so+95b3c
+[  330.368094] halk_sse4: ech logcat linker64+10d008
+[  330.407277] logd: logdr: UID=2000 GID=2000 PID=2115 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  330.648536] halk_sse4: ech grep libc.so+96b31
+[  330.915732] halk_sse4: ech logcat logcat+20f7a
+[  330.916056] halk_sse4: ech adbd adbd+d1982
+[  331.173462] halk_sse4: ech logcat logcat+20f46
+[  331.173643] halk_sse4: ech adbd adbd+d1982
+[  331.390234] halk_sse4: ech logcat logcat+20f7a
+[  331.604230] halk_sse4: ech grep libc.so+95b3c
+[  331.604230] halk_sse4: ech logcat logcat+20f7a
+[  331.817063] halk_sse4: ech grep libc.so+95bab
+[  331.817270] halk_sse4: ech logcat logcat+20f35
+[  332.010875] halk_sse4: ech logcat logcat+20f69
+[  332.364813] halk_sse4: ech logcat logcat+20f35
+[  332.562486] halk_sse4: ech grep libc.so+95bf0
+[  332.562576] halk_sse4: ech adbd adbd+d1982
+[  332.760590] halk_sse4: ech logcat logcat+20f7a
+[  332.951356] halk_sse4: ech grep libc.so+95b81
+[  333.093559] halk_sse4: ech logcat logcat+20f69
+[  333.093574] halk_sse4: ech logcat linker64+59c81
+[  333.185439] logd: logdr: UID=2000 GID=2000 PID=2118 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  333.242665] halk_sse4: ech logcat logcat+20f35
+[  333.243490] halk_sse4: ech grep libc.so+95b3c
+[  333.457467] halk_sse4: ech grep libc.so+95bc0
+[  333.837419] halk_sse4: ech grep libc.so+96b31
+[  333.837448] halk_sse4: ech logcat logcat+20f35
+[  334.040381] halk_sse4: ech logcat logcat+20f35
+[  334.040381] halk_sse4: ech grep libc.so+95bab
+[  334.332195] halk_sse4: ech logcat logcat+20f35
+[  334.572221] halk_sse4: ech logcat logcat+20f35
+[  334.572211] halk_sse4: ech grep libc.so+95b3c
+[  334.818245] halk_sse4: ech logcat logcat+20f7a
+[  334.818245] halk_sse4: ech grep libc.so+95b96
+[  335.120198] halk_sse4: ech logcat logcat+20f46
+[  335.359517] halk_sse4: ech grep libc.so+95bdb
+[  335.359516] halk_sse4: ech logcat logcat+20f7a
+[  335.557414] halk_sse4: ech grep libc.so+95b81
+[  335.761808] halk_sse4: ech grep libc.so+95b96
+[  335.946401] halk_sse4: ech grep libc.so+95bdb
+[  335.946628] halk_sse4: ech logcat linker64+4e5e8
+[  336.035135] logd: logdr: UID=2000 GID=2000 PID=2121 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  336.091354] halk_sse4: ech logcat logcat+20f7a
+[  336.287030] halk_sse4: ech grep libc.so+95bc0
+[  336.477350] halk_sse4: ech logcat logcat+20f46
+[  336.477433] halk_sse4: ech grep libc.so+95b3c
+[  336.679913] halk_sse4: ech grep libc.so+95bf0
+[  336.882652] halk_sse4: ech grep libc.so+95b81
+[  336.883138] halk_sse4: ech logcat logcat+20f69
+[  336.883153] halk_sse4: ech adbd adbd+d1982
+[  337.093294] halk_sse4: ech logcat logcat+20f46
+[  337.264140] halk_sse4: ech logcat logcat+20f35
+[  337.264331] halk_sse4: ech grep libc.so+95bdb
+[  337.435395] halk_sse4: ech grep libc.so+95bf0
+[  337.435395] halk_sse4: ech logcat logcat+20f7a
+[  337.603910] halk_sse4: ech logcat logcat+20f7a
+[  337.784248] halk_sse4: ech grep libc.so+95bdb
+[  337.784268] halk_sse4: ech adbd adbd+d1982
+[  337.786118] halk_sse4: ech logcat logcat+20f35
+[  337.948212] halk_sse4: ech grep libc.so+95b96
+[  337.948212] halk_sse4: ech sh linker64+10db56
+[  338.232819] halk_sse4: ech grep libc.so+95b3c
+[  338.232819] halk_sse4: ech sh linker64+5140a
+[  338.371213] halk_sse4: ech dumpsys linker64+511d1
+[  338.371212] halk_sse4: ech grep libc.so+96b31
+[  338.480927] halk_sse4: ech grep libc.so+95bdb
+[  338.709521] halk_sse4: ech grep libc.so+95bdb
+[  338.709525] halk_sse4: ech Binder:189_4 liblayers_proto.so+1e34d
+[  338.874969] halk_sse4: ech grep libc.so+95bab
+[  339.011046] halk_sse4: ech grep libc.so+95b81
+[  339.153465] halk_sse4: ech grep libc.so+95b96
+[  339.318211] halk_sse4: ech grep libc.so+95bc0
+[  339.477383] halk_sse4: ech grep libc.so+95bdb
+[  339.637209] halk_sse4: ech grep libc.so+96b31
+[  339.797230] halk_sse4: ech grep libc.so+96b31
+[  339.958662] halk_sse4: ech grep libc.so+95b96
+[  340.118951] halk_sse4: ech grep libc.so+95b96
+[  340.279349] halk_sse4: ech grep libc.so+95bf0
+[  340.432551] halk_sse4: ech grep libc.so+95bf0
+[  340.589913] halk_sse4: ech grep libc.so+95bab
+[  340.753872] halk_sse4: ech grep libc.so+95bf0
+[  340.913240] halk_sse4: ech grep libc.so+95bab
+[  341.072545] halk_sse4: ech grep libc.so+95b96
+[  341.228521] halk_sse4: ech grep libc.so+95b96
+[  341.388954] halk_sse4: ech grep libc.so+95b96
+[  341.548233] halk_sse4: ech grep libc.so+96b31
+[  341.702547] halk_sse4: ech grep libc.so+95b3c
+[  341.864625] halk_sse4: ech grep libc.so+95b3c
+[  342.018907] halk_sse4: ech grep libc.so+96b31
+[  342.178745] halk_sse4: ech grep libc.so+95bab
+[  342.339417] halk_sse4: ech grep libc.so+95b81
+[  342.499248] halk_sse4: ech grep libc.so+96b31
+[  342.655622] halk_sse4: ech grep libc.so+95bc0
+[  342.810232] halk_sse4: ech grep libc.so+95b81
+[  342.968645] halk_sse4: ech grep libc.so+95bf0
+[  343.125403] halk_sse4: ech grep libc.so+95b81
+[  343.286054] halk_sse4: ech grep libc.so+95b96
+[  343.446568] halk_sse4: ech grep libc.so+96b31
+[  343.603197] halk_sse4: ech grep libc.so+95b81
+[  343.766156] halk_sse4: ech grep libc.so+95b3c
+[  343.931075] halk_sse4: ech grep libc.so+95bf0
+[  344.095599] halk_sse4: ech grep libc.so+95bc0
+[  344.258463] halk_sse4: ech grep libc.so+95bf0
+[  344.421925] halk_sse4: ech grep libc.so+95b96
+[  344.580147] halk_sse4: ech grep libc.so+95bdb
+[  344.996649] halk_sse4: ech grep libc.so+95b96
+[  344.996651] halk_sse4: ech logcat linker64+10d93b
+[  345.098153] logd: logdr: UID=2000 GID=2000 PID=2133 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  345.311756] halk_sse4: ech grep libc.so+95b81
+[  345.312312] halk_sse4: ech adbd adbd+d1982
+[  345.312588] halk_sse4: ech logcat logcat+20f35
+[  345.479935] halk_sse4: ech grep libc.so+95bc0
+[  345.650570] halk_sse4: ech logcat logcat+20f69
+[  345.650902] halk_sse4: ech grep libc.so+95bdb
+[  345.819474] halk_sse4: ech grep libc.so+95b96
+[  345.819758] halk_sse4: ech logcat logcat+20f35
+[  346.076788] halk_sse4: ech grep linker64+4e5e8
+[  346.076788] halk_sse4: ech logcat logcat+20f69
+[  346.277113] logd: logdr: UID=0 GID=0 PID=2136 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  346.364314] halk_sse4: ech logcat logcat+20fcd
+[  346.603784] halk_sse4: ech logcat logcat+20f46
+[  346.869750] halk_sse4: ech logcat logcat+20fac
+[  346.869790] halk_sse4: ech logcat logcat+20f35
+[  346.870377] halk_sse4: ech adbd adbd+d1982
+[  347.107504] halk_sse4: ech logcat logcat+20f69
+[  347.107522] halk_sse4: ech logcat logcat+20f35
+[  347.391705] halk_sse4: ech logcat logcat+20f69
+[  347.391951] halk_sse4: ech adbd adbd+d1982
+[  347.655959] halk_sse4: ech logcat logcat+20f69
+[  347.834158] halk_sse4: ech logcat logcat+20f69
+[  348.033628] halk_sse4: ech logcat logcat+20f69
+[  348.083884] logd: logdr: UID=2000 GID=2000 PID=2139 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  348.553676] halk_sse4: ech adbd adbd+d1982
+[  348.554141] halk_sse4: ech ps linker64+4e5e8
+[  348.554402] halk_sse4: ech logcat logcat+20f7a
+[  349.104954] halk_sse4: ech logcat logcat+20f46
+[  349.105020] halk_sse4: ech tail linker64+6227c
+[  349.351156] logd: logdr: UID=0 GID=0 PID=2145 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[  349.411430] halk_sse4: ech logcat logcat+20f69
+[  349.822700] logd: logdr: UID=0 GID=0 PID=2148 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  349.852794] halk_sse4: ech logcat logcat+20f69
+[  350.260282] halk_sse4: ech sync linker64+10dbf1
+[  350.260680] halk_sse4: ech logcat logcat+20f35
+[  350.622769] halk_sse4: ech umount linker64+10d15d
+[  350.622769] halk_sse4: ech logcat logcat+20f69
+[  350.895738] init: Service 'exec 16 (/system/bin/halk-rapport)' (pid 375) exited with status 0 oneshot service took 306.269012 seconds in background
+[  350.897203] init: Sending signal 9 to service 'exec 16 (/system/bin/halk-rapport)' (pid 375) process group...
+[  350.901691] libprocessgroup: Successfully killed process cgroup uid 0 pid 375 in 3ms
+[  351.126959] halk_sse4: ech cat linker64+10dda1
+[  351.470044] logd: logdr: UID=2000 GID=2000 PID=2155 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  351.762804] halk_sse4: ech logcat logcat+20f69
+[  351.763358] halk_sse4: ech adbd adbd+d1982
+[  352.232251] halk_sse4: ech logcat logcat+20f35
+[  352.669443] halk_sse4: ech logcat logcat+20f35
+[  352.669443] halk_sse4: ech adbd adbd+d1982
+[  353.094028] halk_sse4: ech logcat logcat+20f35
+[  353.505222] halk_sse4: ech logcat logcat+20f35
+[  353.505805] halk_sse4: ech adbd adbd+d1982

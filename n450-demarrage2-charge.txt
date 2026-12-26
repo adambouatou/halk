@@ -1,0 +1,57 @@
+310.70 57.58
+6.08 3.84 1.67 9/709 1755
+some avg10=6.32 avg60=13.12 avg300=7.75 total=34464580
+full avg10=3.82 avg60=9.59 avg300=5.37 total=23683796
+Tasks: 140 total,   2 running, 138 sleeping,   0 stopped,   0 zombie
+  Mem:  1000024K total,   960516K used,    39508K free,     2428K buffers
+ Swap:   750016K total,   211444K used,   538572K free,   560644K cached
+200%cpu   3%user   0%nice   0%sys 140%idle   0%iow   0%irq   0%sirq  57%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 1717 system       10 -10 5.4G 231M 171M R 22.8  23.6   0:07.48 com.android.settings
+  188 root         -3  -8 2.5G  63M  55M S  5.7   6.4   0:16.26 surfaceflinger
+ 1759 shell        20   0 2.0G 4.9M 4.2M R  2.8   0.5   0:00.25 top -b -n 2 -d 5 -m 20
+ 1539 u0_a172      20   0 4.9G  48M  32M S  0.0   4.8   0:00.61 com.android.externalstorage
+ 1495 u0_a168      20   0 4.9G  50M  35M S  0.0   5.1   0:00.86 com.android.providers.calendar
+ 1414 u0_a174      20   0 4.9G  47M  31M S  0.0   4.8   0:00.59 com.android.packageinstaller
+ 1397 u0_a171      20   0 5.0G  52M  36M S  0.0   5.3   0:01.58 android.process.media
+ 1267 system       20   0 5.0G  45M  30M S  0.0   4.6   0:00.89 com.android.keychain
+ 1229 u0_a165      20   0 5.0G  62M  46M S  0.0   6.3   0:02.31 android.process.acore
+ 1225 shell        20   0 2.0G 6.0M 5.8M S  0.0   0.6   0:03.40 adbd --root_seclabel=u:r:su:s0
+ 1183 u0_a214      20   0 5.0G  62M  46M S  0.0   6.2   0:03.15 com.android.providers.media.module
+ 1173 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/1:2H-kblockd]
+ 1144 root          0 -20    0    0    0 I  0.0   0.0   0:00.19 [kworker/0:2H-kblockd]
+ 1113 u0_a198      20   0 5.0G  62M  46M S  0.0   6.3   0:01.63 com.android.inputmethod.latin
+ 1111 u0_a194      20   0 4.9G  52M  36M S  0.0   5.2   0:01.38 com.android.deskclock
+ 1067 u0_a213      20   0 5.0G  64M  46M S  0.0   6.5   0:05.33 com.android.permissioncontroller
+ 1039 u0_a203      20   0 5.3G 153M 120M S  0.0  15.6   0:33.12 com.android.launcher3
+  931 u0_a215      20   0 4.9G  47M  31M S  0.0   4.8   0:01.30 android.ext.services
+  897 radio        20   0 5.0G  75M  57M S  0.0   7.6   0:07.00 com.android.phone
+  845 webview_zygote 20 0  22G  41M  26M S  0.0   4.1   0:00.91 webview_zygote
+
+
+
+Tasks: 136 total,   1 running, 135 sleeping,   0 stopped,   0 zombie
+  Mem:  1000024K total,   960516K used,    39508K free,     2428K buffers
+ Swap:   750016K total,   211444K used,   538572K free,   561000K cached
+200%cpu   0%user   0%nice   0%sys 181%idle   0%iow   0%irq   0%sirq  18%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 1717 system       10 -10 5.4G 231M 171M S  9.8  23.6   0:07.56 com.android.settings
+  232 system       -3   0 2.3G 119M 114M S  1.6  12.1   0:04.50 android.hardware.graphics.composer@2.1-service
+ 1759 shell        20   0 2.0G 5.0M 4.2M R  1.0   0.5   0:00.26 top -b -n 2 -d 5 -m 20
+  188 root         -3  -8 2.5G  63M  55M S  0.6   6.4   0:16.28 surfaceflinger
+ 1225 shell        20   0 2.0G 6.0M 5.8M S  0.2   0.6   0:03.40 adbd --root_seclabel=u:r:su:s0
+  195 system       20   0 2.0G 5.9M 5.6M S  0.2   0.6   0:01.03 hwservicemanager
+   13 root         20   0    0    0    0 I  0.2   0.0   0:04.49 [kworker/u8:0-events_unbound]
+ 1539 u0_a172      20   0 4.9G  48M  32M S  0.0   4.8   0:00.61 com.android.externalstorage
+ 1495 u0_a168      20   0 4.9G  50M  35M S  0.0   5.1   0:00.86 com.android.providers.calendar
+ 1414 u0_a174      20   0 4.9G  47M  31M S  0.0   4.8   0:00.59 com.android.packageinstaller
+ 1397 u0_a171      20   0 5.0G  52M  36M S  0.0   5.3   0:01.58 android.process.media
+ 1267 system       20   0 5.0G  45M  30M S  0.0   4.6   0:00.89 com.android.keychain
+ 1229 u0_a165      20   0 5.0G  62M  46M S  0.0   6.3   0:02.31 android.process.acore
+ 1183 u0_a214      20   0 5.0G  62M  46M S  0.0   6.2   0:03.15 com.android.providers.media.module
+ 1173 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/1:2H-kblockd]
+ 1144 root          0 -20    0    0    0 I  0.0   0.0   0:00.19 [kworker/0:2H-kblockd]
+ 1113 u0_a198      20   0 5.0G  62M  46M S  0.0   6.3   0:01.63 com.android.inputmethod.latin
+ 1111 u0_a194      20   0 4.9G  52M  36M S  0.0   5.2   0:01.38 com.android.deskclock
+ 1067 u0_a213      20   0 5.0G  64M  46M S  0.0   6.5   0:05.33 com.android.permissioncontroller
+ 1039 u0_a203      20   0 5.3G 153M 120M S  0.0  15.6   0:33.12 com.android.launcher3

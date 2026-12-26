@@ -1,0 +1,57 @@
+359.83 57.78
+5.46 4.36 1.96 2/716 1781
+some avg10=7.12 avg60=15.44 avg300=9.34 total=43375010
+full avg10=3.08 avg60=9.10 avg300=5.93 total=28591988
+Tasks: 134 total,   1 running, 133 sleeping,   0 stopped,   0 zombie
+  Mem:  1000024K total,   946104K used,    53920K free,     1388K buffers
+ Swap:   750016K total,   199108K used,   550908K free,   508064K cached
+200%cpu   0%user   0%nice   3%sys 134%idle   0%iow   0%irq   0%sirq  62%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 1785 shell        20   0 2.1G 5.0M 4.3M R 20.6   0.5   0:00.10 top -b -n 2 -d 5 -m 20
+ 1742 system       10 -10 5.2G 220M 162M S 20.6  22.5   0:08.20 com.android.settings
+  231 system       -3   0 2.4G  96M  92M S 10.3   9.8   0:05.16 android.hardware.graphics.composer@2.1-service
+  186 root         -3  -8 2.4G  85M  59M S  3.4   8.7   0:23.75 surfaceflinger
+ 1675 u0_a172      20   0 4.8G  47M  29M S  0.0   4.8   0:00.63 com.android.externalstorage
+ 1621 u0_a168      20   0 4.8G  50M  32M S  0.0   5.1   0:02.14 com.android.providers.calendar
+ 1532 u0_a174      20   0 4.8G  44M  29M S  0.0   4.5   0:00.60 com.android.packageinstaller
+ 1443 u0_a171      20   0 4.8G  50M  33M S  0.0   5.1   0:02.02 android.process.media
+ 1273 u0_a165      20   0 4.8G  61M  45M S  0.0   6.2   0:02.72 android.process.acore
+ 1256 system       20   0 4.8G  46M  30M S  0.0   4.6   0:00.92 com.android.keychain
+ 1232 shell        20   0 2.0G 6.1M 5.8M S  0.0   0.6   0:03.55 adbd --root_seclabel=u:r:su:s0
+ 1192 u0_a214      20   0 4.9G  64M  47M S  0.0   6.5   0:06.85 com.android.providers.media.module
+ 1137 u0_a198      20   0 4.8G  61M  45M S  0.0   6.2   0:02.23 com.android.inputmethod.latin
+ 1125 u0_a194      20   0 4.8G  49M  33M S  0.0   5.0   0:01.60 com.android.deskclock
+ 1083 u0_a203      20   0 5.1G 169M 134M S  0.0  17.3   0:37.63 com.android.launcher3
+  942 radio        20   0 4.9G  76M  53M S  0.0   7.7   0:11.20 com.android.phone
+  900 u0_a215      20   0 4.8G  46M  30M S  0.0   4.7   0:01.62 android.ext.services
+  890 u0_a213      20   0 4.8G  54M  36M S  0.0   5.5   0:07.74 com.android.permissioncontroller
+  860 webview_zygote 20 0  22G  42M  26M S  0.0   4.2   0:00.98 webview_zygote
+  813 u0_a206      20   0 5.3G 231M 157M S  0.0  23.6   1:19.23 com.android.systemui
+
+
+
+Tasks: 134 total,   2 running, 132 sleeping,   0 stopped,   0 zombie
+  Mem:  1000024K total,   946352K used,    53672K free,     1388K buffers
+ Swap:   750016K total,   199108K used,   550908K free,   508064K cached
+200%cpu   1%user   0%nice   0%sys 186%idle   0%iow   0%irq   0%sirq  13%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 1742 system       10 -10 5.2G 220M 162M R  6.2  22.5   0:08.26 com.android.settings
+  186 root         -3  -8 2.4G  85M  59M S  1.8   8.7   0:23.76 surfaceflinger
+ 1785 shell        20   0 2.1G 5.2M 4.3M R  1.4   0.5   0:00.16 top -b -n 2 -d 5 -m 20
+  231 system       -3   0 2.4G  96M  92M S  1.0   9.8   0:05.19 android.hardware.graphics.composer@2.1-service
+ 1232 shell        20   0 2.0G 6.1M 5.8M S  0.6   0.6   0:03.55 adbd --root_seclabel=u:r:su:s0
+  190 lmkd         -2   0 2.1G 3.4M 3.0M S  0.4   0.3   0:02.03 lmkd
+  813 u0_a206      20   0 5.3G 231M 157M S  0.2  23.6   1:19.23 com.android.systemui
+   54 root         20   0    0    0    0 I  0.2   0.0   0:00.30 [kworker/u8:2-kvfree_rcu_reclaim]
+ 1675 u0_a172      20   0 4.8G  47M  29M S  0.0   4.8   0:00.63 com.android.externalstorage
+ 1621 u0_a168      20   0 4.8G  50M  32M S  0.0   5.1   0:02.14 com.android.providers.calendar
+ 1532 u0_a174      20   0 4.8G  44M  29M S  0.0   4.5   0:00.60 com.android.packageinstaller
+ 1443 u0_a171      20   0 4.8G  50M  33M S  0.0   5.1   0:02.02 android.process.media
+ 1273 u0_a165      20   0 4.8G  61M  45M S  0.0   6.2   0:02.72 android.process.acore
+ 1256 system       20   0 4.8G  46M  30M S  0.0   4.6   0:00.92 com.android.keychain
+ 1192 u0_a214      20   0 4.9G  64M  47M S  0.0   6.5   0:06.85 com.android.providers.media.module
+ 1137 u0_a198      20   0 4.8G  61M  45M S  0.0   6.2   0:02.23 com.android.inputmethod.latin
+ 1125 u0_a194      20   0 4.8G  49M  33M S  0.0   5.0   0:01.60 com.android.deskclock
+ 1083 u0_a203      20   0 5.1G 169M 134M S  0.0  17.3   0:37.63 com.android.launcher3
+  942 radio        20   0 4.9G  76M  53M S  0.0   7.7   0:11.20 com.android.phone
+  900 u0_a215      20   0 4.8G  46M  30M S  0.0   4.7   0:01.62 android.ext.services

@@ -1,0 +1,16 @@
+arbre/system/etc/vndkcorevariant.libraries.txt
+arbre/system/etc/vintf/compatibility_matrix.6.xml
+arbre/system/etc/vintf/compatibility_matrix.4.xml
+arbre/system/etc/vintf/compatibility_matrix.3.xml
+arbre/system/etc/vintf/compatibility_matrix.5.xml
+arbre/system/etc/selinux/plat_hwservice_contexts
+arbre/system/vendor/etc/init/android.hardware.media.omx@1.0-service.rc
+arbre/system/vendor/etc/vintf/manifest.xml
+arbre/system/vendor/etc/init/android.hardware.media.omx@1.0-service.rc:service vendor.media.omx /vendor/bin/hw/android.hardware.media.omx@1.0-service
+arbre/system/vendor/etc/init/android.hardware.media.omx@1.0-service.rc:    class main
+arbre/system/vendor/etc/init/android.hardware.media.omx@1.0-service.rc:    user mediacodec
+arbre/system/vendor/etc/init/android.hardware.media.omx@1.0-service.rc:    group camera drmrpc mediadrm
+arbre/system/vendor/etc/init/android.hardware.media.omx@1.0-service.rc:    ioprio rt 4
+arbre/system/vendor/etc/init/android.hardware.media.omx@1.0-service.rc:    writepid /dev/cpuset/foreground/tasks
+declarations retirees de arbre/system/vendor/etc/vintf/manifest.xml
+declarations retirees de arbre/system/vendor/etc/vintf/manifest/android.hardware.thermal@2.0-service.intel.xml

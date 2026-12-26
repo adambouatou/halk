@@ -1,0 +1,48 @@
+Module                  Size  Used by
+bluetooth             716800  0 
+ecdh_generic           12288  1 bluetooth
+ecc                    32768  1 ecdh_generic
+cfg80211             1138688  0 
+snd_hda_codec_generic    90112  1 
+snd_hda_intel          49152  0 
+snd_intel_dspcfg       12288  1 snd_hda_intel
+snd_hda_codec         139264  2 snd_hda_codec_generic,snd_hda_intel
+snd_hda_core          102400  3 snd_hda_codec_generic,snd_hda_intel,snd_hda_codec
+snd_pcm               155648  3 snd_hda_intel,snd_hda_codec,snd_hda_core
+snd_timer              45056  1 snd_pcm
+
+ 0 [Intel          ]: HDA-Intel - HDA Intel
+                      HDA Intel at 0xfebb0000 irq 29
+controlC0
+pcmC0D0c
+pcmC0D0p
+timer
+/system/bin/modprobe
+hdaudio:v1AF40022r00100101a01
+/lib/modules:
+6.18.71+
+
+/system/lib/modules:
+6.18.71+
+essai modprobe :
+Loading module /system/lib/modules/6.18.71+/kernel/sound/core/snd-timer.ko with args ''
+Loading module /system/lib/modules/6.18.71+/kernel/sound/core/snd-pcm.ko with args ''
+Loading module /system/lib/modules/6.18.71+/kernel/sound/hda/core/snd-hda-core.ko with args ''
+Loading module /system/lib/modules/6.18.71+/kernel/sound/hda/common/snd-hda-codec.ko with args ''
+Loading module /system/lib/modules/6.18.71+/kernel/sound/hda/codecs/snd-hda-codec-generic.ko with args ''
+retour 0
+[    0.466077] ACPI: Added _OSI(Module Device)
+[    0.596921] Advanced Linux Sound Architecture Driver Initialized.
+[    0.771812] loop: module loaded
+[    1.211202] PPP BSD Compression module registered
+[    1.212842] PPP Deflate Compression module registered
+[    1.214607] PPP MPPE Compression module registered
+[    1.317575] No soundcards found.
+[    2.701560] init: Overriding previous property 'ro.config.notification_sound':'OnTheHunt.ogg' with new value 'Argon.ogg'
+[    2.855101] ueventd: multiple options lines present for module btusb
+[    2.997534] snd_hda_codec_generic hdaudioC0D0: autoconfig for Generic: line_outs=1 (0x3/0x0/0x0/0x0/0x0) type:line
+[    3.001517] snd_hda_codec_generic hdaudioC0D0:    speaker_outs=0 (0x0/0x0/0x0/0x0/0x0)
+[    3.004710] snd_hda_codec_generic hdaudioC0D0:    hp_outs=0 (0x0/0x0/0x0/0x0/0x0)
+[    3.007601] snd_hda_codec_generic hdaudioC0D0:    mono: mono_out=0x0
+[    3.009938] snd_hda_codec_generic hdaudioC0D0:    inputs:
+[    3.012120] snd_hda_codec_generic hdaudioC0D0:      Line=0x5

@@ -1,0 +1,550 @@
+[    0.000000] Linux version 6.18.71+ (halk@halk) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 2026-12-24
+[    0.000000] Command line: BOOT_IMAGE=/halk/kernel root=/dev/ram0 SRC=HALK androidboot.selinux=permissive SLEEP_STATE=none audit=0 console=ttyS0 console=tty0 androidboot.enable_console=1 ignore_loglevel quiet HWACCEL=0
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000007ffdcfff] usable
+[    0.000000] BIOS-e820: [mem 0x000000007ffdd000-0x000000007fffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff] reserved
+[    0.000000] printk: debug: ignoring loglevel setting.
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] SMBIOS 3.0.0 present.
+[    0.000000] DMI: QEMU HALK-ESSAI, BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x7ffdd max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000000] kvm-clock: using sched offset of 11139371407 cycles
+[    0.000002] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000004] tsc: Detected 2596.146 MHz processor
+[    0.000700] e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+[    0.000703] e820: remove [mem 0x000a0000-0x000fffff] usable
+[    0.000706] last_pfn = 0x7ffdd max_arch_pfn = 0x400000000
+[    0.000871] MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+[    0.000878] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.003014] found SMP MP-table at [mem 0x000f5470-0x000f547f]
+[    0.003074] RAMDISK: [mem 0x35839000-0x36c13fff]
+[    0.003086] ACPI: Early table checksum verification disabled
+[    0.003088] ACPI: RSDP 0x00000000000F52A0 000014 (v00 BOCHS )
+[    0.003093] ACPI: RSDT 0x000000007FFE1D4E 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003096] ACPI: FACP 0x000000007FFE1BEA 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003100] ACPI: DSDT 0x000000007FFE0040 001BAA (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003102] ACPI: FACS 0x000000007FFE0000 000040
+[    0.003103] ACPI: APIC 0x000000007FFE1C5E 000090 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003105] ACPI: HPET 0x000000007FFE1CEE 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003106] ACPI: WAET 0x000000007FFE1D26 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003107] ACPI: Reserving FACP table memory at [mem 0x7ffe1bea-0x7ffe1c5d]
+[    0.003108] ACPI: Reserving DSDT table memory at [mem 0x7ffe0040-0x7ffe1be9]
+[    0.003109] ACPI: Reserving FACS table memory at [mem 0x7ffe0000-0x7ffe003f]
+[    0.003109] ACPI: Reserving APIC table memory at [mem 0x7ffe1c5e-0x7ffe1ced]
+[    0.003109] ACPI: Reserving HPET table memory at [mem 0x7ffe1cee-0x7ffe1d25]
+[    0.003110] ACPI: Reserving WAET table memory at [mem 0x7ffe1d26-0x7ffe1d4d]
+[    0.003184] Zone ranges:
+[    0.003185]   DMA32    [mem 0x0000000000001000-0x000000007ffdcfff]
+[    0.003186]   Normal   empty
+[    0.003187] Movable zone start for each node
+[    0.003187] Early memory node ranges
+[    0.003188]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.003189]   node   0: [mem 0x0000000000100000-0x000000007ffdcfff]
+[    0.003190] Initmem setup node 0 [mem 0x0000000000001000-0x000000007ffdcfff]
+[    0.003196] On node 0, zone DMA32: 1 pages in unavailable ranges
+[    0.005353] On node 0, zone DMA32: 97 pages in unavailable ranges
+[    0.005356] On node 0, zone DMA32: 35 pages in unavailable ranges
+[    0.006294] ACPI: PM-Timer IO Port: 0x608
+[    0.006316] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.006393] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.006395] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.006397] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.006398] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.006398] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.006399] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.006401] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.006402] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.006408] CPU topo: Max. logical packages:   1
+[    0.006408] CPU topo: Max. logical dies:       1
+[    0.006409] CPU topo: Max. dies per package:   1
+[    0.006412] CPU topo: Max. threads per core:   1
+[    0.006413] CPU topo: Num. cores per package:     4
+[    0.006414] CPU topo: Num. threads per package:   4
+[    0.006414] CPU topo: Allowing 4 present CPUs plus 0 hotplug CPUs
+[    0.006440] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.006465] [mem 0x80000000-0xfeffbfff] available for PCI devices
+[    0.006467] Booting paravirtualized kernel on KVM
+[    0.006468] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.011204] setup_percpu: NR_CPUS:8 nr_cpumask_bits:4 nr_cpu_ids:4 nr_node_ids:1
+[    0.011301] percpu: Embedded 53 pages/cpu s178392 r8192 d30504 u524288
+[    0.011304] pcpu-alloc: s178392 r8192 d30504 u524288 alloc=1*2097152
+[    0.011306] pcpu-alloc: [0] 0 1 2 3 
+[    0.011343] Kernel command line: BOOT_IMAGE=/halk/kernel root=/dev/ram0 SRC=HALK androidboot.selinux=permissive SLEEP_STATE=none audit=0 console=ttyS0 console=tty0 androidboot.enable_console=1 ignore_loglevel quiet HWACCEL=0
+[    0.011393] audit: disabled (until reboot)
+[    0.011440] Unknown kernel command line parameters "SRC=HALK SLEEP_STATE=none HWACCEL=0", will be passed to user space.
+[    0.011444] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.011592] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.011642] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.011697] Built 1 zonelists, mobility grouping on.  Total pages: 524155
+[    0.011699] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.016871] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.017126] rcu: Preemptible hierarchical RCU implementation.
+[    0.017126] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+[    0.017127] 	Trampoline variant of Tasks RCU enabled.
+[    0.017128] 	Tracing variant of Tasks RCU enabled.
+[    0.017128] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.017129] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.017137] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.017138] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.018775] NR_IRQS: 4352, nr_irqs: 456, preallocated irqs: 16
+[    0.019055] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.019065] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.019136] Console: colour dummy device 80x25
+[    0.019139] printk: legacy console [tty0] enabled
+[    0.019363] printk: legacy console [ttyS0] enabled
+[    0.221812] ACPI: Core revision 20250807
+[    0.223451] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.226346] APIC: Switch to symmetric I/O mode setup
+[    0.228514] x2apic enabled
+[    0.230148] APIC: Switched APIC routing to: physical x2apic
+[    0.235158] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.237035] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x256c0317579, max_idle_ns: 440795209030 ns
+[    0.240195] Calibrating delay loop (skipped) preset value.. 5192.29 BogoMIPS (lpj=10384584)
+[    0.244596] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.246176] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.248195] mitigations: Enabled attack vectors: user_kernel, user_user, SMT mitigations: auto
+[    0.250744] Speculative Store Bypass: Vulnerable
+[    0.252193] Spectre V2 : Mitigation: Retpolines
+[    0.253553] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.256086] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[    0.256203] x86/fpu: x87 FPU will use FXSAVE
+[    0.274103] Freeing SMP alternatives memory: 44K
+[    0.275507] pid_max: default: 32768 minimum: 301
+[    0.276538] LSM: initializing lsm=capability,landlock,lockdown,yama,selinux
+[    0.279091] landlock: Up and running.
+[    0.280194] Yama: becoming mindful.
+[    0.281249] SELinux:  Initializing.
+[    0.282849] VFS: Disk quotas dquot_6.6.0
+[    0.284210] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.286265] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.288193] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.400587] smpboot: CPU0: AMD Intel Core i7 9xx (Nehalem Class Core i7) (family: 0x6, model: 0x1a, stepping: 0x3)
+[    0.403871] Performance Events: PMU not available due to virtualization, using software events only.
+[    0.404281] signal: max sigframe size: 1440
+[    0.405582] rcu: Hierarchical SRCU implementation.
+[    0.408192] rcu: 	Max phase no-delay instances is 1000.
+[    0.409791] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.412389] smp: Bringing up secondary CPUs ...
+[    0.413898] smpboot: x86: Booting SMP configuration:
+[    0.415378] .... node  #0, CPUs:      #1 #2 #3
+[    0.456280] smp: Brought up 1 node, 4 CPUs
+[    0.460200] smpboot: Total of 4 processors activated (20769.16 BogoMIPS)
+[    0.464301] Memory: 2001432K/2096620K available (15070K kernel code, 1774K rwdata, 6068K rodata, 2416K init, 1320K bss, 90516K reserved, 0K cma-reserved)
+[    0.468355] devtmpfs: initialized
+[    0.469463] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.472197] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    0.475612] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.476373] thermal_sys: Registered thermal governor 'step_wise'
+[    0.476394] cpuidle: using governor menu
+[    0.480664] PCI: Using configuration type 1 for base access
+[    0.482426] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.489553] ACPI: Added _OSI(Module Device)
+[    0.490851] ACPI: Added _OSI(Processor Device)
+[    0.492195] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.494463] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.496862] ACPI: Interpreter enabled
+[    0.500204] ACPI: PM: (supports S0 S3 S5)
+[    0.501422] ACPI: Using IOAPIC for interrupt routing
+[    0.502913] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.504192] PCI: Using E820 reservations for host bridge windows
+[    0.506078] ACPI: Enabled 2 GPEs in block 00 to 0F
+[    0.510186] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.512196] acpi PNP0A03:00: _OSC: OS supports [ASPM ClockPM Segments MSI HPX-Type3]
+[    0.514507] acpi PNP0A03:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+[    0.516200] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    0.520291] PCI host bridge to bus 0000:00
+[    0.521528] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.524193] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.526225] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.528193] pci_bus 0000:00: root bus resource [mem 0x80000000-0xfebfffff window]
+[    0.530399] pci_bus 0000:00: root bus resource [mem 0x100000000-0x17fffffff window]
+[    0.532192] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.533925] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+[    0.537364] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100 conventional PCI endpoint
+[    0.541408] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180 conventional PCI endpoint
+[    0.545460] pci 0000:00:01.1: BAR 4 [io  0xc080-0xc08f]
+[    0.548297] pci 0000:00:01.1: BAR 0 [io  0x01f0-0x01f7]: legacy IDE quirk
+[    0.550407] pci 0000:00:01.1: BAR 1 [io  0x03f6]: legacy IDE quirk
+[    0.552192] pci 0000:00:01.1: BAR 2 [io  0x0170-0x0177]: legacy IDE quirk
+[    0.554225] pci 0000:00:01.1: BAR 3 [io  0x0376]: legacy IDE quirk
+[    0.556524] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+[    0.559900] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    0.560242] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    0.564955] pci 0000:00:02.0: [1af4:1050] type 00 class 0x030000 conventional PCI endpoint
+[    0.569458] pci 0000:00:02.0: BAR 0 [mem 0xfe000000-0xfe7fffff pref]
+[    0.571517] pci 0000:00:02.0: BAR 2 [mem 0xfe800000-0xfe803fff 64bit pref]
+[    0.572215] pci 0000:00:02.0: BAR 4 [mem 0xfebf0000-0xfebf0fff]
+[    0.574041] pci 0000:00:02.0: ROM [mem 0xfebe0000-0xfebeffff pref]
+[    0.576346] pci 0000:00:02.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.581857] pci 0000:00:03.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.586752] pci 0000:00:03.0: BAR 0 [io  0xc000-0xc07f]
+[    0.588214] pci 0000:00:03.0: BAR 1 [mem 0xfebf1000-0xfebf1fff]
+[    0.590238] pci 0000:00:03.0: BAR 4 [mem 0xfe804000-0xfe807fff 64bit pref]
+[    0.594539] pci_bus 0000:00: on NUMA node 0
+[    0.598712] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    0.600372] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    0.602402] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    0.604354] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    0.606294] ACPI: PCI: Interrupt link LNKS configured for IRQ 9
+[    0.608690] SCSI subsystem initialized
+[    0.609461] libata version 3.00 loaded.
+[    0.609461] ACPI: bus type USB registered
+[    0.612208] usbcore: registered new interface driver usbfs
+[    0.613856] usbcore: registered new interface driver hub
+[    0.616198] usbcore: registered new device driver usb
+[    0.617717] pps_core: LinuxPPS API ver. 1 registered
+[    0.619226] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.620195] PTP clock support registered
+[    0.621436] Advanced Linux Sound Architecture Driver Initialized.
+[    0.624361] PCI: Using ACPI for IRQ routing
+[    0.625502] PCI: pci_cache_line_size set to 64 bytes
+[    0.628431] e820: reserve RAM buffer [mem 0x0009fc00-0x0009ffff]
+[    0.630229] e820: reserve RAM buffer [mem 0x7ffdd000-0x7fffffff]
+[    0.632221] pci 0000:00:02.0: vgaarb: setting as boot VGA device
+[    0.634009] pci 0000:00:02.0: vgaarb: bridge control possible
+[    0.635739] pci 0000:00:02.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    0.636193] vgaarb: loaded
+[    0.637085] hpet: 3 channels of 0 reserved for per-cpu timers
+[    0.640266] clocksource: Switched to clocksource kvm-clock
+[    0.642544] pnp: PnP ACPI init
+[    0.643568] pnp 00:02: [dma 2]
+[    0.644754] pnp: PnP ACPI: found 5 devices
+[    0.652809] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    0.655670] NET: Registered PF_INET protocol family
+[    0.657241] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.660083] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.662718] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.665176] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.667414] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.669429] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.671455] UDP-Lite hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.673670] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.675400] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    0.677295] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    0.679164] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    0.681264] pci_bus 0000:00: resource 7 [mem 0x80000000-0xfebfffff window]
+[    0.683342] pci_bus 0000:00: resource 8 [mem 0x100000000-0x17fffffff window]
+[    0.685532] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    0.687303] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    0.689236] PCI: CLS 0 bytes, default 64
+[    0.690602] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x256c0317579, max_idle_ns: 440795209030 ns
+[    0.690683] Unpacking initramfs...
+[    0.701559] Initialise system trusted keyrings
+[    0.703160] workingset: timestamp_bits=46 max_order=19 bucket_order=0
+[    0.706301] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.708299] fuse: init (API version 7.45)
+[    0.718821] Key type asymmetric registered
+[    0.720083] Asymmetric key parser 'x509' registered
+[    0.721602] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[    0.723797] io scheduler mq-deadline registered
+[    0.725174] io scheduler kyber registered
+[    0.726405] io scheduler bfq registered
+[    0.727777] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    0.730066] ACPI: button: Power Button [PWRF]
+[    0.742128] ACPI: \_SB_.LNKB: Enabled at IRQ 10
+[    0.756248] ACPI: \_SB_.LNKC: Enabled at IRQ 11
+[    0.776717] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.779014] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.781862] ACPI: bus type drm_connector registered
+[    0.783645] [drm] pci: virtio-vga detected at 0000:00:02.0
+[    0.785371] virtio-pci 0000:00:02.0: vgaarb: deactivate vga console
+[    0.787688] [drm] features: -virgl +edid -resource_blob -host_visible
+[    0.787690] [drm] features: -context_init
+[    0.792199] [drm] number of scanouts: 1
+[    0.793415] [drm] number of cap sets: 0
+[    0.794905] [drm] Initialized virtio_gpu 0.1.0 for 0000:00:02.0 on minor 0
+[    0.798062] fbcon: virtio_gpudrmfb (fb0) is primary device
+[    0.798141] Console: switching to colour frame buffer device 160x50
+[    0.806476] virtio-pci 0000:00:02.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+[    0.810729] loop: module loaded
+[    0.812242] virtio_blk virtio1: 4/0/0 default/read/poll queues
+[    0.816731] virtio_blk virtio1: [vda] 409600 512-byte logical blocks (210 MB/200 MiB)
+[    0.820382] zram: Added device: zram0
+[    0.823273] scsi host0: ata_piix
+[    0.824681] scsi host1: ata_piix
+[    0.825835] ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc080 irq 14 lpm-pol 0
+[    0.828463] ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc088 irq 15 lpm-pol 0
+[    0.831301] tun: Universal TUN/TAP device driver, 1.6
+[    0.833227] e1000: Intel(R) PRO/1000 Network Driver
+[    0.835121] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    0.837471] PPP generic driver version 2.4.2
+[    0.839146] PPP BSD Compression module registered
+[    0.840769] PPP Deflate Compression module registered
+[    0.842561] PPP MPPE Compression module registered
+[    0.844350] NET: Registered PF_PPPOX protocol family
+[    0.845900] PPTP driver version 0.8.5
+[    0.847366] usbcore: registered new interface driver usb-storage
+[    0.849362] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    0.853653] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    0.855236] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    0.857087] mousedev: PS/2 mouse device common for all mice
+[    0.859177] usbcore: registered new interface driver xpad
+[    0.861250] rtc_cmos PNP0B00:00: RTC can wake from S4
+[    0.861784] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    0.866614] rtc_cmos PNP0B00:00: registered as rtc0
+[    0.870354] rtc_cmos PNP0B00:00: setting system clock to 2026-12-26T10:58:43 UTC (1798282723)
+[    0.873517] rtc_cmos PNP0B00:00: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    0.878445] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    0.883198] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    0.885697] sdhci: Secure Digital Host Controller Interface driver
+[    0.887816] sdhci: Copyright(c) Pierre Ossman
+[    0.889519] hid: raw HID events driver (C) Jiri Kosina
+[    0.891455] usbcore: registered new interface driver usbhid
+[    0.893379] usbhid: USB HID core driver
+[    0.894242] Freeing initrd memory: 20332K
+[    0.895317] ashmem: initialized
+[    0.898601] rust_binder: Loaded Rust Binder.
+[    0.898627] u32 classifier
+[    0.900798]     input device check on
+[    0.902023]     Actions configured
+[    0.903485] xt_time: kernel timezone is -0000
+[    0.904853] gre: GRE over IPv4 demultiplexer driver
+[    0.906382] IPv4 over IPsec tunneling driver
+[    0.909529] Initializing XFRM netlink socket
+[    0.911040] IPsec XFRM device driver
+[    0.912420] NET: Registered PF_INET6 protocol family
+[    0.914786] Segment Routing with IPv6
+[    0.916127] In-situ OAM (IOAM) with IPv6
+[    0.917700] mip6: Mobile IPv6
+[    0.919117] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.921432] NET: Registered PF_PACKET protocol family
+[    0.923151] NET: Registered PF_KEY protocol family
+[    0.924820] l2tp_core: L2TP core driver, V2.0
+[    0.926369] l2tp_ppp: PPPoL2TP kernel driver, V2.0
+[    0.928074] IPI shorthand broadcast: enabled
+[    0.930969] sched_clock: Marking stable (720475775, 209125346)->(933198256, -3597135)
+[    0.933866] registered taskstats version 1
+[    0.935392] Loading compiled-in X.509 certificates
+[    0.937956] Loaded X.509 cert 'Build time autogenerated kernel key: b3d7e05f708297360d42eb9c78c23d40854f4204'
+[    0.942619] Key type .fscrypt registered
+[    0.944006] Key type fscrypt-provisioning registered
+[    0.946171] ALSA device list:
+[    0.947281]   No soundcards found.
+[    0.989868] ata2: found unknown device (class 0)
+[    0.992832] ata2.00: Model 'QEMU HARDDISK', rev '2.5+', applying quirks: bridgeok
+[    0.995348] ata2.00: ATA-7: QEMU HARDDISK, 2.5+, max UDMA/100
+[    0.997423] ata2.00: 10485760 sectors, multi 16: LBA48 
+[    1.000481] scsi 1:0:0:0: Direct-Access     ATA      QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+[    1.003109] sd 1:0:0:0: [sda] 10485760 512-byte logical blocks: (5.37 GB/5.00 GiB)
+[    1.005358] sd 1:0:0:0: [sda] Write Protect is off
+[    1.006886] sd 1:0:0:0: [sda] Mode Sense: 00 3a 00 00
+[    1.008511] sd 1:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[    1.011209] sd 1:0:0:0: [sda] Preferred minimum I/O size 512 bytes
+[    1.053675]  sda: sda1 sda2 sda3
+[    1.055143] sd 1:0:0:0: [sda] Attached SCSI disk
+[    1.057189] Freeing unused kernel image (initmem) memory: 2416K
+[    1.059211] Write protecting the kernel read-only data: 22528k
+[    1.061744] Freeing unused kernel image (text/rodata gap) memory: 1312K
+[    1.064202] Freeing unused kernel image (rodata/data gap) memory: 76K
+[    1.066398] Run /init as init process
+[    1.067713]   with arguments:
+[    1.068803]     /init
+[    1.069702]   with environment:
+[    1.070827]     HOME=/
+[    1.071692]     TERM=linux
+[    1.072657]     SRC=HALK
+[    1.073670]     SLEEP_STATE=none
+[    1.074760]     HWACCEL=0
+[    1.154741] EXT4-fs (sda2): mounted filesystem d58582a6-6f2c-4163-8d35-0732e74791f4 ro with ordered data mode. Quota mode: journalled.
+[    1.191497] EXT4-fs (sda2): re-mounted d58582a6-6f2c-4163-8d35-0732e74791f4 r/w.
+[    1.196527] erofs (device sda3): mounted with root inode @ nid 69.
+[    1.253234] EXT4-fs (sda2): re-mounted d58582a6-6f2c-4163-8d35-0732e74791f4.
+[    1.296657] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
+[    1.328267] init: init first stage started!
+[    1.348691] init: [libfs_mgr]ReadFstabFromDt(): failed to read fstab from dt
+[    1.351166] init: [libfs_mgr]ReadDefaultFstab(): failed to find device default fstab
+[    1.353785] init: failed to read default fstab for first stage mount
+[    1.355916] init: Using Android DT directory /proc/device-tree/firmware/android/
+[    1.358669] init: [libfs_mgr]ReadDefaultFstab(): failed to find device default fstab
+[    1.361811] init: First stage mount skipped (missing/incompatible/empty fstab in device tree)
+[    1.364795] init: Skipped setting INIT_AVB_VERSION (not in recovery mode)
+[    2.269176] random: crng init done
+[    2.282176] init: [libfs_mgr]ReadDefaultFstab(): failed to find device default fstab
+[    2.284402] init: Could not read default fstab
+[    2.286549] init: Could not find mount entry for /system
+[    2.288129] init: Opening SELinux policy
+[    2.295514] init: Loading SELinux policy
+[    2.300100] SELinux:  Permission firmware_load in class system not defined in policy.
+[    2.302707] SELinux:  Permission kexec_image_load in class system not defined in policy.
+[    2.305466] SELinux:  Permission kexec_initramfs_load in class system not defined in policy.
+[    2.308263] SELinux:  Permission policy_load in class system not defined in policy.
+[    2.310838] SELinux:  Permission x509_certificate_load in class system not defined in policy.
+[    2.313790] SELinux:  Permission watch_mountns in class file not defined in policy.
+[    2.315992] SELinux:  Permission watch_mountns in class dir not defined in policy.
+[    2.318217] SELinux:  Permission watch_mountns in class lnk_file not defined in policy.
+[    2.320522] SELinux:  Permission watch_mountns in class chr_file not defined in policy.
+[    2.322839] SELinux:  Permission watch_mountns in class blk_file not defined in policy.
+[    2.325103] SELinux:  Permission watch_mountns in class sock_file not defined in policy.
+[    2.327452] SELinux:  Permission watch_mountns in class fifo_file not defined in policy.
+[    2.330761] SELinux:  Permission nlmsg in class netlink_route_socket not defined in policy.
+[    2.333549] SELinux:  Permission nlmsg in class netlink_tcpdiag_socket not defined in policy.
+[    2.335941] SELinux:  Permission nlmsg in class netlink_xfrm_socket not defined in policy.
+[    2.338297] SELinux:  Permission nlmsg in class netlink_audit_socket not defined in policy.
+[    2.340702] SELinux:  Permission bpf in class capability2 not defined in policy.
+[    2.342822] SELinux:  Permission checkpoint_restore in class capability2 not defined in policy.
+[    2.345284] SELinux:  Permission bpf in class cap2_userns not defined in policy.
+[    2.347427] SELinux:  Permission checkpoint_restore in class cap2_userns not defined in policy.
+[    2.350396] SELinux:  Class mctp_socket not defined in policy.
+[    2.352322] SELinux:  Permission watch_mountns in class anon_inode not defined in policy.
+[    2.355004] SELinux:  Class io_uring not defined in policy.
+[    2.356858] SELinux:  Class user_namespace not defined in policy.
+[    2.358894] SELinux: the above unknown classes and permissions will be denied
+[    2.362290] SELinux:  policy capability network_peer_controls=1
+[    2.364241] SELinux:  policy capability open_perms=1
+[    2.365950] SELinux:  policy capability extended_socket_class=1
+[    2.368566] SELinux:  policy capability always_check_network=0
+[    2.371105] SELinux:  policy capability cgroup_seclabel=0
+[    2.373468] SELinux:  policy capability nnp_nosuid_transition=1
+[    2.375275] SELinux:  policy capability genfs_seclabel_symlinks=0
+[    2.377010] SELinux:  policy capability ioctl_skip_cloexec=0
+[    2.378740] SELinux:  policy capability userspace_initial_context=0
+[    2.380809] SELinux:  policy capability netlink_xperm=0
+[    2.382673] SELinux:  policy capability netif_wildcard=0
+[    2.384492] SELinux:  policy capability genfs_seclabel_wildcard=0
+[    2.386557] SELinux:  policy capability functionfs_seclabel=0
+[    2.409330] SELinux: init (1) wrote to checkreqprot. This is no longer supported.
+[    2.414400] selinux: SELinux: Loaded file_contexts
+[    2.416020] selinux: 
+[    2.429202] init: init second stage started!
+[    2.439555] init: Using Android DT directory /proc/device-tree/firmware/android/
+[    2.443442] init: Couldn't load property file '/vendor/default.prop': open() failed: No such file or directory: No such file or directory
+[    2.447628] init: Overriding previous property 'dalvik.vm.heapgrowthlimit':'128m' with new value '192m'
+[    2.450702] init: Overriding previous property 'dalvik.vm.heapsize':'256m' with new value '512m'
+[    2.454890] init: Couldn't load property file '/odm_dlkm/etc/build.prop': open() failed: No such file or directory: No such file or directory
+[    2.459612] init: Overriding previous property 'ro.config.notification_sound':'OnTheHunt.ogg' with new value 'Argon.ogg'
+[    2.463150] init: Overriding previous property 'ro.config.alarm_alert':'Alarm_Classic.ogg' with new value 'Hassium.ogg'
+[    2.466892] init: Could not set 'ro.build.tags' to 'test-keys' while loading .prop filesRead-only property was already set
+[    2.470501] init: Could not set 'ro.build.type' to 'userdebug' while loading .prop filesRead-only property was already set
+[    2.656513] ueventd: ueventd started!
+[    2.658633] selinux: SELinux: Loaded file_contexts
+[    2.660120] selinux: 
+[    2.661614] ueventd: Parsing file /system/etc/ueventd.rc...
+[    2.663316] ueventd: Added '/vendor/etc/ueventd.rc' to import list
+[    2.665722] ueventd: Added '/odm/etc/ueventd.rc' to import list
+[    2.669218] ueventd: Parsing file /vendor/etc/ueventd.rc...
+[    2.671236] ueventd: Parsing file /odm/etc/ueventd.rc...
+[    2.673044] ueventd: Unable to read config file '/odm/etc/ueventd.rc': open() failed: No such file or directory
+[    2.684650] ueventd: multiple options lines present for module btusb
+[    3.453236] input: Android Power Button as /devices/virtual/input/input4
+[    3.545487] apexd: This device does not support updatable APEX. Exiting
+[    3.547867] apexd: Marking APEXd as activated
+[    3.575636] vdc: Waited 0ms for vold
+[    3.671067] apexd: This device does not support updatable APEX. Exiting
+[    3.673171] apexd: Marking APEXd as ready
+[    3.710985] zram0: detected capacity change from 0 to 3045360
+[    3.725621] Adding 1522676k swap on /dev/block/zram0.  Priority:-2 extents:1 across:1522676k SS
+[    3.726426] logd: logd reinit
+[    3.732463] logd: FrameworkListener: read() failed (Connection reset by peer)
+[    3.741045] logd: logdr: UID=0 GID=0 PID=382 b tail=0 logMask=d pid=0 start=0ns deadline=0ns
+[    3.745284] logd: logdr: UID=0 GID=0 PID=380 b tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[    3.976302] healthd: No battery devices found
+[    3.978593] HealthLoop: StartLoop called...
+[    3.980649] HealthLoop: InitInternal called...
+[    3.983346] healthd: battery none chg=
+[    4.293186] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    4.297677] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    4.300851] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    8.885647] init: starting service 'vendor.audio-hal'...
+[    8.894719] init: starting service 'audioserver'...
+[    8.897089] init: processing action (init.svc.audioserver=running) from (/system/etc/init/audioserver.rc:38)
+[    8.901341] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:40) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[    8.908401] init: Command 'start audio_proxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:41) took 0ms and failed: service audio_proxy_service not found
+[    8.915526] init: Command 'start vendor.audio-hal-2-0' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:43) took 0ms and failed: service vendor.audio-hal-2-0 not found
+[    8.923106] init: Command 'start audio-hal-2-0' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:44) took 0ms and failed: service audio-hal-2-0 not found
+[    9.049284] init: starting service 'cameraserver'...
+[    9.061583] init: starting service 'media'...
+[    9.063688] init: processing action (init.svc.media=*) from (/system/etc/init/mediaserver.rc:1)
+[   14.294284] healthd: battery none chg=
+[   14.616753] init: processing action (sys.sysctl.extra_free_kbytes=*) from (/system/etc/init/hw/init.rc:1203)
+[   16.278566] init: processing action (sys.audio.restart.hal=1) from (/system/etc/init/audioserver.rc:46)
+[   16.282197] init: Sending signal 9 to service 'vendor.audio-hal' (pid 545) process group...
+[   16.295562] libprocessgroup: Successfully killed process cgroup uid 1041 pid 545 in 10ms
+[   16.299315] init: Service 'vendor.audio-hal' (pid 545) received signal 9
+[   16.303381] init: Service 'audioserver' (pid 546) exited with status 1
+[   16.306488] init: Sending signal 9 to service 'audioserver' (pid 546) process group...
+[   16.309074] libprocessgroup: Successfully killed process cgroup uid 1041 pid 546 in 0ms
+[   16.313199] init: starting service 'vendor.audio-hal'...
+[   16.325638] init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[   20.540878] init: processing action (sys.boot_completed=1) from (/system/etc/init/hw/init.rc:1194)
+[   20.545963] init: starting service 'exec 25 (/bin/rm -rf /data/per_boot)'...
+[   20.552912] init: SVC_EXEC service 'exec 25 (/bin/rm -rf /data/per_boot)' pid 1277 (uid 1000 gid 1000+0 context default) started; waiting...
+[   20.561651] init: Service 'exec 25 (/bin/rm -rf /data/per_boot)' (pid 1277) exited with status 0 waiting took 0.011000 seconds
+[   20.566465] init: Sending signal 9 to service 'exec 25 (/bin/rm -rf /data/per_boot)' (pid 1277) process group...
+[   20.569866] libprocessgroup: Successfully killed process cgroup uid 1000 pid 1277 in 0ms
+[   20.573064] init: processing action (sys.boot_completed=1) from (/init.bliss_x86_64.rc:150)
+[   20.577078] init: starting service 'exec 26 (/system/bin/logwrapper /system/bin/sh /system/etc/init.sh bootcomplete)'...
+[   20.583120] init: SVC_EXEC service 'exec 26 (/system/bin/logwrapper /system/bin/sh /system/etc/init.sh bootcomplete)' pid 1306 (uid 0 gid 0+0 context u:r:init:s0) started; waiting...
+[   20.721485] Bluetooth: Core ver 2.22
+[   20.722941] NET: Registered PF_BLUETOOTH protocol family
+[   20.725368] Bluetooth: HCI device and connection manager initialized
+[   20.727432] Bluetooth: HCI socket layer initialized
+[   20.729787] Bluetooth: L2CAP socket layer initialized
+[   20.731676] Bluetooth: SCO socket layer initialized
+[   24.900657] init: Service 'exec 26 (/system/bin/logwrapper /system/bin/sh /system/etc/init.sh bootcomplete)' (pid 1306) exited with status 0 waiting took 4.317000 seconds
+[   25.162117] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[   25.162124] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[   25.164759] rust_binder: 616:1842 reply to 1847 failed: BR_DEAD_REPLY
+[   25.445075] EXT4-fs (vda): mounted filesystem a6892e8c-11d6-4bd8-8fa9-2e9afd516450 r/w with ordered data mode. Quota mode: none.
+[   27.219891] init: Service 'exec 30 (/system/bin/halk-barre)' (pid 1841) exited with status 0 oneshot service took 2.236000 seconds in background
+[   27.228554] init: Sending signal 9 to service 'exec 30 (/system/bin/halk-barre)' (pid 1841) process group...
+[   27.240496] libprocessgroup: Successfully killed process cgroup uid 0 pid 1841 in 0ms
+[   37.455895] init: Sending signal 9 to service 'idmap2d' (pid 473) process group...
+[   37.463361] libprocessgroup: Successfully killed process cgroup uid 1000 pid 473 in 5ms
+[   37.465899] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 616 (system_server)
+[   37.468680] init: Service 'idmap2d' (pid 473) received signal 9
+[   51.005733] init: Service 'exec 15 (/system/bin/halk-lmkd)' (pid 357) exited with status 0 oneshot service took 47.320000 seconds in background
+[   51.009637] init: Sending signal 9 to service 'exec 15 (/system/bin/halk-lmkd)' (pid 357) process group...
+[   51.017726] libprocessgroup: Successfully killed process cgroup uid 0 pid 357 in 5ms
+[   51.020103] init: Killed 4 additional processes from a oneshot process group for service 'exec 15 (/system/bin/halk-lmkd)'. This is new behavior, previously child processes would not be killed in this case.
+[   51.025575] init: Untracked pid 380 received signal 9
+[   51.027239] init: Untracked pid 381 received signal 9
+[   51.028898] init: Untracked pid 382 received signal 9
+[   51.030691] init: Untracked pid 383 received signal 9
+[   63.958766] logd: logdr: UID=0 GID=0 PID=2728 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   64.282142] logd: logdr: UID=0 GID=0 PID=2732 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   64.395759] logd: logdr: UID=0 GID=0 PID=2738 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[   64.401402] logd: logdr: UID=0 GID=0 PID=2741 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  124.692708] logd: logdr: UID=0 GID=0 PID=2816 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  125.039553] logd: logdr: UID=0 GID=0 PID=2820 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  125.169566] logd: logdr: UID=0 GID=0 PID=2826 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[  125.175196] logd: logdr: UID=0 GID=0 PID=2829 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  125.199796] init: Service 'exec 16 (/system/bin/halk-rapport)' (pid 358) exited with status 0 oneshot service took 121.513000 seconds in background
+[  125.204058] init: Sending signal 9 to service 'exec 16 (/system/bin/halk-rapport)' (pid 358) process group...
+[  125.207231] libprocessgroup: Successfully killed process cgroup uid 0 pid 358 in 0ms
+[  164.407366] init: starting service 'idmap2d'...
+[  164.416590] init: Control message: Processed ctl.start for 'idmap2d' from pid: 616 (system_server)
+[  174.446391] init: Sending signal 9 to service 'idmap2d' (pid 2961) process group...
+[  174.454073] libprocessgroup: Successfully killed process cgroup uid 1000 pid 2961 in 5ms
+[  174.456828] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 616 (system_server)
+[  174.459696] init: Service 'idmap2d' (pid 2961) received signal 9
+[  181.754967] init: Received sys.powerctl='shutdown,' from pid: 616 (system_server)
+[  181.757410] init: sys.powerctl: do_shutdown: 0 IsShuttingDown: 0
+[  181.759684] init: Got shutdown_command 'shutdown,' Calling HandlePowerctlMessage()
+[  181.762805] init: Clear action queue and start shutdown trigger
+[  181.765183] init: Entering shutdown mode
+[  181.766522] init: processing action (shutdown_done) from (<Builtin Action>:0)
+[  181.768726] init: Reboot start, reason: shutdown,, reboot_target: 
+[  181.770728] init: Shutdown timeout: 6000 ms
+[  181.772080] init: Create reboot monitor thread.
+[  181.773924] init: shutdown_timeout_timespec.tv_sec: 487
+[  181.881491] ueventd: LoadWithAliases was unable to load input:b0000v0000p0000e0000-e0,1,k74,8F,ramlsfw
+[  181.984205] vdc: Waited 0ms for vold
+[  181.990799] vdc: Waited 0ms for vold
+[  181.992026] rust_binder: Failed to allocate buffer. len:104, is_oneway:true
+[  182.065330] zram0: detected capacity change from 3045360 to 0
+[  182.138522] EXT4-fs (vda): unmounting filesystem a6892e8c-11d6-4bd8-8fa9-2e9afd516450.
+[  182.343378] sd 1:0:0:0: [sda] Synchronizing SCSI cache
+[  182.345378] sd 1:0:0:0: [sda] Stopping disk
+[  182.369365] Console: switching to colour dummy device 80x25
+[  182.381672] ACPI: PM: Preparing to enter system sleep state S5
+[  182.383617] reboot: Power down

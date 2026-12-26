@@ -1,0 +1,56 @@
+info: downloading 2 components
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded libc v0.2.192
+   Compiling libc v0.2.192
+   Compiling halk-affichage v0.1.0 (/home/runner/work/halk/halk/composants/affichage)
+    Finished `release` profile [optimized] target(s) in 15.85s
+     Running unittests src/lib.rs (target/release/build/halk-affichage/7d7bef50a012f934/out/halk_affichage-7d7bef50a012f934)
+
+running 7 tests
+test hwc::tests::couches_client_contigues ... ok
+test gralloc::tests::cycle_complet ... ok
+test pixels::tests::melange_identique_a_la_reference ... ok
+test pixels::tests::permutation_et_formats ... ok
+test pixels::tests::lignes_identiques_a_la_reference ... ok
+test hwc::tests::partiel_egal_complet ... ok
+test hwc::tests::vitesse ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+   Doc-tests halk_affichage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Compiling libc v0.2.192
+   Compiling halk-affichage v0.1.0 (/home/runner/work/halk/halk/composants/affichage)
+    Finished `release` profile [optimized] target(s) in 4.53s
+  0x0000000000000001 (NEEDED)          Shared library: [libdl.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libc.so]
+    59: 000000000007e0d8   248 OBJECT  GLOBAL DEFAULT    22 HMI
+   Compiling halk-affichage v0.1.0 (/home/runner/work/halk/halk/composants/affichage)
+    Finished `release` profile [optimized] target(s) in 1.86s
+  0x0000000000000001 (NEEDED)          Shared library: [libdl.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libc.so]
+    48: 000000000005b3c0   344 OBJECT  GLOBAL DEFAULT    22 HMI
+   Compiling libc v0.2.192
+   Compiling halk-affichage v0.1.0 (/home/runner/work/halk/halk/composants/affichage)
+    Finished `release` profile [optimized] target(s) in 2.58s
+  0x00000001 (NEEDED)          Shared library: [libdl.so]
+  0x00000001 (NEEDED)          Shared library: [libc.so]
+    48: 00053d5c   176 OBJECT  GLOBAL DEFAULT    22 HMI
+instructions SSE4 restantes : 125
+/home/runner/work/halk/halk/composants/affichage/../../sortie-composants/lib:
+total 336
+drwxr-xr-x 2 runner runner   4096 Dec 26 10:50 .
+drwxr-xr-x 4 runner runner   4096 Dec 26 10:49 ..
+-rwxr-xr-x 1 runner runner 334608 Dec 26 10:50 gralloc.default.so
+
+/home/runner/work/halk/halk/composants/affichage/../../sortie-composants/lib64:
+total 796
+drwxr-xr-x 2 runner runner   4096 Dec 26 10:50 .
+drwxr-xr-x 4 runner runner   4096 Dec 26 10:49 ..
+-rwxr-xr-x 1 runner runner 329992 Dec 26 10:50 gralloc.default.so
+-rwxr-xr-x 1 runner runner 473128 Dec 26 10:50 hwcomposer.default.so

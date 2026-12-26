@@ -1,0 +1,137 @@
+Audio event log: audio services lifecycle
+12-26 11:02:22:968 AudioService()
+12-26 11:02:23:004 VSS() stream:9 initStreamVolume=100
+12-26 11:02:23:004 VSS() stream:10 initStreamVolume=100
+12-26 11:02:23:005 VSS() stream:11 initStreamVolume=100
+12-26 11:02:23:005 AudioService(): initStreamVolume succeeded but invalid mix/max levels, will retry
+12-26 11:02:23:006 onAudioServerDied() audioserver died
+12-26 11:02:23:714 onAudioServerDied() audioserver started
+12-26 11:02:23:757 after audioserver restart: initStreamVolume succeeded
+12-26 11:02:25:014 VSS(): initStreamVolume succeeded
+
+Message handler (watch for unhandled messages):
+  Handler (com.android.server.audio.AudioService$AudioHandler) {1db5556} @ 375893
+    Looper (AudioService, tid 93) {4e7b9d7}
+      (Total messages: 0, polling=true, quitting=false)
+
+MediaFocusControl dump time: 11:08:25 AM
+
+Audio Focus stack entries (last is top of stack):
+  source:android.os.BinderProxy@493d2c4 -- pack: com.android.music -- client: android.media.AudioManager@157221dcom.android.music.AudioPreview$2@dec8c92 -- gain: GAIN_TRANSIENT -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10200 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0x800 tags= bundle=null -- sdk:29
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+
+ In ring or call: false
+
+
+
+Audio event log: focus commands as seen by MediaFocusControl
+12-26 11:07:17:733 requestAudioFocus() from uid/pid 10206/813 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@ef126c5 callingPack=com.android.systemui req=3 flags=0x0 sdk=32
+12-26 11:07:19:688 abandonAudioFocus() from uid/pid 10206/813 clientId=android.media.AudioManager@ef126c5
+12-26 11:08:07:430 requestAudioFocus() from uid/pid 10200/4241 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@157221dcom.android.music.AudioPreview$2@dec8c92 callingPack=com.android.music req=2 flags=0x0 sdk=29
+Multi Audio Focus enabled :false
+
+Stream volumes (device: index)
+- STREAM_VOICE_CALL:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 5
+   streamVolume:3
+   Current: 2 (speaker): 3, 40000000 (default): 3
+   Devices: speaker
+- STREAM_SYSTEM:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 5
+   Devices: speaker
+- STREAM_RING:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 5
+   Devices: speaker
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 40000000 (default): 5
+   Devices: speaker
+- STREAM_ALARM:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 7
+   streamVolume:6
+   Current: 2 (speaker): 6, 40000000 (default): 6
+   Devices: speaker
+- STREAM_NOTIFICATION:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 5
+   Devices: speaker
+- STREAM_BLUETOOTH_SCO:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 7
+   Devices: speaker
+- STREAM_SYSTEM_ENFORCED:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 5
+   Devices: speaker
+- STREAM_DTMF:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 40000000 (default): 11
+   Devices: speaker
+- STREAM_TTS:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 40000000 (default): 5
+   Devices: speaker
+- STREAM_ACCESSIBILITY:
+state: RUNNING
+owner_pid   : 3813
+trigger_time: 1798283287.448105792
+tstamp      : 1798283305.410026373
+delay       : 1217
+avail       : 2879
+avail_max   : 3584
+-----
+hw_ptr      : 863039
+appl_ptr    : 864256
+access: RW_INTERLEAVED
+format: S16_LE
+subformat: STD
+channels: 2
+rate: 48000 (48000/1)
+period_size: 512
+buffer_size: 4096

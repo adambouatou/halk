@@ -1,0 +1,57 @@
+338.10 57.69
+4.88 3.82 1.72 2/718 2125
+some avg10=0.02 avg60=1.75 avg300=1.41 total=6574829
+full avg10=0.01 avg60=0.93 avg300=0.78 total=3940066
+Tasks: 145 total,   2 running, 143 sleeping,   0 stopped,   0 zombie
+  Mem:  1000028K total,   960748K used,    39280K free,     4736K buffers
+ Swap:   750020K total,   140364K used,   609656K free,   535120K cached
+200%cpu  80%user   0%nice  37%sys  83%idle   0%iow   0%irq   0%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 2093 root         20   0 2.1G 4.8M 4.3M R 96.6   0.4   0:15.85 grep -aE ANR in|Reason: exec|WATCHDOG KILLING|Boot is finished|SystemUIService: Init|lowmemorykiller: Kill|JNI_CreateJavaVM failed
+ 2129 shell        20   0 2.0G 5.1M 4.3M R 16.6   0.5   0:00.33 top -b -n 2 -d 5 -m 20
+ 2092 root         20   0 2.0G 3.5M 3.1M S  3.3   0.3   0:00.92 logcat -d
+  685 system       18  -2 6.2G 220M 168M S  3.3  22.5   1:19.69 system_server
+ 2109 root         20   0    0    0    0 I  0.0   0.0   0:00.00 [kworker/0:0-events]
+ 2094 root         20   0 2.0G 4.8M 4.3M S  0.0   0.4   0:00.16 tail -n 60
+ 1997 root         20   0 2.1G 4.9M 4.3M S  0.0   0.5   0:00.33 sed -E s/([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}/xx:xx:xx:xx:xx:xx/g; s/(SSID|ssid)[= ][^ ]*/\1=masque/g
+ 1996 root         20   0 2.0G 1.2M 1.2M S  0.0   0.1   0:00.21 sh /system/bin/halk-rapport
+ 1968 u0_a172      20   0 4.8G  65M  45M S  0.0   6.6   0:00.30 com.android.externalstorage
+ 1940 u0_a168      20   0 4.9G  69M  48M S  0.0   7.0   0:00.44 com.android.providers.calendar
+ 1911 u0_a174      20   0 4.8G  60M  39M S  0.0   6.0   0:00.25 com.android.packageinstaller
+ 1895 u0_a171      20   0 4.9G  68M  47M S  0.0   6.9   0:00.78 android.process.media
+ 1777 system       20   0 4.9G  59M  38M S  0.0   5.9   0:00.50 com.android.keychain
+ 1746 u0_a214      20   0 5.0G  81M  57M S  0.0   8.2   0:03.56 com.android.providers.media.module
+ 1735 u0_a165      20   0 4.9G  77M  54M S  0.0   7.8   0:02.00 android.process.acore
+ 1713 shell        20   0 2.1G 6.5M 5.5M S  0.0   0.6   0:06.37 adbd --root_seclabel=u:r:su:s0
+ 1705 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/0:2H-kblockd]
+ 1636 u0_a194      20   0 4.9G  61M  42M S  0.0   6.2   0:00.99 com.android.deskclock
+ 1608 u0_a198      20   0 4.9G  72M  51M S  0.0   7.3   0:01.51 com.android.inputmethod.latin
+ 1534 u0_a203      10 -10 5.2G 212M 153M S  0.0  21.6   0:21.51 com.android.launcher3
+
+
+
+Tasks: 144 total,   2 running, 142 sleeping,   0 stopped,   0 zombie
+  Mem:  1000028K total,   961048K used,    38980K free,     4744K buffers
+ Swap:   750020K total,   140364K used,   609656K free,   535120K cached
+200%cpu  79%user   0%nice  27%sys  94%idle   0%iow   0%irq   0%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 2093 root         20   0 2.1G 4.8M 4.3M R 99.8   0.4   0:16.14 grep -aE ANR in|Reason: exec|WATCHDOG KILLING|Boot is finished|SystemUIService: Init|lowmemorykiller: Kill|JNI_CreateJavaVM failed
+ 2129 shell        20   0 2.0G 5.2M 4.3M R  1.2   0.5   0:00.38 top -b -n 2 -d 5 -m 20
+ 1713 shell        20   0 2.1G 6.5M 5.5M S  0.4   0.6   0:06.37 adbd --root_seclabel=u:r:su:s0
+   40 root         20   0    0    0    0 I  0.2   0.0   0:00.41 [kworker/1:1-events]
+ 2109 root         20   0    0    0    0 I  0.0   0.0   0:00.00 [kworker/0:0-events]
+ 2094 root         20   0 2.0G 4.8M 4.3M S  0.0   0.4   0:00.16 tail -n 60
+ 1997 root         20   0 2.1G 4.9M 4.3M S  0.0   0.5   0:00.33 sed -E s/([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}/xx:xx:xx:xx:xx:xx/g; s/(SSID|ssid)[= ][^ ]*/\1=masque/g
+ 1996 root         20   0 2.0G 1.2M 1.2M S  0.0   0.1   0:00.21 sh /system/bin/halk-rapport
+ 1968 u0_a172      20   0 4.8G  65M  45M S  0.0   6.6   0:00.30 com.android.externalstorage
+ 1940 u0_a168      20   0 4.9G  69M  48M S  0.0   7.0   0:00.44 com.android.providers.calendar
+ 1911 u0_a174      20   0 4.8G  60M  39M S  0.0   6.0   0:00.25 com.android.packageinstaller
+ 1895 u0_a171      20   0 4.9G  68M  47M S  0.0   6.9   0:00.78 android.process.media
+ 1777 system       20   0 4.9G  59M  38M S  0.0   5.9   0:00.50 com.android.keychain
+ 1746 u0_a214      20   0 5.0G  81M  57M S  0.0   8.2   0:03.56 com.android.providers.media.module
+ 1735 u0_a165      20   0 4.9G  77M  54M S  0.0   7.8   0:02.00 android.process.acore
+ 1705 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/0:2H-kblockd]
+ 1636 u0_a194      20   0 4.9G  61M  42M S  0.0   6.2   0:00.99 com.android.deskclock
+ 1608 u0_a198      20   0 4.9G  72M  51M S  0.0   7.3   0:01.51 com.android.inputmethod.latin
+ 1534 u0_a203      10 -10 5.2G 212M 153M S  0.0  21.6   0:21.51 com.android.launcher3
+ 1429 system       20   0 5.2G 130M 109M S  0.0  13.2   0:06.72 com.android.settings

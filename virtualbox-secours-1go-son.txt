@@ -1,0 +1,137 @@
+Audio event log: audio services lifecycle
+12-26 11:08:48:734 AudioService()
+12-26 11:08:50:642 AudioService(): initStreamVolume succeeded but invalid mix/max levels, will retry
+12-26 11:08:50:657 onAudioServerDied() audioserver died
+12-26 11:08:51:159 onAudioServerDied() audioserver started
+12-26 11:08:51:271 after audioserver restart: initStreamVolume succeeded
+12-26 11:08:52:647 AudioService(): initStreamVolume succeeded
+
+Message handler (watch for unhandled messages):
+  Handler (com.android.server.audio.AudioService$AudioHandler) {d5c1f52} @ 359879
+    Looper (AudioService, tid 94) {d308223}
+      (Total messages: 0, polling=true, quitting=false)
+
+MediaFocusControl dump time: 11:14:36 AM
+
+Audio Focus stack entries (last is top of stack):
+  source:android.os.BinderProxy@f604320 -- pack: com.android.music -- client: android.media.AudioManager@97fd88com.android.music.AudioPreview$2@f269321 -- gain: GAIN_TRANSIENT -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10200 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0x800 tags= bundle=null -- sdk:29
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+
+ In ring or call: false
+
+
+
+Audio event log: focus commands as seen by MediaFocusControl
+12-26 11:13:30:784 requestAudioFocus() from uid/pid 10206/742 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@191acf4 callingPack=com.android.systemui req=3 flags=0x0 sdk=32
+12-26 11:13:32:652 abandonAudioFocus() from uid/pid 10206/742 clientId=android.media.AudioManager@191acf4
+12-26 11:14:18:315 requestAudioFocus() from uid/pid 10200/3412 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@97fd88com.android.music.AudioPreview$2@f269321 callingPack=com.android.music req=2 flags=0x0 sdk=29
+Multi Audio Focus enabled :false
+
+Stream volumes (device: index)
+- STREAM_VOICE_CALL:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 5
+   streamVolume:3
+   Current: 2 (speaker): 3, 40000000 (default): 3
+   Devices: speaker
+- STREAM_SYSTEM:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 5
+   Devices: speaker
+- STREAM_RING:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 5
+   Devices: speaker
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 40000000 (default): 5
+   Devices: speaker
+- STREAM_ALARM:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 7
+   streamVolume:6
+   Current: 2 (speaker): 6, 40000000 (default): 6
+   Devices: speaker
+- STREAM_NOTIFICATION:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 5
+   Devices: speaker
+- STREAM_BLUETOOTH_SCO:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 7
+   Devices: speaker
+- STREAM_SYSTEM_ENFORCED:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 5
+   Devices: speaker
+- STREAM_DTMF:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 40000000 (default): 11
+   Devices: speaker
+- STREAM_TTS:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 40000000 (default): 5
+   Devices: speaker
+- STREAM_ACCESSIBILITY:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+state: RUNNING
+owner_pid   : 2983
+trigger_time: 1798283658.340161327
+tstamp      : 1798283676.330011409
+delay       : 1238
+avail       : 2858
+avail_max   : 3584
+-----
+hw_ptr      : 863530
+appl_ptr    : 864768
+access: RW_INTERLEAVED
+format: S16_LE
+subformat: STD
+channels: 2
+rate: 48000 (48000/1)
+period_size: 512
+buffer_size: 4096
