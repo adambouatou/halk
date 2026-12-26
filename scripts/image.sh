@@ -42,7 +42,8 @@ bash scripts/demarre.sh
 bash scripts/accueil.sh || echo "ACCUEIL NON CORRIGE : version d'origine gardee"
 # outil libre b43-fwcutter (sources Ubuntu), pour les cartes Broadcom b43
 W=$(mktemp -d); curl -fsSL --retry 5 -o $W/f.tar.bz2 http://archive.ubuntu.com/ubuntu/pool/main/b/b43-fwcutter/b43-fwcutter_019.orig.tar.bz2; tar -C $W -xf $W/f.tar.bz2; (cd $W/b43-fwcutter-019; gcc -O2 -static -std=gnu99 -D_BSD_SOURCE -DFWCUTTER_VERSION=19 -march=x86-64 -o ../fwcutter fwcutter.c md5.c)
-sudo install -o 0 -g 2000 -m 755 $W/fwcutter arbre/system/bin/halk-fwcutter; sudo install -o 0 -g 2000 -m 755 scripts/b43.sh arbre/system/bin/halk-b43; sudo install -o 0 -g 2000 -m 755 scripts/barre.sh arbre/system/bin/halk-barre
+sudo install -o 0 -g 2000 -m 755 $W/fwcutter arbre/system/bin/halk-fwcutter; sudo install -o 0 -g 2000 -m 755 scripts/b43.sh arbre/system/bin/halk-b43; sudo install -o 0 -g 2000 -m 755 scripts/barre.sh arbre/system/bin/halk-barre; sudo install -o 0 -g 2000 -m 755 scripts/veille.sh arbre/system/bin/halk-veille
+bash scripts/capot.sh
 convert -size 1024x640 gradient:'#17465a'-'#0a1a24' -quality 88 fond.jpg; sudo install -m 644 fond.jpg arbre/system/etc/halk-fond.jpg; sudo install -m 644 scripts/halk-composants.xml arbre/system/etc/sysconfig/halk-composants.xml
 sudo install -o 0 -g 2000 -m 755 scripts/temps.sh arbre/system/bin/halk-temps
 sudo tee -a arbre/system/build.prop < scripts/halk.prop >/dev/null

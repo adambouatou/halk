@@ -22,5 +22,9 @@ Sur un Atom N450, le premier demarrage prend plusieurs minutes. Les suivants son
 WI-FI BROADCOM ANCIEN (pilote b43) : son fichier ne peut pas etre livre avec HALK. Branchez une fois le cable reseau :
   HALK le telecharge, verifie son empreinte et l'installe seul. Le Wi-Fi marche ensuite sans cable. Sans une telle carte, rien n'est telecharge.
 
-Limites connues : SELinux en mode permissif, mise en veille coupee, affichage calcule par le processeur.
+MISE EN VEILLE : apres 5 minutes sans activite, en appuyant sur le bouton d'alimentation ou en fermant le capot.
+  Reveil : bouton d'alimentation ou ouverture du capot. Si l'ordinateur ne se reveille pas deux fois de suite, HALK coupe la veille.
+  Pas de veille avec l'affichage de secours. Un reveil programme ne sonne pas pendant la veille.
+
+Limites connues : SELinux en mode permissif, affichage calcule par le processeur.
 Base Android : BlissOS 15 (BlissRoms-x86), logiciel libre. HALK n'est pas un produit de BlissLabs.

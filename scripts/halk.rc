@@ -23,3 +23,15 @@ on property:halk.zygote.relance=1 && property:init.svc.zygote=running
 
 on property:halk.zygote.relance=1
     setprop halk.zygote.relance 0
+
+on post-fs-data
+    exec - root root -- /system/bin/halk-veille demarrage
+
+on property:debug.tracing.screen_state=1
+    exec_background - root root -- /system/bin/halk-veille eteint
+
+on property:debug.tracing.screen_state=2
+    exec_background - root root -- /system/bin/halk-veille allume
+
+on shutdown
+    exec - root root -- /system/bin/halk-veille arret

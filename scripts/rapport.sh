@@ -14,6 +14,7 @@ faire(){
     for d in /sys/bus/pci/devices/*; do echo "${d##*/} $(cat $d/class) $(cat $d/vendor) $(cat $d/device) $(basename $(readlink $d/driver) 2>/dev/null)"; done
     echo "== peripheriques USB"; for d in /sys/bus/usb/devices/*/idVendor; do x=${d%/idVendor}; echo "$(cat $x/idVendor):$(cat $x/idProduct) $(cat $x/product)"; done
     echo "== cartes"; cat /proc/asound/cards; ls /sys/class/net /sys/class/drm /sys/class/power_supply /sys/class/backlight; cat /sys/power/mem_sleep
+    echo "veille : $(getprop halk.veille), echecs notes $(cat /data/halk/veille-echecs 2>/dev/null || echo 0)"; for f in success fail last_failed_dev last_failed_step; do echo "$f $(cat /sys/power/suspend_stats/$f)"; done
     echo "Wi-Fi : $(for i in /sys/class/net/wl*; do echo "$i $(basename $(readlink $i/device/driver))"; done)"
     echo "== modules"; lsmod | cut -d' ' -f1 | tr '\n' ' '
     echo; echo "== noyau"; dmesg | grep -v 'avc:' | tail -n 1500

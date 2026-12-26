@@ -5,6 +5,7 @@ if [ ! -e /data/halk-regle ]; then
   settings put global window_animation_scale 0; settings put global transition_animation_scale 0
   settings put secure immersive_mode_confirmations confirmed
   for a in com.android.gallery3d com.android.music; do for d in READ WRITE; do pm grant $a android.permission.${d}_EXTERNAL_STORAGE; done; done
+  settings put system screen_off_timeout 300000
   # couleur du theme fixee d'avance (fond HALK) : sinon Android refait tout le theme deux fois a chaque demarrage
   settings put secure theme_customization_overlay_packages '{"android.theme.customization.system_palette":"11303F","android.theme.customization.accent_color":"11303F","android.theme.customization.color_source":"preset"}'
   # liste de surveillance reseau de Google : calculait l'empreinte de toutes les applications au demarrage

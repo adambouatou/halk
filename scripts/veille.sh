@@ -1,0 +1,17 @@
+#!/system/bin/sh
+# Mise en veille. Securite : une marque est posee quand l'ecran s'eteint et retiree quand il se rallume.
+# Si elle est encore la au demarrage, l'ordinateur ne s'est pas reveille ; apres deux fois de suite, la veille est coupee.
+D=/data/halk; M=$D/veille-en-cours; N=$D/veille-echecs; mkdir -p $D
+case $1 in
+  demarrage)
+    n=$(cat $N 2>/dev/null || echo 0)
+    if [ -e $M ]; then n=$((n+1)); echo $n > $N; rm $M; fi
+    c=; grep -q -w nomodeset /proc/cmdline && c="affichage de secours"; [ "$n" -ge 2 ] && c="$n reveils manques de suite"
+    [ -e $D/veille-coupee ] && c="coupee a la main"
+    if [ -n "$c" ]; then setprop sleep.state none; echo halk-veille > /sys/power/wake_lock; fi
+    setprop halk.veille "${c:-active}"; log -t halk "veille : ${c:-active} ($(cat /sys/power/mem_sleep))";;
+  eteint) [ "$(getprop halk.veille)" = active ] && { touch $M; sync $M; };;
+  allume) if [ -e $M ]; then rm $M; [ -e $N ] && rm $N; fi;;
+  arret) [ -e $M ] && rm $M; sync;;
+esac
+exit 0
