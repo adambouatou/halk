@@ -45,7 +45,7 @@ for i in range(tours):
         if 'Awake' in sh('dumpsys power | grep -m1 mWakefulness=',8): rev=True; break
         time.sleep(.2)
     if not rev and not sh('echo vivant').strip():
-        rate+=1; dit(f'cycle {i+1} : la machine ne repond plus apres le reveil ; '+' '.join(mon('info status').split())[-60:]); dit('contraste %d'%photo('mort')); dit('VEILLE : ECHEC'); sys.exit()
+        rate+=1; dit(f'cycle {i+1} : la machine ne repond plus apres le reveil ; '+' '.join(mon('info status').split())[-60:]); dit('contraste %d'%photo('mort')); mon('sendkey alt-sysrq-w',2); mon('sendkey alt-sysrq-t',3); dit('VEILLE : ECHEC'); sys.exit()
     if not rev: rate+=1; dit(f'cycle {i+1} : pas de reveil de l ecran, '+sh('dumpsys power | grep -m1 mWakefulness=').strip()); sh('input keyevent WAKEUP')
     else: duree.append(time.time()-t)
     time.sleep(1.5)
@@ -60,7 +60,7 @@ k=sh('dmesg',60); a=[float(x) for x in re.findall(r'\[\s*([\d.]+)\] ACPI: PM: Lo
 c=[min(y-x for y in b if y>x) for x in a if any(y>x for y in b)]
 if c: dit('Reveil du noyau, mesure interne : %.2f s en moyenne, %.2f s au pire'%(sum(c)/len(c),max(c)))
 # la suite se fait sans vraie veille : verrou remis
-sh('echo halk > /sys/power/wake_lock'); etat=lambda: sh('dumpsys power | grep -m1 mWakefulness=').strip().split('=')[-1]; bon=True
+dit('Verrou remis : '+sh('echo halk > /sys/power/wake_lock 2>&1; cat /sys/power/wake_lock; cat /sys/power/wakeup_count & sleep 1; kill $!; grep -E "halk|name" /sys/kernel/debug/wakeup_sources').strip().replace('\n',' / ')); etat=lambda: sh('dumpsys power | grep -m1 mWakefulness=').strip().split('=')[-1]; bon=True
 def verifie(nom,ok):
     global bon
     bon&=bool(ok); dit(nom+' : '+('BON' if ok else 'ECHEC'))
