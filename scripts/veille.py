@@ -33,7 +33,7 @@ sp.run('timeout 30 adb -s 127.0.0.1:5555 root; sleep 6; timeout 20 adb connect 1
 sh('settings put system screen_off_timeout 1800000; svc wifi disable')
 dit('Reglage : '+sh('getprop sleep.state; cat /sys/module/alarmtimer/parameters/halk_program_rtc').strip().replace('\n',' / ')); dit('Etat : '+sh('getprop halk.veille; cat /sys/power/state /sys/power/mem_sleep; getprop debug.tracing.screen_state').strip().replace('\n',' / '))
 sh('echo halk > /sys/power/wake_unlock'); dit('Verrous : '+sh('cat /sys/power/wake_lock').strip())
-sh('am start -W -a android.settings.SETTINGS'); time.sleep(5); photo('avant'); duree=[]; dort=[]; rate=0
+sh('am start -W -a android.settings.SETTINGS'); time.sleep(5); photo('avant'); duree=[]; endormi=[]; rate=0
 for i in range(tours):
     t=time.time(); sp.Popen(['adb','-s','127.0.0.1:5555','shell','input keyevent SLEEP'],stdout=sp.DEVNULL,stderr=sp.DEVNULL)
     ok=False
@@ -47,7 +47,7 @@ for i in range(tours):
         sh('input keyevent WAKEUP'); time.sleep(2)
         if rate>=5: break
         continue
-    dort.append(time.time()-t); time.sleep(2)
+    endormi.append(time.time()-t); time.sleep(2)
     if i==0: pass
     t=time.time(); reveille(i); rev=False
     while time.time()-t<60:
@@ -60,7 +60,7 @@ for i in range(tours):
     time.sleep(1.5)
 lum=photo('apres'); time.sleep(3)
 dit('Veilles reussies : %d sur %d, echecs %d'%(len(duree),tours,rate))
-if duree: d=sorted(duree); dit('Endormissement : %.1f s en moyenne ; reveil jusqu a l ecran : %.1f s en moyenne, %.1f s au pire'%(sum(dort)/len(dort),sum(d)/len(d),d[-1]))
+if duree: d=sorted(duree); dit('Endormissement : %.1f s en moyenne ; reveil jusqu a l ecran : %.1f s en moyenne, %.1f s au pire'%(sum(endormi)/len(endormi),sum(d)/len(d),d[-1]))
 dit('Noyau : '+' '.join(x for x in stats() if x)); dit(f'Ecran apres : contraste {lum}')
 dit('Reseau apres : '+sh('ping -c 2 -W 3 10.0.2.2 | grep loss').strip()); dit('Son : '+sh('cat /proc/asound/cards').strip().replace('\n',' / '))
 dit('Ecriture sur le disque : '+sh('echo essai > /data/halk/x && sync && cat /data/halk/x; dmesg | grep -ciE "I/O error|EXT4-fs error|reset .*speed USB"').strip().replace('\n',' / '))

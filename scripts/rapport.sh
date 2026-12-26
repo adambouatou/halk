@@ -1,6 +1,8 @@
 #!/system/bin/sh
 # Ecrit un compte rendu materiel sur la partition HALKBOOT de la cle (dossier rapport).
 # Sans mot de passe, sans nom de reseau, sans adresse MAC.
+# passe apres tout le reste : ne doit pas ralentir l'utilisateur
+renice -n 19 -p $$ >/dev/null; ionice -c 3 -p $$; echo $$ > /dev/cpuctl/background/tasks
 faire(){
   p=$(blkid /dev/block/[hmnsv]* | grep 'LABEL="HALKBOOT"' | cut -d: -f1 | head -1); [ -n "$p" ] || return
   mkdir -p /mnt/halkboot; mount -t vfat "$p" /mnt/halkboot 2>/dev/null || return
@@ -26,4 +28,4 @@ faire(){
 }
 sleep 60; faire 1-demarrage
 i=0; while [ "$(getprop sys.boot_completed)" != 1 ] && [ $i -lt 60 ]; do sleep 10; i=$((i+1)); done
-sleep 60; faire 2-android
+sleep 120; faire 2-android
