@@ -1,7 +1,8 @@
 # Essai de veille : cycles complets S3, reveil par la machine virtuelle, mesure du retour de l'ecran
 import subprocess as sp, socket, sys, time, re
 n,tours=sys.argv[1],int(sys.argv[2]); R='rapport/'+n; o=open(R+'-veille.md','w')
-def dit(t): print(t,flush=True); o.write(t+'\n'); o.flush()
+T0=time.time()
+def dit(t): t=f'{t} [{time.time()-T0:.0f} s]'; print(t,flush=True); o.write(t+'\n'); o.flush()
 def sh(c,t=25):
     try: return sp.run(['adb','-s','127.0.0.1:5555','shell',c],capture_output=True,text=True,timeout=t,errors='replace').stdout.replace('\r','')
     except sp.TimeoutExpired: return ''
@@ -20,7 +21,7 @@ def photo(x):
     try: return int(float(sp.run(['convert','v.ppm','-colorspace','Gray','-format','%[fx:int(1000*standard_deviation)]','info:'],capture_output=True,text=True).stdout or 0))
     except ValueError: return 0
 def stats(): return sh('for f in success fail failed_freeze failed_prepare failed_suspend failed_suspend_noirq failed_resume last_failed_dev last_failed_step; do echo "$f=$(cat /sys/power/suspend_stats/$f)"; done').split('\n')
-sp.run('adb -s 127.0.0.1:5555 root; sleep 6; adb connect 127.0.0.1:5555; sleep 2',shell=True)
+sp.run('timeout 30 adb -s 127.0.0.1:5555 root; sleep 6; timeout 20 adb connect 127.0.0.1:5555; sleep 2',shell=True)
 sh('settings put system screen_off_timeout 600000; svc wifi disable')
 dit('Etat : '+sh('getprop halk.veille; cat /sys/power/state /sys/power/mem_sleep; getprop debug.tracing.screen_state').strip().replace('\n',' / '))
 sh('echo halk > /sys/power/wake_unlock'); dit('Verrous : '+sh('cat /sys/power/wake_lock').strip())
@@ -65,8 +66,8 @@ def verifie(nom,ok):
     bon&=bool(ok); dit(nom+' : '+('BON' if ok else 'ECHEC'))
 sh('input keyevent SLEEP'); time.sleep(5); m1='veille-en-cours' in sh('ls /data/halk'); sh('input keyevent WAKEUP'); time.sleep(4); m2='veille-en-cours' in sh('ls /data/halk'); verifie('Marque posee ecran eteint, retiree ecran allume',m1 and not m2)
 j='{"id":1,"command":"register","name":"Capot essai","vid":1,"pid":1,"bus":"usb","configuration":[{"type":100,"data":[5]},{"type":109,"data":[0]}]}{"id":1,"command":"delay","duration":4000}{"id":1,"command":"inject","events":[5,0,1,0,0,0]}{"id":1,"command":"delay","duration":9000}{"id":1,"command":"inject","events":[5,0,0,0,0,0]}{"id":1,"command":"delay","duration":9000}'
-open('capot.json','w').write(j); sp.run(['adb','-s','127.0.0.1:5555','push','capot.json','/data/local/tmp/capot.json'],stdout=sp.DEVNULL)
-q=sp.Popen(['adb','-s','127.0.0.1:5555','shell','uinput /data/local/tmp/capot.json'],stdout=sp.PIPE,stderr=sp.STDOUT); time.sleep(2); e0=etat(); time.sleep(6); e1=etat(); time.sleep(10); e2=etat(); q.wait(30); verifie(f'Capot : {e0}, ferme {e1}, rouvert {e2}',e0=='Awake' and e1 in('Asleep','Dozing') and e2=='Awake')
+open('capot.json','w').write(j); sp.run(['adb','-s','127.0.0.1:5555','push','capot.json','/data/local/tmp/capot.json'],stdout=sp.DEVNULL,timeout=30)
+q=sp.Popen(['adb','-s','127.0.0.1:5555','shell','uinput /data/local/tmp/capot.json'],stdout=open(R+'-uinput.txt','w'),stderr=sp.STDOUT); time.sleep(2); e0=etat(); time.sleep(6); e1=etat(); time.sleep(10); e2=etat(); q.kill(); verifie(f'Capot : {e0}, ferme {e1}, rouvert {e2}',e0=='Awake' and e1 in('Asleep','Dozing') and e2=='Awake')
 sh('touch /data/halk/veille-en-cours; halk-veille demarrage'); x=sh('getprop halk.veille').strip(); sh('touch /data/halk/veille-en-cours; halk-veille demarrage'); y=sh('getprop halk.veille').strip(); verifie(f'Securite : apres 1 echec "{x}", apres 2 echecs "{y}"',x=='active' and 'manques' in y)
 dit('Marque restante : '+(sh('ls /data/halk').strip().replace('\n',' ')))
 open(R+'-dmesg.txt','w').write(sh('dmesg',60)); open(R+'-logcat.txt','w').write(sh('logcat -d',90))
