@@ -34,6 +34,7 @@ sh('input keyevent HOME')
 sh('am start -W -a android.intent.action.VIEW -d http://example.com'); dit('Page web : '+('affichee' if attend('Example Domain',10) else 'NON trouvee')); photo('02-internet')
 sh('input keyevent HOME'); time.sleep(3)
 # toutes les applications
+for v in '56': sh('S=; su 0 true 2>/dev/null && S="su 0"; $S rm -rf /data/halk/firmware',20); dit(f'Broadcom b43, micrologiciel {v} : '+sh(f'S=; su 0 true 2>/dev/null && S="su 0"; $S halk-b43 essai {v} 2>&1 | tail -1',200).strip().replace('\n',' / '))
 dit('\n| Application | Ouverture | Plantage | Memoire disponible |\n|---|---|---|---|')
 l=sh('cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER')
 for i,a in enumerate(sorted(set(re.findall(r'^\s*([\w.]+/[\w.$]+)\s*$',l,re.M)))):

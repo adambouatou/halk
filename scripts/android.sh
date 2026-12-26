@@ -44,6 +44,8 @@ essai(){ # nom processeur memoire noyau initrd delai
     note "$n : lancements d'Android rates $($A logcat -d | grep -c 'JNI_CreateJavaVM failed'), delai $($A getprop ro.hw_timeout_multiplier | tr -d '\r')"
     note "$n : interface redessinee $($A logcat -d | grep -c 'Config changes=80000000') fois"
     note "$n : chien de garde $($A logcat -d | grep -c 'WATCHDOG KILLING'), services tues par lmkd $($A logcat -d | grep 'lowmemorykiller: Kill' | grep -cE 'oom_score_adj (-|[0-9] |[0-9][0-9] |1[0-9][0-9] )')"
+    [ -n "${BRIDE:-}" ] && note "$n : premiere ouverture des Parametres, comme un utilisateur : $(timeout 90 adb -s 127.0.0.1:5555 shell 'am start -W -a android.settings.SETTINGS' | grep -E 'LaunchState|TotalTime' | tr -d '\r' | tr '\n' ' ')"
+    [ -f scripts/essai-profil ] && { $A input keyevent HOME; sleep 15; timeout 170 adb -s 127.0.0.1:5555 shell 'am force-stop com.android.settings; atrace --async_start -b 16384 gfx view am dalvik res wm; am start -W -a android.settings.SETTINGS; sleep 3; ps -T -o TID,TIME,CMD -p $(pidof com.android.settings); atrace --async_stop -z -o /data/local/tmp/t.z >/dev/null' > rapport/$n-profil.txt; timeout 100 adb -s 127.0.0.1:5555 pull /data/local/tmp/t.z rapport/$n-trace.z; note "$n : b43 $(timeout 200 adb -s 127.0.0.1:5555 shell 'id -u; S=; su 0 true 2>/dev/null && S="su 0"; $S halk-b43 essai 5 2>&1 | tail -2' | tr -d '\r' | tr '\n' ' ')"; }
     [ -n "${BRIDE:-}" ] && { for x in 1 2; do note "$n : Parametres ouverts en $(timeout 90 adb -s 127.0.0.1:5555 shell 'am force-stop com.android.settings; am start -W -a android.settings.SETTINGS' | grep -E 'TotalTime' | tr -d '\r')"; done; $A sync; }
     $A cat /proc/uptime /proc/loadavg /proc/pressure/memory > rapport/$n-charge.txt 2>&1
     $A dumpsys SurfaceFlinger > rapport/$n-sf.txt 2>&1
@@ -77,7 +79,7 @@ n450(){
 if [ -f scripts/mode-rapide ]; then # mise au point : un seul essai, rien n'est livre
 lscpu | grep -E "Model name|MHz" | tee -a rapport/resume.md
   if [ -f scripts/essai-premier ]; then W="$V,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER"
-    for i in 1 2 3 4 5; do BRIDE=$N450 essai n450-premier$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done; note "Mode rapide : aucune image livree"; exit 0; fi
+    for i in 1 2 3; do BRIDE=$N450 essai n450-premier$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done; note "Mode rapide : aucune image livree"; exit 0; fi
   if [ -f scripts/essai-wifi ]; then
   bash scripts/wifi-hote.sh wifi && bash scripts/disque-essai.sh wifi img/wifi.img 200M
   essai wifi Nehalem 2048 disque - 200 "" "$V -device ide-hd,drive=h $E -drive file=img/wifi.img,format=raw,if=virtio,cache=unsafe"

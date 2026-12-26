@@ -39,6 +39,10 @@ sudo grep -rhE '^ro.zygote|abilist' --include='*.prop' arbre | sort | uniq -c ||
 # les proprietes ro. ne se fixent qu'une fois : on retire les definitions precedentes
 grep -oE '^[a-z][A-Za-z0-9_.]*=' scripts/halk.prop | while read -r k; do sudo find arbre -name '*.prop' -exec sed -i "/^$(echo "$k" | sed 's/\./\\./g')/d" {} +; done
 bash scripts/demarre.sh
+bash scripts/accueil.sh || echo "ACCUEIL NON CORRIGE : version d'origine gardee"
+# outil libre b43-fwcutter (sources Ubuntu), pour les cartes Broadcom b43
+W=$(mktemp -d); curl -fsSL --retry 5 -o $W/f.tar.bz2 http://archive.ubuntu.com/ubuntu/pool/main/b/b43-fwcutter/b43-fwcutter_019.orig.tar.bz2; tar -C $W -xf $W/f.tar.bz2; (cd $W/b43-fwcutter-019; gcc -O2 -static -std=gnu99 -D_BSD_SOURCE -DFWCUTTER_VERSION=19 -march=x86-64 -o ../fwcutter fwcutter.c md5.c)
+sudo install -o 0 -g 2000 -m 755 $W/fwcutter arbre/system/bin/halk-fwcutter; sudo install -o 0 -g 2000 -m 755 scripts/b43.sh arbre/system/bin/halk-b43
 convert -size 1024x640 gradient:'#17465a'-'#0a1a24' -quality 88 fond.jpg; sudo install -m 644 fond.jpg arbre/system/etc/halk-fond.jpg; sudo install -m 644 scripts/halk-composants.xml arbre/system/etc/sysconfig/halk-composants.xml
 sudo install -o 0 -g 2000 -m 755 scripts/temps.sh arbre/system/bin/halk-temps
 sudo tee -a arbre/system/build.prop < scripts/halk.prop >/dev/null

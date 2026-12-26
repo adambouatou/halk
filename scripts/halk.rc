@@ -1,5 +1,6 @@
 on post-fs-data
     exec_background - root root -- /system/bin/halk-zram
+    exec_background - root root -- /system/bin/halk-b43 charge
     mkdir /data/local/tmp 0771 shell shell
     exec_background - root root -- /system/bin/halk-lmkd
 
@@ -7,11 +8,11 @@ on post-fs-data
 
 on property:sys.boot_completed=1
     exec_background - root root -- /system/bin/halk-essai
+    exec_background - root root -- /system/bin/halk-b43 installe
     stop statsd
     stop incidentd
     stop traced
     stop traced_probes
-    stop storaged
 
 on post-fs
     exec - root root -- /system/bin/halk-vitesse
