@@ -54,7 +54,7 @@ truncate -s 5G img/halk.img
 # 1 : demarrage (FAT32), 2 : donnees (ext4), 3 : systeme (EROFS, lu directement, sans double cache)
 T=$(( ($(stat -c %s img/system.img)/1048576 + 260) * 2048 )); D=$(( 5*1024*2048 - 411648 - T ))
 printf 'label: dos\nstart=2048, size=409600, type=c, bootable\nstart=411648, size=%d, type=83\nstart=%d, type=83\n' $D $((411648+D)) | sudo sfdisk -q img/halk.img
-L=$(sudo losetup -Pf --show img/halk.img); sudo mkfs.vfat -F32 -n HALKBOOT ${L}p1 >/dev/null; sudo mkfs.ext4 -q -L HALK -O project,quota -E quotatype=usrquota:grpquota:prjquota ${L}p2
+L=$(bash scripts/boucle.sh img/halk.img); sudo mkfs.vfat -F32 -n HALKBOOT ${L}p1 >/dev/null; sudo mkfs.ext4 -q -L HALK -O project,quota -E quotatype=usrquota:grpquota:prjquota ${L}p2
 python3 scripts/initrd.py; mkdir -p b d; sudo mount ${L}p1 b; sudo mount ${L}p2 d; sudo mkdir -p d/HALK/data b/halk b/EFI/BOOT b/grub; sudo mkdir -m 771 d/HALK/data/dalvik-cache; sudo mkdir -m 711 d/HALK/data/dalvik-cache/x86_64 d/HALK/data/dalvik-cache/x86
 sudo dd if=img/system.img of=${L}p3 bs=4M status=none; rm img/system.img; sudo touch d/HALK/partition; sudo cp sortie/bzImage b/halk/kernel; sudo cp initrd-disque.img b/halk/initrd.img; sudo cp scripts/grub.cfg b/grub/grub.cfg
 sudo grub-install --target=i386-pc --boot-directory=b --no-floppy --modules="part_msdos fat" "$L"

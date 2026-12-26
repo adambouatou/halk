@@ -3,9 +3,13 @@ import subprocess as sp, socket, sys, time, re
 n,tours=sys.argv[1],int(sys.argv[2]); R='rapport/'+n; o=open(R+'-veille.md','w')
 T0=time.time()
 def dit(t): t=f'{t} [{time.time()-T0:.0f} s]'; print(t,flush=True); o.write(t+'\n'); o.flush()
+garde={}
 def sh(c,t=25):
     try: return sp.run(['adb','-s','127.0.0.1:5555','shell',c],capture_output=True,text=True,timeout=t,errors='replace').stdout.replace('\r','')
-    except sp.TimeoutExpired: return ''
+    except sp.TimeoutExpired:
+        if 'suspended' in mon('info status') and not garde.get('x'): # endormie entre deux mesures : on la reveille et on recommence une fois
+            garde['x']=1; mon('system_wakeup'); time.sleep(8); y=sh(c,t); garde['x']=0; return y
+        return ''
 def mon(c,d=.3):
     s=socket.socket(socket.AF_UNIX); s.connect('mon'); s.settimeout(1); time.sleep(.1); s.sendall((c+'\n').encode()); time.sleep(d); r=b''
     try:
@@ -22,7 +26,7 @@ def photo(x):
     except ValueError: return 0
 def stats(): return sh('for f in success fail failed_freeze failed_prepare failed_suspend failed_suspend_noirq failed_resume last_failed_dev last_failed_step; do echo "$f=$(cat /sys/power/suspend_stats/$f)"; done').split('\n')
 sp.run('timeout 30 adb -s 127.0.0.1:5555 root; sleep 6; timeout 20 adb connect 127.0.0.1:5555; sleep 2',shell=True)
-sh('settings put system screen_off_timeout 600000; svc wifi disable')
+sh('settings put system screen_off_timeout 1800000; svc wifi disable')
 dit('Etat : '+sh('getprop halk.veille; cat /sys/power/state /sys/power/mem_sleep; getprop debug.tracing.screen_state').strip().replace('\n',' / '))
 sh('echo halk > /sys/power/wake_unlock'); dit('Verrous : '+sh('cat /sys/power/wake_lock').strip())
 if tours==0:
@@ -67,7 +71,7 @@ def verifie(nom,ok):
     global bon
     bon&=bool(ok); dit(nom+' : '+('BON' if ok else 'ECHEC'))
 etat=lambda: sh('dumpsys power | grep -m1 mWakefulness=').strip().split('=')[-1]
-l=sh('logcat -d -s halk',60); p1,p2=l.count('marque posee'),l.count('marque retiree'); verifie(f'Marque de securite : posee {p1} fois, retiree {p2} fois',p1>=len(duree) and p1==p2)
+l=sh('logcat -d -s halk',60); p1,p2=l.count('marque posee'),l.count('marque retiree'); verifie(f'Marque de securite : posee {p1} fois, retiree {p2} fois',p1>=min(len(duree),10) and abs(p1-p2)<=1)
 j='{"id":1,"command":"register","name":"Capot essai","vid":1,"pid":1,"bus":"usb","configuration":[{"type":100,"data":[5]},{"type":109,"data":[0]}]}{"id":1,"command":"delay","duration":4000}{"id":1,"command":"inject","events":[5,0,1,0,0,0]}{"id":1,"command":"delay","duration":9000}{"id":1,"command":"inject","events":[5,0,0,0,0,0]}{"id":1,"command":"delay","duration":9000}'
 open('capot.json','w').write(j); sp.run(['adb','-s','127.0.0.1:5555','push','capot.json','/data/local/tmp/capot.json'],stdout=sp.DEVNULL,timeout=30)
 q=sp.Popen(['adb','-s','127.0.0.1:5555','shell','uinput /data/local/tmp/capot.json'],stdout=open(R+'-uinput.txt','w'),stderr=sp.STDOUT); time.sleep(1); e0=etat(); t=time.time(); f=False

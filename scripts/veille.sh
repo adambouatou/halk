@@ -8,6 +8,7 @@ case $1 in
     n=$(cat $N 2>/dev/null || echo 0)
     if [ -e $M ]; then n=$((n+1)); echo $n > $N; rm $M; fi
     c=; grep -q -w nomodeset /proc/cmdline && c="affichage de secours"; [ "$n" -ge 2 ] && c="$n reveils manques de suite"
+    grep -q halk.veille=non /proc/cmdline && c="coupee pour un essai"
     [ -e $D/veille-coupee ] && c="coupee a la main"
     if [ -n "$c" ]; then setprop sleep.state none; fi
     setprop halk.veille "${c:-active}"; log -t halk "veille : ${c:-active} ($(cat /sys/power/mem_sleep))";;

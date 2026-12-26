@@ -37,5 +37,5 @@ sudo find $D/system/users/0 -name '*.fallback' -delete; sudo find $D/ssh $D/adb 
 if sudo grep -rqa android_id $D/system/users/0/; then echo "IDENTIFIANT RESTANT"; exit 1; fi
 sudo ls -la $D $D/system $D/system/users/0 > "$R/premier-donnees.txt"; sudo du -sm $D
 sudo umount e; sudo e2fsck -fy /dev/nbd1p2 | tail -3 || true
-L=$(sudo losetup -Pf --show img/halk.img); sudo dd if=/dev/nbd1p2 of=${L}p2 bs=4M conv=fsync status=none; sudo mount ${L}p2 e; sudo fstrim e || true; sudo umount e; sudo losetup -d "$L"
+L=$(bash scripts/boucle.sh img/halk.img); sudo dd if=/dev/nbd1p2 of=${L}p2 bs=4M conv=fsync status=none; sudo mount ${L}p2 e; sudo fstrim e || true; sudo umount e; sudo losetup -d "$L"
 echo "PREMIER DEMARRAGE FAIT D'AVANCE"
