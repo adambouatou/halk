@@ -1,0 +1,30 @@
+From c6865bdff4085b90cd32a93c63f6636619bd1f29 Mon Sep 17 00:00:00 2001
+From: HALK agent <halk@localhost>
+Date: Sat, 26 Dec 2026 18:53:51 +0000
+Subject: [PATCH 4/5] rust_binder: repond TRANSACTION_COMPLETE pour un appel
+ vers une application gelee (Android 12)
+
+---
+ drivers/android/binder/error.rs | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/android/binder/error.rs b/drivers/android/binder/error.rs
+index 74d9e1463..a04fea729 100644
+--- a/drivers/android/binder/error.rs
++++ b/drivers/android/binder/error.rs
+@@ -31,8 +31,11 @@ pub(crate) fn new_frozen() -> Self {
+     }
+ 
+     pub(crate) fn new_frozen_oneway() -> Self {
++        // HALK: libbinder of Android 12 does not know BR_TRANSACTION_PENDING_FROZEN and throws
++        // "Unknown error", which kills system_server when it calls a frozen app. The transaction is
++        // queued all the same, so report it as completed, like the kernels Android 12 shipped with.
+         Self {
+-            reply: BR_TRANSACTION_PENDING_FROZEN,
++            reply: BR_TRANSACTION_COMPLETE,
+             source: None,
+         }
+     }
+-- 
+2.43.0
+

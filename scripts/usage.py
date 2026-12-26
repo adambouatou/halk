@@ -35,6 +35,13 @@ sh('am start -W -a android.intent.action.VIEW -d http://example.com'); dit('Page
 sh('input keyevent HOME'); time.sleep(3)
 # toutes les applications
 sp.run('adb -s 127.0.0.1:5555 root; sleep 6; adb connect 127.0.0.1:5555; sleep 2',shell=True)
+# applications gelees par Android apres 10 min : on raccourcit ce delai, puis on change de reseau (Android previent alors toutes les applications)
+s0=sh('pidof system_server').strip(); sh('device_config put activity_manager_native_boot freeze_debounce_timeout 3000; settings put global cached_apps_freezer disabled; sleep 2; settings put global cached_apps_freezer enabled')
+for a in ('com.android.calculator2/.Calculator','com.android.deskclock/.DeskClock','com.android.settings/.Settings'): sh('am start -W -n '+a); time.sleep(3)
+sh('input keyevent HOME'); time.sleep(25); g=sh('grep -l 1 /sys/fs/cgroup/uid_*/pid_*/cgroup.freeze 2>/dev/null | wc -l; dumpsys activity processes | grep -c "isFrozen=true"').split()
+sp.run(['adb','-s','127.0.0.1:5555','shell','(sleep 1; ip link set eth0 down; sleep 4; ip link set eth0 up) > /dev/null 2>&1 &'],timeout=20); time.sleep(20); sp.run('timeout 20 adb disconnect 127.0.0.1:5555; timeout 20 adb connect 127.0.0.1:5555',shell=True)
+s1=sh('pidof system_server').strip(); m=sh('logcat -d | grep -c "BAD COMMAND"').strip()
+dit(f'Applications gelees : {" / ".join(g)}, commandes inconnues {m}, Android '+('stable : BON' if s0==s1!='' and m=='0' else 'REDEMARRE : ECHEC'))
 for v in '56': sh('S=; su 0 true 2>/dev/null && S="su 0"; $S rm -rf /data/halk/firmware',20); dit(f'Broadcom b43, micrologiciel {v} : '+sh(f'S=; su 0 true 2>/dev/null && S="su 0"; $S halk-b43 essai {v} 2>&1 | tail -1',200).strip().replace('\n',' / '))
 dit('\n| Application | Ouverture | Plantage | Memoire disponible |\n|---|---|---|---|')
 l=sh('cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER')
