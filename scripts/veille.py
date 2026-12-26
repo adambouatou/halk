@@ -72,7 +72,15 @@ j='{"id":1,"command":"register","name":"Capot essai","vid":1,"pid":1,"bus":"usb"
 open('capot.json','w').write(j); sp.run(['adb','-s','127.0.0.1:5555','push','capot.json','/data/local/tmp/capot.json'],stdout=sp.DEVNULL,timeout=30)
 q=sp.Popen(['adb','-s','127.0.0.1:5555','shell','uinput /data/local/tmp/capot.json'],stdout=open(R+'-uinput.txt','w'),stderr=sp.STDOUT); time.sleep(1); e0=etat(); t=time.time(); f=False
 while time.time()-t<30 and not f: f='suspended' in mon('info status',.2); time.sleep(.3)
-time.sleep(2); mon('system_wakeup',.1); time.sleep(12); e2=etat(); q.kill(); verifie(f'Capot : {e0}, ferme : veille {"oui" if f else "non"}, rouvert : {e2}',e0=='Awake' and f and e2=='Awake')
+r=0; t=time.time(); e2=''
+while time.time()-t<70 and q.poll() is None: # capot encore ferme : la machine peut se rendormir ; on la reveille jusqu'a l'ouverture
+    if 'suspended' in mon('info status',.2): mon('system_wakeup',.1); r+=1
+    time.sleep(1)
+for _ in range(10):
+    if 'suspended' in mon('info status',.2): mon('system_wakeup',.1)
+    time.sleep(3); e2=etat()
+    if e2=='Awake': break
+q.kill(); verifie(f'Capot : {e0}, ferme : veille {"oui" if f else "non"}, rouvert : {e2}',e0=='Awake' and f and e2=='Awake')
 sh('touch /data/halk/veille-en-cours; halk-veille demarrage'); x=sh('getprop halk.veille').strip(); sh('touch /data/halk/veille-en-cours; halk-veille demarrage'); y=sh('getprop halk.veille').strip(); verifie(f'Securite : apres 1 echec "{x}", apres 2 echecs "{y}"',x=='active' and 'manques' in y)
 dit('Marque restante : '+(sh('ls /data/halk').strip().replace('\n',' ')))
 open(R+'-dmesg.txt','w').write(sh('dmesg',60)); open(R+'-logcat.txt','w').write(sh('logcat -d',90))
