@@ -53,6 +53,19 @@ dit('Noyau : '+' '.join(x for x in stats() if x)); dit(f'Ecran apres : contraste
 dit('Reseau apres : '+sh('ping -c 2 -W 3 10.0.2.2 | grep loss').strip()); dit('Son : '+sh('cat /proc/asound/cards').strip().replace('\n',' / '))
 dit('Ecriture sur le disque : '+sh('echo essai > /data/halk/x && sync && cat /data/halk/x; dmesg | grep -ciE "I/O error|EXT4-fs error|reset .*speed USB"').strip().replace('\n',' / '))
 dit('Alertes %s, plantages %s'%(sh('logcat -d | grep -c "ANR in"').strip(),sh('logcat -d | grep -cE "Fatal signal|FATAL EXC"').strip()))
+k=sh('dmesg',60); a=[float(x) for x in re.findall(r'\[\s*([\d.]+)\] ACPI: PM: Low-level resume complete',k)]; b=[float(x) for x in re.findall(r'\[\s*([\d.]+)\] PM: suspend exit',k)]
+c=[min(y-x for y in b if y>x) for x in a if any(y>x for y in b)]
+if c: dit('Reveil du noyau, mesure interne : %.2f s en moyenne, %.2f s au pire'%(sum(c)/len(c),max(c)))
+# la suite se fait sans vraie veille : verrou remis
+sh('echo halk > /sys/power/wake_lock'); etat=lambda: sh('dumpsys power | grep -m1 mWakefulness=').strip().split('=')[-1]; bon=True
+def verifie(nom,ok):
+    global bon
+    bon&=bool(ok); dit(nom+' : '+('BON' if ok else 'ECHEC'))
+sh('input keyevent SLEEP'); time.sleep(5); m1='veille-en-cours' in sh('ls /data/halk'); sh('input keyevent WAKEUP'); time.sleep(4); m2='veille-en-cours' in sh('ls /data/halk'); verifie('Marque posee ecran eteint, retiree ecran allume',m1 and not m2)
+j='{"id":1,"command":"register","name":"Capot essai","vid":1,"pid":1,"bus":"usb","configuration":[{"type":100,"data":[5]},{"type":109,"data":[0]}]}{"id":1,"command":"delay","duration":4000}{"id":1,"command":"inject","events":[5,0,1,0,0,0]}{"id":1,"command":"delay","duration":9000}{"id":1,"command":"inject","events":[5,0,0,0,0,0]}{"id":1,"command":"delay","duration":9000}'
+open('capot.json','w').write(j); sp.run(['adb','-s','127.0.0.1:5555','push','capot.json','/data/local/tmp/capot.json'],stdout=sp.DEVNULL)
+q=sp.Popen(['adb','-s','127.0.0.1:5555','shell','uinput /data/local/tmp/capot.json'],stdout=sp.PIPE,stderr=sp.STDOUT); time.sleep(2); e0=etat(); time.sleep(6); e1=etat(); time.sleep(10); e2=etat(); q.wait(30); verifie(f'Capot : {e0}, ferme {e1}, rouvert {e2}',e0=='Awake' and e1 in('Asleep','Dozing') and e2=='Awake')
+sh('touch /data/halk/veille-en-cours; halk-veille demarrage'); x=sh('getprop halk.veille').strip(); sh('touch /data/halk/veille-en-cours; halk-veille demarrage'); y=sh('getprop halk.veille').strip(); verifie(f'Securite : apres 1 echec "{x}", apres 2 echecs "{y}"',x=='active' and 'manques' in y)
 dit('Marque restante : '+(sh('ls /data/halk').strip().replace('\n',' ')))
 open(R+'-dmesg.txt','w').write(sh('dmesg',60)); open(R+'-logcat.txt','w').write(sh('logcat -d',90))
-dit('VEILLE : '+('BON' if rate==0 and len(duree)==tours and lum>=15 else 'ECHEC'))
+dit('VEILLE : '+('BON' if rate==0 and len(duree)==tours and lum>=15 and bon else 'ECHEC'))
