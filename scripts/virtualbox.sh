@@ -21,16 +21,19 @@ essai(){ # nom memoire produit
   VBoxManage showvminfo $V > "$R/$n-reglages.txt"; s=$(date +%s)
   VBoxManage startvm $V --type headless > "$R/$n-lancement.txt" 2>&1 || { note "| $n | ne demarre pas : $(tail -1 "$R/$n-lancement.txt") |"; return; }
   local ok=non i=0 p; while [ $(( $(date +%s)-s )) -lt 300 ]; do sleep 15; i=$((i+1)); VBoxManage controlvm $V screenshotpng "$R/$n-$(printf %02d $i).png" 2>/dev/null; adb connect 127.0.0.1:5555 >/dev/null 2>&1
-    [ "$(timeout 8 adb -s 127.0.0.1:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { ok=oui; break; }; [ -z "$3" ] && [ $i -ge 12 ] && break; done
+    [ "$(timeout 8 adb -s 127.0.0.1:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { ok=oui; break; }; [ -z "$3" ] && [ $i -ge 13 ] && break; done
   note "| $n | $2 Mo | adb : $ok | $(( $(date +%s)-s )) s |"
-  if [ $ok = oui ]; then sleep 30; A="timeout 40 adb -s 127.0.0.1:5555 shell"
+  if [ $ok = oui ]; then adb -s 127.0.0.1:5555 logcat -b all -d > "$R/$n-debut.txt" 2>&1; sleep 30; A="timeout 40 adb -s 127.0.0.1:5555 shell"
     { $A uname -a; $A cat /proc/meminfo; $A cat /proc/asound/cards; $A ping -c 2 -W 3 10.0.2.2; $A cat /data/local/tmp/pilotes.txt; $A dumpsys SurfaceFlinger; } > "$R/$n-android.txt" 2>&1
     $A "input keyevent WAKEUP; am start -W -a android.settings.SETTINGS"; sleep 10; $A am start -W -a android.settings.APP_SEARCH_SETTINGS; sleep 12; VBoxManage controlvm $V keyboardputstring wifi; sleep 8; VBoxManage controlvm $V screenshotpng "$R/$n-clavier.png"
     $A "am start -W -a android.intent.action.VIEW -d http://example.com"; sleep 25; VBoxManage controlvm $V screenshotpng "$R/$n-internet.png"; $A logcat -d > "$R/$n-logcat.txt" 2>&1
   else VBoxManage controlvm $V keyboardputscancode 1c 9c; sleep 5; fi
   VBoxManage controlvm $V screenshotpng "$R/$n-fin.png"; p=$(lum "$R/$n-fin.png"); note "$n : contraste de l'ecran $p"
-  VBoxManage controlvm $V poweroff >/dev/null 2>&1; sleep 4; cp "$HOME/VirtualBox VMs/$V/Logs/VBox.log" "$R/$n-VBox.log"; rm -f $n.vdi; }
+  VBoxManage controlvm $V poweroff >/dev/null 2>&1; sleep 4; cp "$HOME/VirtualBox VMs/$V/Logs/VBox.log" "$R/$n-VBox.log"; sudo modprobe nbd max_part=8; sudo qemu-nbd -r -f vdi -c /dev/nbd0 $n.vdi; sleep 3; mkdir -p t; sudo mount -o ro /dev/nbd0p1 t && { for r in t/rapport/*.txt; do sudo cp "$r" "$R/$n-cle-$(basename "$r")"; done; sudo umount t; }; sudo qemu-nbd -d /dev/nbd0 >/dev/null; sudo chmod -R a+r "$R"; rm -f $n.vdi; }
 note "| Essai | Memoire | Resultat | Duree |"
-essai tel-quel-1go 1024 ""
-essai avec-adb-1go 1024 "VirtualBox HALK-ESSAI"
+froid(){ sync; echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null; }
+sudo apt-get install -y -q qemu-utils >/dev/null 2>&1; lscpu | grep Model
+froid; essai adb-froid 1024 "VirtualBox HALK-ESSAI"
+froid; essai tel-quel-1go 1024 ""
+essai adb-chaud 1024 "VirtualBox HALK-ESSAI"
 exit 0
