@@ -39,6 +39,7 @@ sudo grep -rhE '^ro.zygote|abilist' --include='*.prop' arbre | sort | uniq -c ||
 # les proprietes ro. ne se fixent qu'une fois : on retire les definitions precedentes
 grep -oE '^[a-z][A-Za-z0-9_.]*=' scripts/halk.prop | while read -r k; do sudo find arbre -name '*.prop' -exec sed -i "/^$(echo "$k" | sed 's/\./\\./g')/d" {} +; done
 bash scripts/demarre.sh
+bash scripts/reglages.sh || echo "PARAMETRES NON MODIFIES"
 bash scripts/accueil.sh || echo "ACCUEIL NON CORRIGE : version d'origine gardee"
 # outil libre b43-fwcutter (sources Ubuntu), pour les cartes Broadcom b43
 W=$(mktemp -d); curl -fsSL --retry 5 -o $W/f.tar.bz2 http://archive.ubuntu.com/ubuntu/pool/main/b/b43-fwcutter/b43-fwcutter_019.orig.tar.bz2; tar -C $W -xf $W/f.tar.bz2; (cd $W/b43-fwcutter-019; gcc -O2 -static -std=gnu99 -D_BSD_SOURCE -DFWCUTTER_VERSION=19 -march=x86-64 -o ../fwcutter fwcutter.c md5.c)

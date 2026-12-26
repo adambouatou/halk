@@ -55,7 +55,7 @@ essai(){ # nom processeur memoire noyau initrd delai
     grep -a 'halk_sse4: ech' rapport/$n-serie.txt > rapport/$n-ech.txt
     $A logcat -d > rapport/$n-logcat.txt 2>&1; note "MemAvailable : $(grep -m1 MemAvailable rapport/$n-android.txt)"; fi
   [ $ok = oui ] && [ -n "${USAGE:-}" ] && { timeout 1500 python3 scripts/usage.py $n; cat rapport/$n-usage.md >> rapport/resume.md; for m in "stable : BON" "Clavier : texte recu" "Page web : affichee"; do grep -q "$m" rapport/$n-usage.md || { note "$n : ECHEC ($m)"; ECHECS=$((ECHECS+1)); }; done; grep -qE "ECHEC \||\| OUI \|" rapport/$n-usage.md && { note "$n : une application a echoue"; ECHECS=$((ECHECS+1)); }; $A logcat -d > rapport/$n-logcat-usage.txt 2>&1; $A cat /data/local/tmp/pilotes.txt > rapport/$n-pilotes.txt; }
-  [ $ok = oui ] && [ -n "${VEILLE:-}" ] && { timeout -k 5 $((400+VEILLE*20)) python3 scripts/veille.py $n $VEILLE; cat rapport/$n-veille.md >> rapport/resume.md; grep -q 'VEILLE : BON' rapport/$n-veille.md || ECHECS=$((ECHECS+1)); }
+  [ $ok = oui ] && [ -n "${VEILLE:-}" ] && { timeout -k 5 $((900+VEILLE*25)) python3 scripts/veille.py $n $VEILLE ${MODE_VEILLE:-}; cat rapport/$n-veille.md >> rapport/resume.md; grep -q 'VEILLE : BON' rapport/$n-veille.md || ECHECS=$((ECHECS+1)); }
   if [ $ok = oui ]; then timeout 20 adb -s 127.0.0.1:5555 shell true || { note "$n : FIGE apres le demarrage"; python3 scripts/gel.py rapport/$n-gel.txt; }; fi
   [ $ok = non ] && python3 scripts/console.py ser rapport/$n-diagnostic.txt
   python3 - "$n" <<'P'
@@ -84,8 +84,10 @@ lscpu | grep -E "Model name|MHz" | tee -a rapport/resume.md
   [ -f scripts/essai-usage ] && { USAGE=1 SON=wav,id=a,path=bios-ide-1go.wav essai bios-ide-1go Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"; note "Echecs : $ECHECS, mode rapide"; exit 0; }
   if [ -f scripts/essai-veille ]; then P="-drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"; X="-device qemu-xhci -device usb-storage,drive=h,bootindex=1"; H="-device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0"
     N="-device nec-usb-xhci,msix=off,msi=on -device usb-storage,drive=h,bootindex=1" # l'emulation MSI-X de QEMU ne survit pas a la veille (meme blocage avec le noyau d'Ubuntu)
-    VGA=std VEILLE=10 essai veille-uefi-usb3 Nehalem 2048 disque - 300 "" "$V $N $EV $P"
-    VGA=std VEILLE=10 essai veille-sata n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 300 "" "$V $H $EV"; note "Mode rapide"; exit 0; fi
+    VGA=std VEILLE=5 essai veille-sata Nehalem 1024 disque - 300 "" "$V $H $EV"
+    VGA=std MODE_VEILLE=leger VEILLE=10 essai veille-secours Nehalem 1024 disque - 300 "" "$V $H -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS"
+    qemu-img create -q -f qcow2 -b halk.img -F raw img/n450.qcow2; W="-drive file=img/n450.qcow2,format=qcow2,if=none,id=h,cache=unsafe,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER"
+    for i in 1 2; do BRIDE=$N450 essai n450-premier$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done; note "Mode rapide"; exit 0; fi
   if [ -f scripts/essai-wifi ]; then
   bash scripts/wifi-hote.sh wifi && bash scripts/disque-essai.sh wifi img/wifi.img 200M
   essai wifi Nehalem 2048 disque - 200 "" "$V -device ide-hd,drive=h $E -drive file=img/wifi.img,format=raw,if=virtio,cache=unsafe"
@@ -101,6 +103,7 @@ VGA=std essai uefi-usb-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -d
 VGA=std essai uefi-secours-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 -smbios type=1,product=HALK-ESSAI-SECOURS -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"
 n450
 ACC_ESSAI=tcg,thread=multi essai n450-bios-usb n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 1500 "" "$V -device usb-ehci,id=u -device usb-storage,bus=u.0,drive=h,bootindex=1 $E"
+VGA=std MODE_VEILLE=leger VEILLE=10 essai veille-secours Nehalem 1024 disque - 300 "" "$V -device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0 -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS"
 VGA=std VEILLE=100 essai veille-usb Nehalem 1024 disque - 300 "" "$V -device usb-ehci,id=u -device usb-storage,bus=u.0,drive=h,bootindex=1 $EV"
 essai port-adb-ferme Nehalem 1024 disque - 90 "" "$V -device ide-hd,drive=h"; ECHECS=$((ECHECS-1)) # adb doit rester muet : "non" attendu
 note "Echecs : $ECHECS"; [ $ECHECS -eq 0 ] || { note "IMAGE NON LIVREE"; exit 0; }

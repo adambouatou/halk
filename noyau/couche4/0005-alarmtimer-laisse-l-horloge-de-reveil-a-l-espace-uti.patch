@@ -1,0 +1,47 @@
+From 30067bc93789c9dfe5bbd3e294fba69f4031546d Mon Sep 17 00:00:00 2001
+From: HALK agent <halk@localhost>
+Date: Sat, 26 Dec 2026 18:53:51 +0000
+Subject: [PATCH] alarmtimer: laisse l'horloge de reveil a l'espace utilisateur
+ (seules les alarmes de l'utilisateur reveillent)
+
+---
+ kernel/time/alarmtimer.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
+index 525df334b..d8465fff6 100644
+--- a/kernel/time/alarmtimer.c
++++ b/kernel/time/alarmtimer.c
+@@ -26,6 +26,7 @@
+ #include <linux/freezer.h>
+ #include <linux/compat.h>
+ #include <linux/module.h>
++#include <linux/moduleparam.h>
+ #include <linux/time_namespace.h>
+ 
+ #include "posix-timers.h"
+@@ -215,6 +216,10 @@ EXPORT_SYMBOL_GPL(alarm_expires_remaining);
+  * set an rtc timer to fire that far into the future, which
+  * will wake us from suspend.
+  */
++static bool halk_program_rtc;
++module_param(halk_program_rtc, bool, 0644);
++MODULE_PARM_DESC(halk_program_rtc, "Wake the system for every alarm timer, not only for the user's alarm clocks");
++
+ static int alarmtimer_suspend(struct device *dev)
+ {
+ 	ktime_t min, now, expires;
+@@ -230,8 +235,8 @@ static int alarmtimer_suspend(struct device *dev)
+ 	}
+ 
+ 	rtc = alarmtimer_get_rtcdev();
+-	/* If we have no rtcdev, just return */
+-	if (!rtc)
++	/* HALK: the RTC is left to user space, which only programs alarm clocks set by the user */
++	if (!rtc || !halk_program_rtc)
+ 		return 0;
+ 
+ 	/* Find the soonest timer to expire*/
+-- 
+2.43.0
+

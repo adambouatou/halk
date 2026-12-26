@@ -1,19 +1,33 @@
 #!/system/bin/sh
 # Mise en veille. Securite : une marque est posee quand l'ecran s'eteint et retiree quand il se rallume.
 # Si elle est encore la au demarrage, l'ordinateur ne s'est pas reveille ; apres deux fois de suite, la veille est coupee.
-D=/data/halk; M=$D/veille-en-cours; N=$D/veille-echecs; mkdir -p $D
+D=/data/halk; M=$D/veille-en-cours; N=$D/veille-echecs; A=$D/alarme; R=/sys/class/rtc/rtc0; mkdir -p $D
+# programme l'horloge de l'ordinateur 20 s avant le prochain reveil choisi par l'utilisateur (0 : aucun)
+horloge() {
+  t=$(cat $A 2>/dev/null || echo 0); n=$(date +%s); echo 0 > $R/wakealarm
+  [ "$t" -gt "$n" ] 2>/dev/null || return
+  echo enabled > $R/device/power/wakeup; w=$((t-20)); [ $w -le $((n+3)) ] && w=$((n+4)); echo "+$((w-n))" > $R/wakealarm
+}
 case $1 in
   demarrage)
     grep -q halk.veille=oui /proc/cmdline && rm -f $M $N
     n=$(cat $N 2>/dev/null || echo 0)
     if [ -e $M ]; then n=$((n+1)); echo $n > $N; rm $M; fi
-    c=; grep -q -w nomodeset /proc/cmdline && c="affichage de secours"; [ "$n" -ge 2 ] && c="$n reveils manques de suite"
+    c=; [ "$n" -ge 2 ] && c="$n reveils manques de suite"
     grep -q halk.veille=non /proc/cmdline && c="coupee pour un essai"
     [ -e $D/veille-coupee ] && c="coupee a la main"
-    if [ -n "$c" ]; then setprop sleep.state none; fi
-    setprop halk.veille "${c:-active}"; log -t halk "veille : ${c:-active} ($(cat /sys/power/mem_sleep))";;
-  eteint) [ "$(getprop halk.veille)" = active ] && { touch $M; sync $M; log -t halk "marque posee"; };;
+    # le clavier peut reveiller l'ordinateur ; affichage de secours : veille legere, car la carte graphique doit rester alimentee
+    for k in /sys/bus/serio/devices/serio0/power/wakeup; do echo enabled > $k; done
+    if [ -n "$c" ]; then setprop sleep.state none; elif grep -q -w nomodeset /proc/cmdline; then setprop sleep.state freeze; fi
+    setprop halk.veille "${c:-active}"; log -t halk "veille : ${c:-active} ($(getprop sleep.state) $(cat /sys/power/mem_sleep))";;
+  eteint) if [ "$(getprop halk.veille)" = active ]; then horloge; touch $M; sync $M; log -t halk "marque posee"; fi;;
   allume) if [ -e $M ]; then rm $M; log -t halk "marque retiree"; [ -e $N ] && rm $N; fi;;
   arret) [ -e $M ] && rm $M; sync;;
+  alarmes) # surveille les reglages : Android y note le prochain reveil de l'utilisateur
+    $0 alarme; exec inotifyd $0 /data/system/users/0:wy;;
+  alarme|w|y) case "$3" in ""|settings_system.xml) ;; *) exit 0;; esac
+    t=$(dumpsys alarm | sed -n '/Next alarm clock information/,/^$/s/.*user:0 .*time:\([0-9]*\).*/\1/p' | head -1); [ -n "$t" ] && t=$((t/1000)) || t=0
+    [ "$t" = "$(cat $A 2>/dev/null)" ] && exit 0
+    echo $t > $A; horloge; log -t halk "prochain reveil : $t, horloge : $(cat $R/wakealarm)";;
 esac
 exit 0
