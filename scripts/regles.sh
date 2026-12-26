@@ -1,0 +1,11 @@
+#!/bin/bash
+# SELinux : ajoute les regles de HALK a celles d'Android, les compile (avec les interdictions "neverallow" d'Android) et prepare les etiquettes de l'image
+set -euo pipefail; cd "$(dirname "$0")/.."; A=${1:-arbre}; R=$PWD/rapport; mkdir -p "$R"
+which secilc >/dev/null || sudo apt-get install -y -q secilc >/dev/null
+E=$A/system/etc/selinux; X=$A/system/system_ext/etc/selinux; V=$A/system/vendor/etc/selinux
+H=$(mktemp); grep -v '^;MISE' scripts/selinux/halk.cil > $H; [ -f scripts/essai-droits ] && sed -n 's/^;MISE-AU-POINT //p' scripts/selinux/halk.cil >> $H
+if ! sudo grep -q 'Regles SELinux propres a HALK' $X/system_ext_sepolicy.cil; then sudo tee -a $X/system_ext_sepolicy.cil < $H >/dev/null; sudo tee -a $X/system_ext_file_contexts < scripts/selinux/halk_file_contexts >/dev/null; fi
+S=$(sudo cat $V/plat_sepolicy_vers.txt); T=$(mktemp -d)
+sudo secilc -m -M true -G -c 30 -o $T/p -f /dev/null $E/plat_sepolicy.cil $E/mapping/$S.cil $X/system_ext_sepolicy.cil $V/plat_pub_versioned.cil $V/vendor_sepolicy.cil 2>&1 | tail -60
+sudo test -s $T/p; sudo install -o 0 -g 0 -m 644 $T/p $V/precompiled_sepolicy; sudo ls -la $V/precompiled_sepolicy
+{ sudo cat $E/plat_file_contexts; echo; sudo cat $X/system_ext_file_contexts; echo; sudo cat $V/vendor_file_contexts; } > etiquettes.fc; echo "REGLES SELINUX COMPILEES"

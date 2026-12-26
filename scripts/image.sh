@@ -48,7 +48,11 @@ bash scripts/capot.sh
 convert -size 1024x640 gradient:'#17465a'-'#0a1a24' -quality 88 fond.jpg; sudo install -m 644 fond.jpg arbre/system/etc/halk-fond.jpg; sudo install -m 644 scripts/halk-composants.xml arbre/system/etc/sysconfig/halk-composants.xml
 sudo install -o 0 -g 2000 -m 755 scripts/temps.sh arbre/system/bin/halk-temps
 sudo tee -a arbre/system/build.prop < scripts/halk.prop >/dev/null
-rm -f img/system.img; sudo mkfs.erofs -zlz4hc,9 -C16384 img/system.img arbre >/dev/null; ls -la img | tee -a "$R/taille_avant.txt"
+# detection du materiel (init.sh d'Android-x86) : dans le domaine SELinux de HALK et non dans celui d'init
+printf '#!/system/bin/sh\n. /system/etc/init.sh\n' > materiel.sh; sudo install -o 0 -g 2000 -m 755 materiel.sh arbre/system/bin/halk-materiel
+sudo sed -i -E 's#exec u:r:init:s0 -- /system/bin/logwrapper /system/bin/sh /system/etc/init.sh#exec - -- /system/bin/halk-materiel#' arbre/init.*.rc; sudo grep -n halk-materiel arbre/init.*.rc
+bash scripts/regles.sh arbre
+rm -f img/system.img; sudo mkfs.erofs -zlz4hc,9 -C16384 --file-contexts=etiquettes.fc img/system.img arbre >/dev/null; ls -la img | tee -a "$R/taille_avant.txt"
 # disque amorcable : MBR, FAT32 (GRUB pour BIOS, UEFI 64 et UEFI 32, noyau), ext4 (Android et donnees)
 sudo apt-get install -y -q grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin dosfstools mtools >/dev/null
 truncate -s 5G img/halk.img

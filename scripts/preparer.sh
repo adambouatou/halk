@@ -23,7 +23,7 @@ n=0; for isa in x86_64 x86; do for f in $(sudo ls cache/$isa); do
   c=$(echo "${f%@classes.*}" | tr '@' '/'); src=arbre/$c; sudo test -f "$src" || { echo "source absente : $c"; continue; }
   d=$(dirname "$src")/oat/$isa; b=$(basename "$src"); sudo mkdir -p "$d"; sudo install -o 0 -g 0 -m 644 "cache/$isa/$f" "$d/${b%.*}.$e"; n=$((n+1)); done; done
 echo "$n fichiers prepares"; sudo du -sm cache; sudo rm -rf cache
-sudo mkfs.erofs -zlz4hc,9 -C16384 img/system.img arbre >/dev/null
+sudo mkfs.erofs -zlz4hc,9 -C16384 --file-contexts=etiquettes.fc img/system.img arbre >/dev/null
 L=$(bash scripts/boucle.sh img/halk.img); ls -la img/system.img; sudo dd if=img/system.img of=${L}p3 bs=4M conv=fsync; rm img/system.img; if [ -s img/donnees.tar ]; then mkdir -p d; sudo mount ${L}p2 d; sudo mkdir -p d/HALK/data/system; sudo chown 1000:1000 d/HALK/data/system; sudo chmod 775 d/HALK/data/system
   sudo tar --numeric-owner -xpf img/donnees.tar -C d/HALK/data; sudo find d/HALK/data -maxdepth 3; sudo du -sm d/HALK/data; sudo umount d; sudo rm -f img/donnees.tar; fi
 sudo losetup -d "$L"

@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # Premier demarrage : reglages alleges (une seule fois, l'utilisateur peut les changer)
-if [ ! -e /data/halk-regle ]; then
+if [ ! -e /data/halk/regle ]; then
   for k in window_animation_scale transition_animation_scale animator_duration_scale; do settings put global $k 0.5; done
   settings put global window_animation_scale 0; settings put global transition_animation_scale 0
   settings put secure immersive_mode_confirmations confirmed
@@ -10,11 +10,10 @@ if [ ! -e /data/halk-regle ]; then
   settings put secure theme_customization_overlay_packages '{"android.theme.customization.system_palette":"11303F","android.theme.customization.accent_color":"11303F","android.theme.customization.color_source":"preset"}'
   # liste de surveillance reseau de Google : calculait l'empreinte de toutes les applications au demarrage
   settings put global network_watchlist_enabled 0
-  touch /data/halk-regle
+  touch /data/halk/regle
 fi
 # Hors essai automatique : ferme le port adb reseau, ouvert par defaut dans BlissOS
 if grep -q halk.essai=1 /proc/cmdline || grep -q HALK-ESSAI /sys/class/dmi/id/product_name; then
-  echo halk > /sys/power/wake_lock
   setprop service.adb.listen_addrs tcp:5555; setprop ctl.restart adbd
   # disque d'essai (etiquette HALKTEST) : commandes executees en root, seulement en machine virtuelle d'essai
   d=$(blkid /dev/block/[hmnsv]* | grep HALKTEST | cut -d: -f1 | head -1)

@@ -1,4 +1,5 @@
 on post-fs-data
+    mkdir /data/halk 0755 root root
     exec_background - root root -- /system/bin/halk-zram
     exec_background - root root -- /system/bin/halk-b43 charge
     mkdir /data/local/tmp 0771 shell shell
