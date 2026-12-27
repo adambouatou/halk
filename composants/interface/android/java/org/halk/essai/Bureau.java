@@ -50,7 +50,7 @@ public final class Bureau extends Activity {
         void bascule(long evt, String quoi) { if (menu == null) return; if (anime) { anime = false; ch.removeFrameCallback(this); }
             ouvert = !ouvert; trace.setLength(0); trace.append(ouvert ? "OUVRE " : "FERME ").append(quoi).append(" retard=").append(SystemClock.uptimeMillis() - evt);
             // zone de clic : changee pendant le calcul du verre a l'ouverture, apres le mouvement a la fermeture ; jamais pendant le mouvement
-            if (ouvert) { recoit(true); peint(menu); pose(MONTEE - 1, true); }
+            if (ouvert) { recoit(true); peint(menu); } // montre par la premiere image du mouvement
             debut = 0; dernier = -1; anime = true; ch.postFrameCallback(this); }
         void recoit(boolean o) { fil.post(() -> { int n = WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE; int v = o ? dp.flags & ~n : dp.flags | n; if (v != dp.flags) { dp.flags = v; wm.updateViewLayout(dehors, dp); } }); }
         static final int MONTEE = 350;
@@ -58,7 +58,7 @@ public final class Bureau extends Activity {
         void pose(int d, boolean montre) { SurfaceControl.Transaction t = new SurfaceControl.Transaction(); int v = Math.max(1, menu.h - d); t.setGeometry(menu.sc, new Rect(0, 0, menu.l, v), new Rect(menu.x, HAUT_BARRE - v, menu.x + menu.l, HAUT_BARRE), 0); if (montre) t.setVisibility(menu.sc, true); t.apply(); }
         public void doFrame(long n) { if (!anime) return; if (debut == 0) debut = n - 16666667L; float f = Math.min(1f, (n - debut) / 1e6f / (ouvert ? ENTREE : SORTIE)); boolean fin = f >= 1f;
             int d = ouvert ? Math.round((1 - entre.getInterpolation(f)) * (MONTEE - 1)) : Math.round(sort.getInterpolation(f) * (MONTEE - 1));
-            if (fin && !ouvert) new SurfaceControl.Transaction().setVisibility(menu.sc, false).apply(); else if (d != dernier) pose(d, false);
+            if (fin && !ouvert) new SurfaceControl.Transaction().setVisibility(menu.sc, false).apply(); else if (d != dernier) pose(d, dernier < 0 && ouvert);
             trace.append(' ').append(n / 1000).append(':').append(d).append(':').append((System.nanoTime() - n) / 1000); dernier = d;
             if (fin) { anime = false; if (!ouvert) recoit(false); Log.i(T, trace.toString()); } else ch.postFrameCallback(this); }
     }
