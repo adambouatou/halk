@@ -29,6 +29,7 @@ public final class Bureau extends Activity {
             FrameLayout b = new FrameLayout(c); b.setWillNotDraw(true); b.setOnTouchListener((v, e) -> { if (e.getAction() == MotionEvent.ACTION_DOWN) bascule(e.getEventTime(), "clic"); return true; });
             b.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { public void onViewAttachedToWindow(View v) { v.getParent().requestTransparentRegion(v); } public void onViewDetachedFromWindow(View v) {} });
             wm.addView(b, place("bouton HALK", 8, HAUT_BARRE, 56, 52, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE));
+            c.registerReceiver(new BroadcastReceiver() { public void onReceive(Context x, Intent i) { try { for (int r : new int[]{1, 2, 4, 16}) { long[] v = new long[15]; for (int k = 0; k < 15; k++) { long a = System.nanoTime(); photo(menu, r).close(); v[k] = (System.nanoTime() - a) / 1000; Thread.sleep(60); } java.util.Arrays.sort(v); Log.i(T, "PHOTO reduite " + r + " : " + v[7] + " us, pire " + v[14]); } } catch (Throwable e) { Log.e(T, "ECHEC photos", e); } } }, new IntentFilter("org.halk.essai.PHOTOS"));
             c.registerReceiver(new BroadcastReceiver() { public void onReceive(Context x, Intent i) { Log.i(T, "fermeture demandee : " + i.getStringExtra("reason")); if ("assist".equals(i.getStringExtra("reason")) || "homekey".equals(i.getStringExtra("reason"))) bascule(SystemClock.uptimeMillis(), "super"); } }, new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS));
         }
         WindowManager.LayoutParams place(String n, int x, int y, int l, int h, int d) { WindowManager.LayoutParams p = new WindowManager.LayoutParams(l, h, x, y, TYPE, d | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT); p.gravity = Gravity.TOP | Gravity.LEFT; p.setTitle(n); p.setFitInsetsTypes(0); p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS; return p; }
@@ -39,12 +40,13 @@ public final class Bureau extends Activity {
             SurfaceControl.Transaction t = support.getRootSurfaceControl().buildReparentTransaction(k.sc); t.setLayer(k.sc, z).apply(); return k;
         }
         void prepare() { try { menu = couche("menu", 1); barre = couche("barre", 2); peint(barre); new SurfaceControl.Transaction().setGeometry(barre.sc, new Rect(0, 0, barre.l, barre.h), new Rect(barre.x, barre.y, barre.x + barre.l, barre.y + barre.h), 0).setVisibility(barre.sc, true).apply(); Log.i(T, "PRET"); } catch (Throwable e) { Log.e(T, "ECHEC barre", e); } }
+        HardwareBuffer photo(Couche k, int r) throws Exception { int[] m = new int[6]; for (int i = 0; i < 6; i++) m[i] = Verre.mesure(k.p, i);
+            Object q = Class.forName("android.view.SurfaceControl$DisplayCaptureArgs$Builder").getConstructor(IBinder.class).newInstance(jeton.invoke(null)); Class<?> K = q.getClass();
+            K.getMethod("setSourceCrop", Rect.class).invoke(q, new Rect(m[2], m[3], m[2] + m[4], m[3] + m[5])); K.getMethod("setSize", int.class, int.class).invoke(q, m[0] / r, m[1] / r);
+            return (HardwareBuffer) tampon.invoke(capture.invoke(null, K.getMethod("build").invoke(q))); }
         /** Photographie ce qui est derriere, en reduction, puis calcule le verre dans la surface. */
         void peint(Couche k) {
-            try { long a = System.nanoTime(); int[] m = new int[6]; for (int i = 0; i < 6; i++) m[i] = Verre.mesure(k.p, i);
-                Object q = Class.forName("android.view.SurfaceControl$DisplayCaptureArgs$Builder").getConstructor(IBinder.class).newInstance(jeton.invoke(null)); Class<?> K = q.getClass();
-                K.getMethod("setSourceCrop", Rect.class).invoke(q, new Rect(m[2], m[3], m[2] + m[4], m[3] + m[5])); K.getMethod("setSize", int.class, int.class).invoke(q, m[0], m[1]);
-                Object r = capture.invoke(null, K.getMethod("build").invoke(q)); HardwareBuffer f = (HardwareBuffer) tampon.invoke(r); long b = System.nanoTime(); int e = Verre.peindre(k.p, f, k.s); f.close(); long d = System.nanoTime();
+            try { long a = System.nanoTime(); HardwareBuffer f = photo(k, 1); long b = System.nanoTime(); int e = Verre.peindre(k.p, f, k.s); f.close(); long d = System.nanoTime();
                 trace.append(" photo=").append((b - a) / 1000).append(" verre=").append((d - b) / 1000).append(" erreur=").append(e);
             } catch (Throwable e) { Log.e(T, "ECHEC verre", e); } }
         void bascule(long evt, String quoi) { if (menu == null) return; if (anime) { anime = false; ch.removeFrameCallback(this); }
