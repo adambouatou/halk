@@ -19,7 +19,7 @@ faire(){
     echo "veille : $(getprop halk.veille), echecs notes $(cat /data/halk/veille-echecs 2>/dev/null || echo 0)"; for f in success fail last_failed_dev last_failed_step; do echo "$f $(cat /sys/power/suspend_stats/$f)"; done
     echo "Wi-Fi : $(for i in /sys/class/net/wl*; do echo "$i $(basename $(readlink $i/device/driver))"; done)"
     echo "== modules"; lsmod | cut -d' ' -f1 | tr '\n' ' '
-    echo; echo "== noyau"; dmesg | grep -v 'avc:' | tail -n 1500
+    echo; echo "== noyau"; dmesg | tail -n 1500
     echo "== alertes et etapes"; logcat -d | grep -aE "ANR in|Reason: exec|WATCHDOG KILLING|Boot is finished|SystemUIService: Init|lowmemorykiller: Kill|JNI_CreateJavaVM failed" | tail -n 60
     echo "alertes : $(logcat -d | grep -acE 'ANR in|WATCHDOG KILLING')"; ps -A -o TIME,NAME | sort -r | head -n 15
     echo "== plantages"; logcat -b crash -d | tail -n 200; logcat -d -s halk-affichage:V | tail -n 20
