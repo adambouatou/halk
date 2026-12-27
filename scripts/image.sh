@@ -50,7 +50,9 @@ sudo install -o 0 -g 2000 -m 755 scripts/temps.sh arbre/system/bin/halk-temps
 sudo tee -a arbre/system/build.prop < scripts/halk.prop >/dev/null
 # detection du materiel (init.sh d'Android-x86) : dans le domaine SELinux de HALK et non dans celui d'init
 printf '#!/system/bin/sh\n. /system/etc/init.sh\n' > materiel.sh; sudo install -o 0 -g 2000 -m 755 materiel.sh arbre/system/bin/halk-materiel
-sudo sed -i -E 's#exec u:r:init:s0 -- /system/bin/logwrapper /system/bin/sh /system/etc/init.sh#exec - root root shell -- /system/bin/halk-materiel#' arbre/init.*.rc; sudo grep -n halk-materiel arbre/init.*.rc
+sudo sed -i -E 's#exec u:r:init:s0 -- /system/bin/logwrapper /system/bin/sh /system/etc/init.sh#exec - -- /system/bin/halk-materiel#' arbre/init.*.rc; sudo grep -n halk-materiel arbre/init.*.rc
+# alsa_ctl : verrou deplace a cote de ses reglages (meme longueur), le dossier d'essai d'adb lui est interdit
+for f in $(sudo grep -rl '/data/local/tmp/asound.state.lock' arbre/system/bin arbre/system/lib64 arbre/system/vendor/bin 2>/dev/null); do sudo sed -i 's#/data/local/tmp/asound.state.lock#/data/vendor/.//asound.state.lock#g' $f; echo "verrou deplace : $f"; done
 bash scripts/regles.sh arbre
 rm -f img/system.img; sudo mkfs.erofs -zlz4hc,9 -C16384 --file-contexts=etiquettes.fc img/system.img arbre >/dev/null; ls -la img | tee -a "$R/taille_avant.txt"
 # disque amorcable : MBR, FAT32 (GRUB pour BIOS, UEFI 64 et UEFI 32, noyau), ext4 (Android et donnees)

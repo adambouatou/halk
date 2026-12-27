@@ -78,7 +78,6 @@
 (call halk_ecrire (halk vendor_data_file)) (allow halk vendor_data_file (file (create)))
 (allow halk system_data_file halk_rd) (allow halk system_data_root_file halk_rd) (allow halk wifi_data_file halk_wd) (allow halk wifi_data_file halk_w)
 (allow halk misc_user_data_file halk_rd)
-(allow halk shell_data_file (dir (search write add_name remove_name getattr))) (allow halk shell_data_file halk_w) ; verrou de alsa_ctl
 ; reseau : etat des cartes, telechargement du micrologiciel b43
 (allow halk self (bluetooth_socket (create ioctl bind getopt setopt read write))) (allowx halk self (ioctl bluetooth_socket (0x48d2 0x48d3))) (allow halk self (netlink_route_socket (create read write nlmsg_read bind getattr setopt)))
 ; proprietes
