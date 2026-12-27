@@ -1,0 +1,33 @@
+From c22dfec17e8f86d1ab6c659f0712c9acda995a02 Mon Sep 17 00:00:00 2001
+From: HALK agent <halk@localhost>
+Date: Sun, 27 Dec 2026 12:36:26 +0000
+Subject: [PATCH] snd-intel8x0 : plus de blocage quand un son reprend apres la
+ veille sans TRIGGER_RESUME
+
+---
+ sound/pci/intel8x0.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/sound/pci/intel8x0.c b/sound/pci/intel8x0.c
+index 3b53c5e63..580ad7088 100644
+--- a/sound/pci/intel8x0.c
++++ b/sound/pci/intel8x0.c
+@@ -788,9 +788,14 @@ static int snd_intel8x0_pcm_trigger(struct snd_pcm_substream *substream, int cmd
+ 
+ 	switch (cmd) {
+ 	case SNDRV_PCM_TRIGGER_RESUME:
++	case SNDRV_PCM_TRIGGER_START:
++		/*
++		 * A stream may be restarted after a suspend without
++		 * TRIGGER_RESUME (prepare + start). With "suspended" still set,
++		 * the interrupt was never acknowledged and the CPU got stuck.
++		 */
+ 		ichdev->suspended = 0;
+ 		fallthrough;
+-	case SNDRV_PCM_TRIGGER_START:
+ 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
+ 		val = ICH_IOCE | ICH_STARTBM;
+ 		ichdev->last_pos = ichdev->position;
+-- 
+2.43.0
+
