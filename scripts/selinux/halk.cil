@@ -142,7 +142,7 @@
 (allow platform_app halk_service (service_manager (find))) (allow system_app halk_service (service_manager (find))) (allow priv_app halk_service (service_manager (find)))
 
 ; ---- cles USB en NTFS : leur pilote regarde la liste des montages et fixe la taille de bloc
-(allow vold halk_disque (blk_file (getattr))) (allow vold vold_device (blk_file (ioctl))) (allowx vold vold_device (ioctl blk_file (range 0x1200 0x127f)))
+(allow vold halk_disque (blk_file (getattr))) (allow vold vold_device (blk_file (ioctl))) (allowx vold vold_device (ioctl blk_file (range 0x1200 0x127f))) (allow vold self (capability (setgid setuid)))
 
 (genfscon fuseblk / (u object_r vfat ((s0) (s0)))) (genfscon ntfs3 / (u object_r vfat ((s0) (s0))))
 
