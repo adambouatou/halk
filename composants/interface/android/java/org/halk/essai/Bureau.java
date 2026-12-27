@@ -1,0 +1,63 @@
+package org.halk.essai;
+import android.app.*; import android.content.*; import android.graphics.*; import android.hardware.HardwareBuffer; import android.os.*; import android.util.Log; import android.view.*; import android.view.animation.PathInterpolator; import android.widget.FrameLayout;
+import java.io.*; import java.lang.reflect.Method;
+/** Essai de fluidite : une barre et un seul menu en verre. Le menu est une image finie que l'on deplace. */
+public final class Bureau extends Activity {
+    static final String T = "HALKV"; static final int TYPE = 2041; // fenetre du systeme, sous l'ecran verrouille
+    static Coeur coeur;
+    @Override protected void onCreate(Bundle b) { super.onCreate(b); setContentView(new View(this)); if (coeur == null) coeur = new Coeur(getApplicationContext()); }
+    static final class Couche { long p; SurfaceControl sc; Surface s; int x, y, l, h; }
+    static final class Coeur implements Choreographer.FrameCallback {
+        final Context c; final WindowManager wm; final Choreographer ch = Choreographer.getInstance(); FrameLayout support; Couche menu, barre; View dehors; WindowManager.LayoutParams dp; Handler fil;
+        Method jeton, capture, tampon; Class<?> args; boolean ouvert, anime; long debut; int dernier; StringBuilder trace = new StringBuilder();
+        final PathInterpolator entre = new PathInterpolator(0f, 0f, 0f, 1f), sort = new PathInterpolator(1f, 0f, 1f, 1f);
+        static final int HAUT_BARRE = 540, ENTREE = 200, SORTIE = 100;
+        Coeur(Context c) {
+            this.c = c; wm = c.getSystemService(WindowManager.class);
+            try {
+                Class<?> k = SurfaceControl.class; jeton = k.getMethod("getInternalDisplayToken"); args = Class.forName("android.view.SurfaceControl$DisplayCaptureArgs"); capture = k.getMethod("captureDisplay", args); tampon = Class.forName("android.view.SurfaceControl$ScreenshotHardwareBuffer").getMethod("getHardwareBuffer");
+                Bitmap f = BitmapFactory.decodeStream(c.getAssets().open("fond.png")); WallpaperManager.getInstance(c).setBitmap(f);
+            } catch (Throwable e) { Log.e(T, "ECHEC preparation", e); }
+            support = new FrameLayout(c); support.setWillNotDraw(true); support.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { public void onViewAttachedToWindow(View v) { v.getParent().requestTransparentRegion(v); v.postDelayed(() -> prepare(), 6000); } public void onViewDetachedFromWindow(View v) {} });
+            wm.addView(support, place("support HALK", 0, 0, 1024, 600, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE));
+            // fenetre qui recoit les clics hors du menu et le clavier : sur son propre fil, pour ne jamais retenir le mouvement
+            HandlerThread h = new HandlerThread("entree"); h.start(); fil = new Handler(h.getLooper());
+            fil.post(() -> { dehors = new FrameLayout(c); dehors.setWillNotDraw(true); dehors.setOnTouchListener((v, e) -> { if (e.getAction() == MotionEvent.ACTION_DOWN) support.post(() -> bascule(e.getEventTime(), "dehors")); return true; });
+                dehors.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { public void onViewAttachedToWindow(View v) { v.getParent().requestTransparentRegion(v); } public void onViewDetachedFromWindow(View v) {} });
+                wm.addView(dehors, dp = place("entree HALK", 0, 0, 1024, HAUT_BARRE, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)); });
+            FrameLayout b = new FrameLayout(c); b.setWillNotDraw(true); b.setOnTouchListener((v, e) -> { if (e.getAction() == MotionEvent.ACTION_DOWN) bascule(e.getEventTime(), "clic"); return true; });
+            b.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { public void onViewAttachedToWindow(View v) { v.getParent().requestTransparentRegion(v); } public void onViewDetachedFromWindow(View v) {} });
+            wm.addView(b, place("bouton HALK", 8, HAUT_BARRE, 56, 52, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE));
+            c.registerReceiver(new BroadcastReceiver() { public void onReceive(Context x, Intent i) { if ("assist".equals(i.getStringExtra("reason"))) bascule(SystemClock.uptimeMillis(), "super"); } }, new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS));
+        }
+        WindowManager.LayoutParams place(String n, int x, int y, int l, int h, int d) { WindowManager.LayoutParams p = new WindowManager.LayoutParams(l, h, x, y, TYPE, d | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT); p.gravity = Gravity.TOP | Gravity.LEFT; p.setTitle(n); p.setFitInsetsTypes(0); p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS; return p; }
+        Couche couche(String n, int z) throws IOException {
+            Couche k = new Couche(); ByteArrayOutputStream o = new ByteArrayOutputStream(); try (InputStream i = c.getAssets().open(n + ".halk")) { byte[] t = new byte[65536]; int q; while ((q = i.read(t)) > 0) o.write(t, 0, q); }
+            k.p = Verre.creer(o.toByteArray()); if (k.p == 0) throw new IOException(n); k.x = Verre.mesure(k.p, 6); k.y = Verre.mesure(k.p, 7); k.l = Verre.mesure(k.p, 8); k.h = Verre.mesure(k.p, 9);
+            k.sc = new SurfaceControl.Builder().setName("HALK " + n).setBufferSize(k.l, k.h).setFormat(PixelFormat.TRANSLUCENT).setHidden(true).build(); k.s = new Surface(k.sc);
+            SurfaceControl.Transaction t = support.getRootSurfaceControl().buildReparentTransaction(k.sc); t.setLayer(k.sc, z).apply(); return k;
+        }
+        void prepare() { try { menu = couche("menu", 1); barre = couche("barre", 2); peint(barre); new SurfaceControl.Transaction().setGeometry(barre.sc, new Rect(0, 0, barre.l, barre.h), new Rect(barre.x, barre.y, barre.x + barre.l, barre.y + barre.h), 0).setVisibility(barre.sc, true).apply(); Log.i(T, "PRET"); } catch (Throwable e) { Log.e(T, "ECHEC barre", e); } }
+        /** Photographie ce qui est derriere, en reduction, puis calcule le verre dans la surface. */
+        void peint(Couche k) {
+            try { long a = System.nanoTime(); int[] m = new int[6]; for (int i = 0; i < 6; i++) m[i] = Verre.mesure(k.p, i);
+                Object q = Class.forName("android.view.SurfaceControl$DisplayCaptureArgs$Builder").getConstructor(IBinder.class).newInstance(jeton.invoke(null)); Class<?> K = q.getClass();
+                K.getMethod("setSourceCrop", Rect.class).invoke(q, new Rect(m[2], m[3], m[2] + m[4], m[3] + m[5])); K.getMethod("setSize", int.class, int.class).invoke(q, m[0], m[1]);
+                Object r = capture.invoke(null, K.getMethod("build").invoke(q)); HardwareBuffer f = (HardwareBuffer) tampon.invoke(r); long b = System.nanoTime(); int e = Verre.peindre(k.p, f, k.s); f.close(); long d = System.nanoTime();
+                trace.append(" photo=").append((b - a) / 1000).append(" verre=").append((d - b) / 1000).append(" erreur=").append(e);
+            } catch (Throwable e) { Log.e(T, "ECHEC verre", e); } }
+        void bascule(long evt, String quoi) { if (menu == null) return; if (anime) { anime = false; ch.removeFrameCallback(this); }
+            ouvert = !ouvert; trace.setLength(0); trace.append(ouvert ? "OUVRE " : "FERME ").append(quoi).append(" retard=").append(SystemClock.uptimeMillis() - evt);
+            if (ouvert) { peint(menu); pose(MONTEE - 1, true); }
+            final boolean o = ouvert; fil.post(() -> { int n = WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE; dp.flags = o ? dp.flags & ~n : dp.flags | n; wm.updateViewLayout(dehors, dp); });
+            debut = 0; dernier = -1; anime = true; ch.postFrameCallback(this); }
+        static final int MONTEE = 350;
+        /** Descend le menu de `d` pixels ; il est coupe au bord haut de la barre. */
+        void pose(int d, boolean montre) { SurfaceControl.Transaction t = new SurfaceControl.Transaction(); int v = Math.max(1, menu.h - d); t.setGeometry(menu.sc, new Rect(0, 0, menu.l, v), new Rect(menu.x, HAUT_BARRE - v, menu.x + menu.l, HAUT_BARRE), 0); if (montre) t.setVisibility(menu.sc, true); t.apply(); }
+        public void doFrame(long n) { if (!anime) return; if (debut == 0) debut = n - 16666667L; float f = Math.min(1f, (n - debut) / 1e6f / (ouvert ? ENTREE : SORTIE)); boolean fin = f >= 1f;
+            int d = ouvert ? Math.round((1 - entre.getInterpolation(f)) * (MONTEE - 1)) : Math.round(sort.getInterpolation(f) * (MONTEE - 1));
+            if (fin && !ouvert) new SurfaceControl.Transaction().setVisibility(menu.sc, false).apply(); else if (d != dernier) pose(d, false);
+            trace.append(' ').append(n / 1000).append(':').append(d).append(':').append((System.nanoTime() - n) / 1000); dernier = d;
+            if (fin) { anime = false; Log.i(T, trace.toString()); } else ch.postFrameCallback(this); }
+    }
+}

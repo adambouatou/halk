@@ -1,0 +1,18 @@
+[package]
+name = "halk-verre"
+version = "0.1.0"
+edition = "2021"
+description = "Verre de l'interface HALK, calcule par le processeur"
+[lib]
+name = "halkverre"
+crate-type = ["cdylib", "rlib"]
+[target.'cfg(target_os = "android")'.dependencies]
+jni = { version = "0.21", default-features = false }
+[dev-dependencies]
+png = "0.17"
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -2,7 +2,7 @@ name: HALK
 on:
   workflow_dispatch:
   push:
-    branches: [main, essai]
+    branches: [main]
 permissions:
   contents: read
 concurrency: { group: "halk-${{ github.ref }}", cancel-in-progress: true }
