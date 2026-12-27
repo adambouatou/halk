@@ -1,0 +1,148 @@
+From b3f99783a6783cde401076604db9f6722527de6e Mon Sep 17 00:00:00 2001
+From: HALK agent <halk@localhost>
+Date: Sun, 27 Dec 2026 04:54:19 +0000
+Subject: [PATCH] veille legere : l'alarme de l'horloge reveille la machine
+ (HPET, ACPI)
+
+---
+ arch/x86/kernel/hpet.c  | 23 +++++++++++++++++++++++
+ drivers/rtc/rtc-cmos.c  | 19 +++++++++++++++++++
+ include/linux/suspend.h |  2 ++
+ kernel/power/suspend.c  |  5 +++++
+ 4 files changed, 49 insertions(+)
+
+diff --git a/arch/x86/kernel/hpet.c b/arch/x86/kernel/hpet.c
+index d6387dde3..8d55c4356 100644
+--- a/arch/x86/kernel/hpet.c
++++ b/arch/x86/kernel/hpet.c
+@@ -6,6 +6,7 @@
+ #include <linux/hpet.h>
+ #include <linux/cpu.h>
+ #include <linux/irq.h>
++#include <linux/suspend.h>
+ 
+ #include <asm/cpuid/api.h>
+ #include <asm/irq_remapping.h>
+@@ -1456,3 +1457,25 @@ irqreturn_t hpet_rtc_interrupt(int irq, void *dev_id)
+ }
+ EXPORT_SYMBOL_GPL(hpet_rtc_interrupt);
+ #endif
++
++/*
++ * HALK: the HPET normally takes IRQ 8 over from the RTC. While the system idles
++ * in suspend-to-idle the RTC gets it back, so that its alarm can wake it.
++ */
++static bool hpet_legacy_released;
++
++void arch_s2idle_begin(void)
++{
++	if (!hpet_legacy_int_enabled || hpet_rtc_flags)
++		return;
++	hpet_writel(hpet_readl(HPET_CFG) & ~HPET_CFG_LEGACY, HPET_CFG);
++	hpet_legacy_released = true;
++}
++
++void arch_s2idle_end(void)
++{
++	if (!hpet_legacy_released)
++		return;
++	hpet_legacy_released = false;
++	hpet_enable_legacy_int();
++}
+diff --git a/drivers/rtc/rtc-cmos.c b/drivers/rtc/rtc-cmos.c
+index 9dfa1f4ef..8ddebcb5f 100644
+--- a/drivers/rtc/rtc-cmos.c
++++ b/drivers/rtc/rtc-cmos.c
+@@ -33,6 +33,7 @@
+ #include <linux/init.h>
+ #include <linux/interrupt.h>
+ #include <linux/spinlock.h>
++#include <linux/suspend.h>
+ #include <linux/platform_device.h>
+ #include <linux/log2.h>
+ #include <linux/pm.h>
+@@ -82,6 +83,7 @@ struct cmos_rtc {
+ 	void			(*wake_off)(struct device *);
+ 
+ 	u8			enabled_wake;
++	u8			idle_wake;
+ 	u8			suspend_ctrl;
+ 
+ 	/* newer hardware extends the original register set */
+@@ -1259,6 +1261,18 @@ static int cmos_suspend(struct device *dev)
+ 			cmos->wake_on(dev);
+ 		else
+ 			enable_irq_wake(cmos->irq);
++		/*
++		 * HALK: suspend-to-idle has no firmware to watch the ACPI RTC
++		 * event, so the RTC interrupt itself must wake the system. The
++		 * 64 Hz HPET emulation would wake it at once: stop it, the HPET
++		 * gives IRQ 8 back to the RTC (see hpet_cs_suspend()).
++		 */
++		if (pm_suspend_target_state == PM_SUSPEND_TO_IDLE) {
++			if (use_hpet_alarm())
++				hpet_mask_rtc_irq_bit(RTC_IRQMASK);
++			if (cmos->wake_on)
++				cmos->idle_wake = !enable_irq_wake(cmos->irq);
++		}
+ 	}
+ 
+ 	memset(&cmos->saved_wkalrm, 0, sizeof(struct rtc_wkalrm));
+@@ -1333,6 +1347,11 @@ static int __maybe_unused cmos_resume(struct device *dev)
+ 		cmos->enabled_wake = 0;
+ 	}
+ 
++	if (cmos->idle_wake) {
++		disable_irq_wake(cmos->irq);
++		cmos->idle_wake = 0;
++	}
++
+ 	/* The BIOS might have changed the alarm, restore it */
+ 	cmos_check_wkalrm(dev);
+ 
+diff --git a/include/linux/suspend.h b/include/linux/suspend.h
+index b02876f1a..c0652ecaa 100644
+--- a/include/linux/suspend.h
++++ b/include/linux/suspend.h
+@@ -144,6 +144,8 @@ struct platform_s2idle_ops {
+ 
+ #ifdef CONFIG_SUSPEND
+ extern suspend_state_t pm_suspend_target_state;
++extern void arch_s2idle_begin(void);
++extern void arch_s2idle_end(void);
+ extern suspend_state_t mem_sleep_current;
+ extern suspend_state_t mem_sleep_default;
+ 
+diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
+index 3d4ebedad..e06ad4818 100644
+--- a/kernel/power/suspend.c
++++ b/kernel/power/suspend.c
+@@ -130,6 +130,9 @@ static void s2idle_enter(void)
+ 	trace_suspend_resume(TPS("machine_suspend"), PM_SUSPEND_TO_IDLE, false);
+ }
+ 
++void __weak arch_s2idle_begin(void) { }
++void __weak arch_s2idle_end(void) { }
++
+ static void s2idle_loop(void)
+ {
+ 	pm_pr_dbg("suspend-to-idle\n");
+@@ -143,6 +146,7 @@ static void s2idle_loop(void)
+ 	 * Wakeups during the noirq suspend of devices may be spurious, so try
+ 	 * to avoid them upfront.
+ 	 */
++	arch_s2idle_begin();
+ 	for (;;) {
+ 		if (s2idle_ops && s2idle_ops->wake) {
+ 			if (s2idle_ops->wake())
+@@ -156,6 +160,7 @@ static void s2idle_loop(void)
+ 
+ 		s2idle_enter();
+ 	}
++	arch_s2idle_end();
+ 
+ 	pm_pr_dbg("resume from suspend-to-idle\n");
+ }
+-- 
+2.43.0
+
