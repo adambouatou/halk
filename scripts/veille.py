@@ -97,10 +97,11 @@ q.kill(); verifie(f'Capot : {e0}, ferme : veille {"oui" if f else "non"}, rouver
 if leger or 'son' in n:
     s0="r=$(find /system/media/audio /system/product/media/audio -name '*.ogg' | grep ringtone | head -1); mkdir -p /sdcard/Music; cp $r /sdcard/Music/essai.ogg; content call --uri content://media/ --method scan_volume --arg external_primary >/dev/null; sleep 4; i=$(content query --uri content://media/external/audio/media --projection _id:_data | grep -o '_id=[0-9]*' | tail -1 | cut -d= -f2)"
     jouer='am start -W -a android.intent.action.VIEW -t audio/ogg -d content://media/external/audio/media/$i -p com.android.music >/dev/null; sleep 5; cat /proc/asound/card0/pcm0p/sub0/status | head -1'
-    garde['x']=1; a=sh(s0+'; '+jouer,60).strip(); sh('date +%s; echo 0 > /sys/class/rtc/rtc0/wakealarm; echo enabled > /sys/class/rtc/rtc0/device/power/wakeup; echo +12 > /sys/class/rtc/rtc0/wakealarm; [ "$(getprop sleep.state)" = freeze ] && echo freeze > /sys/power/state || echo mem > /sys/power/state',15); time.sleep(12)
+    garde['x']=1; a=sh(s0+'; '+jouer,60).strip(); sh('date +%s; echo 0 > /sys/class/rtc/rtc0/wakealarm; echo enabled > /sys/class/rtc/rtc0/device/power/wakeup; echo +12 > /sys/class/rtc/rtc0/wakealarm; m=$(getprop sleep.state); echo ${m:-mem} > /sys/power/state; echo "son : veille ${m:-mem} code $?, horloge $(cat /sys/class/rtc/rtc0/wakealarm)" > /dev/kmsg',15); time.sleep(12)
     for _ in range(4):
         if sh('echo vivant',8).strip()=='vivant': break
         sp.run('timeout 10 adb disconnect 127.0.0.1:5555; timeout 10 adb connect 127.0.0.1:5555',shell=True,stdout=sp.DEVNULL); time.sleep(3)
+    if sh('echo vivant',8).strip()!='vivant': reveille(0); time.sleep(12); dit('Son : pas de reveil par l horloge ; apres une touche : '+repr(sh('echo vivant',8))); dit(sh('dmesg | grep -E "PM:|son :|rtc|wake|ichac|intel8" | tail -12'))
     sh('input keyevent WAKEUP; input keyevent HOME; am force-stop com.android.music; sleep 5'); b=sh(s0+'; '+jouer,60).strip(); time.sleep(5); c=sh('echo vivant',10).strip(); garde['x']=0
     verifie(f'Son pendant la veille : avant "{a}", apres "{b}", machine "{c}"','RUNNING' in a and 'RUNNING' in b and c=='vivant'); sh('am force-stop com.android.music')
 # reveil de l'utilisateur pendant la veille : personne ne touche la machine
