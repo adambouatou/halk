@@ -21,6 +21,7 @@ essai(){ # nom memoire produit
   VBoxManage modifyvm $V --memory $2 --cpus 2 --vram 64 --nic1 nat --natpf1 "adb,tcp,127.0.0.1,5555,,5555" --audio-driver null --audio-enabled on --audio-out on
   VBoxManage storageattach $V --storagectl SATA --port 0 --device 0 --type hdd --medium $n.vdi
   [ -n "$3" ] && VBoxManage setextradata $V "VBoxInternal/Devices/pcbios/0/Config/DmiSystemProduct" "$3"
+  VBoxManage modifyvm $V --uart1 0x3F8 4 --uart-mode1 file "$R/$n-serie.txt"
   VBoxManage showvminfo $V > "$R/$n-reglages.txt"; s=$(date +%s)
   VBoxManage startvm $V --type headless > "$R/$n-lancement.txt" 2>&1 || { note "| $n | ne demarre pas : $(tail -1 "$R/$n-lancement.txt") |"; return; }
   local ok=non i=0 p; while [ $(( $(date +%s)-s )) -lt 300 ]; do sleep 15; i=$((i+1)); VBoxManage controlvm $V screenshotpng "$R/$n-$(printf %02d $i).png" 2>/dev/null; adb connect 127.0.0.1:5555 >/dev/null 2>&1
@@ -30,7 +31,7 @@ essai(){ # nom memoire produit
     { $A uname -a; $A cat /proc/meminfo; $A cat /proc/asound/cards; $A ping -c 2 -W 3 10.0.2.2; $A cat /data/local/tmp/pilotes.txt; $A dumpsys SurfaceFlinger; } > "$R/$n-android.txt" 2>&1
     $A "input keyevent WAKEUP; am start -W -a android.settings.SETTINGS"; sleep 10; $A am start -W -a android.settings.APP_SEARCH_SETTINGS; sleep 12; VBoxManage controlvm $V keyboardputstring wifi; sleep 8; VBoxManage controlvm $V screenshotpng "$R/$n-clavier.png"
     $A "am start -W -a android.intent.action.VIEW -d http://example.com"; sleep 25; VBoxManage controlvm $V screenshotpng "$R/$n-internet.png"; $A logcat -d > "$R/$n-logcat.txt" 2>&1
-    case $3 in *VEILLE*) VBOX=$V timeout 1500 python3 scripts/veille.py $n 10 leger; cat "$R/$n-veille.md" >> "$R/resume.md";; esac
+    case $3 in *VEILLE*) ALARMES=6 VBOX=$V timeout 2400 python3 scripts/veille.py $n 3 leger; cat "$R/$n-veille.md" >> "$R/resume.md";; esac
   else VBoxManage controlvm $V keyboardputscancode 1c 9c; sleep 5; fi
   VBoxManage controlvm $V screenshotpng "$R/$n-fin.png"; p=$(lum "$R/$n-fin.png"); note "$n : contraste de l'ecran $p"
   VBoxManage controlvm $V poweroff >/dev/null 2>&1; sleep 4; cp "$HOME/VirtualBox VMs/$V/Logs/VBox.log" "$R/$n-VBox.log"; sudo modprobe nbd max_part=8; sudo qemu-nbd -r -f vdi -c /dev/nbd0 $n.vdi; sleep 3; mkdir -p t; sudo mount -o ro /dev/nbd0p1 t && { for r in t/rapport/*.txt; do sudo cp "$r" "$R/$n-cle-$(basename "$r")"; done; sudo umount t; }; sudo qemu-nbd -d /dev/nbd0 >/dev/null; sudo chmod -R a+r "$R"; rm -f $n.vdi; }
@@ -38,9 +39,6 @@ note "| Essai | Memoire | Resultat | Duree |"
 froid(){ sync; echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null; }
 sudo apt-get install -y -q qemu-utils >/dev/null 2>&1; lscpu | grep Model
 froid(){ sync; echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null; }
-froid; essai tel-quel-1go 1024 ""
-essai secours-adb 1024 "HALK-ESSAI-SECOURS"
-essai avec-adb-1go 1024 "VirtualBox HALK-ESSAI"
-essai veille-1go 1024 "HALK-ESSAI-VEILLE-SECOURS"
-for n in tel-quel-1go secours-adb avec-adb-1go; do note "$n : $(grep -h '^alertes :' "$R/$n-cle-2-android.txt" 2>/dev/null || echo 'compte rendu absent')"; done
+for q in 1 2 3; do essai veille-$q 1024 "HALK-ESSAI-VEILLE-SECOURS"; done
+for n in veille-1; do note "$n : $(grep -h '^alertes :' "$R/$n-cle-2-android.txt" 2>/dev/null || echo 'compte rendu absent')"; done
 exit 0

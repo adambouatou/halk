@@ -93,21 +93,27 @@ for _ in range(10):
     time.sleep(3); e2=etat()
     if e2=='Awake': break
 q.kill(); verifie(f'Capot : {e0}, ferme : veille {"oui" if f else "non"}, rouvert : {e2}',e0=='Awake' and f and e2=='Awake')
-# reveil de l'utilisateur pendant la veille : personne ne touche la machine
-sh('date > /dev/null'); H=sh('date -d @$(( ($(date +%s)/60+3)*60 )) "+%s %H %M"').split(); T=int(H[0]); sh(f'am start -a android.intent.action.SET_ALARM --ei android.intent.extra.alarm.HOUR {int(H[1])} --ei android.intent.extra.alarm.MINUTES {int(H[2])} --ez android.intent.extra.alarm.SKIP_UI true --es android.intent.extra.alarm.MESSAGE essai'); time.sleep(12)
-v=sh('cat /data/halk/alarme /sys/class/rtc/rtc0/wakealarm').split(); dit(f'Reveil demande {T}, note par HALK et horloge programmee : {v}')
-maint=int(sh('date +%s').strip() or 0); d0=time.time(); sh('input keyevent HOME'); sp.Popen(['adb','-s','127.0.0.1:5555','shell','input keyevent SLEEP'],stdout=sp.DEVNULL,stderr=sp.DEVNULL); f=False; seul=None; garde['x']=1
-while time.time()-d0<(T-maint)+60:
-    time.sleep(2); z=dort()
-    if z: f=True
-    elif f and seul is None: seul=maint+time.time()-d0-T
-for _ in range(6): # le lien adb peut etre a refaire apres une veille profonde
-    if sh('echo vivant',8).strip()=='vivant': break
-    sp.run('timeout 10 adb disconnect 127.0.0.1:5555; timeout 10 adb connect 127.0.0.1:5555',shell=True,stdout=sp.DEVNULL); time.sleep(3)
-sonne=sh('dumpsys activity activities | grep -c AlarmActivity; dumpsys audio | grep -c "usage=USAGE_ALARM.*state:started\\|state:started.*USAGE_ALARM"; dumpsys notification --noredact | grep -ciE "firing|snooze"',60).split(); garde['x']=0
-photo('alarme'); verifie(f'Reveil pendant la veille : endormie {f}, reveillee seule a {seul if seul is None else round(seul)} s de l heure, sonnerie {sonne}',f and seul is not None and seul<=5 and any(q!='0' for q in sonne))
-sh('am force-stop com.android.deskclock')
-sh('touch /data/halk/veille-en-cours; halk-veille demarrage'); x=sh('getprop halk.veille').strip(); sh('touch /data/halk/veille-en-cours; halk-veille demarrage'); y=sh('getprop halk.veille').strip(); verifie(f'Securite : apres 1 echec "{x}", apres 2 echecs "{y}"',x=='active' and 'manques' in y)
-dit('Marque restante : '+(sh('ls /data/halk').strip().replace('\n',' ')))
-open(R+'-dmesg.txt','w').write(sh('dmesg',60)); open(R+'-logcat.txt','w').write(sh('logcat -d',90))
-dit('VEILLE : '+('BON' if rate==0 and len(duree)==tours and lum>=15 and bon else 'ECHEC'))
+sh('cat /proc/kallsyms > /data/local/tmp/k'); sp.run(f'timeout 60 adb -s 127.0.0.1:5555 pull /data/local/tmp/k {R}-k.txt; echo 1 > /dev/null',shell=True); sh('echo 1 > /proc/sys/kernel/sysrq')
+for tour in range(int(os.environ.get('ALARMES','1'))):
+    # reveil de l'utilisateur pendant la veille : personne ne touche la machine
+    sh('date > /dev/null'); H=sh('date -d @$(( ($(date +%s)/60+3)*60 )) "+%s %H %M"').split(); T=int(H[0]); sh(f'am start -a android.intent.action.SET_ALARM --ei android.intent.extra.alarm.HOUR {int(H[1])} --ei android.intent.extra.alarm.MINUTES {int(H[2])} --ez android.intent.extra.alarm.SKIP_UI true --es android.intent.extra.alarm.MESSAGE essai'); time.sleep(12)
+    v=sh('cat /data/halk/alarme /sys/class/rtc/rtc0/wakealarm').split(); dit(f'Reveil demande {T}, note par HALK et horloge programmee : {v}')
+    maint=int(sh('date +%s').strip() or 0); d0=time.time(); sh('input keyevent HOME'); sp.Popen(['adb','-s','127.0.0.1:5555','shell','input keyevent SLEEP'],stdout=sp.DEVNULL,stderr=sp.DEVNULL); f=False; seul=None; garde['x']=1
+    while time.time()-d0<(T-maint)+60:
+        time.sleep(2); z=dort()
+        if z: f=True
+        elif f and seul is None: seul=maint+time.time()-d0-T
+    for _ in range(6): # le lien adb peut etre a refaire apres une veille profonde
+        if sh('echo vivant',8).strip()=='vivant': break
+        sp.run('timeout 10 adb disconnect 127.0.0.1:5555; timeout 10 adb connect 127.0.0.1:5555',shell=True,stdout=sp.DEVNULL); time.sleep(3)
+    sonne=sh('dumpsys activity activities | grep -c AlarmActivity; dumpsys audio | grep -c "usage=USAGE_ALARM.*state:started\\|state:started.*USAGE_ALARM"; dumpsys notification --noredact | grep -ciE "firing|snooze"',60).split(); garde['x']=0
+    photo('alarme'); verifie(f'Reveil pendant la veille : endormie {f}, reveillee seule a {seul if seul is None else round(seul)} s de l heure, sonnerie {sonne}',f and seul is not None and seul<=5 and any(q!='0' for q in sonne))
+    sh('am force-stop com.android.deskclock')
+    if sh('echo vivant',8).strip()!='vivant':
+        for c in (0,1): dit(f'cpu{c} : '+sp.run(f'VBoxManage debugvm {VB} getregisters --cpu={c} rip rsp rflags cs',shell=True,capture_output=True,text=True).stdout.strip().replace(chr(10),' '))
+        time.sleep(2)
+        for c in (0,1): dit(f'cpu{c} : '+sp.run(f'VBoxManage debugvm {VB} getregisters --cpu={c} rip rflags',shell=True,capture_output=True,text=True).stdout.strip().replace(chr(10),' '))
+        sp.run(f'VBoxManage debugvm {VB} info ioapic; VBoxManage debugvm {VB} info rtc; VBoxManage debugvm {VB} info cmos; VBoxManage debugvm {VB} info pic; VBoxManage debugvm {VB} info pit; VBoxManage debugvm {VB} info ichac97',shell=True,stdout=open(R+'-etat.txt','w'),stderr=sp.STDOUT)
+        for q in ('26','11'): sp.run(f'VBoxManage controlvm {VB} keyboardputscancode 38 54 {q} {int(q,16)+128:x} d4 b8',shell=True); time.sleep(4)
+        reveille(0); time.sleep(6); dit('apres une touche : '+repr(sh('echo vivant',8))); reveille(1); time.sleep(8); dit('apres le bouton : '+repr(sh('echo vivant',8))); photo('mort'); break
+dit('FIN DES REVEILS')
