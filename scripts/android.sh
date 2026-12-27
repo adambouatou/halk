@@ -80,6 +80,11 @@ n450(){
   W="-drive file=img/n450.qcow2,format=qcow2,if=none,id=h,cache=unsafe,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER"
   for i in 1 2; do BRIDE=$N450 essai n450-demarrage$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done
   sudo modprobe nbd max_part=8; sudo qemu-nbd -r -c /dev/nbd0 img/n450.qcow2; sleep 3; mkdir -p t; sudo mount -o ro /dev/nbd0p1 t && { for r in t/rapport/*.txt; do sudo cp "$r" "rapport/cle-$(basename "$r")"; done; ls t/rapport; sudo umount t; }; sudo qemu-nbd -d /dev/nbd0; sudo chmod a+r rapport/*; note "Rapport ecrit sur la cle : $(ls rapport/cle-* 2>/dev/null | wc -l) fichier(s)"; rm -f img/n450.qcow2; }
+wifi(){ # point d'acces WPA2 simule dans la machine, Android s'y connecte
+  bash scripts/wifi-hote.sh wifi && bash scripts/disque-essai.sh wifi img/wifi.img 200M
+  essai wifi Nehalem 2048 disque - 200 "" "$V -device ide-hd,drive=h $E -drive file=img/wifi.img,format=raw,if=virtio,cache=unsafe"
+  mkdir -p t; sudo mount -o loop img/wifi.img t && { sudo cp t/sortie.txt rapport/wifi-sortie.txt; sudo cp t/ap/hostapd.log rapport/wifi-hostapd.txt; sudo chmod a+r rapport/*; sudo umount t; }
+  sed -n '/== ping/,/== mauvais/p' rapport/wifi-sortie.txt | grep -q ' 0% packet loss' && note "Wi-Fi WPA2 : connecte ($(head -1 rapport/wifi-sortie.txt))" || { note "Wi-Fi WPA2 : ECHEC"; ECHECS=$((ECHECS+1)); }; }
 if [ -f scripts/mode-rapide ]; then # mise au point : un seul essai, rien n'est livre
 lscpu | grep -E "Model name|MHz" | tee -a rapport/resume.md
   if [ -f scripts/essai-droits ]; then # SELinux : releve de tous les refus, sur les differents materiels
@@ -87,7 +92,7 @@ lscpu | grep -E "Model name|MHz" | tee -a rapport/resume.md
     USAGE=1 SON=wav,id=a,path=bios-ide-1go.wav essai bios-ide-1go Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"
     VGA=std MODE_VEILLE=leger VEILLE=3 essai veille-secours Nehalem 1024 disque - 300 "" "$V $H -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS"
     VGA=std VEILLE=3 essai veille-sata Nehalem 1024 disque - 300 "" "$V $H $EV"
-    bash scripts/wifi-hote.sh wifi && bash scripts/disque-essai.sh wifi img/wifi.img 200M; essai wifi Nehalem 2048 disque - 200 "" "$V -device ide-hd,drive=h $E -drive file=img/wifi.img,format=raw,if=virtio,cache=unsafe"
+    wifi
     note "Refus SELinux : $(cat rapport/*-serie.txt | grep -c 'avc:  denied')"; note "Echecs : $ECHECS, mode rapide"; exit 0; fi
   if [ -f scripts/essai-premier ]; then W="$V,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER"
     for i in 1 2 3; do BRIDE=$N450 essai n450-premier$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done; note "Mode rapide : aucune image livree"; exit 0; fi
@@ -98,11 +103,7 @@ lscpu | grep -E "Model name|MHz" | tee -a rapport/resume.md
     VGA=std MODE_VEILLE=leger VEILLE=10 essai veille-secours Nehalem 1024 disque - 300 "" "$V $H -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS"
     qemu-img create -q -f qcow2 -b halk.img -F raw img/n450.qcow2; W="-drive file=img/n450.qcow2,format=qcow2,if=none,id=h,cache=unsafe,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER"
     for i in 1 2; do BRIDE=$N450 essai n450-premier$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done; note "Mode rapide"; exit 0; fi
-  if [ -f scripts/essai-wifi ]; then
-  bash scripts/wifi-hote.sh wifi && bash scripts/disque-essai.sh wifi img/wifi.img 200M
-  essai wifi Nehalem 2048 disque - 200 "" "$V -device ide-hd,drive=h $E -drive file=img/wifi.img,format=raw,if=virtio,cache=unsafe"
-  mkdir -p t; for i in 1 2; do :; done; sudo mount -o loop img/wifi.img t && { sudo cp t/sortie.txt rapport/wifi-sortie.txt; sudo cp t/ap/hostapd.log rapport/wifi-hostapd.txt; sudo chmod a+r rapport/*; sudo umount t; }
-  fi
+  [ -f scripts/essai-wifi ] && wifi
   n450
   [ -f scripts/essai-tcg ] && ACC_ESSAI=tcg,thread=multi essai n450-tcg n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 1500 "" "$V -device ide-hd,drive=h $E"
   note "Mode rapide : aucune image livree"; exit 0
@@ -115,6 +116,7 @@ n450
 ACC_ESSAI=tcg,thread=multi essai n450-bios-usb n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 1500 "" "$V -device usb-ehci,id=u -device usb-storage,bus=u.0,drive=h,bootindex=1 $E"
 VGA=std MODE_VEILLE=leger VEILLE=10 essai veille-secours Nehalem 1024 disque - 300 "" "$V -device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0 -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS"
 VGA=std VEILLE=100 essai veille-usb Nehalem 1024 disque - 300 "" "$V -device usb-ehci,id=u -device usb-storage,bus=u.0,drive=h,bootindex=1 $EV"
+wifi
 essai port-adb-ferme Nehalem 1024 disque - 90 "" "$V -device ide-hd,drive=h"; ECHECS=$((ECHECS-1)) # adb doit rester muet : "non" attendu
 note "Echecs : $ECHECS"; [ $ECHECS -eq 0 ] || { note "IMAGE NON LIVREE"; exit 0; }
 mkdir -p livraison-usb livraison-virtualbox

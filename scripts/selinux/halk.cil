@@ -58,7 +58,7 @@
 (allow halk proc_page_cluster (file (read open getattr write))) (allow halk proc_min_free_order_shift halk_r)
 ; peripheriques : lecture de leur description, reglage de la veille, du retroeclairage, de la frequence du processeur, de zram
 (allow halk sysfs_type halk_rd) (allow halk sysfs_type halk_l) (allow halk sysfs_type halk_r)
-(allow halk sysfs (file (write setattr))) (allow halk sysfs_zram (file (write))) (allow halk sysfs_rtc (file (write))) (allow halk sysfs_devices_system_cpu (file (write))) (allow halk sysfs_power (file (write))) (allow halk sysfs_thermal (file (write))) (allow halk sysfs_wakeup (file (write)))
+(allow halk sysfs (file (write setattr))) (allow halk sysfs_zram (file (write))) (allow halk sysfs_rtc (file (write))) (allow halk sysfs_devices_system_cpu (file (write))) (allow halk sysfs_power (file (write))) (allow halk sysfs_thermal (file (write))) (allow halk sysfs_lru_gen_enabled (file (write))) (allow halk sysfs_wakeup (file (write)))
 (call halk_lire (halk sysfs_fs_f2fs))
 (allow halk block_device halk_wd) (allow halk block_device (lnk_file (read getattr create unlink))) (allow halk halk_disque halk_b)
 (allow halk loop_device halk_b) (allow halk ram_device halk_b)
@@ -89,7 +89,7 @@
 ; commandes d'Android (settings, dumpsys, wm, pm, logcat)
 (allow halk servicemanager (binder (call transfer))) (allow servicemanager halk (dir (search))) (allow servicemanager halk (file (read open))) (allow servicemanager halk (process (getattr))) (allow servicemanager halk (binder (call transfer)))
 (allow halk activity_service (service_manager (find))) (allow halk package_service (service_manager (find))) (allow halk package_native_service (service_manager (find))) (allow halk settings_service (service_manager (find))) (allow halk window_service (service_manager (find))) (allow halk alarm_service (service_manager (find))) (allow halk power_service (service_manager (find))) (allow halk wifi_service (service_manager (find))) (allow halk battery_service (service_manager (find))) (allow halk permission_service (service_manager (find))) (allow halk content_service (service_manager (find))) (allow halk user_service (service_manager (find))) (allow halk audio_service (service_manager (find)))
-(allow halk system_server (binder (call transfer))) (allow system_server halk (binder (call transfer))) (allow halk system_server (fd (use))) (allow system_server halk (fd (use))) (allow system_server halk (fifo_file (read write getattr))) (allow system_server halk (unix_stream_socket (read write getattr))) (allow halk system_server (fifo_file (read write getattr)))
+(allow halk self (netlink_selinux_socket (create bind read getattr))) (dontaudit halk kernel (security (compute_av))) (dontaudit halk selinuxfs (file (write))) (allow halk system_server (binder (call transfer))) (allow system_server halk (binder (call transfer))) (allow halk system_server (fd (use))) (allow system_server halk (fd (use))) (allow system_server halk (fifo_file (read write getattr))) (allow system_server halk (unix_stream_socket (read write getattr))) (allow halk system_server (fifo_file (read write getattr)))
 (allow halk logd (unix_stream_socket (connectto))) (allow halk logdr_socket (sock_file (write))) (allow halk logd_socket (sock_file (write)))
 
 ; ---- chargement des pilotes demande par le noyau (request_module)
@@ -114,6 +114,8 @@
 (allow kernel input_device (chr_file (unlink getattr setattr))) (allow kernel audio_device (chr_file (unlink getattr setattr))) (allow kernel video_device (chr_file (unlink getattr setattr))) (allow kernel usb_device (chr_file (unlink getattr setattr))) (allow kernel tty_device (chr_file (unlink getattr setattr))) (allow kernel gpu_device (chr_file (unlink getattr setattr))) (allow kernel graphics_device (chr_file (unlink getattr setattr))) (allow kernel uhid_device (chr_file (unlink getattr setattr))) (allow kernel block_device (blk_file (unlink getattr setattr))) (allow kernel halk_disque (blk_file (unlink getattr setattr)))
 (allow kernel input_device halk_wd) (allow kernel audio_device halk_wd) (allow kernel usb_device halk_wd) (allow kernel gpu_device halk_wd) (allow kernel block_device halk_wd)
 
+(dontaudit init proc (file (write))) (dontaudit init sysfs (file (setattr))) (dontaudit platform_app vendor_default_prop (file (read getattr map open))) (dontaudit system_server default_android_hwservice (hwservice_manager (find))) (dontaudit vold hal_bootctl_hwservice (hwservice_manager (find)))
+(allow crash_dump unlabeled (dir (search)))
 ; dossiers vus par "mount", "ps" et "df" : sans interet pour ces services
 (dontaudit halk cache_file (dir (getattr))) (dontaudit halk linkerconfig_file (dir (getattr))) (dontaudit halk mnt_user_file (dir (getattr))) (dontaudit halk self (capability (sys_ptrace dac_override dac_read_search)))
 (allowx halk loop_device (ioctl blk_file (range 0x4c00 0x4c82))) (allow halk selinuxfs halk_rd) (allow halk selinuxfs halk_r)
