@@ -101,7 +101,10 @@ while time.time()-d0<(T-maint)+60:
     time.sleep(2); z=dort()
     if z: f=True
     elif f and seul is None: seul=maint+time.time()-d0-T
-sonne=sh('dumpsys activity activities | grep -c AlarmActivity; dumpsys audio | grep -c "usage=USAGE_ALARM.*state:started\\|state:started.*USAGE_ALARM"; dumpsys notification --noredact | grep -ciE "firing|snooze"').split(); garde['x']=0
+for _ in range(6): # le lien adb peut etre a refaire apres une veille profonde
+    if sh('echo vivant',8).strip()=='vivant': break
+    sp.run('timeout 10 adb disconnect 127.0.0.1:5555; timeout 10 adb connect 127.0.0.1:5555',shell=True,stdout=sp.DEVNULL); time.sleep(3)
+sonne=sh('dumpsys activity activities | grep -c AlarmActivity; dumpsys audio | grep -c "usage=USAGE_ALARM.*state:started\\|state:started.*USAGE_ALARM"; dumpsys notification --noredact | grep -ciE "firing|snooze"',60).split(); garde['x']=0
 photo('alarme'); verifie(f'Reveil pendant la veille : endormie {f}, reveillee seule a {seul if seul is None else round(seul)} s de l heure, sonnerie {sonne}',f and seul is not None and seul<=5 and any(q!='0' for q in sonne))
 sh('am force-stop com.android.deskclock')
 sh('touch /data/halk/veille-en-cours; halk-veille demarrage'); x=sh('getprop halk.veille').strip(); sh('touch /data/halk/veille-en-cours; halk-veille demarrage'); y=sh('getprop halk.veille').strip(); verifie(f'Securite : apres 1 echec "{x}", apres 2 echecs "{y}"',x=='active' and 'manques' in y)
