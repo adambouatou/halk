@@ -24,7 +24,8 @@ jobs:
         with: { name: noyau, path: sortie, retention-days: 7 }
   android:
     needs: noyau
-    permissions: { contents: write }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    permissions: { contents: write, actions: read }
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:

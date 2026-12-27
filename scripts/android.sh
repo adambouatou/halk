@@ -4,16 +4,6 @@ set -uo pipefail; cd "$(dirname "$0")/.."; mkdir -p rapport
 note(){ echo "$*" | tee -a rapport/resume.md "${GITHUB_STEP_SUMMARY:-/dev/null}"; }
 sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 xorriso adb zstd imagemagick ovmf >/dev/null
 sudo chmod 666 /dev/kvm 2>/dev/null; ACC=tcg; [ -w /dev/kvm ] && ACC=kvm; note "Acceleration : $ACC"
-if [ ! -s bliss.iso ]; then
-  curl -fsSL "https://sourceforge.net/projects/blissos-x86/rss?path=/Official/BlissOS15" -o rss.xml
-  grep -oE 'https://[^<"]+\.iso/download' rss.xml | sort -u > rapport/iso_disponibles.txt
-  U=$(grep -iE 'foss' rapport/iso_disponibles.txt | grep -viE 'v3|surface|gapps' | sort -V | tail -1); [ -n "$U" ] || { note "ECHEC : aucune ISO FOSS trouvee"; exit 1; }
-  note "ISO : $U"; curl -fL --retry 5 -o bliss.iso "$U" || { rm -f bliss.iso; note "ECHEC : telechargement"; exit 1; }
-fi
-sha256sum bliss.iso | tee -a rapport/resume.md; xorriso -indev bliss.iso -find / -type f 2>/dev/null | head -60 > rapport/contenu_iso.txt; cat rapport/contenu_iso.txt
-xorriso -osirrox on -indev bliss.iso -extract /initrd.img initrd.img -extract /kernel noyau_bliss 2>/dev/null; chmod u+w initrd.img noyau_bliss
-# modules HALK ajoutes a l'initrd par concatenation
-mkdir -p a/lib/modules; tar -C a/lib/modules --zstd -xf sortie/modules.tar.zst; (cd a; find . | cpio -o -H newc 2>/dev/null | gzip) > mod.gz; cat initrd.img mod.gz > initrd-halk.img
 ECHECS=0
 # part d'un coeur donnee a chaque fil pour obtenir la vitesse d'un Atom N450 (PassMark mono-fil 279, 352 avec ses deux fils), selon le processeur du serveur
 case "$(lscpu)" in *7763*) N450=1400;; *9V74*) N450=1200;; *9V45*) N450=900;; *6975P*) N450=1000;; *8573C*) N450=1350;; *) N450=1200;; esac
@@ -37,7 +27,6 @@ essai(){ # nom processeur memoire noyau initrd delai
     [ "$(timeout 20 adb -s 127.0.0.1:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { ok=oui; break; }; done
   note "| $n | $2 | $3 Mo | demarre : $ok | $(( $(date +%s) - s )) s |"
   [ $n = wifi ] && { adb -s 127.0.0.1:5555 root; sleep 6; adb connect 127.0.0.1:5555; sleep 2; timeout 30 adb -s 127.0.0.1:5555 shell 'mkdir -p /mnt/halktest; mount -t ext4 $(blkid /dev/block/[hmnsv]* | grep HALKTEST | cut -d: -f1 | head -1) /mnt/halktest; setsid sh -c "sh /mnt/halktest/essai.sh 2>&1 | cat > /mnt/halktest/sortie.txt; sync" >/dev/null 2>&1 < /dev/null &'; sleep 250; }
-  sed -i '/type=13[0-9][0-9] audit/d' rapport/$n-serie.txt
   if [ $ok = oui ]; then sleep ${ATTENTE:-60}; adb -s 127.0.0.1:5555 root >/dev/null; sleep 6; adb connect 127.0.0.1:5555 >/dev/null; A="timeout 25 adb -s 127.0.0.1:5555 shell"; $A settings put system screen_off_timeout 1800000
     { $A uname -a; $A getprop ro.build.version.release; $A getprop ro.build.version.sdk; $A cat /proc/meminfo; $A cat /sys/module/halk_sse4/parameters/count /sys/module/halk_sse4/parameters/exceptions; $A cat /sys/module/halk_sse4/parameters/histo; $A cat /proc/vmstat; $A dumpsys meminfo; $A ps -A -o RSS,LABEL,NAME; } > rapport/$n-android.txt 2>&1
     $A cat /data/local/tmp/lmkd.txt > rapport/$n-lmkd.txt 2>&1; $A cat /data/local/tmp/temps.txt > rapport/$n-temps.txt; $A cat /data/local/tmp/amorcage.txt > rapport/$n-amorcage.txt
@@ -58,6 +47,10 @@ essai(){ # nom processeur memoire noyau initrd delai
     grep -a 'halk_sse4: ech' rapport/$n-serie.txt > rapport/$n-ech.txt
     $A logcat -d > rapport/$n-logcat.txt 2>&1; note "MemAvailable : $(grep -m1 MemAvailable rapport/$n-android.txt)"; fi
   [ $ok = oui ] && [ -n "${USAGE:-}" ] && { timeout 1500 python3 scripts/usage.py $n; cat rapport/$n-usage.md >> rapport/resume.md; for m in "stable : BON" "Clavier : texte recu" "Page web : affichee"; do grep -q "$m" rapport/$n-usage.md || { note "$n : ECHEC ($m)"; ECHECS=$((ECHECS+1)); }; done; grep -qE "ECHEC \||\| OUI \|" rapport/$n-usage.md && { note "$n : une application a echoue"; ECHECS=$((ECHECS+1)); }; $A logcat -d > rapport/$n-logcat-usage.txt 2>&1; $A cat /data/local/tmp/pilotes.txt > rapport/$n-pilotes.txt; }
+  [ $ok = oui ] && [ -n "${CLES:-}" ] && for f in vfat exfat ntfs; do python3 -c "import socket,time; s=socket.socket(socket.AF_UNIX); s.connect('mon'); time.sleep(1); s.sendall(b'device_add usb-storage,bus=ue.0,drive=u$f,id=c$f\n'); time.sleep(2)"; sleep 20
+    o=ECHEC; for u in $($A sm list-volumes public | tr -d '\r' | awk '$2=="mounted"{print $3}'); do D=content://com.android.externalstorage.documents/document/$u%3Abonjour.txt # comme l'application Fichiers
+      $A "content read --uri $D" </dev/null 2>/dev/null | grep -q "bonjour $f" && { $A "echo ecrit | content write --uri $D" </dev/null; [ "$($A "content read --uri $D" </dev/null | head -c 5)" = ecrit ] && o=ecrit; break; }; done
+    if [ "$o" = ecrit ]; then note "cle $f : lue et ecrite"; else note "cle $f : ECHEC ($($A sm list-volumes public | tr -d '\r' | tr '\n' ' '))"; ECHECS=$((ECHECS+1)); fi; done
   [ $ok = oui ] && [ -n "${VEILLE:-}" ] && { timeout -k 5 $((900+VEILLE*25)) python3 scripts/veille.py $n $VEILLE ${MODE_VEILLE:-}; cat rapport/$n-veille.md >> rapport/resume.md; grep -q 'VEILLE : BON' rapport/$n-veille.md || ECHECS=$((ECHECS+1)); }
   if [ $ok = oui ]; then timeout 20 adb -s 127.0.0.1:5555 shell true || { note "$n : FIGE apres le demarrage"; python3 scripts/gel.py rapport/$n-gel.txt; }; fi
   [ $ok = non ] && python3 scripts/console.py ser rapport/$n-diagnostic.txt
@@ -68,10 +61,9 @@ try:
 except Exception as e: print(e)
 P
   convert $n.ppm rapport/$n.png 2>/dev/null; local lum; lum=$(convert $n.ppm -colorspace Gray -format '%[fx:int(1000*standard_deviation)]' info: 2>/dev/null || echo 0)
-  if [ "${lum:-0}" -ge 15 ]; then note "$n : affichage correct ($lum)"; else note "$n : ECRAN NOIR ($lum)"; ECHECS=$((ECHECS+1)); fi; [ $ok = oui ] || ECHECS=$((ECHECS+1)); kill $p 2>/dev/null; wait $p 2>/dev/null; [ -s $n.wav ] && { python3 scripts/son.py $n.wav | tee -a rapport/resume.md | tee son.txt; grep -q PRESENT son.txt || ECHECS=$((ECHECS+1)); }; rm -f $n.wav; grep -aE "Kernel panic|not syncing|Call Trace" rapport/$n-serie.txt | head -5 | tee -a rapport/resume.md; }
+  if [ "${lum:-0}" -ge 15 ]; then note "$n : affichage correct ($lum)"; else note "$n : ECRAN NOIR ($lum)"; ECHECS=$((ECHECS+1)); fi; [ $ok = oui ] || ECHECS=$((ECHECS+1)); kill $p 2>/dev/null; wait $p 2>/dev/null; sed -i '/type=13[0-9][0-9] audit/d' rapport/$n-serie.txt; note "$n : refus SELinux hors console d'essai $(grep 'avc:  denied' rapport/$n-serie.txt | grep -vcE 'scontext=u:r:(su|shell|halk)|default_prop')"; [ -s $n.wav ] && { python3 scripts/son.py $n.wav | tee -a rapport/resume.md | tee son.txt; grep -q PRESENT son.txt || ECHECS=$((ECHECS+1)); }; rm -f $n.wav; grep -aE "Kernel panic|not syncing|Call Trace" rapport/$n-serie.txt | head -5 | tee -a rapport/resume.md; }
 note "| Essai | Processeur | Memoire | Resultat | Duree |"; note "|---|---|---|---|---|"
-bash scripts/composants.sh > rapport/composants.log 2>&1 || { note "ECHEC : composants Rust"; tail -30 rapport/composants.log; exit 0; }
-bash scripts/image.sh > rapport/image.log 2>&1 || { note "ECHEC : fabrication de l'image"; tail -20 rapport/image.log; exit 0; }
+mkdir -p img; gh run download 52086778692 -n HALK-cle-USB -D dl; mv dl/HALK.img img/halk.img; rm -rf dl
 V="-drive file=img/halk.img,format=raw,if=none,id=h,cache=unsafe,snapshot=on"
 cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd
 E="-smbios type=1,product=HALK-ESSAI"; EV="-smbios type=1,product=HALK-ESSAI-VEILLE"
@@ -83,45 +75,17 @@ n450(){
 deux_demarrages(){ # le deuxieme demarrage reprend les reglages (son...) enregistres par le premier
   qemu-img create -q -f qcow2 -b halk.img -F raw img/deux.qcow2; local D="-drive file=img/deux.qcow2,format=qcow2,if=none,id=h,cache=unsafe -device ide-hd,drive=h $E" x
   for x in bios-ide-1go bios-ide-2e-demarrage; do USAGE=1 SON=wav,id=a,path=$x.wav essai $x Nehalem 1024 disque - 300 "" "$D"; done; rm -f img/deux.qcow2; }
+cles(){ # cles USB branchees en marche : lecture et ecriture comme une application
+  sudo apt-get install -y -q exfatprogs ntfs-3g dosfstools >/dev/null; local f u o p=""; : > cles.txt
+  for f in vfat exfat ntfs; do truncate -s 300M img/$f.img; case $f in vfat) mkfs.vfat -F32 img/$f.img;; exfat) mkfs.exfat img/$f.img;; ntfs) mkfs.ntfs -F -Q img/$f.img;; esac >/dev/null
+    mkdir -p t; sudo mount -o loop img/$f.img t && { echo "bonjour $f" | sudo tee t/bonjour.txt >/dev/null; sudo umount t; }; p="$p -drive file=img/$f.img,format=raw,if=none,id=u$f"; done
+  CLES=1 essai cles-usb Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E -device usb-ehci,id=ue $p"; }
 wifi(){ # point d'acces WPA2 simule dans la machine, Android s'y connecte
   bash scripts/wifi-hote.sh wifi && bash scripts/disque-essai.sh wifi img/wifi.img 200M
   essai wifi Nehalem 2048 disque - 200 "" "$V -device ide-hd,drive=h $E -drive file=img/wifi.img,format=raw,if=virtio,cache=unsafe"
   mkdir -p t; sudo mount -o loop img/wifi.img t && { sudo cp t/sortie.txt rapport/wifi-sortie.txt; sudo cp t/ap/hostapd.log rapport/wifi-hostapd.txt; sudo chmod a+r rapport/*; sudo umount t; }
   sed -n '/== ping/,/== mauvais/p' rapport/wifi-sortie.txt | grep -q ' 0% packet loss' && note "Wi-Fi WPA2 : connecte ($(head -1 rapport/wifi-sortie.txt))" || { note "Wi-Fi WPA2 : ECHEC"; ECHECS=$((ECHECS+1)); }; }
-if [ -f scripts/mode-rapide ]; then # mise au point : un seul essai, rien n'est livre
-lscpu | grep -E "Model name|MHz" | tee -a rapport/resume.md
-  if [ -f scripts/essai-droits ]; then # SELinux : releve de tous les refus, sur les differents materiels
-    H="-device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0"
-    USAGE=1 SON=wav,id=a,path=bios-ide-1go.wav essai bios-ide-1go Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"
-    VGA=std MODE_VEILLE=leger VEILLE=3 essai veille-secours Nehalem 1024 disque - 300 "" "$V $H -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS"
-    VGA=std VEILLE=3 essai veille-sata Nehalem 1024 disque - 300 "" "$V $H $EV"
-    wifi
-    note "Refus SELinux : $(cat rapport/*-serie.txt | grep -c 'avc:  denied')"; note "Echecs : $ECHECS, mode rapide"; exit 0; fi
-  if [ -f scripts/essai-premier ]; then W="$V,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER"
-    for i in 1 2 3; do BRIDE=$N450 essai n450-premier$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done; note "Mode rapide : aucune image livree"; exit 0; fi
-  [ -f scripts/essai-usage ] && { deux_demarrages; note "Echecs : $ECHECS, mode rapide"; exit 0; }
-  if [ -f scripts/essai-veille ]; then P="-drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"; X="-device qemu-xhci -device usb-storage,drive=h,bootindex=1"; H="-device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0"
-    N="-device nec-usb-xhci,msix=off,msi=on -device usb-storage,drive=h,bootindex=1" # l'emulation MSI-X de QEMU ne survit pas a la veille (meme blocage avec le noyau d'Ubuntu)
-    VGA=std VEILLE=5 essai veille-sata Nehalem 1024 disque - 300 "" "$V $H $EV"
-    VGA=std MODE_VEILLE=leger VEILLE=10 essai veille-secours Nehalem 1024 disque - 300 "" "$V $H -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS"
-    qemu-img create -q -f qcow2 -b halk.img -F raw img/n450.qcow2; W="-drive file=img/n450.qcow2,format=qcow2,if=none,id=h,cache=unsafe,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER"
-    for i in 1 2; do BRIDE=$N450 essai n450-premier$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done; note "Mode rapide"; exit 0; fi
-  [ -f scripts/essai-wifi ] && wifi
-  n450
-  [ -f scripts/essai-tcg ] && ACC_ESSAI=tcg,thread=multi essai n450-tcg n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 1500 "" "$V -device ide-hd,drive=h $E"
-  note "Mode rapide : aucune image livree"; exit 0
-fi
-deux_demarrages
-VGA=std USAGE=1 SON=wav,id=a,path=virtualbox-secours-1go.wav CARTE="-device AC97,audiodev=a" essai virtualbox-secours-1go Nehalem 1024 disque - 200 "" "$V -device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0 -smbios type=1,product=HALK-ESSAI-SECOURS"
-VGA=std essai uefi-usb-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 $E -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"
-VGA=std essai uefi-secours-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 -smbios type=1,product=HALK-ESSAI-SECOURS -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"
-n450
-ACC_ESSAI=tcg,thread=multi essai n450-bios-usb n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 1500 "" "$V -device usb-ehci,id=u -device usb-storage,bus=u.0,drive=h,bootindex=1 $E"
-VGA=std MODE_VEILLE=leger VEILLE=10 essai veille-secours Nehalem 1024 disque - 300 "" "$V -device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0 -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS"
-VGA=std VEILLE=100 essai veille-usb Nehalem 1024 disque - 300 "" "$V -device usb-ehci,id=u -device usb-storage,bus=u.0,drive=h,bootindex=1 $EV"
-wifi
-essai port-adb-ferme Nehalem 1024 disque - 90 "" "$V -device ide-hd,drive=h"; ECHECS=$((ECHECS-1)) # adb doit rester muet : "non" attendu
-note "Echecs : $ECHECS"; [ $ECHECS -eq 0 ] || { note "IMAGE NON LIVREE"; exit 0; }
-mkdir -p livraison-usb livraison-virtualbox
-qemu-img convert -O vdi img/halk.img livraison-virtualbox/HALK.vdi; mv img/halk.img livraison-usb/HALK.img; cp LISEZMOI.txt livraison-usb/; cp LISEZMOI.txt livraison-virtualbox/; ls -la livraison-* | tee -a rapport/resume.md
-exit 0
+H="-device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0"
+VGA=std MODE_VEILLE=leger VEILLE=1 CARTE="-device AC97,audiodev=a" essai veille-son-ac97 Nehalem 1024 disque - 300 "" "$V $H -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS"
+VGA=std VEILLE=1 CARTE="-device AC97,audiodev=a" essai veille-son-ac97-s3 Nehalem 1024 disque - 300 "" "$V $H $EV"
+VGA=std VEILLE=1 essai veille-son-hda Nehalem 1024 disque - 300 "" "$V $H $EV"; note FIN

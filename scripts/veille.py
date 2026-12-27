@@ -93,6 +93,16 @@ for _ in range(10):
     time.sleep(3); e2=etat()
     if e2=='Awake': break
 q.kill(); verifie(f'Capot : {e0}, ferme : veille {"oui" if f else "non"}, rouvert : {e2}',e0=='Awake' and f and e2=='Awake')
+# un son en cours au moment de la veille, puis un autre apres le reveil (bloquait le pilote AC97)
+if leger or 'son' in n:
+    s0="r=$(find /system/media/audio /system/product/media/audio -name '*.ogg' | grep ringtone | head -1); mkdir -p /sdcard/Music; cp $r /sdcard/Music/essai.ogg; content call --uri content://media/ --method scan_volume --arg external_primary >/dev/null; sleep 4; i=$(content query --uri content://media/external/audio/media --projection _id:_data | grep -o '_id=[0-9]*' | tail -1 | cut -d= -f2)"
+    jouer='am start -W -a android.intent.action.VIEW -t audio/ogg -d content://media/external/audio/media/$i -p com.android.music >/dev/null; sleep 5; cat /proc/asound/card0/pcm0p/sub0/status | head -1'
+    garde['x']=1; a=sh(s0+'; '+jouer,60).strip(); sh('date +%s; echo 0 > /sys/class/rtc/rtc0/wakealarm; echo enabled > /sys/class/rtc/rtc0/device/power/wakeup; echo +12 > /sys/class/rtc/rtc0/wakealarm; [ "$(getprop sleep.state)" = freeze ] && echo freeze > /sys/power/state || echo mem > /sys/power/state',15); time.sleep(12)
+    for _ in range(4):
+        if sh('echo vivant',8).strip()=='vivant': break
+        sp.run('timeout 10 adb disconnect 127.0.0.1:5555; timeout 10 adb connect 127.0.0.1:5555',shell=True,stdout=sp.DEVNULL); time.sleep(3)
+    sh('input keyevent WAKEUP; input keyevent HOME; am force-stop com.android.music; sleep 5'); b=sh(s0+'; '+jouer,60).strip(); time.sleep(5); c=sh('echo vivant',10).strip(); garde['x']=0
+    verifie(f'Son pendant la veille : avant "{a}", apres "{b}", machine "{c}"','RUNNING' in a and 'RUNNING' in b and c=='vivant'); sh('am force-stop com.android.music')
 # reveil de l'utilisateur pendant la veille : personne ne touche la machine
 sh('date > /dev/null'); H=sh('date -d @$(( ($(date +%s)/60+3)*60 )) "+%s %H %M"').split(); T=int(H[0]); sh(f'am start -a android.intent.action.SET_ALARM --ei android.intent.extra.alarm.HOUR {int(H[1])} --ei android.intent.extra.alarm.MINUTES {int(H[2])} --ez android.intent.extra.alarm.SKIP_UI true --es android.intent.extra.alarm.MESSAGE essai'); time.sleep(12)
 v=sh('cat /data/halk/alarme /sys/class/rtc/rtc0/wakealarm').split(); dit(f'Reveil demande {T}, note par HALK et horloge programmee : {v}')
