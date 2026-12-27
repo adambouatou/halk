@@ -10,7 +10,9 @@ echo $((m * 3 / 4))K > /sys/block/zram0/disksize
 z=/dev/block/zram0; [ -e $z ] || z=/dev/zram0
 mkswap $z && swapon $z
 # la memoire compressee est bien plus rapide qu une cle USB : on compresse avant de relire des fichiers
-echo 180 > /proc/sys/vm/swappiness
+echo 100 > /proc/sys/vm/swappiness
+# parcours des tables de pages coupe : sur un Atom, il coutait plus de temps qu il n en gagnait
+echo 1 > /sys/kernel/mm/lru_gen/enabled
 echo 0 > /proc/sys/vm/compaction_proactiveness
 echo 16384 > /proc/sys/vm/min_free_kbytes
 echo 100 > /proc/sys/vm/watermark_scale_factor

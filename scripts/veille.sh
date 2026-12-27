@@ -17,7 +17,7 @@ case $1 in
     grep -q halk.veille=non /proc/cmdline && c="coupee pour un essai"
     [ -e $D/veille-coupee ] && c="coupee a la main"
     # le clavier peut reveiller l'ordinateur ; affichage de secours : veille legere, car la carte graphique doit rester alimentee
-    for k in /sys/bus/serio/devices/serio0/power/wakeup; do echo enabled > $k; done
+    for k in /sys/bus/serio/devices/serio0/power/wakeup; do [ -e $k ] && echo enabled > $k; done
     if [ -n "$c" ]; then setprop sleep.state none; elif grep -q -w nomodeset /proc/cmdline; then setprop sleep.state freeze; fi
     setprop halk.veille "${c:-active}"; log -t halk "veille : ${c:-active} ($(getprop sleep.state) $(cat /sys/power/mem_sleep))";;
   eteint) if [ "$(getprop halk.veille)" = active ]; then horloge; touch $M; sync $M; log -t halk "marque posee"; fi;;
