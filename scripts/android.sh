@@ -37,7 +37,6 @@ essai(){ # nom processeur memoire noyau initrd delai
     [ "$(timeout 20 adb -s 127.0.0.1:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { ok=oui; break; }; done
   note "| $n | $2 | $3 Mo | demarre : $ok | $(( $(date +%s) - s )) s |"
   [ $n = wifi ] && { adb -s 127.0.0.1:5555 root; sleep 6; adb connect 127.0.0.1:5555; sleep 2; timeout 30 adb -s 127.0.0.1:5555 shell 'mkdir -p /mnt/halktest; mount -t ext4 $(blkid /dev/block/[hmnsv]* | grep HALKTEST | cut -d: -f1 | head -1) /mnt/halktest; setsid sh -c "sh /mnt/halktest/essai.sh 2>&1 | cat > /mnt/halktest/sortie.txt; sync" >/dev/null 2>&1 < /dev/null &'; sleep 250; }
-  sed -i '/type=13[0-9][0-9] audit/d' rapport/$n-serie.txt
   if [ $ok = oui ]; then sleep ${ATTENTE:-60}; adb -s 127.0.0.1:5555 root >/dev/null; sleep 6; adb connect 127.0.0.1:5555 >/dev/null; A="timeout 25 adb -s 127.0.0.1:5555 shell"; $A settings put system screen_off_timeout 1800000
     { $A uname -a; $A getprop ro.build.version.release; $A getprop ro.build.version.sdk; $A cat /proc/meminfo; $A cat /sys/module/halk_sse4/parameters/count /sys/module/halk_sse4/parameters/exceptions; $A cat /sys/module/halk_sse4/parameters/histo; $A cat /proc/vmstat; $A dumpsys meminfo; $A ps -A -o RSS,LABEL,NAME; } > rapport/$n-android.txt 2>&1
     $A cat /data/local/tmp/lmkd.txt > rapport/$n-lmkd.txt 2>&1; $A cat /data/local/tmp/temps.txt > rapport/$n-temps.txt; $A cat /data/local/tmp/amorcage.txt > rapport/$n-amorcage.txt
@@ -59,9 +58,9 @@ essai(){ # nom processeur memoire noyau initrd delai
     $A logcat -d > rapport/$n-logcat.txt 2>&1; note "MemAvailable : $(grep -m1 MemAvailable rapport/$n-android.txt)"; fi
   [ $ok = oui ] && [ -n "${USAGE:-}" ] && { timeout 1500 python3 scripts/usage.py $n; cat rapport/$n-usage.md >> rapport/resume.md; for m in "stable : BON" "Clavier : texte recu" "Page web : affichee"; do grep -q "$m" rapport/$n-usage.md || { note "$n : ECHEC ($m)"; ECHECS=$((ECHECS+1)); }; done; grep -qE "ECHEC \||\| OUI \|" rapport/$n-usage.md && { note "$n : une application a echoue"; ECHECS=$((ECHECS+1)); }; $A logcat -d > rapport/$n-logcat-usage.txt 2>&1; $A cat /data/local/tmp/pilotes.txt > rapport/$n-pilotes.txt; }
   [ $ok = oui ] && [ -n "${CLES:-}" ] && for f in vfat exfat ntfs; do python3 -c "import socket,time; s=socket.socket(socket.AF_UNIX); s.connect('mon'); time.sleep(1); s.sendall(b'device_add usb-storage,bus=ue.0,drive=u$f,id=c$f\n'); time.sleep(2)"; sleep 20
-    adb -s 127.0.0.1:5555 unroot >/dev/null; sleep 5; adb connect 127.0.0.1:5555 >/dev/null; sleep 2
-    u=$($A sm list-volumes public | tr -d '\r' | awk '$2=="mounted"{print $3}' | while read -r x; do $A "grep -q 'bonjour $f' /storage/$x/bonjour.txt 2>/dev/null </dev/null" </dev/null && echo $x; done | head -1)
-    o=$($A "echo ecrit > /storage/$u/essai.txt; cat /storage/$u/essai.txt" 2>&1 | tr -d '\r'); if [ -n "$u" ] && [ "$o" = ecrit ]; then note "cle $f : lue et ecrite"; else note "cle $f : ECHEC ($u, $o, $($A sm list-volumes public | tr -d '\r' | tr '\n' ' '))"; ECHECS=$((ECHECS+1)); fi; done
+    o=ECHEC; for u in $($A sm list-volumes public | tr -d '\r' | awk '$2=="mounted"{print $3}'); do D=content://com.android.externalstorage.documents/document/$u%3Abonjour.txt # comme l'application Fichiers
+      $A "content read --uri $D" </dev/null 2>/dev/null | grep -q "bonjour $f" && { $A "echo ecrit | content write --uri $D" </dev/null; [ "$($A "content read --uri $D" </dev/null | head -c 5)" = ecrit ] && o=ecrit; break; }; done
+    if [ "$o" = ecrit ]; then note "cle $f : lue et ecrite"; else note "cle $f : ECHEC ($($A sm list-volumes public | tr -d '\r' | tr '\n' ' '))"; ECHECS=$((ECHECS+1)); fi; done
   [ $ok = oui ] && [ -n "${VEILLE:-}" ] && { timeout -k 5 $((900+VEILLE*25)) python3 scripts/veille.py $n $VEILLE ${MODE_VEILLE:-}; cat rapport/$n-veille.md >> rapport/resume.md; grep -q 'VEILLE : BON' rapport/$n-veille.md || ECHECS=$((ECHECS+1)); }
   if [ $ok = oui ]; then timeout 20 adb -s 127.0.0.1:5555 shell true || { note "$n : FIGE apres le demarrage"; python3 scripts/gel.py rapport/$n-gel.txt; }; fi
   [ $ok = non ] && python3 scripts/console.py ser rapport/$n-diagnostic.txt
@@ -72,7 +71,7 @@ try:
 except Exception as e: print(e)
 P
   convert $n.ppm rapport/$n.png 2>/dev/null; local lum; lum=$(convert $n.ppm -colorspace Gray -format '%[fx:int(1000*standard_deviation)]' info: 2>/dev/null || echo 0)
-  if [ "${lum:-0}" -ge 15 ]; then note "$n : affichage correct ($lum)"; else note "$n : ECRAN NOIR ($lum)"; ECHECS=$((ECHECS+1)); fi; [ $ok = oui ] || ECHECS=$((ECHECS+1)); kill $p 2>/dev/null; wait $p 2>/dev/null; [ -s $n.wav ] && { python3 scripts/son.py $n.wav | tee -a rapport/resume.md | tee son.txt; grep -q PRESENT son.txt || ECHECS=$((ECHECS+1)); }; rm -f $n.wav; grep -aE "Kernel panic|not syncing|Call Trace" rapport/$n-serie.txt | head -5 | tee -a rapport/resume.md; }
+  if [ "${lum:-0}" -ge 15 ]; then note "$n : affichage correct ($lum)"; else note "$n : ECRAN NOIR ($lum)"; ECHECS=$((ECHECS+1)); fi; [ $ok = oui ] || ECHECS=$((ECHECS+1)); kill $p 2>/dev/null; wait $p 2>/dev/null; sed -i '/type=13[0-9][0-9] audit/d' rapport/$n-serie.txt; note "$n : refus SELinux hors console d'essai $(grep 'avc:  denied' rapport/$n-serie.txt | grep -vcE 'scontext=u:r:(su|shell|halk)|default_prop')"; [ -s $n.wav ] && { python3 scripts/son.py $n.wav | tee -a rapport/resume.md | tee son.txt; grep -q PRESENT son.txt || ECHECS=$((ECHECS+1)); }; rm -f $n.wav; grep -aE "Kernel panic|not syncing|Call Trace" rapport/$n-serie.txt | head -5 | tee -a rapport/resume.md; }
 note "| Essai | Processeur | Memoire | Resultat | Duree |"; note "|---|---|---|---|---|"
 bash scripts/composants.sh > rapport/composants.log 2>&1 || { note "ECHEC : composants Rust"; tail -30 rapport/composants.log; exit 0; }
 bash scripts/image.sh > rapport/image.log 2>&1 || { note "ECHEC : fabrication de l'image"; tail -20 rapport/image.log; exit 0; }

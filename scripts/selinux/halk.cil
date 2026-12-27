@@ -144,6 +144,8 @@
 ; ---- cles USB en NTFS : leur pilote regarde la liste des montages et fixe la taille de bloc
 (allow vold halk_disque (blk_file (getattr))) (allow vold vold_device (blk_file (ioctl))) (allowx vold vold_device (ioctl blk_file (range 0x1200 0x127f)))
 
+(genfscon fuseblk / (u object_r vfat ((s0) (s0)))) (genfscon ntfs3 / (u object_r vfat ((s0) (s0))))
+
 ; ---- veille : le service de BlissOS envoie la touche de reveil et lit la cause du reveil
 (allow system_suspend input_device halk_rd) (allow system_suspend input_device halk_c) (allow system_suspend uhid_device halk_c)
 (call halk_lire (system_suspend sysfs))
