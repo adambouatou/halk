@@ -126,7 +126,7 @@
 (allow init halk_thermique_exec (file (read getattr map execute open))) (allow init halk_thermique (process (transition siginh rlimitinh))) (dontaudit init halk_thermique (process (noatsecure)))
 (allow halk_thermique halk_thermique_exec (file (read getattr map execute open entrypoint))) (typetransition init halk_thermique_exec process halk_thermique)
 (call halk_lire (halk_thermique sysfs)) (allow halk_thermique sysfs (file (write))) (call halk_lire (halk_thermique sysfs_thermal)) (allow halk_thermique sysfs_thermal (file (write))) (call halk_lire (halk_thermique sysfs_devices_system_cpu)) (allow halk_thermique sysfs_devices_system_cpu (file (write)))
-(allow halk_thermique proc_stat halk_r) (allow halk_thermique proc_cpuinfo halk_r) (allow halk_thermique proc_meminfo halk_r)
+(call halk_lire (halk_thermique sysfs_leds)) (allow halk_thermique proc_stat halk_r) (allow halk_thermique proc_cpuinfo halk_r) (allow halk_thermique proc_meminfo halk_r)
 (allow halk_thermique self (netlink_kobject_uevent_socket (create bind read getattr setopt getopt))) (allow halk_thermique self (netlink_generic_socket (create bind read write getattr setopt getopt)))
 (call halk_ecrire (halk_thermique vendor_data_file)) (call halk_lire (halk_thermique system_file)) (allow halk_thermique default_prop (file (read getattr map open)))
 (allow halk serial_device halk_c) (allow halk tty_device halk_c)
@@ -139,7 +139,7 @@
 (allow hal_graphics_composer_default gpu_device halk_rd) (allow hal_graphics_composer_default gpu_device halk_c) (allow hal_graphics_allocator_default gpu_device halk_rd)
 (allow surfaceflinger self (process (execmem))) ; moteur de dessin logiciel : code produit a la volee
 (allowx surfaceflinger gpu_device (ioctl chr_file ((range 0x4b00 0x4bff) (range 0x5400 0x56ff))))
-(dontaudit surfaceflinger hal_graphics_composer_default (dir (search))) (dontaudit surfaceflinger hal_graphics_composer_default (file (read open)))
+(dontaudit surfaceflinger hal_graphics_composer_default (dir (search))) (dontaudit surfaceflinger hal_graphics_composer_default (file (read open getattr)))
 (dontaudit appdomain graphics_device (dir (search)))
 (allow system_server graphics_device halk_rd) (allow system_server graphics_device halk_c)
 
