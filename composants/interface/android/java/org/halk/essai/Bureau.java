@@ -28,7 +28,7 @@ public final class Bureau extends Activity {
             FrameLayout b = new FrameLayout(c); b.setWillNotDraw(true); b.setOnTouchListener((v, e) -> { if (e.getAction() == MotionEvent.ACTION_DOWN) bascule(e.getEventTime(), "clic"); return true; });
             b.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { public void onViewAttachedToWindow(View v) { v.getParent().requestTransparentRegion(v); } public void onViewDetachedFromWindow(View v) {} });
             wm.addView(b, place("bouton HALK", 8, HAUT_BARRE, 56, 52, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE));
-            c.registerReceiver(new BroadcastReceiver() { public void onReceive(Context x, Intent i) { if ("assist".equals(i.getStringExtra("reason"))) bascule(SystemClock.uptimeMillis(), "super"); } }, new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS));
+            c.registerReceiver(new BroadcastReceiver() { public void onReceive(Context x, Intent i) { Log.i(T, "fermeture demandee : " + i.getStringExtra("reason")); if ("assist".equals(i.getStringExtra("reason"))) bascule(SystemClock.uptimeMillis(), "super"); } }, new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS));
         }
         WindowManager.LayoutParams place(String n, int x, int y, int l, int h, int d) { WindowManager.LayoutParams p = new WindowManager.LayoutParams(l, h, x, y, TYPE, d | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT); p.gravity = Gravity.TOP | Gravity.LEFT; p.setTitle(n); p.setFitInsetsTypes(0); p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS; return p; }
         Couche couche(String n, int z) throws IOException {
