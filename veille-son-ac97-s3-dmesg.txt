@@ -1,0 +1,783 @@
+[    4.233313] audit: type=1300 audit(1798375586.290:41): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7804400 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233314] audit: type=1327 audit(1798375586.290:41): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233315] audit: type=1325 audit(1798375586.290:42): table=raw family=2 entries=3 op=xt_register pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233316] audit: type=1300 audit(1798375586.290:42): arch=c000003e syscall=55 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ffe320efdb0 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233317] audit: type=1327 audit(1798375586.290:42): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233318] audit: type=1325 audit(1798375586.322:43): table=raw family=2 entries=3 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233318] audit: type=1300 audit(1798375586.322:43): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d41f000 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233319] audit: type=1327 audit(1798375586.322:43): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233321] audit: type=1325 audit(1798375586.322:44): table=raw family=10 entries=3 op=xt_register pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233321] audit: type=1300 audit(1798375586.322:44): arch=c000003e syscall=55 success=yes exit=0 a0=4 a1=29 a2=40 a3=7ffcdf090a40 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233322] audit: type=1327 audit(1798375586.322:44): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233323] audit: type=1325 audit(1798375586.338:45): table=raw family=10 entries=3 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233324] audit: type=1300 audit(1798375586.338:45): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7814000 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233325] audit: type=1327 audit(1798375586.338:45): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233326] audit: type=1325 audit(1798375586.342:46): table=mangle family=2 entries=6 op=xt_register pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233326] audit: type=1300 audit(1798375586.342:46): arch=c000003e syscall=55 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ffe320efdb0 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233327] audit: type=1327 audit(1798375586.342:46): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233328] audit: type=1325 audit(1798375586.342:47): table=mangle family=2 entries=6 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233329] audit: type=1300 audit(1798375586.342:47): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d41a000 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233330] audit: type=1327 audit(1798375586.342:47): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233331] audit: type=1325 audit(1798375586.342:48): table=mangle family=10 entries=6 op=xt_register pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233332] audit: type=1300 audit(1798375586.342:48): arch=c000003e syscall=55 success=yes exit=0 a0=4 a1=29 a2=40 a3=7ffcdf090a40 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233333] audit: type=1327 audit(1798375586.342:48): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233333] audit: type=1325 audit(1798375586.342:49): table=mangle family=10 entries=6 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233334] audit: type=1300 audit(1798375586.342:49): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7814000 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233335] audit: type=1327 audit(1798375586.342:49): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233336] audit: type=1325 audit(1798375586.342:50): table=mangle family=2 entries=9 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233336] audit: type=1300 audit(1798375586.342:50): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d41b000 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233337] audit: type=1327 audit(1798375586.342:50): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233338] audit: type=1325 audit(1798375586.350:51): table=mangle family=10 entries=9 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233339] audit: type=1300 audit(1798375586.350:51): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7817000 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233339] audit: type=1327 audit(1798375586.350:51): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233340] audit: type=1325 audit(1798375586.350:52): table=nat family=2 entries=5 op=xt_register pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233341] audit: type=1300 audit(1798375586.350:52): arch=c000003e syscall=55 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ffe320efdb0 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233342] audit: type=1327 audit(1798375586.350:52): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233342] audit: type=1325 audit(1798375586.350:53): table=nat family=2 entries=5 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233343] audit: type=1300 audit(1798375586.350:53): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d421000 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233344] audit: type=1327 audit(1798375586.350:53): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233345] audit: type=1325 audit(1798375586.354:54): table=nat family=2 entries=8 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233345] audit: type=1300 audit(1798375586.354:54): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d41b000 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233346] audit: type=1327 audit(1798375586.354:54): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233347] audit: type=1325 audit(1798375586.358:55): table=filter family=2 entries=22 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233347] audit: type=1300 audit(1798375586.358:55): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d41f000 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233348] audit: type=1327 audit(1798375586.358:55): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233349] audit: type=1325 audit(1798375586.358:56): table=filter family=10 entries=22 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233349] audit: type=1300 audit(1798375586.358:56): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7816000 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233350] audit: type=1327 audit(1798375586.358:56): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233351] audit: type=1325 audit(1798375586.358:57): table=mangle family=2 entries=15 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233351] audit: type=1300 audit(1798375586.358:57): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d41d000 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233353] audit: type=1327 audit(1798375586.358:57): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233353] audit: type=1325 audit(1798375586.358:58): table=mangle family=10 entries=15 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233354] audit: type=1300 audit(1798375586.358:58): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a781d000 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233355] audit: type=1327 audit(1798375586.358:58): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233355] audit: type=1325 audit(1798375586.358:59): table=filter family=2 entries=34 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233356] audit: type=1300 audit(1798375586.358:59): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d411800 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233357] audit: type=1327 audit(1798375586.358:59): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233357] audit: type=1325 audit(1798375586.358:60): table=filter family=10 entries=34 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233358] audit: type=1300 audit(1798375586.358:60): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7818000 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233359] audit: type=1327 audit(1798375586.358:60): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233360] audit: type=1325 audit(1798375586.358:61): table=filter family=2 entries=34 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233360] audit: type=1300 audit(1798375586.358:61): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d411800 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233361] audit: type=1327 audit(1798375586.358:61): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233362] audit: type=1325 audit(1798375586.358:62): table=nat family=2 entries=11 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233362] audit: type=1300 audit(1798375586.358:62): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d41f000 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233363] audit: type=1327 audit(1798375586.358:62): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233364] audit: type=1325 audit(1798375586.358:63): table=filter family=10 entries=35 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233364] audit: type=1300 audit(1798375586.358:63): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7818000 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233365] audit: type=1327 audit(1798375586.358:63): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233366] audit: type=1325 audit(1798375586.358:64): table=raw family=10 entries=15 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233366] audit: type=1300 audit(1798375586.358:64): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7810e00 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233367] audit: type=1327 audit(1798375586.358:64): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233368] audit: type=1325 audit(1798375586.362:65): table=mangle family=2 entries=24 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233368] audit: type=1300 audit(1798375586.362:65): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d404400 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233370] audit: type=1327 audit(1798375586.362:65): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233370] audit: type=1325 audit(1798375586.362:66): table=filter family=2 entries=35 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233371] audit: type=1300 audit(1798375586.362:66): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d411800 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233372] audit: type=1327 audit(1798375586.362:66): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233372] audit: type=1325 audit(1798375586.362:67): table=filter family=10 entries=35 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233373] audit: type=1300 audit(1798375586.362:67): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7818000 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233374] audit: type=1327 audit(1798375586.362:67): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233374] audit: type=1325 audit(1798375586.362:68): table=filter family=2 entries=37 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233375] audit: type=1300 audit(1798375586.362:68): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d41b000 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233376] audit: type=1327 audit(1798375586.362:68): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233377] audit: type=1325 audit(1798375586.362:69): table=raw family=2 entries=15 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233377] audit: type=1300 audit(1798375586.362:69): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d410a00 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233378] audit: type=1327 audit(1798375586.362:69): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233379] audit: type=1325 audit(1798375586.362:70): table=mangle family=2 entries=25 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233379] audit: type=1300 audit(1798375586.362:70): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d404400 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233380] audit: type=1327 audit(1798375586.362:70): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233381] audit: type=1325 audit(1798375586.362:71): table=filter family=10 entries=37 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233381] audit: type=1300 audit(1798375586.362:71): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7818000 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233382] audit: type=1327 audit(1798375586.362:71): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233383] audit: type=1325 audit(1798375586.362:72): table=raw family=10 entries=15 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233383] audit: type=1300 audit(1798375586.362:72): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7810e00 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233384] audit: type=1327 audit(1798375586.362:72): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233385] audit: type=1325 audit(1798375586.362:73): table=mangle family=10 entries=24 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233385] audit: type=1300 audit(1798375586.362:73): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7811800 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233386] audit: type=1327 audit(1798375586.362:73): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233387] audit: type=1325 audit(1798375586.362:74): table=filter family=2 entries=47 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233388] audit: type=1300 audit(1798375586.362:74): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d41a000 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233388] audit: type=1327 audit(1798375586.362:74): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233389] audit: type=1325 audit(1798375586.362:75): table=filter family=10 entries=47 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233390] audit: type=1300 audit(1798375586.362:75): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a781b000 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233390] audit: type=1327 audit(1798375586.362:75): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233391] audit: type=1325 audit(1798375586.362:76): table=filter family=2 entries=55 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233391] audit: type=1300 audit(1798375586.362:76): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d424b80 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233392] audit: type=1327 audit(1798375586.362:76): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233393] audit: type=1325 audit(1798375586.362:77): table=filter family=10 entries=55 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233393] audit: type=1300 audit(1798375586.362:77): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7829440 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233394] audit: type=1327 audit(1798375586.362:77): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233395] audit: type=1325 audit(1798375586.514:78): table=filter family=2 entries=67 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233396] audit: type=1300 audit(1798375586.514:78): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d428340 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233397] audit: type=1327 audit(1798375586.514:78): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233397] audit: type=1325 audit(1798375586.514:79): table=raw family=2 entries=15 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233398] audit: type=1300 audit(1798375586.514:79): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d410a00 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233399] audit: type=1327 audit(1798375586.514:79): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233400] audit: type=1325 audit(1798375586.514:80): table=mangle family=2 entries=25 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233400] audit: type=1300 audit(1798375586.514:80): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d404400 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233401] audit: type=1327 audit(1798375586.514:80): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233402] audit: type=1325 audit(1798375586.514:81): table=filter family=10 entries=67 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233402] audit: type=1300 audit(1798375586.514:81): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7825940 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233403] audit: type=1327 audit(1798375586.514:81): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233404] audit: type=1325 audit(1798375586.514:82): table=raw family=10 entries=15 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233404] audit: type=1300 audit(1798375586.514:82): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7810e00 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233405] audit: type=1327 audit(1798375586.514:82): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233406] audit: type=1325 audit(1798375586.514:83): table=mangle family=10 entries=24 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233406] audit: type=1300 audit(1798375586.514:83): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7811800 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233407] audit: type=1327 audit(1798375586.514:83): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233408] audit: type=1325 audit(1798375586.530:84): table=filter family=2 entries=67 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233408] audit: type=1300 audit(1798375586.530:84): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d428a80 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233409] audit: type=1327 audit(1798375586.530:84): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233410] audit: type=1325 audit(1798375586.534:85): table=raw family=2 entries=15 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233410] audit: type=1300 audit(1798375586.534:85): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d41d000 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233411] audit: type=1327 audit(1798375586.534:85): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233412] audit: type=1325 audit(1798375586.538:86): table=mangle family=2 entries=25 op=xt_replace pid=403 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.233412] audit: type=1300 audit(1798375586.538:86): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=72dd3d41e000 items=0 ppid=383 pid=403 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233413] audit: type=1327 audit(1798375586.538:86): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233414] audit: type=1325 audit(1798375586.550:87): table=filter family=10 entries=67 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233414] audit: type=1300 audit(1798375586.550:87): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7825f00 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233415] audit: type=1327 audit(1798375586.550:87): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233416] audit: type=1325 audit(1798375586.554:88): table=raw family=10 entries=15 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233417] audit: type=1300 audit(1798375586.554:88): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7804400 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233417] audit: type=1327 audit(1798375586.554:88): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233418] audit: type=1325 audit(1798375586.558:89): table=mangle family=10 entries=24 op=xt_replace pid=404 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.233419] audit: type=1300 audit(1798375586.558:89): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=75e7a7819000 items=0 ppid=383 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.233420] audit: type=1327 audit(1798375586.558:89): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.233421] audit: type=1400 audit(1798375586.594:90): avc:  denied  { read } for  pid=392 comm="composer@2.1-se" name="u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_graphics_composer_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=0
+[    4.233422] audit: type=1300 audit(1798375586.594:90): arch=c000003e syscall=257 success=no exit=-13 a0=ffffff9c a1=7fff8c133350 a2=a0000 a3=0 items=0 ppid=1 pid=392 auid=4294967295 uid=1000 gid=1003 euid=1000 suid=1000 fsuid=1000 egid=1003 sgid=1003 fsgid=1003 tty=(none) ses=4294967295 comm="composer@2.1-se" exe="/system/vendor/bin/hw/android.hardware.graphics.composer@2.1-service" subj=u:r:hal_graphics_composer_default:s0 key=(null)
+[    4.233422] audit: type=1327 audit(1798375586.594:90): proctitle="/vendor/bin/hw/android.hardware.graphics.composer@2.1-service"
+[    4.233423] audit: type=1400 audit(1798375586.594:91): avc:  denied  { read } for  pid=392 comm="composer@2.1-se" name="u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_graphics_composer_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=0
+[    4.233424] audit: type=1300 audit(1798375586.594:91): arch=c000003e syscall=257 success=no exit=-13 a0=ffffff9c a1=7fff8c133350 a2=a0000 a3=0 items=0 ppid=1 pid=392 auid=4294967295 uid=1000 gid=1003 euid=1000 suid=1000 fsuid=1000 egid=1003 sgid=1003 fsgid=1003 tty=(none) ses=4294967295 comm="composer@2.1-se" exe="/system/vendor/bin/hw/android.hardware.graphics.composer@2.1-service" subj=u:r:hal_graphics_composer_default:s0 key=(null)
+[    4.233425] audit: type=1327 audit(1798375586.594:91): proctitle="/vendor/bin/hw/android.hardware.graphics.composer@2.1-service"
+[    4.444347] audit: type=1325 audit(1798375586.810:92): table=filter family=2 entries=78 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.448415] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    4.448722] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    4.448818] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    4.449517] audit: type=1300 audit(1798375586.810:92): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda2e040 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.449519] audit: type=1327 audit(1798375586.810:92): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.451949] audit: type=1325 audit(1798375586.822:93): table=filter family=10 entries=78 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.205316] audit: type=1300 audit(1798375586.822:93): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=79733682b600 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.212444] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[    5.212447] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[    5.212448] rust_binder: 205:205 reply to 442 failed: BR_DEAD_REPLY
+[    5.212677] audit: type=1327 audit(1798375586.822:93): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.220703] audit: type=1325 audit(1798375586.886:94): table=filter family=2 entries=74 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.226131] audit: type=1300 audit(1798375586.886:94): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda2f8c0 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.233462] audit: type=1327 audit(1798375586.886:94): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.237110] audit: type=1325 audit(1798375586.890:95): table=filter family=10 entries=74 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.240630] audit: type=1300 audit(1798375586.890:95): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=79733682c340 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.247492] audit: type=1327 audit(1798375586.890:95): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.250822] audit: type=1325 audit(1798375586.890:96): table=raw family=2 entries=18 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.253872] audit: type=1300 audit(1798375586.890:96): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda19000 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.261015] audit: type=1327 audit(1798375586.890:96): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.264250] audit: type=1325 audit(1798375586.890:97): table=raw family=10 entries=18 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.267337] audit: type=1300 audit(1798375586.890:97): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=797336816000 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.274407] audit: type=1327 audit(1798375586.890:97): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.277757] audit: type=1325 audit(1798375586.890:98): table=mangle family=2 entries=30 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.280574] audit: type=1300 audit(1798375586.890:98): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda11800 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.286614] audit: type=1327 audit(1798375586.890:98): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.289467] audit: type=1325 audit(1798375586.890:99): table=mangle family=10 entries=29 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.292108] audit: type=1300 audit(1798375586.890:99): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=797336827000 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.298343] audit: type=1327 audit(1798375586.890:99): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.301135] audit: type=1325 audit(1798375586.890:100): table=mangle family=2 entries=29 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.303826] audit: type=1300 audit(1798375586.890:100): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda11800 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.309540] audit: type=1327 audit(1798375586.890:100): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.312236] audit: type=1325 audit(1798375586.890:101): table=mangle family=10 entries=29 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.314935] audit: type=1300 audit(1798375586.890:101): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=797336827000 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.320835] audit: type=1327 audit(1798375586.890:101): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.323964] audit: type=1325 audit(1798375586.890:102): table=nat family=2 entries=11 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.326776] audit: type=1300 audit(1798375586.890:102): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda1f000 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.333341] audit: type=1327 audit(1798375586.890:102): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.336399] audit: type=1325 audit(1798375586.890:103): table=nat family=2 entries=11 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.339106] audit: type=1300 audit(1798375586.890:103): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda1f000 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.345555] audit: type=1327 audit(1798375586.890:103): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.348363] audit: type=1325 audit(1798375586.890:104): table=filter family=2 entries=73 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.351287] audit: type=1300 audit(1798375586.890:104): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda2ffc0 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.357034] audit: type=1327 audit(1798375586.890:104): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.359750] audit: type=1325 audit(1798375586.898:105): table=filter family=10 entries=74 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.362376] audit: type=1300 audit(1798375586.898:105): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=79733682cc00 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.368083] audit: type=1327 audit(1798375586.898:105): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.370834] audit: type=1325 audit(1798375586.898:106): table=mangle family=2 entries=29 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.373439] audit: type=1300 audit(1798375586.898:106): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda1b000 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.379146] audit: type=1327 audit(1798375586.898:106): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.381820] audit: type=1325 audit(1798375586.898:107): table=mangle family=10 entries=29 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.384469] audit: type=1300 audit(1798375586.898:107): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=797336818000 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.390121] audit: type=1327 audit(1798375586.898:107): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.392844] audit: type=1325 audit(1798375586.898:108): table=filter family=2 entries=72 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.395468] audit: type=1300 audit(1798375586.898:108): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda2f480 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.401105] audit: type=1327 audit(1798375586.898:108): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.403818] audit: type=1325 audit(1798375586.898:109): table=filter family=10 entries=72 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.406453] audit: type=1300 audit(1798375586.898:109): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=79733682c7c0 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.412129] audit: type=1327 audit(1798375586.898:109): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.414847] audit: type=1325 audit(1798375586.898:110): table=filter family=2 entries=72 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.417451] audit: type=1300 audit(1798375586.898:110): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda2fec0 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.423111] audit: type=1327 audit(1798375586.898:110): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.425778] audit: type=1325 audit(1798375586.898:111): table=nat family=2 entries=11 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.428344] audit: type=1300 audit(1798375586.898:111): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda1f000 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.433973] audit: type=1327 audit(1798375586.898:111): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.436663] audit: type=1325 audit(1798375586.898:112): table=filter family=10 entries=73 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.439291] audit: type=1300 audit(1798375586.898:112): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=79733682c540 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.444968] audit: type=1327 audit(1798375586.898:112): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.447719] audit: type=1325 audit(1798375586.898:113): table=raw family=10 entries=15 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.450267] audit: type=1300 audit(1798375586.898:113): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=797336810e00 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.455976] audit: type=1327 audit(1798375586.898:113): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.458678] audit: type=1325 audit(1798375586.898:114): table=mangle family=2 entries=24 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.461322] audit: type=1300 audit(1798375586.898:114): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda04400 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.467015] audit: type=1327 audit(1798375586.898:114): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.469709] audit: type=1325 audit(1798375586.898:115): table=filter family=2 entries=73 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.472332] audit: type=1300 audit(1798375586.898:115): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda2fe80 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.477975] audit: type=1327 audit(1798375586.898:115): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.480669] audit: type=1325 audit(1798375586.898:116): table=filter family=10 entries=73 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.483336] audit: type=1300 audit(1798375586.898:116): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=79733682c3c0 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.489007] audit: type=1327 audit(1798375586.898:116): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.491726] audit: type=1325 audit(1798375586.898:117): table=filter family=2 entries=73 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.494319] audit: type=1300 audit(1798375586.898:117): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda1e040 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.499981] audit: type=1327 audit(1798375586.898:117): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.502652] audit: type=1325 audit(1798375586.898:118): table=raw family=2 entries=15 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.505227] audit: type=1300 audit(1798375586.898:118): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda10a00 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.510985] audit: type=1327 audit(1798375586.898:118): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.513653] audit: type=1325 audit(1798375586.898:119): table=mangle family=2 entries=25 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.516260] audit: type=1300 audit(1798375586.898:119): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda04400 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.521972] audit: type=1327 audit(1798375586.898:119): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.524812] audit: type=1325 audit(1798375586.898:120): table=filter family=10 entries=73 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.527455] audit: type=1300 audit(1798375586.898:120): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=79733681d4c0 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.533113] audit: type=1327 audit(1798375586.898:120): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.535834] audit: type=1325 audit(1798375586.898:121): table=raw family=10 entries=15 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.538393] audit: type=1300 audit(1798375586.898:121): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=797336810e00 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.544070] audit: type=1327 audit(1798375586.898:121): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.546788] audit: type=1325 audit(1798375586.898:122): table=mangle family=10 entries=24 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.549400] audit: type=1300 audit(1798375586.898:122): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=797336811800 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.555075] audit: type=1327 audit(1798375586.898:122): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.557775] audit: type=1325 audit(1798375586.898:123): table=filter family=2 entries=67 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.560405] audit: type=1300 audit(1798375586.898:123): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda1e000 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.566052] audit: type=1327 audit(1798375586.898:123): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.568742] audit: type=1325 audit(1798375586.898:124): table=filter family=10 entries=67 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.571381] audit: type=1300 audit(1798375586.898:124): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=79733681d000 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.577022] audit: type=1327 audit(1798375586.898:124): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.579738] audit: type=1325 audit(1798375586.898:125): table=filter family=2 entries=55 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.582335] audit: type=1300 audit(1798375586.898:125): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda24500 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.588043] audit: type=1327 audit(1798375586.898:125): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.590724] audit: type=1325 audit(1798375586.898:126): table=filter family=10 entries=55 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.593375] audit: type=1300 audit(1798375586.898:126): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=797336829140 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.599063] audit: type=1327 audit(1798375586.898:126): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.601759] audit: type=1325 audit(1798375586.898:127): table=filter family=2 entries=67 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.604379] audit: type=1300 audit(1798375586.898:127): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda28740 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.610015] audit: type=1327 audit(1798375586.898:127): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.612708] audit: type=1325 audit(1798375586.898:128): table=raw family=2 entries=15 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.615266] audit: type=1300 audit(1798375586.898:128): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda10a00 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.620902] audit: type=1327 audit(1798375586.898:128): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.623594] audit: type=1325 audit(1798375586.898:129): table=mangle family=2 entries=25 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.626184] audit: type=1300 audit(1798375586.898:129): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda04400 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.631895] audit: type=1327 audit(1798375586.898:129): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.634562] audit: type=1325 audit(1798375586.898:130): table=filter family=10 entries=67 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.637204] audit: type=1300 audit(1798375586.898:130): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=797336825900 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.642872] audit: type=1327 audit(1798375586.898:130): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.645579] audit: type=1325 audit(1798375586.898:131): table=raw family=10 entries=15 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.648160] audit: type=1300 audit(1798375586.898:131): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=797336810e00 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.653821] audit: type=1327 audit(1798375586.898:131): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.656565] audit: type=1325 audit(1798375586.898:132): table=mangle family=10 entries=24 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.659193] audit: type=1300 audit(1798375586.898:132): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=797336811800 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.664918] audit: type=1327 audit(1798375586.898:132): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.667650] audit: type=1325 audit(1798375586.898:133): table=filter family=2 entries=67 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.670241] audit: type=1300 audit(1798375586.898:133): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda28dc0 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.675922] audit: type=1327 audit(1798375586.898:133): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.678590] audit: type=1325 audit(1798375586.898:134): table=raw family=2 entries=15 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.681159] audit: type=1300 audit(1798375586.898:134): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda1d000 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.686823] audit: type=1327 audit(1798375586.898:134): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.689533] audit: type=1325 audit(1798375586.898:135): table=mangle family=2 entries=25 op=xt_replace pid=462 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.692147] audit: type=1300 audit(1798375586.898:135): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ea7bda1e000 items=0 ppid=453 pid=462 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.697827] audit: type=1327 audit(1798375586.898:135): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.700515] audit: type=1325 audit(1798375586.898:136): table=filter family=10 entries=67 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.703140] audit: type=1300 audit(1798375586.898:136): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=797336825f40 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.708800] audit: type=1327 audit(1798375586.898:136): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.711521] audit: type=1325 audit(1798375586.902:137): table=raw family=10 entries=15 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.714115] audit: type=1300 audit(1798375586.902:137): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=797336804400 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.719853] audit: type=1327 audit(1798375586.902:137): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.722579] audit: type=1325 audit(1798375586.902:138): table=mangle family=10 entries=24 op=xt_replace pid=463 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.725248] audit: type=1300 audit(1798375586.902:138): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=797336819000 items=0 ppid=453 pid=463 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.730919] audit: type=1327 audit(1798375586.902:138): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    8.719166] init: starting service 'vendor.audio-hal'...
+[    8.753182] init: starting service 'audioserver'...
+[    8.755227] init: processing action (init.svc.audioserver=running) from (/system/etc/init/audioserver.rc:38)
+[    8.757482] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:40) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[    8.761441] init: Command 'start audio_proxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:41) took 0ms and failed: service audio_proxy_service not found
+[    8.765267] init: Command 'start vendor.audio-hal-2-0' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:43) took 0ms and failed: service vendor.audio-hal-2-0 not found
+[    8.769352] init: Command 'start audio-hal-2-0' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:44) took 0ms and failed: service audio-hal-2-0 not found
+[    9.227648] init: starting service 'cameraserver'...
+[    9.236234] init: starting service 'media'...
+[    9.238554] init: processing action (init.svc.media=*) from (/system/etc/init/mediaserver.rc:1)
+[    9.382011] audit: type=1325 audit(1798375591.750:139): table=filter family=2 entries=78 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.385247] audit: type=1300 audit(1798375591.750:139): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b021682e900 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.396380] audit: type=1327 audit(1798375591.750:139): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.399974] selinux: SELinux:  Could not stat /sys/devices/virtual/net/ipsec_test: No such file or directory.
+[    9.402214] selinux: 
+[    9.402948] audit: type=1325 audit(1798375591.754:140): table=filter family=10 entries=78 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.407081] audit: type=1300 audit(1798375591.754:140): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab682b100 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.414061] audit: type=1327 audit(1798375591.754:140): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.417478] audit: type=1325 audit(1798375591.762:141): table=filter family=2 entries=74 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.421125] audit: type=1300 audit(1798375591.762:141): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b021682f000 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.428152] audit: type=1327 audit(1798375591.762:141): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.431713] audit: type=1325 audit(1798375591.762:142): table=filter family=10 entries=74 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.434948] audit: type=1300 audit(1798375591.762:142): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab682cd80 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.441775] audit: type=1327 audit(1798375591.762:142): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.445276] audit: type=1325 audit(1798375591.762:143): table=raw family=2 entries=18 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.448553] audit: type=1300 audit(1798375591.762:143): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216819000 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.455350] audit: type=1327 audit(1798375591.762:143): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.458601] audit: type=1325 audit(1798375591.762:144): table=raw family=10 entries=18 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.461762] audit: type=1300 audit(1798375591.762:144): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab6816000 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.468486] audit: type=1327 audit(1798375591.762:144): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.471791] audit: type=1325 audit(1798375591.762:145): table=mangle family=2 entries=30 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.474997] audit: type=1300 audit(1798375591.762:145): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216811800 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.482133] audit: type=1327 audit(1798375591.762:145): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.486706] audit: type=1325 audit(1798375591.762:146): table=mangle family=10 entries=29 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.490376] audit: type=1300 audit(1798375591.762:146): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab6827000 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.497146] audit: type=1327 audit(1798375591.762:146): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.500467] audit: type=1325 audit(1798375591.762:147): table=mangle family=2 entries=29 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.503654] audit: type=1300 audit(1798375591.762:147): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216811800 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.510336] audit: type=1327 audit(1798375591.762:147): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.513581] audit: type=1325 audit(1798375591.762:148): table=mangle family=10 entries=29 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.516769] audit: type=1300 audit(1798375591.762:148): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab6827000 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.523550] audit: type=1327 audit(1798375591.762:148): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.526820] audit: type=1325 audit(1798375591.762:149): table=nat family=2 entries=11 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.529931] audit: type=1300 audit(1798375591.762:149): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b021681f000 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.536678] audit: type=1327 audit(1798375591.762:149): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.539995] audit: type=1325 audit(1798375591.762:150): table=nat family=2 entries=11 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.543131] audit: type=1300 audit(1798375591.762:150): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b021681f000 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.549842] audit: type=1327 audit(1798375591.762:150): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.553140] audit: type=1325 audit(1798375591.762:151): table=filter family=2 entries=73 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.556342] audit: type=1300 audit(1798375591.762:151): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b021682f800 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.563060] audit: type=1327 audit(1798375591.762:151): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.566346] audit: type=1325 audit(1798375591.762:152): table=filter family=10 entries=74 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.569545] audit: type=1300 audit(1798375591.762:152): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab682c780 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.576266] audit: type=1327 audit(1798375591.762:152): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.579576] audit: type=1325 audit(1798375591.762:153): table=mangle family=2 entries=29 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.582742] audit: type=1300 audit(1798375591.762:153): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b021681b000 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.589524] audit: type=1327 audit(1798375591.762:153): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.592864] audit: type=1325 audit(1798375591.762:154): table=mangle family=10 entries=29 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.596085] audit: type=1300 audit(1798375591.762:154): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab6818000 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.602828] audit: type=1327 audit(1798375591.762:154): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.606163] audit: type=1325 audit(1798375591.762:155): table=filter family=2 entries=72 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.609360] audit: type=1300 audit(1798375591.762:155): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b021682f580 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.616077] audit: type=1327 audit(1798375591.762:155): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.619410] audit: type=1325 audit(1798375591.762:156): table=filter family=10 entries=72 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.622599] audit: type=1300 audit(1798375591.762:156): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab682c540 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.629346] audit: type=1327 audit(1798375591.762:156): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.632721] audit: type=1325 audit(1798375591.762:157): table=filter family=2 entries=72 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.636045] audit: type=1300 audit(1798375591.762:157): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b021682fe00 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.642833] audit: type=1327 audit(1798375591.762:157): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.646074] audit: type=1325 audit(1798375591.762:158): table=nat family=2 entries=11 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.649207] audit: type=1300 audit(1798375591.762:158): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b021681f000 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.656077] audit: type=1327 audit(1798375591.762:158): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.659349] audit: type=1325 audit(1798375591.762:159): table=filter family=10 entries=73 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.662532] audit: type=1300 audit(1798375591.762:159): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab682c000 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.669262] audit: type=1327 audit(1798375591.762:159): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.672588] audit: type=1325 audit(1798375591.762:160): table=raw family=10 entries=15 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.675727] audit: type=1300 audit(1798375591.762:160): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab6810e00 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.682462] audit: type=1327 audit(1798375591.762:160): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.685760] audit: type=1325 audit(1798375591.762:161): table=mangle family=2 entries=24 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.688962] audit: type=1300 audit(1798375591.762:161): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216804400 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.695699] audit: type=1327 audit(1798375591.762:161): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.699019] audit: type=1325 audit(1798375591.762:162): table=filter family=2 entries=73 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.702203] audit: type=1300 audit(1798375591.762:162): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b021682fcc0 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.708931] audit: type=1327 audit(1798375591.762:162): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.712187] audit: type=1325 audit(1798375591.762:163): table=filter family=10 entries=73 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.715405] audit: type=1300 audit(1798375591.762:163): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab682c540 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.722016] audit: type=1327 audit(1798375591.762:163): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.725335] audit: type=1325 audit(1798375591.762:164): table=filter family=2 entries=73 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.728595] audit: type=1300 audit(1798375591.762:164): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b021681ed40 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.735287] audit: type=1327 audit(1798375591.762:164): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.738532] audit: type=1325 audit(1798375591.766:165): table=raw family=2 entries=15 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.741652] audit: type=1300 audit(1798375591.766:165): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216810a00 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.748365] audit: type=1327 audit(1798375591.766:165): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.751635] audit: type=1325 audit(1798375591.766:166): table=mangle family=2 entries=25 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.754822] audit: type=1300 audit(1798375591.766:166): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216804400 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.762623] audit: type=1327 audit(1798375591.766:166): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.765974] audit: type=1325 audit(1798375591.766:167): table=filter family=10 entries=73 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.769174] audit: type=1300 audit(1798375591.766:167): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab681d140 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.775821] audit: type=1327 audit(1798375591.766:167): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.779128] audit: type=1325 audit(1798375591.766:168): table=raw family=10 entries=15 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.782318] audit: type=1300 audit(1798375591.766:168): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab6810e00 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.789059] audit: type=1327 audit(1798375591.766:168): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.792378] audit: type=1325 audit(1798375591.766:169): table=mangle family=10 entries=24 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.795700] audit: type=1300 audit(1798375591.766:169): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab6811800 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.802439] audit: type=1327 audit(1798375591.766:169): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.805618] audit: type=1325 audit(1798375591.766:170): table=filter family=2 entries=67 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.808854] audit: type=1300 audit(1798375591.766:170): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b021681e000 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.815588] audit: type=1327 audit(1798375591.766:170): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.818899] audit: type=1325 audit(1798375591.766:171): table=filter family=10 entries=67 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.822222] audit: type=1300 audit(1798375591.766:171): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab681d000 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.828208] audit: type=1327 audit(1798375591.766:171): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.831655] audit: type=1325 audit(1798375591.766:172): table=filter family=2 entries=55 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.834880] audit: type=1300 audit(1798375591.766:172): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216824f80 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.841705] audit: type=1327 audit(1798375591.766:172): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.845017] audit: type=1325 audit(1798375591.766:173): table=filter family=10 entries=55 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.848434] audit: type=1300 audit(1798375591.766:173): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab6829000 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.855434] audit: type=1327 audit(1798375591.766:173): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.858851] audit: type=1325 audit(1798375591.766:174): table=filter family=2 entries=67 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.862078] audit: type=1300 audit(1798375591.766:174): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216828dc0 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.870077] audit: type=1327 audit(1798375591.766:174): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.874284] audit: type=1325 audit(1798375591.766:175): table=raw family=2 entries=15 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.878431] audit: type=1300 audit(1798375591.766:175): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216810a00 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.886171] audit: type=1327 audit(1798375591.766:175): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.889501] audit: type=1325 audit(1798375591.766:176): table=mangle family=2 entries=25 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.892774] audit: type=1300 audit(1798375591.766:176): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216804400 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.899673] audit: type=1327 audit(1798375591.766:176): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.903105] audit: type=1325 audit(1798375591.766:177): table=filter family=10 entries=67 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.906384] audit: type=1300 audit(1798375591.766:177): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab6825480 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.913249] audit: type=1327 audit(1798375591.766:177): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.916728] audit: type=1325 audit(1798375591.766:178): table=raw family=10 entries=15 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.920333] audit: type=1300 audit(1798375591.766:178): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab6810e00 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.927195] audit: type=1327 audit(1798375591.766:178): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.930557] audit: type=1325 audit(1798375591.766:179): table=mangle family=10 entries=24 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.933976] audit: type=1300 audit(1798375591.766:179): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab6811800 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.940842] audit: type=1327 audit(1798375591.766:179): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.944240] audit: type=1325 audit(1798375591.766:180): table=filter family=2 entries=67 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.947626] audit: type=1300 audit(1798375591.766:180): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216828b80 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.954613] audit: type=1327 audit(1798375591.766:180): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.958417] audit: type=1325 audit(1798375591.766:181): table=raw family=2 entries=15 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.961672] audit: type=1300 audit(1798375591.766:181): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b021681d000 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.968500] audit: type=1327 audit(1798375591.766:181): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.971846] audit: type=1325 audit(1798375591.766:182): table=mangle family=2 entries=25 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[    9.975133] audit: type=1300 audit(1798375591.766:182): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b021681e000 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.982226] audit: type=1327 audit(1798375591.766:182): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.985613] audit: type=1325 audit(1798375591.766:183): table=filter family=10 entries=67 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    9.988860] audit: type=1300 audit(1798375591.766:183): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab6825e00 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    9.995757] audit: type=1327 audit(1798375591.766:183): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    9.999146] audit: type=1325 audit(1798375591.766:184): table=raw family=10 entries=15 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[   10.002489] audit: type=1300 audit(1798375591.766:184): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab6804400 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[   10.009369] audit: type=1327 audit(1798375591.766:184): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[   10.012798] audit: type=1325 audit(1798375591.766:185): table=mangle family=10 entries=24 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[   10.016093] audit: type=1300 audit(1798375591.766:185): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab6819000 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[   10.022975] audit: type=1327 audit(1798375591.766:185): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[   12.028147] healthd: battery none chg=
+[   12.535439] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[   13.756022] init: starting service 'audioserver'...
+[   13.763103] init: processing action (init.svc.audioserver=running) from (/system/etc/init/audioserver.rc:38)
+[   13.765906] init: starting service 'vendor.audio-hal'...
+[   13.769163] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:40) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[   13.774776] init: Command 'start audio_proxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:41) took 0ms and failed: service audio_proxy_service not found
+[   13.782818] init: Command 'start vendor.audio-hal-2-0' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:43) took 0ms and failed: service vendor.audio-hal-2-0 not found
+[   13.786074] init: Command 'start audio-hal-2-0' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:44) took 0ms and failed: service audio-hal-2-0 not found
+[   13.792827] init: Control message: Could not find 'android.hardware.audio@6.0::IDevicesFactory/default' for ctl.interface_start from pid: 205 (/system/bin/hwservicemanager)
+[   13.796521] init: Control message: Could not find 'android.hardware.audio@6.0::IDevicesFactory/default' for ctl.interface_start from pid: 205 (/system/bin/hwservicemanager)
+[   13.800447] init: Control message: Could not find 'android.hardware.audio.effect@6.0::IEffectsFactory/default' for ctl.interface_start from pid: 205 (/system/bin/hwservicemanager)
+[   14.026520] audit: type=1325 audit(1798375596.394:186): table=filter family=2 entries=78 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[   14.030101] audit: type=1300 audit(1798375596.394:186): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b021682f340 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[   14.037261] audit: type=1327 audit(1798375596.394:186): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[   14.040626] audit: type=1325 audit(1798375596.394:187): table=filter family=10 entries=78 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[   14.044031] audit: type=1300 audit(1798375596.394:187): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab682c880 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[   14.051038] audit: type=1327 audit(1798375596.394:187): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[   14.107513] audit: type=1400 audit(1798375596.478:188): avc:  denied  { read } for  pid=391 comm="gnss@1.0-servic" name="u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_gnss_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=0
+[   14.114923] audit: type=1300 audit(1798375596.478:188): arch=c000003e syscall=257 success=no exit=-13 a0=ffffff9c a1=7ffd64fdd1f0 a2=a0000 a3=0 items=0 ppid=1 pid=391 auid=4294967295 uid=1021 gid=1000 euid=1021 suid=1021 fsuid=1021 egid=1000 sgid=1000 fsgid=1000 tty=(none) ses=4294967295 comm="gnss@1.0-servic" exe="/system/vendor/bin/hw/android.hardware.gnss@1.0-service" subj=u:r:hal_gnss_default:s0 key=(null)
+[   14.126329] audit: type=1327 audit(1798375596.478:188): proctitle="/vendor/bin/hw/android.hardware.gnss@1.0-service"
+[   17.203733] audit: type=1325 audit(1798375599.574:189): table=mangle family=2 entries=30 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[   17.206431] audit: type=1300 audit(1798375599.574:189): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216811800 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[   17.221292] audit: type=1327 audit(1798375599.574:189): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[   17.230395] audit: type=1325 audit(1798375599.574:190): table=mangle family=10 entries=29 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[   17.233524] audit: type=1300 audit(1798375599.574:190): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=789ab6827000 items=0 ppid=520 pid=522 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[   17.239419] audit: type=1327 audit(1798375599.574:190): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[   17.772568] Bluetooth: Core ver 2.22
+[   17.773793] NET: Registered PF_BLUETOOTH protocol family
+[   17.775680] Bluetooth: HCI device and connection manager initialized
+[   17.778507] Bluetooth: HCI socket layer initialized
+[   17.779778] Bluetooth: L2CAP socket layer initialized
+[   17.781157] Bluetooth: SCO socket layer initialized
+[   18.142808] audit: type=1305 audit(1798375600.510:191): op=set audit_rate_limit=5 old=0 auid=4294967295 ses=4294967295 subj=u:r:auditctl:s0 res=1
+[   18.145789] audit: type=1300 audit(1798375600.510:191): arch=c000003e syscall=44 success=yes exit=60 a0=3 a1=7fff670787c8 a2=3c a3=0 items=0 ppid=1 pid=1162 auid=4294967295 uid=1036 gid=1036 euid=1036 suid=1036 fsuid=1036 egid=1036 sgid=1036 fsgid=1036 tty=(none) ses=4294967295 comm="auditctl" exe="/system/bin/auditctl" subj=u:r:auditctl:s0 key=(null)
+[   18.202888] audit: audit_lost=1 audit_rate_limit=5 audit_backlog_limit=8192
+[   18.203778] audit: type=1327 audit(1798375600.510:191): proctitle=2F73797374656D2F62696E2F617564697463746C002D720035
+[   18.205678] audit: rate limit exceeded
+[   18.215719] audit: type=1400 audit(1798375600.574:192): avc:  denied  { ioctl } for  pid=1170 comm="blkid" path="/dev/block/vold" dev="tmpfs" ino=940 ioctlcmd=0x1272 scontext=u:r:halk:s0 tcontext=u:object_r:block_device:s0 tclass=dir permissive=0
+[   18.226229] audit: type=1300 audit(1798375600.574:192): arch=c000003e syscall=16 success=no exit=-13 a0=3 a1=80081272 a2=7ffe05efbde8 a3=0 items=0 ppid=1146 pid=1170 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="blkid" exe="/system/bin/blkid" subj=u:r:halk:s0 key=(null)
+[   18.249409] audit: type=1327 audit(1798375600.574:192): proctitle=626C6B6964002F6465762F626C6F636B2F736461002F6465762F626C6F636B2F73646131002F6465762F626C6F636B2F73646132002F6465762F626C6F636B2F73646133002F6465762F626C6F636B2F766F6C64
+[   18.266466] audit: type=1400 audit(1798375600.574:193): avc:  denied  { ioctl } for  pid=1170 comm="blkid" path="/dev/block/vold" dev="tmpfs" ino=940 ioctlcmd=0x1260 scontext=u:r:halk:s0 tcontext=u:object_r:block_device:s0 tclass=dir permissive=0
+[   18.271088] audit: type=1300 audit(1798375600.574:193): arch=c000003e syscall=16 success=no exit=-13 a0=3 a1=1260 a2=7ffe05efbdf0 a3=0 items=0 ppid=1146 pid=1170 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="blkid" exe="/system/bin/blkid" subj=u:r:halk:s0 key=(null)
+[   21.271976] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[   21.271981] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[   21.273597] rust_binder: 545:1175 reply to 1400 failed: BR_DEAD_REPLY
+[   23.399951] init: Service 'exec 31 (/system/bin/halk-barre)' (pid 1149) exited with status 0 oneshot service took 5.299000 seconds in background
+[   23.406501] init: Sending signal 9 to service 'exec 31 (/system/bin/halk-barre)' (pid 1149) process group...
+[   23.409907] libprocessgroup: Successfully killed process cgroup uid 0 pid 1149 in 0ms
+[   26.484796] init: Sending signal 9 to service 'idmap2d' (pid 447) process group...
+[   26.491552] libprocessgroup: Successfully killed process cgroup uid 1000 pid 447 in 5ms
+[   26.493276] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 545 (system_server)
+[   26.495405] init: Service 'idmap2d' (pid 447) received signal 9
+[   63.601540] audit: type=1400 audit(1798375645.970:195): avc:  denied  { ioctl } for  pid=1438 comm="blkid" path="/dev/block/vold" dev="tmpfs" ino=940 ioctlcmd=0x1272 scontext=u:r:halk:s0 tcontext=u:object_r:block_device:s0 tclass=dir permissive=0
+[   63.608225] audit: audit_lost=7 audit_rate_limit=5 audit_backlog_limit=8192
+[   63.609671] audit: rate limit exceeded
+[   63.610651] audit: type=1300 audit(1798375645.970:195): arch=c000003e syscall=16 success=no exit=-13 a0=3 a1=80081272 a2=7ffc2cadb688 a3=0 items=0 ppid=347 pid=1438 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="blkid" exe="/system/bin/blkid" subj=u:r:halk:s0 key=(null)
+[   63.617035] audit: type=1327 audit(1798375645.970:195): proctitle=626C6B6964002F6465762F626C6F636B2F736461002F6465762F626C6F636B2F73646131002F6465762F626C6F636B2F73646132002F6465762F626C6F636B2F73646133002F6465762F626C6F636B2F766F6C64
+[   63.622309] audit: type=1400 audit(1798375645.982:196): avc:  denied  { ioctl } for  pid=1438 comm="blkid" path="/dev/block/vold" dev="tmpfs" ino=940 ioctlcmd=0x1260 scontext=u:r:halk:s0 tcontext=u:object_r:block_device:s0 tclass=dir permissive=0
+[   63.898050] logd: logdr: UID=0 GID=0 PID=1527 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   64.051727] logd: logdr: UID=0 GID=0 PID=1531 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   64.106002] logd: logdr: UID=0 GID=0 PID=1537 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[   64.110607] logd: logdr: UID=0 GID=0 PID=1540 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   93.872938] init: Service 'adbd' (pid 1174) exited with status 1
+[   93.875026] init: Sending signal 9 to service 'adbd' (pid 1174) process group...
+[   93.876947] libprocessgroup: Successfully killed process cgroup uid 0 pid 1174 in 0ms
+[   93.879162] init: starting service 'adbd'...
+[   93.880367] init: Created socket '/dev/socket/adbd', mode 660, user 1000, group 1000
+[  100.393046] logd: logdr: UID=0 GID=0 PID=1605 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  100.461759] logd: logdr: UID=0 GID=0 PID=1610 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  100.521259] logd: logdr: UID=0 GID=0 PID=1613 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  100.551160] logd: logdr: UID=0 GID=0 PID=1616 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  105.913866] logd: logdr: UID=0 GID=0 PID=1628 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  105.944823] logd: logdr: UID=0 GID=0 PID=1631 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  106.004681] logd: logdr: UID=0 GID=0 PID=1636 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  121.905328] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[  121.957397] init: starting service 'exec 34 (/system/bin/halk-veille eteint)'...
+[  121.963018] init: Command 'exec_background - root root -- /system/bin/halk-veille eteint' action=debug.tracing.screen_state=1 (/system/etc/init/halk.rc:33) took 54ms and succeeded
+[  122.013540] smpboot: CPU 1 is now offline
+[  122.015897] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  122.053919] PM: suspend entry (deep)
+[  122.065508] ueventd: 
+[  122.070741] Filesystems sync: 0.015 seconds
+[  122.078836] Freezing user space processes
+[  122.081812] Freezing user space processes completed (elapsed 0.001 seconds)
+[  122.083650] OOM killer disabled.
+[  122.084433] Freezing remaining freezable tasks
+[  122.086589] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  122.088419] printk: Suspending console(s) (use no_console_suspend to debug)
+[  122.106794] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  122.107062] ata1.00: Entering standby power mode
+[  122.154141] ACPI: PM: Preparing to enter system sleep state S3
+[  122.154184] ACPI: PM: Saving platform NVS memory
+[  122.154191] Disabling non-boot CPUs ...
+[  125.098426] ACPI: PM: Low-level resume complete
+[  125.098521] ACPI: PM: Restoring platform NVS memory
+[  125.100525] ACPI: PM: Waking up from system sleep state S3
+[  125.106074] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[  125.156641] OOM killer enabled.
+[  125.157440] Restarting tasks: Starting
+[  125.171092] Restarting tasks: Done
+[  125.171952] random: crng reseeded on system resumption
+[  125.176477] PM: suspend exit
+[  125.420752] ata6: SATA link down (SStatus 0 SControl 300)
+[  125.423841] ata4: SATA link down (SStatus 0 SControl 300)
+[  125.425360] ata2: SATA link down (SStatus 0 SControl 300)
+[  125.427855] ata3: SATA link down (SStatus 0 SControl 300)
+[  125.429374] ata5: SATA link down (SStatus 0 SControl 300)
+[  125.430864] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  125.432465] sd 0:0:0:0: [sda] Starting disk
+[  125.433517] ata1.00: configured for UDMA/100
+[  125.449250] init: Service 'exec 34 (/system/bin/halk-veille eteint)' (pid 1689) exited with status 0 oneshot service took 3.695000 seconds in background
+[  125.452375] init: Sending signal 9 to service 'exec 34 (/system/bin/halk-veille eteint)' (pid 1689) process group...
+[  125.465578] libprocessgroup: Successfully killed process cgroup uid 0 pid 1689 in 0ms
+[  125.554329] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[  125.556620] init: starting service 'exec 35 (/system/bin/halk-veille allume)'...
+[  125.605704] init: Service 'exec 35 (/system/bin/halk-veille allume)' (pid 1704) exited with status 0 oneshot service took 0.043000 seconds in background
+[  125.614579] init: Sending signal 9 to service 'exec 35 (/system/bin/halk-veille allume)' (pid 1704) process group...
+[  125.649048] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  125.678165] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  125.692902] ueventd: 
+[  126.176738] audit: type=1325 audit(1798375708.756:199): table=mangle family=2 entries=31 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[  126.180456] audit: audit_lost=18 audit_rate_limit=5 audit_backlog_limit=8192
+[  126.182220] audit: rate limit exceeded
+[  126.182510] audit: type=1300 audit(1798375708.756:199): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216811800 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[  126.188863] audit: type=1327 audit(1798375708.756:199): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[  126.192149] audit: type=1325 audit(1798375708.760:200): table=mangle family=10 entries=30 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[  127.157452] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  129.176992] audit: type=1325 audit(1798375711.760:201): table=mangle family=2 entries=30 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[  129.180099] audit: type=1300 audit(1798375711.760:201): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216811800 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[  129.180461] audit: audit_lost=21 audit_rate_limit=5 audit_backlog_limit=8192
+[  129.186824] audit: type=1327 audit(1798375711.760:201): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[  129.188814] audit: rate limit exceeded
+[  129.191613] audit: type=1325 audit(1798375711.760:202): table=mangle family=10 entries=29 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[  130.603635] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  130.603641] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  130.605539] rust_binder: 545:1158 reply to 1756 failed: BR_DEAD_REPLY
+[  138.386110] logd: logdr: UID=0 GID=0 PID=1785 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  138.414585] logd: logdr: UID=0 GID=0 PID=1790 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  138.492644] logd: logdr: UID=0 GID=0 PID=1795 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  138.799245] input: Capot essai as /devices/virtual/input/input6
+[  138.799617] ueventd: LoadWithAliases was unable to load input:b0003v0001p0001e0001-e0,5,kramlsfw0,
+[  139.540526] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  139.540533] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  139.544903] rust_binder: 545:630 reply to 1814 failed: BR_DEAD_REPLY
+[  142.808920] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[  142.814003] init: starting service 'exec 36 (/system/bin/halk-veille eteint)'...
+[  142.855771] init: Service 'exec 36 (/system/bin/halk-veille eteint)' (pid 1818) exited with status 0 oneshot service took 0.036000 seconds in background
+[  142.860596] init: Sending signal 9 to service 'exec 36 (/system/bin/halk-veille eteint)' (pid 1818) process group...
+[  142.864993] libprocessgroup: Successfully killed process cgroup uid 0 pid 1818 in 0ms
+[  142.926660] smpboot: CPU 1 is now offline
+[  142.928134] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  142.936164] PM: suspend entry (deep)
+[  142.937127] ueventd: 
+[  142.939098] Filesystems sync: 0.002 seconds
+[  142.940037] Freezing user space processes
+[  142.942991] Freezing user space processes completed (elapsed 0.001 seconds)
+[  142.944461] OOM killer disabled.
+[  142.945155] Freezing remaining freezable tasks
+[  142.947152] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  142.948699] printk: Suspending console(s) (use no_console_suspend to debug)
+[  142.960870] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  142.961107] ata1.00: Entering standby power mode
+[  143.007100] ACPI: PM: Preparing to enter system sleep state S3
+[  143.007139] ACPI: PM: Saving platform NVS memory
+[  143.007145] Disabling non-boot CPUs ...
+[  144.152860] ACPI: PM: Low-level resume complete
+[  144.152955] ACPI: PM: Restoring platform NVS memory
+[  144.154912] ACPI: PM: Waking up from system sleep state S3
+[  144.160302] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[  144.212533] OOM killer enabled.
+[  144.213297] Restarting tasks: Starting
+[  144.219081] Restarting tasks: Done
+[  144.219936] random: crng reseeded on system resumption
+[  144.221514] PM: suspend exit
+[  144.475579] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  144.477503] ata5: SATA link down (SStatus 0 SControl 300)
+[  144.478969] sd 0:0:0:0: [sda] Starting disk
+[  144.479929] ata1.00: configured for UDMA/100
+[  144.481370] ata4: SATA link down (SStatus 0 SControl 300)
+[  144.482845] ata3: SATA link down (SStatus 0 SControl 300)
+[  144.484323] ata2: SATA link down (SStatus 0 SControl 300)
+[  144.485701] ata6: SATA link down (SStatus 0 SControl 300)
+[  144.496668] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[  144.498588] init: starting service 'exec 37 (/system/bin/halk-veille allume)'...
+[  144.524521] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  144.554832] init: Service 'exec 37 (/system/bin/halk-veille allume)' (pid 1827) exited with status 0 oneshot service took 0.049000 seconds in background
+[  144.558033] init: Sending signal 9 to service 'exec 37 (/system/bin/halk-veille allume)' (pid 1827) process group...
+[  144.561352] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  144.576501] libprocessgroup: Successfully killed process cgroup uid 0 pid 1827 in 0ms
+[  144.578331] ueventd: 
+[  145.212688] ueventd: LoadWithAliases was unable to load input:b0003v0001p0001e0001-e0,5,kramlsfw0,
+[  145.223621] audit: type=1325 audit(1798375727.802:203): table=mangle family=2 entries=31 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[  145.226903] audit: type=1300 audit(1798375727.802:203): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216811800 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[  145.227032] audit: audit_lost=24 audit_rate_limit=5 audit_backlog_limit=8192
+[  145.233754] audit: type=1327 audit(1798375727.802:203): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[  145.235469] audit: rate limit exceeded
+[  145.238607] audit: type=1325 audit(1798375727.810:204): table=mangle family=10 entries=30 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[  146.225019] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  148.241650] audit: type=1325 audit(1798375730.822:205): table=mangle family=2 entries=30 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[  148.242301] audit: audit_lost=27 audit_rate_limit=5 audit_backlog_limit=8192
+[  148.244834] audit: type=1300 audit(1798375730.822:205): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216811800 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[  148.247679] audit: rate limit exceeded
+[  148.253217] audit: type=1327 audit(1798375730.822:205): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[  148.257246] audit: type=1325 audit(1798375730.822:206): table=mangle family=10 entries=29 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[  188.235646] audit: audit_lost=30 audit_rate_limit=5 audit_backlog_limit=8192
+[  188.236462] audit: type=1400 audit(1798375770.814:207): avc:  denied  { ioctl } for  pid=1853 comm="blkid" path="/dev/block/vold" dev="tmpfs" ino=940 ioctlcmd=0x1272 scontext=u:r:halk:s0 tcontext=u:object_r:block_device:s0 tclass=dir permissive=0
+[  188.237218] audit: rate limit exceeded
+[  188.242339] audit: type=1300 audit(1798375770.814:207): arch=c000003e syscall=16 success=no exit=-13 a0=3 a1=80081272 a2=7ffdd46f0f08 a3=0 items=0 ppid=347 pid=1853 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="blkid" exe="/system/bin/blkid" subj=u:r:halk:s0 key=(null)
+[  188.249943] audit: type=1327 audit(1798375770.814:207): proctitle=626C6B6964002F6465762F626C6F636B2F736461002F6465762F626C6F636B2F73646131002F6465762F626C6F636B2F73646132002F6465762F626C6F636B2F73646133002F6465762F626C6F636B2F766F6C64
+[  188.254948] audit: type=1400 audit(1798375770.814:208): avc:  denied  { ioctl } for  pid=1853 comm="blkid" path="/dev/block/vold" dev="tmpfs" ino=940 ioctlcmd=0x1260 scontext=u:r:halk:s0 tcontext=u:object_r:block_device:s0 tclass=dir permissive=0
+[  188.524058] logd: logdr: UID=0 GID=0 PID=1942 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  188.684999] logd: logdr: UID=0 GID=0 PID=1946 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  188.745427] logd: logdr: UID=0 GID=0 PID=1952 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[  188.750959] logd: logdr: UID=0 GID=0 PID=1955 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  188.764765] init: Service 'exec 16 (/system/bin/halk-rapport)' (pid 347) exited with status 0 oneshot service took 185.419006 seconds in background
+[  188.767769] init: Sending signal 9 to service 'exec 16 (/system/bin/halk-rapport)' (pid 347) process group...
+[  188.770130] libprocessgroup: Successfully killed process cgroup uid 0 pid 347 in 0ms
+[  232.047550] PM: suspend entry (deep)
+[  232.050508] Filesystems sync: 0.001 seconds
+[  232.051607] Freezing user space processes
+[  232.055007] Freezing user space processes completed (elapsed 0.002 seconds)
+[  232.056740] OOM killer disabled.
+[  232.057537] Freezing remaining freezable tasks
+[  232.059712] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  232.061756] printk: Suspending console(s) (use no_console_suspend to debug)
+[  232.080568] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  232.080888] ata1.00: Entering standby power mode
+[  232.128084] ACPI: PM: Preparing to enter system sleep state S3
+[  232.128130] ACPI: PM: Saving platform NVS memory
+[  232.128156] Disabling non-boot CPUs ...
+[  232.129779] smpboot: CPU 1 is now offline
+[  243.833874] ACPI: PM: Low-level resume complete
+[  243.833960] ACPI: PM: Restoring platform NVS memory
+[  243.836041] Enabling non-boot CPUs ...
+[  243.836196] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  243.850560] CPU1 is up
+[  243.850906] ACPI: PM: Waking up from system sleep state S3
+[  243.856812] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[  243.906253] e1000 0000:00:03.0 eth0: Reset adapter
+[  243.917147] OOM killer enabled.
+[  243.917834] Restarting tasks: Starting
+[  243.920371] Restarting tasks: Done
+[  243.921145] random: crng reseeded on system resumption
+[  243.922262] PM: suspend exit
+[  244.357181] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  244.359980] ata6: SATA link down (SStatus 0 SControl 300)
+[  244.362507] ata4: SATA link down (SStatus 0 SControl 300)
+[  244.364944] ata3: SATA link down (SStatus 0 SControl 300)
+[  244.367428] ata5: SATA link down (SStatus 0 SControl 300)
+[  244.369880] ata2: SATA link down (SStatus 0 SControl 300)
+[  244.546942] sd 0:0:0:0: [sda] Starting disk
+[  244.548608] ata1.00: configured for UDMA/100
+[  244.821909] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  259.843159] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  259.843165] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  259.845018] rust_binder: 545:1190 reply to 2003 failed: BR_DEAD_REPLY
+[  293.925653] rust_binder: Failed to allocate buffer. len:784, is_oneway:true
+[  293.928374] rust_binder: Failed to allocate buffer. len:120, is_oneway:true
+[  304.647391] init: processing action (halk.alarme=*) from (/system/etc/init/halk.rc:38)
+[  304.651318] init: starting service 'exec 38 (/system/bin/halk-veille alarme)'...
+[  305.200011] init: Command 'exec_background - root root -- /system/bin/halk-veille alarme' action=halk.alarme=* (/system/etc/init/halk.rc:39) took 548ms and succeeded
+[  305.507870] init: Service 'exec 38 (/system/bin/halk-veille alarme)' (pid 2186) exited with status 0 oneshot service took 0.854000 seconds in background
+[  305.516698] init: Sending signal 9 to service 'exec 38 (/system/bin/halk-veille alarme)' (pid 2186) process group...
+[  305.519782] libprocessgroup: Successfully killed process cgroup uid 0 pid 2186 in 0ms
+[  310.406929] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[  310.409579] init: starting service 'exec 39 (/system/bin/halk-veille eteint)'...
+[  310.702202] init: Command 'exec_background - root root -- /system/bin/halk-veille eteint' action=debug.tracing.screen_state=1 (/system/etc/init/halk.rc:33) took 292ms and succeeded
+[  311.009784] init: Service 'exec 39 (/system/bin/halk-veille eteint)' (pid 2213) exited with status 0 oneshot service took 0.597000 seconds in background
+[  311.013241] init: Sending signal 9 to service 'exec 39 (/system/bin/halk-veille eteint)' (pid 2213) process group...
+[  311.015853] libprocessgroup: Successfully killed process cgroup uid 0 pid 2213 in 0ms
+[  311.612223] smpboot: CPU 1 is now offline
+[  311.613930] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  312.221596] PM: suspend entry (deep)
+[  312.222740] ueventd: 
+[  312.224729] Filesystems sync: 0.002 seconds
+[  312.225771] Freezing user space processes
+[  312.228392] Freezing user space processes completed (elapsed 0.001 seconds)
+[  312.229995] OOM killer disabled.
+[  312.230776] Freezing remaining freezable tasks
+[  312.524112] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  312.525848] printk: Suspending console(s) (use no_console_suspend to debug)
+[  312.838083] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  312.838373] ata1.00: Entering standby power mode
+[  312.885856] ACPI: PM: Preparing to enter system sleep state S3
+[  312.885902] ACPI: PM: Saving platform NVS memory
+[  312.885911] Disabling non-boot CPUs ...
+[  436.832880] ACPI: PM: Low-level resume complete
+[  436.832964] ACPI: PM: Restoring platform NVS memory
+[  436.835001] ACPI: PM: Waking up from system sleep state S3
+[  436.840369] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[  436.901694] OOM killer enabled.
+[  436.902448] Restarting tasks: Starting
+[  436.908576] Restarting tasks: Done
+[  436.909459] random: crng reseeded on system resumption
+[  436.910689] PM: suspend exit
+[  437.516025] ata5: SATA link down (SStatus 0 SControl 300)
+[  437.518906] ata3: SATA link down (SStatus 0 SControl 300)
+[  437.520234] ata4: SATA link down (SStatus 0 SControl 300)
+[  437.522155] ata6: SATA link down (SStatus 0 SControl 300)
+[  437.523532] ata2: SATA link down (SStatus 0 SControl 300)
+[  437.524884] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  437.788860] sd 0:0:0:0: [sda] Starting disk
+[  437.789861] ata1.00: configured for UDMA/100
+[  438.392989] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[  438.683567] init: starting service 'exec 40 (/system/bin/halk-veille allume)'...
+[  438.981832] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  438.987217] init: Command 'exec_background - root root -- /system/bin/halk-veille allume' action=debug.tracing.screen_state=2 (/system/etc/init/halk.rc:36) took 303ms and succeeded
+[  440.649848] init: Service 'exec 40 (/system/bin/halk-veille allume)' (pid 2222) exited with status 0 oneshot service took 1.963000 seconds in background
+[  440.921088] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  441.467136] init: Sending signal 9 to service 'exec 40 (/system/bin/halk-veille allume)' (pid 2222) process group...
+[  441.469422] libprocessgroup: Successfully killed process cgroup uid 0 pid 2222 in 0ms
+[  442.034844] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  442.042816] ueventd: 
+[  444.125626] audit: type=1325 audit(1798376026.706:211): table=mangle family=2 entries=31 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[  444.129427] audit: audit_lost=41 audit_rate_limit=5 audit_backlog_limit=8192
+[  444.131132] audit: type=1300 audit(1798376026.706:211): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216811800 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[  444.137809] audit: rate limit exceeded
+[  444.138950] audit: type=1327 audit(1798376026.706:211): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[  444.142160] audit: type=1325 audit(1798376026.710:212): table=mangle family=10 entries=30 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[  445.546666] audit: type=1325 audit(1798376028.126:213): table=mangle family=2 entries=30 op=xt_replace pid=521 subj=u:r:netd:s0 comm="iptables-restor"
+[  445.551407] audit: audit_lost=44 audit_rate_limit=5 audit_backlog_limit=8192
+[  445.553951] audit: rate limit exceeded
+[  445.555823] audit: type=1300 audit(1798376028.126:213): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0216811800 items=0 ppid=520 pid=521 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[  445.562681] audit: type=1327 audit(1798376028.126:213): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[  445.565926] audit: type=1325 audit(1798376028.134:214): table=mangle family=10 entries=29 op=xt_replace pid=522 subj=u:r:netd:s0 comm="ip6tables-resto"
+[  458.171756] init: processing action (halk.alarme=*) from (/system/etc/init/halk.rc:38)
+[  458.173759] init: starting service 'exec 41 (/system/bin/halk-veille alarme)'...
+[  458.200424] init: Service 'exec 41 (/system/bin/halk-veille alarme)' (pid 2256) exited with status 0 oneshot service took 0.024000 seconds in background
+[  458.203713] init: Sending signal 9 to service 'exec 41 (/system/bin/halk-veille alarme)' (pid 2256) process group...
+[  458.206205] libprocessgroup: Successfully killed process cgroup uid 0 pid 2256 in 0ms
