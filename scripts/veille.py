@@ -48,7 +48,12 @@ def cycle(nom,son,d,avant=''):
         sp.run('timeout 10 adb disconnect 127.0.0.1:5555; timeout 10 adb connect 127.0.0.1:5555',shell=True,stdout=sp.DEVNULL)
         if k==3: reveille(0); touche='TOUCHE '
     dit(f'{nom} : {e} ; {touche}'+sh('cat /data/local/tmp/b; echo avant; cat /data/local/tmp/a; grep -E "rtc_time|alrm|alarm_IRQ|HPET" /data/local/tmp/r').replace('\n',' | ')); sh('input keyevent WAKEUP; am force-stop com.android.music; rm /data/local/tmp/b'); time.sleep(5)
-for q in range(4): cycle('avec son 12',True,12)
-for q in range(3): cycle('avec son 60',True,60)
-cycle('sans son 12',False,12)
-dit('FIN'); sys.exit()
+cycle('1 depart',False,12)
+sh('input keyevent SLEEP',5); time.sleep(12); reveille(0); time.sleep(12); dit('veille ordinaire puis touche : '+etat() if False else 'veille ordinaire puis touche'); cycle('2 apres veille+touche',False,12); cycle('2 bis',False,12)
+sh('input keyevent SLEEP',5); time.sleep(12); reveille(1); time.sleep(12); cycle('3 apres veille+bouton',False,12); cycle('3 bis',False,12)
+reveille(1); time.sleep(5); cycle('4 apres bouton eveillee',False,12); cycle('4 bis',False,12)
+j='{"id":1,"command":"register","name":"Capot essai","vid":1,"pid":1,"bus":"usb","configuration":[{"type":100,"data":[5]},{"type":109,"data":[0]}]}{"id":1,"command":"delay","duration":4000}{"id":1,"command":"inject","events":[5,0,1,0,0,0]}{"id":1,"command":"delay","duration":9000}{"id":1,"command":"inject","events":[5,0,0,0,0,0]}{"id":1,"command":"delay","duration":9000}'
+open('capot.json','w').write(j); sp.run(['adb','-s','127.0.0.1:5555','push','capot.json','/data/local/tmp/capot.json'],stdout=sp.DEVNULL,timeout=30)
+q=sp.Popen(['adb','-s','127.0.0.1:5555','shell','uinput /data/local/tmp/capot.json'],stdout=sp.DEVNULL,stderr=sp.DEVNULL); time.sleep(16); reveille(0); time.sleep(14); reveille(0); time.sleep(12); q.kill(); time.sleep(5)
+cycle('5 apres capot',False,12); cycle('5 bis',False,12); cycle('5 ter son',True,12)
+dit(sh('dmesg | grep -aE "PM: (susp|wake)|ACPI.*(wake|SCI)|resumes from|Wakeup" | tail -60',30)); dit('FIN'); sys.exit()
