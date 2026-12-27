@@ -15,9 +15,11 @@ python3 $M/mesure.py rapide-super 3 super
 $A logcat -d > rapport/logcat-super.txt
 $A am start -W -a android.settings.SETTINGS >/dev/null; sleep 6; python3 $M/mesure.py rapide-parametres 10; $A input keyevent HOME; sleep 3
 sudo taskset -apc 0-1 $P > rapport/coeurs.txt; V=(); k=2; for t in $(grep -l "^CPU [0-9]" /proc/$P/task/*/comm); do t=${t%/comm}; t=${t##*/}; sudo taskset -pc $k $t >> rapport/coeurs.txt; V+=($k $t); k=$((k+1)); done
-vitesse(){ $A 'for i in 1 2 3; do s=$(date +%s%N); x=0; while [ $x -lt 60000 ]; do x=$((x+1)); done; e=$(date +%s%N); echo -n "$(((e-s)/1000000)) "; done; s=$(date +%s%N); for k in 1 2; do (x=0; while [ $x -lt 60000 ]; do x=$((x+1)); done) & done; wait; e=$(date +%s%N); echo "puis deux ensemble $(((e-s)/1000000)) ms"' | tr -d '\r'; }
-note "calcul d'essai, pleine vitesse : $(vitesse)"
-sudo ./frein ${V[@]} $N450 & sleep 60; note "calcul d'essai, N450 simule : $(vitesse)"
+# calcul identique avec un fil, puis avec deux : le ralentisseur est regle jusqu'a obtenir les durees d'un N450
+un(){ $A 't(){ date +%s%N | cut -c6-13; }; f(){ x=0; while [ $x -lt '$1' ]; do x=$((x+1)); done; }; s=$(t); for k in '$2'; do f & done; wait; e=$(t); echo $(( (1$e-1$s) ))' | tr -d '\r'; }
+U1=$(un 60000 1); U2=$(un 60000 "1 2"); U1=$(un 60000 1); C1=$((U1*10000/N450)); C2=$((C1*100/63)); note "calcul d'essai a pleine vitesse : $U1 ms, a deux $U2 ms ; voulu pour un N450 : $C1 ms, a deux $C2 ms"
+S=$((N450/5)); D=$((S*63/100)); for tour in 1 2 3 4 5 6; do sudo ./frein ${V[@]} $S $D & sleep 4; M1=$(un 60000 1); M2=$(un 60000 "1 2"); note "reglage $tour : $S et $D us sur 2 ms -> $M1 ms, a deux $M2 ms"
+  [ $((M1*100/C1)) -ge 95 -a $((M1*100/C1)) -le 105 -a $((M2*100/C2)) -ge 95 -a $((M2*100/C2)) -le 106 ] && break; [ $tour = 6 ] && break; sudo pkill frein; sleep 1; S=$((S*M1/C1)); D=$((D*M2/C2)); done; sleep 30
 python3 $M/mesure.py n450-bureau 50
 python3 $M/mesure.py n450-super 20 super
 timeout 90 adb -s 127.0.0.1:5555 shell am start -W -a android.settings.SETTINGS >/dev/null; sleep 25; python3 $M/mesure.py n450-parametres 50; 
