@@ -93,7 +93,16 @@ for _ in range(10):
     time.sleep(3); e2=etat()
     if e2=='Awake': break
 q.kill(); verifie(f'Capot : {e0}, ferme : veille {"oui" if f else "non"}, rouvert : {e2}',e0=='Awake' and f and e2=='Awake')
-sh('cat /proc/kallsyms > /data/local/tmp/k'); sp.run(f'timeout 60 adb -s 127.0.0.1:5555 pull /data/local/tmp/k {R}-k.txt; echo 1 > /dev/null',shell=True); sh('echo 1 > /proc/sys/kernel/sysrq')
+# un son en cours au moment de la veille, puis un autre apres le reveil (bloquait le pilote AC97)
+if leger or 'son' in n:
+    s0="r=$(find /system/media/audio /system/product/media/audio -name '*.ogg' | grep ringtone | head -1); mkdir -p /sdcard/Music; cp $r /sdcard/Music/essai.ogg; content call --uri content://media/ --method scan_volume --arg external_primary >/dev/null; sleep 4; i=$(content query --uri content://media/external/audio/media --projection _id:_data | grep -o '_id=[0-9]*' | tail -1 | cut -d= -f2)"
+    jouer='am start -W -a android.intent.action.VIEW -t audio/ogg -d content://media/external/audio/media/$i -p com.android.music >/dev/null; sleep 5; cat /proc/asound/card0/pcm0p/sub0/status | head -1'
+    garde['x']=1; a=sh(s0+'; '+jouer,60).strip(); sh('date +%s; echo 0 > /sys/class/rtc/rtc0/wakealarm; echo enabled > /sys/class/rtc/rtc0/device/power/wakeup; echo +12 > /sys/class/rtc/rtc0/wakealarm; [ "$(getprop sleep.state)" = freeze ] && echo freeze > /sys/power/state || echo mem > /sys/power/state',15); time.sleep(12)
+    for _ in range(4):
+        if sh('echo vivant',8).strip()=='vivant': break
+        sp.run('timeout 10 adb disconnect 127.0.0.1:5555; timeout 10 adb connect 127.0.0.1:5555',shell=True,stdout=sp.DEVNULL); time.sleep(3)
+    sh('input keyevent WAKEUP; input keyevent HOME; am force-stop com.android.music; sleep 5'); b=sh(s0+'; '+jouer,60).strip(); time.sleep(5); c=sh('echo vivant',10).strip(); garde['x']=0
+    verifie(f'Son pendant la veille : avant "{a}", apres "{b}", machine "{c}"','RUNNING' in a and 'RUNNING' in b and c=='vivant'); sh('am force-stop com.android.music')
 for tour in range(int(os.environ.get('ALARMES','1'))):
     # reveil de l'utilisateur pendant la veille : personne ne touche la machine
     sh('date > /dev/null'); H=sh('date -d @$(( ($(date +%s)/60+3)*60 )) "+%s %H %M"').split(); T=int(H[0]); sh(f'am start -a android.intent.action.SET_ALARM --ei android.intent.extra.alarm.HOUR {int(H[1])} --ei android.intent.extra.alarm.MINUTES {int(H[2])} --ez android.intent.extra.alarm.SKIP_UI true --es android.intent.extra.alarm.MESSAGE essai'); time.sleep(12)
@@ -109,11 +118,7 @@ for tour in range(int(os.environ.get('ALARMES','1'))):
     sonne=sh('dumpsys activity activities | grep -c AlarmActivity; dumpsys audio | grep -c "usage=USAGE_ALARM.*state:started\\|state:started.*USAGE_ALARM"; dumpsys notification --noredact | grep -ciE "firing|snooze"',60).split(); garde['x']=0
     photo('alarme'); verifie(f'Reveil pendant la veille : endormie {f}, reveillee seule a {seul if seul is None else round(seul)} s de l heure, sonnerie {sonne}',f and seul is not None and seul<=5 and any(q!='0' for q in sonne))
     sh('am force-stop com.android.deskclock')
-    if sh('echo vivant',8).strip()!='vivant':
-        for c in (0,1): dit(f'cpu{c} : '+sp.run(f'VBoxManage debugvm {VB} getregisters --cpu={c} rip rsp rflags cs',shell=True,capture_output=True,text=True).stdout.strip().replace(chr(10),' '))
-        time.sleep(2)
-        for c in (0,1): dit(f'cpu{c} : '+sp.run(f'VBoxManage debugvm {VB} getregisters --cpu={c} rip rflags',shell=True,capture_output=True,text=True).stdout.strip().replace(chr(10),' '))
-        sp.run(f'VBoxManage debugvm {VB} info ioapic; VBoxManage debugvm {VB} info rtc; VBoxManage debugvm {VB} info cmos; VBoxManage debugvm {VB} info pic; VBoxManage debugvm {VB} info pit; VBoxManage debugvm {VB} info ichac97',shell=True,stdout=open(R+'-etat.txt','w'),stderr=sp.STDOUT)
-        for q in ('26','11'): sp.run(f'VBoxManage controlvm {VB} keyboardputscancode 38 54 {q} {int(q,16)+128:x} d4 b8',shell=True); time.sleep(4)
-        reveille(0); time.sleep(6); dit('apres une touche : '+repr(sh('echo vivant',8))); reveille(1); time.sleep(8); dit('apres le bouton : '+repr(sh('echo vivant',8))); photo('mort'); break
-dit('FIN DES REVEILS')
+sh('touch /data/halk/veille-en-cours; halk-veille demarrage'); x=sh('getprop halk.veille').strip(); sh('touch /data/halk/veille-en-cours; halk-veille demarrage'); y=sh('getprop halk.veille').strip(); verifie(f'Securite : apres 1 echec "{x}", apres 2 echecs "{y}"',x=='active' and 'manques' in y)
+dit('Marque restante : '+(sh('ls /data/halk').strip().replace('\n',' ')))
+open(R+'-dmesg.txt','w').write(sh('dmesg',60)); open(R+'-logcat.txt','w').write(sh('logcat -d',90))
+dit('VEILLE : '+('BON' if rate==0 and len(duree)==tours and lum>=15 and bon else 'ECHEC'))
