@@ -11,5 +11,5 @@ for f in sorted(glob.glob(R+'/*.json')):
         for x in F:
             if t<x[0]<fin and (not v or x[0]-v[-1]>.002): v.append(x[0]) # plusieurs zones d'une meme image
         if s=='OUVRE': prem.append((v[1]-t)*1000 if len(v)>1 else 9999)
-        inter+=[(b-a)*1000 for a,b in zip(v,v[1:]) if a-v[0]<(.2 if s=='OUVRE' else .1)]
+        inter+=[(b-a)*1000 for a,b in zip(v,v[1:]) if b-v[0]<(.23 if s=='OUVRE' else .13)] # au-dela, le mouvement est fini : l'image suivante vient d'ailleurs
     p=sorted(prem); n=max(1,len(inter)); print(f"| {d['nom']} | {len(p)} | {p[len(p)//2]:.0f} ms | {p[-1]:.0f} ms | {sum(x>100 for x in p)} | {len(inter)} | {100*sum(x<=25 for x in inter)/n:.1f} % | {sum(x>33.4 for x in inter)} | {max(inter,default=0):.0f} ms |")
