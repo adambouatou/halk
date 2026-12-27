@@ -58,6 +58,10 @@ essai(){ # nom processeur memoire noyau initrd delai
     grep -a 'halk_sse4: ech' rapport/$n-serie.txt > rapport/$n-ech.txt
     $A logcat -d > rapport/$n-logcat.txt 2>&1; note "MemAvailable : $(grep -m1 MemAvailable rapport/$n-android.txt)"; fi
   [ $ok = oui ] && [ -n "${USAGE:-}" ] && { timeout 1500 python3 scripts/usage.py $n; cat rapport/$n-usage.md >> rapport/resume.md; for m in "stable : BON" "Clavier : texte recu" "Page web : affichee"; do grep -q "$m" rapport/$n-usage.md || { note "$n : ECHEC ($m)"; ECHECS=$((ECHECS+1)); }; done; grep -qE "ECHEC \||\| OUI \|" rapport/$n-usage.md && { note "$n : une application a echoue"; ECHECS=$((ECHECS+1)); }; $A logcat -d > rapport/$n-logcat-usage.txt 2>&1; $A cat /data/local/tmp/pilotes.txt > rapport/$n-pilotes.txt; }
+  [ $ok = oui ] && [ -n "${CLES:-}" ] && for f in vfat exfat ntfs; do python3 -c "import socket,time; s=socket.socket(socket.AF_UNIX); s.connect('mon'); time.sleep(1); s.sendall(b'device_add usb-storage,bus=ue.0,drive=u$f,id=c$f\n'); time.sleep(2)"; sleep 20
+    adb -s 127.0.0.1:5555 unroot >/dev/null; sleep 5; adb connect 127.0.0.1:5555 >/dev/null; sleep 2
+    u=$($A sm list-volumes public | tr -d '\r' | awk '$2=="mounted"{print $3}' | while read -r x; do $A "grep -q 'bonjour $f' /storage/$x/bonjour.txt 2>/dev/null </dev/null" </dev/null && echo $x; done | head -1)
+    o=$($A "echo ecrit > /storage/$u/essai.txt; cat /storage/$u/essai.txt" 2>&1 | tr -d '\r'); if [ -n "$u" ] && [ "$o" = ecrit ]; then note "cle $f : lue et ecrite"; else note "cle $f : ECHEC ($u, $o, $($A sm list-volumes public | tr -d '\r' | tr '\n' ' '))"; ECHECS=$((ECHECS+1)); fi; done
   [ $ok = oui ] && [ -n "${VEILLE:-}" ] && { timeout -k 5 $((900+VEILLE*25)) python3 scripts/veille.py $n $VEILLE ${MODE_VEILLE:-}; cat rapport/$n-veille.md >> rapport/resume.md; grep -q 'VEILLE : BON' rapport/$n-veille.md || ECHECS=$((ECHECS+1)); }
   if [ $ok = oui ]; then timeout 20 adb -s 127.0.0.1:5555 shell true || { note "$n : FIGE apres le demarrage"; python3 scripts/gel.py rapport/$n-gel.txt; }; fi
   [ $ok = non ] && python3 scripts/console.py ser rapport/$n-diagnostic.txt
@@ -83,6 +87,11 @@ n450(){
 deux_demarrages(){ # le deuxieme demarrage reprend les reglages (son...) enregistres par le premier
   qemu-img create -q -f qcow2 -b halk.img -F raw img/deux.qcow2; local D="-drive file=img/deux.qcow2,format=qcow2,if=none,id=h,cache=unsafe -device ide-hd,drive=h $E" x
   for x in bios-ide-1go bios-ide-2e-demarrage; do USAGE=1 SON=wav,id=a,path=$x.wav essai $x Nehalem 1024 disque - 300 "" "$D"; done; rm -f img/deux.qcow2; }
+cles(){ # cles USB branchees en marche : lecture et ecriture comme une application
+  sudo apt-get install -y -q exfatprogs ntfs-3g dosfstools >/dev/null; local f u o p=""; : > cles.txt
+  for f in vfat exfat ntfs; do truncate -s 300M img/$f.img; case $f in vfat) mkfs.vfat -F32 img/$f.img;; exfat) mkfs.exfat img/$f.img;; ntfs) mkfs.ntfs -F -Q img/$f.img;; esac >/dev/null
+    mkdir -p t; sudo mount -o loop img/$f.img t && { echo "bonjour $f" | sudo tee t/bonjour.txt >/dev/null; sudo umount t; }; p="$p -drive file=img/$f.img,format=raw,if=none,id=u$f"; done
+  CLES=1 essai cles-usb Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E -device usb-ehci,id=ue $p"; }
 wifi(){ # point d'acces WPA2 simule dans la machine, Android s'y connecte
   bash scripts/wifi-hote.sh wifi && bash scripts/disque-essai.sh wifi img/wifi.img 200M
   essai wifi Nehalem 2048 disque - 200 "" "$V -device ide-hd,drive=h $E -drive file=img/wifi.img,format=raw,if=virtio,cache=unsafe"
@@ -119,6 +128,7 @@ n450
 ACC_ESSAI=tcg,thread=multi essai n450-bios-usb n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 1500 "" "$V -device usb-ehci,id=u -device usb-storage,bus=u.0,drive=h,bootindex=1 $E"
 VGA=std MODE_VEILLE=leger VEILLE=10 essai veille-secours Nehalem 1024 disque - 300 "" "$V -device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0 -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS"
 VGA=std VEILLE=100 essai veille-usb Nehalem 1024 disque - 300 "" "$V -device usb-ehci,id=u -device usb-storage,bus=u.0,drive=h,bootindex=1 $EV"
+cles
 wifi
 essai port-adb-ferme Nehalem 1024 disque - 90 "" "$V -device ide-hd,drive=h"; ECHECS=$((ECHECS-1)) # adb doit rester muet : "non" attendu
 note "Echecs : $ECHECS"; [ $ECHECS -eq 0 ] || { note "IMAGE NON LIVREE"; exit 0; }
