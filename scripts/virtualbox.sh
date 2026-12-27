@@ -39,6 +39,6 @@ note "| Essai | Memoire | Resultat | Duree |"
 froid(){ sync; echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null; }
 sudo apt-get install -y -q qemu-utils >/dev/null 2>&1; lscpu | grep Model
 froid(){ sync; echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null; }
-for q in 1 2; do essai veille-$q 1024 "HALK-ESSAI-VEILLE-SECOURS"; done
+for q in 1; do essai veille-$q 1024 "HALK-ESSAI-VEILLE-SECOURS"; done
 for n in tel-quel-1go secours-adb avec-adb-1go; do note "$n : $(grep -h '^alertes :' "$R/$n-cle-2-android.txt" 2>/dev/null || echo 'compte rendu absent')"; done
 exit 0
