@@ -53,6 +53,7 @@ printf '#!/system/bin/sh\n. /system/etc/init.sh\n' > materiel.sh; sudo install -
 sudo sed -i -E 's#exec u:r:init:s0 -- /system/bin/logwrapper /system/bin/sh /system/etc/init.sh#exec - root root system audio wifi bluetooth input graphics log -- /system/bin/halk-materiel#' arbre/init.*.rc; sudo grep -n halk-materiel arbre/init.*.rc
 # alsa_ctl : verrou deplace dans le dossier de HALK (meme longueur ; pas a cote de ses reglages, ou il se bloquerait lui-meme), le dossier d'essai d'adb lui est interdit
 for f in $(sudo find arbre/system -name alsa_ctl -type f); do sudo grep -c -a '/data/local/tmp' $f; sudo sed -i 's#/data/local/tmp#/data/halk/////#g' $f; echo "verrou deplace : $f"; done
+sudo sed -i '/^service btattach /,/^$/{/seclabel/d}' arbre/init.*.rc; sudo grep -A5 '^service btattach' arbre/init.*.rc
 bash scripts/regles.sh arbre
 rm -f img/system.img; sudo mkfs.erofs -zlz4hc,9 -C16384 --file-contexts=etiquettes.fc img/system.img arbre >/dev/null; ls -la img | tee -a "$R/taille_avant.txt"
 # disque amorcable : MBR, FAT32 (GRUB pour BIOS, UEFI 64 et UEFI 32, noyau), ext4 (Android et donnees)

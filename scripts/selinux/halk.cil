@@ -120,6 +120,17 @@
 (dontaudit halk cache_file (dir (getattr))) (dontaudit halk linkerconfig_file (dir (getattr))) (dontaudit halk mnt_user_file (dir (getattr))) (dontaudit halk self (capability (sys_ptrace)))
 (allowx halk loop_device (ioctl blk_file (range 0x4c00 0x4c82))) (allow halk selinuxfs halk_rd) (allow halk selinuxfs halk_r)
 
+; ---- thermal-daemon (Intel) : surveille la temperature et ralentit le processeur, sur les vrais ordinateurs
+(type halk_thermique) (roletype r halk_thermique) (typeattributeset domain (halk_thermique)) (typeattributeset coredomain (halk_thermique))
+(type halk_thermique_exec) (roletype object_r halk_thermique_exec) (typeattributeset file_type (halk_thermique_exec)) (typeattributeset exec_type (halk_thermique_exec)) (typeattributeset system_file_type (halk_thermique_exec))
+(allow init halk_thermique_exec (file (read getattr map execute open))) (allow init halk_thermique (process (transition siginh rlimitinh))) (dontaudit init halk_thermique (process (noatsecure)))
+(allow halk_thermique halk_thermique_exec (file (read getattr map execute open entrypoint))) (typetransition init halk_thermique_exec process halk_thermique)
+(call halk_lire (halk_thermique sysfs)) (allow halk_thermique sysfs (file (write))) (call halk_lire (halk_thermique sysfs_thermal)) (allow halk_thermique sysfs_thermal (file (write))) (call halk_lire (halk_thermique sysfs_devices_system_cpu)) (allow halk_thermique sysfs_devices_system_cpu (file (write)))
+(allow halk_thermique proc_stat halk_r) (allow halk_thermique proc_cpuinfo halk_r) (allow halk_thermique proc_meminfo halk_r)
+(allow halk_thermique self (netlink_kobject_uevent_socket (create bind read getattr setopt getopt))) (allow halk_thermique self (netlink_generic_socket (create bind read write getattr setopt getopt)))
+(call halk_ecrire (halk_thermique vendor_data_file)) (call halk_lire (halk_thermique system_file)) (allow halk_thermique default_prop (file (read getattr map open)))
+(allow halk serial_device halk_c) (allow halk tty_device halk_c)
+
 ; ---- affichage de HALK : images partagees en memoire (memfd de l'allocateur), sans carte graphique
 (typeattributeset mlstrustedobject (hal_graphics_allocator_default_tmpfs))
 (macro halk_image ((type d)) (allow d hal_graphics_allocator_default_tmpfs (file (read write getattr map))) (allow d hal_graphics_allocator_default (fd (use))))
@@ -161,4 +172,4 @@
 (allow system_server wifi_hal_prop (file (read getattr map open)))
 (dontaudit system_server fs_bpf_tethering (dir (search)))
 (dontaudit init debugfs_bootreceiver_tracing (dir (write add_name))) (dontaudit init debugfs_wifi_tracing (dir (write add_name)))
-;MISE-AU-POINT (typepermissive halk) (typepermissive halk_pilotes)
+;MISE-AU-POINT (typepermissive halk) (typepermissive halk_pilotes) (typepermissive halk_thermique)

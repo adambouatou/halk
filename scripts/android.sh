@@ -77,10 +77,11 @@ bash scripts/composants.sh > rapport/composants.log 2>&1 || { note "ECHEC : comp
 bash scripts/image.sh > rapport/image.log 2>&1 || { note "ECHEC : fabrication de l'image"; tail -20 rapport/image.log; exit 0; }
 V="-drive file=img/halk.img,format=raw,if=none,id=h,cache=unsafe,snapshot=on"
 cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd
-E="-smbios type=1,product=HALK-ESSAI"; EV="-smbios type=1,product=HALK-ESSAI-VEILLE"
+# marque du boitier : sans elle, Android-x86 reconnait QEMU et ne lance pas les services des vrais ordinateurs
+B="-smbios type=3,manufacturer=Essai"; E="-smbios type=1,product=HALK-ESSAI $B"; EV="-smbios type=1,product=HALK-ESSAI-VEILLE $B"
 n450(){
   qemu-img create -q -f qcow2 -b halk.img -F raw img/n450.qcow2
-  W="-drive file=img/n450.qcow2,format=qcow2,if=none,id=h,cache=unsafe,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER"
+  W="-drive file=img/n450.qcow2,format=qcow2,if=none,id=h,cache=unsafe,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER $B"
   for i in 1 2; do BRIDE=$N450 essai n450-demarrage$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done
   sudo modprobe nbd max_part=8; sudo qemu-nbd -r -c /dev/nbd0 img/n450.qcow2; sleep 3; mkdir -p t; sudo mount -o ro /dev/nbd0p1 t && { for r in t/rapport/*.txt; do sudo cp "$r" "rapport/cle-$(basename "$r")"; done; ls t/rapport; sudo umount t; }; sudo qemu-nbd -d /dev/nbd0; sudo chmod a+r rapport/*; note "Rapport ecrit sur la cle : $(ls rapport/cle-* 2>/dev/null | wc -l) fichier(s)"; rm -f img/n450.qcow2; }
 deux_demarrages(){ # le deuxieme demarrage reprend les reglages (son...) enregistres par le premier
@@ -101,18 +102,18 @@ lscpu | grep -E "Model name|MHz" | tee -a rapport/resume.md
   if [ -f scripts/essai-droits ]; then # SELinux : releve de tous les refus, sur les differents materiels
     H="-device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0"
     USAGE=1 SON=wav,id=a,path=bios-ide-1go.wav essai bios-ide-1go Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"
-    VGA=std MODE_VEILLE=leger VEILLE=3 essai veille-secours Nehalem 1024 disque - 300 "" "$V $H -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS"
+    VGA=std MODE_VEILLE=leger VEILLE=3 essai veille-secours Nehalem 1024 disque - 300 "" "$V $H -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS $B"
     VGA=std VEILLE=3 essai veille-sata Nehalem 1024 disque - 300 "" "$V $H $EV"
     wifi
     note "Refus SELinux : $(cat rapport/*-serie.txt | grep -c 'avc:  denied')"; note "Echecs : $ECHECS, mode rapide"; exit 0; fi
-  if [ -f scripts/essai-premier ]; then W="$V,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER"
+  if [ -f scripts/essai-premier ]; then W="$V,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER $B"
     for i in 1 2 3; do BRIDE=$N450 essai n450-premier$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done; note "Mode rapide : aucune image livree"; exit 0; fi
   [ -f scripts/essai-usage ] && { USAGE=1 SON=wav,id=a,path=bios-ide-1go.wav essai bios-ide-1go Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"; note "Echecs : $ECHECS, mode rapide"; exit 0; }
   if [ -f scripts/essai-veille ]; then P="-drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"; X="-device qemu-xhci -device usb-storage,drive=h,bootindex=1"; H="-device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0"
     N="-device nec-usb-xhci,msix=off,msi=on -device usb-storage,drive=h,bootindex=1" # l'emulation MSI-X de QEMU ne survit pas a la veille (meme blocage avec le noyau d'Ubuntu)
     VGA=std VEILLE=5 essai veille-sata Nehalem 1024 disque - 300 "" "$V $H $EV"
-    VGA=std MODE_VEILLE=leger VEILLE=10 CARTE="-device AC97,audiodev=a" essai veille-secours Nehalem 1024 disque - 300 "" "$V $H -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS"
-    qemu-img create -q -f qcow2 -b halk.img -F raw img/n450.qcow2; W="-drive file=img/n450.qcow2,format=qcow2,if=none,id=h,cache=unsafe,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER"
+    VGA=std MODE_VEILLE=leger VEILLE=10 CARTE="-device AC97,audiodev=a" essai veille-secours Nehalem 1024 disque - 300 "" "$V $H -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS $B"
+    qemu-img create -q -f qcow2 -b halk.img -F raw img/n450.qcow2; W="-drive file=img/n450.qcow2,format=qcow2,if=none,id=h,cache=unsafe,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER $B"
     for i in 1 2; do BRIDE=$N450 essai n450-premier$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done; note "Mode rapide"; exit 0; fi
   [ -f scripts/essai-wifi ] && wifi
   n450
@@ -120,12 +121,12 @@ lscpu | grep -E "Model name|MHz" | tee -a rapport/resume.md
   note "Mode rapide : aucune image livree"; exit 0
 fi
 deux_demarrages
-VGA=std USAGE=1 SON=wav,id=a,path=virtualbox-secours-1go.wav CARTE="-device AC97,audiodev=a" essai virtualbox-secours-1go Nehalem 1024 disque - 200 "" "$V -device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0 -smbios type=1,product=HALK-ESSAI-SECOURS"
+VGA=std USAGE=1 SON=wav,id=a,path=virtualbox-secours-1go.wav CARTE="-device AC97,audiodev=a" essai virtualbox-secours-1go Nehalem 1024 disque - 200 "" "$V -device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0 -smbios type=1,product=HALK-ESSAI-SECOURS $B"
 VGA=std essai uefi-usb-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 $E -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"
-VGA=std essai uefi-secours-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 -smbios type=1,product=HALK-ESSAI-SECOURS -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"
+VGA=std essai uefi-secours-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 -smbios type=1,product=HALK-ESSAI-SECOURS $B -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"
 n450
 ACC_ESSAI=tcg,thread=multi essai n450-bios-usb n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 1500 "" "$V -device usb-ehci,id=u -device usb-storage,bus=u.0,drive=h,bootindex=1 $E"
-VGA=std MODE_VEILLE=leger VEILLE=10 CARTE="-device AC97,audiodev=a" essai veille-secours Nehalem 1024 disque - 300 "" "$V -device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0 -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS"
+VGA=std MODE_VEILLE=leger VEILLE=10 CARTE="-device AC97,audiodev=a" essai veille-secours Nehalem 1024 disque - 300 "" "$V -device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0 -smbios type=1,product=HALK-ESSAI-VEILLE-SECOURS $B"
 VGA=std VEILLE=100 essai veille-usb Nehalem 1024 disque - 300 "" "$V -device usb-ehci,id=u -device usb-storage,bus=u.0,drive=h,bootindex=1 $EV"
 cles
 wifi
