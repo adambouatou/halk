@@ -24,4 +24,5 @@ python3 $M/mesure.py n450-bureau 50
 python3 $M/mesure.py n450-super 20 super
 timeout 90 adb -s 127.0.0.1:5555 shell am start -W -a android.settings.SETTINGS >/dev/null; sleep 25; python3 $M/mesure.py n450-parametres 50; 
 sudo pkill frein; sleep 3; $A 'dumpsys SurfaceFlinger' > rapport/sf.txt; $A 'dumpsys meminfo org.halk.essai' > rapport/memoire.txt; $A 'logcat -d' > rapport/logcat-fin.txt; $A 'dumpsys window windows' | grep -A12 HALK > rapport/fenetres.txt
-gzip -9 < images.txt > rapport/images.txt.gz; note "plantages $(grep -c 'FATAL EXC\|Fatal signal' rapport/logcat-*.txt | tr '\n' ' ')"; kill $P; python3 $M/analyse.py rapport | tee -a rapport/resume.md
+gzip -9 < images.txt > rapport/images.txt.gz; note "plantages $(grep -c 'FATAL EXC\|Fatal signal' rapport/logcat-*.txt | tr '\n' ' ')"; kill $P; for x in bureau parametres; do for z in 560x310+8+222 1008x52+8+540; do note "aspect, $x, zone $z : $(convert rapport/rapide-$x.png -crop $z +repage r1.png; convert rapport/n450-$x.png -crop $z +repage r2.png; compare -metric AE r1.png r2.png null: 2>&1) pixel(s) differents"; done; done
+python3 $M/analyse.py rapport | tee -a rapport/resume.md

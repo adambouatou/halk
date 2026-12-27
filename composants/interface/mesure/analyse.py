@@ -6,7 +6,8 @@ for l in gzip.open(R+'/images.txt.gz','rt',errors='replace'):
 print(f'\n{len(F)} envois a l\'ecran releves\n\n| Serie | Ouvertures | 1re image, mediane | la plus lente | > 100 ms | images du mouvement | en 1 periode | > 33 ms | la plus longue |\n|---|---|---|---|---|---|---|---|---|')
 for f in sorted(glob.glob(R+'/*.json')):
     d=json.load(open(f)); E=d['evenements']; prem=[]; inter=[]
-    for i,(s,t) in enumerate(E):
+    vrai=[m[1] for l in d['application'] for m in [re.search(r': (OUVRE|FERME) ',l)] if m]; assert len(vrai)==len(E),(f,len(vrai),len(E)) # ce que le menu a reellement fait
+    for i,((_,t),s) in enumerate(zip(E,vrai)):
         fin=min(t+1.0,E[i+1][1] if i+1<len(E) else t+1.0); v=[]
         for x in F:
             if t<x[0]<fin and (not v or x[0]-v[-1]>.002): v.append(x[0]) # plusieurs zones d'une meme image
