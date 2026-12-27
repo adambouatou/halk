@@ -68,7 +68,7 @@ try:
 except Exception as e: print(e)
 P
   convert $n.ppm rapport/$n.png 2>/dev/null; local lum; lum=$(convert $n.ppm -colorspace Gray -format '%[fx:int(1000*standard_deviation)]' info: 2>/dev/null || echo 0)
-  if [ "${lum:-0}" -ge 15 ]; then note "$n : affichage correct ($lum)"; else note "$n : ECRAN NOIR ($lum)"; ECHECS=$((ECHECS+1)); fi; [ $ok = oui ] || ECHECS=$((ECHECS+1)); kill $p 2>/dev/null; wait $p 2>/dev/null; [ -s $n.wav ] && python3 scripts/son.py $n.wav | tee -a rapport/resume.md; rm -f $n.wav; grep -aE "Kernel panic|not syncing|Call Trace" rapport/$n-serie.txt | head -5 | tee -a rapport/resume.md; }
+  if [ "${lum:-0}" -ge 15 ]; then note "$n : affichage correct ($lum)"; else note "$n : ECRAN NOIR ($lum)"; ECHECS=$((ECHECS+1)); fi; [ $ok = oui ] || ECHECS=$((ECHECS+1)); kill $p 2>/dev/null; wait $p 2>/dev/null; [ -s $n.wav ] && { python3 scripts/son.py $n.wav | tee -a rapport/resume.md | tee son.txt; grep -q PRESENT son.txt || ECHECS=$((ECHECS+1)); }; rm -f $n.wav; grep -aE "Kernel panic|not syncing|Call Trace" rapport/$n-serie.txt | head -5 | tee -a rapport/resume.md; }
 note "| Essai | Processeur | Memoire | Resultat | Duree |"; note "|---|---|---|---|---|"
 bash scripts/composants.sh > rapport/composants.log 2>&1 || { note "ECHEC : composants Rust"; tail -30 rapport/composants.log; exit 0; }
 bash scripts/image.sh > rapport/image.log 2>&1 || { note "ECHEC : fabrication de l'image"; tail -20 rapport/image.log; exit 0; }
@@ -80,6 +80,9 @@ n450(){
   W="-drive file=img/n450.qcow2,format=qcow2,if=none,id=h,cache=unsafe,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER"
   for i in 1 2; do BRIDE=$N450 essai n450-demarrage$i n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 900 "" "$W"; done
   sudo modprobe nbd max_part=8; sudo qemu-nbd -r -c /dev/nbd0 img/n450.qcow2; sleep 3; mkdir -p t; sudo mount -o ro /dev/nbd0p1 t && { for r in t/rapport/*.txt; do sudo cp "$r" "rapport/cle-$(basename "$r")"; done; ls t/rapport; sudo umount t; }; sudo qemu-nbd -d /dev/nbd0; sudo chmod a+r rapport/*; note "Rapport ecrit sur la cle : $(ls rapport/cle-* 2>/dev/null | wc -l) fichier(s)"; rm -f img/n450.qcow2; }
+deux_demarrages(){ # le deuxieme demarrage reprend les reglages (son...) enregistres par le premier
+  qemu-img create -q -f qcow2 -b halk.img -F raw img/deux.qcow2; local D="-drive file=img/deux.qcow2,format=qcow2,if=none,id=h,cache=unsafe -device ide-hd,drive=h $E" x
+  for x in bios-ide-1go bios-ide-2e-demarrage; do USAGE=1 SON=wav,id=a,path=$x.wav essai $x Nehalem 1024 disque - 300 "" "$D"; done; rm -f img/deux.qcow2; }
 wifi(){ # point d'acces WPA2 simule dans la machine, Android s'y connecte
   bash scripts/wifi-hote.sh wifi && bash scripts/disque-essai.sh wifi img/wifi.img 200M
   essai wifi Nehalem 2048 disque - 200 "" "$V -device ide-hd,drive=h $E -drive file=img/wifi.img,format=raw,if=virtio,cache=unsafe"
@@ -108,7 +111,7 @@ lscpu | grep -E "Model name|MHz" | tee -a rapport/resume.md
   [ -f scripts/essai-tcg ] && ACC_ESSAI=tcg,thread=multi essai n450-tcg n270,+lm,+syscall,+lahf_lm,+cx16 1024 disque - 1500 "" "$V -device ide-hd,drive=h $E"
   note "Mode rapide : aucune image livree"; exit 0
 fi
-USAGE=1 SON=wav,id=a,path=bios-ide-1go.wav essai bios-ide-1go Nehalem 1024 disque - 300 "" "$V -device ide-hd,drive=h $E"
+deux_demarrages
 VGA=std USAGE=1 SON=wav,id=a,path=virtualbox-secours-1go.wav CARTE="-device AC97,audiodev=a" essai virtualbox-secours-1go Nehalem 1024 disque - 200 "" "$V -device ahci,id=a0 -device ide-hd,drive=h,bus=a0.0 -smbios type=1,product=HALK-ESSAI-SECOURS"
 VGA=std essai uefi-usb-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 $E -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"
 VGA=std essai uefi-secours-2go Nehalem 2048 disque - 200 "" "$V -device qemu-xhci -device usb-storage,drive=h,bootindex=1 -smbios type=1,product=HALK-ESSAI-SECOURS -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd"

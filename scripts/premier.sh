@@ -28,7 +28,8 @@ sudo modprobe nbd max_part=8; sudo qemu-nbd -c /dev/nbd1 img/premier.qcow2; slee
 fin() { mountpoint -q e && sudo umount e; sudo qemu-nbd -d /dev/nbd1 >/dev/null; rm -f img/premier.qcow2; }; trap fin EXIT
 sudo mount /dev/nbd1p2 e; D=e/HALK/data; sudo test -s $D/system/packages.xml
 # identifiants, cles, journaux et statistiques : Android les recree
-for x in system/users/0/settings_ssaid.xml system/entropy.dat system/dropbox system/usagestats system/procstats system/graphicsstats system/netstats \
+# (asound.state : reglage du son d'une machine sans carte son, il doit etre fait sur l'ordinateur de l'utilisateur)
+for x in vendor/asound.state vendor/asound.state.lock system/users/0/settings_ssaid.xml system/entropy.dat system/dropbox system/usagestats system/procstats system/graphicsstats system/netstats \
   system/batterystats.bin system/batterystats-daily.xml system/battery-history system/heapdump misc/keystore misc/gatekeeper misc/bluedroid misc/wifi misc/adb misc/logd misc/net misc/stats-data misc/stats-active-metric misc/stats-metadata \
   misc/apexdata/com.android.wifi system_ce/0/recent_tasks system_ce/0/snapshots system/recent_tasks anr tombstones bootchart local/tmp; do
   if sudo test -d "$D/$x"; then sudo find "$D/$x" -mindepth 1 -delete; elif sudo test -e "$D/$x"; then sudo rm "$D/$x"; fi; done

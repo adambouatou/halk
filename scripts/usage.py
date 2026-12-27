@@ -80,7 +80,7 @@ if r:
     i=re.search(r'_id=(\d+)',sh('content query --uri content://media/external/audio/media --projection _id:_data'))
     if i: sh(f"am start -W -a android.intent.action.VIEW -t audio/ogg -d content://media/external/audio/media/{i[1]} -p com.android.music"); time.sleep(15); photo('90-son')
     else: dit('Morceau NON repertorie')
-open(R+'-son.txt','w').write(sh('dumpsys audio | head -120')+sh('cat /proc/asound/card0/pcm0p/sub0/status /proc/asound/card0/pcm0p/sub0/hw_params'))
+open(R+'-son.txt','w').write(sh('ls -la /data/vendor; alsa_amixer -c 0; head -60 /data/vendor/asound.state')+sh('dumpsys audio | head -120')+sh('cat /proc/asound/card0/pcm0p/sub0/status /proc/asound/card0/pcm0p/sub0/hw_params'))
 dit('Dossiers des applications : '+('refuses' if 'set project id' in sh('logcat -d | grep -m1 "Failed to set project id"') else 'corrects'))
 dit('Taches mal classees : '+sh('logcat -d | grep -c "AddTidToCgroup failed"').strip())
 dit('Fin')
