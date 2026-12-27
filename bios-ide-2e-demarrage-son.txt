@@ -1,0 +1,249 @@
+/data/halk:
+total 28
+drwxr-xr-x  3 root   root   4096 2026-12-27 18:01 .
+drwxrwx--x 51 system system 4096 2026-12-27 17:58 ..
+-rw-r--r--  1 root   root      2 2026-12-27 17:47 alarme
+-rw-r--r--  1 root   root     22 2026-12-27 17:58 asound.state.lock
+-rw-r--r--  1 root   root     22 2026-12-27 17:58 card0.lock
+drwxrwxrwx  3 root   root   4096 2026-12-27 18:01 firmware
+-rw-r--r--  1 root   root      0 2026-12-27 17:47 regle
+
+/data/vendor:
+total 52
+drwxrwx--x  7 root   root     4096 2026-12-27 17:51 .
+drwxrwx--x 51 system system   4096 2026-12-27 17:58 ..
+-rw-------  1 root   root     1375 2026-12-27 17:51 asound.state
+drwxrwx--x  2 root   root     4096 2026-12-27 17:47 hardware
+drwxrwx---  2 media  mediadrm 4096 2026-12-27 17:47 mediadrm
+-rw-------  1 root   root       11 2026-12-27 17:47 post_inst_complete
+drw-rw----  2 system system   4096 2026-12-27 17:47 thermal-daemon
+drwxrwx--x  3 root   root     4096 2026-12-27 17:47 tombstones
+drwxrwx--x  3 wifi   wifi     4096 2026-12-27 17:47 wifi
+ 3518       00:00 sh -c ls -la /data/vendor /data/halk; ps -A -o PID,ETIME,ARGS | grep -E "alsa|materiel"; alsa_amixer -c 0; head -60 /data/vendor/asound.state; strings /system/bin/alsa_ctl | grep -E "^/"
+ 3522       00:00 grep -E alsa|materiel
+Simple mixer control 'Master',0
+  Capabilities: pvolume pswitch
+  Playback channels: Front Left - Front Right
+  Limits: Playback 0 - 74
+  Mono:
+  Front Left: Playback 74 [100%] [0.00dB] [on]
+  Front Right: Playback 74 [100%] [0.00dB] [on]
+Simple mixer control 'Capture',0
+  Capabilities: cvolume cswitch
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 74
+  Front Left: Capture 59 [80%] [-15.00dB] [on]
+  Front Right: Capture 59 [80%] [-15.00dB] [on]
+state.Intel {
+	control.1 {
+		iface MIXER
+		name 'Master Playback Volume'
+		value.0 74
+		value.1 74
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 74'
+			dbmin -7400
+			dbmax 0
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.2 {
+		iface MIXER
+		name 'Master Playback Switch'
+		value.0 true
+		value.1 true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 2
+		}
+	}
+	control.3 {
+		iface MIXER
+		name 'Capture Volume'
+		value.0 59
+		value.1 59
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 74'
+			dbmin -7400
+			dbmax 0
+			dbvalue.0 -1500
+			dbvalue.1 -1500
+		}
+	}
+	control.4 {
+		iface MIXER
+		name 'Capture Switch'
+		value.0 true
+		value.1 true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 2
+		}
+	}
+	control.5 {
+		iface CARD
+		name 'Line Phantom Jack'
+		value true
+		comment {
+/system/bin/linker64
+/var/lib/alsa
+/lib/alsa/
+/data/vendor/asound.state
+/dev/snd/
+/system/usr/share/alsa/init/00main
+/kernel/uevent_helper
+/data/halk//////alsactl.pid
+/dev/snd/midiC
+/dev/snd/hwC
+/dev/snd/controlC
+/dev/snd/pcmC
+/dev/null
+/kernel/uevent_seqnum
+/data/halk//////
+/sys
+Audio event log: audio services lifecycle
+12-27 17:58:19:048 AudioService()
+12-27 17:58:19:612 onAudioServerDied() audioserver died
+12-27 17:58:20:134 onAudioServerDied() audioserver started
+12-27 17:58:20:209 after audioserver restart: initStreamVolume succeeded
+
+Message handler (watch for unhandled messages):
+  Handler (com.android.server.audio.AudioService$AudioHandler) {339899f} @ 425719
+    Looper (AudioService, tid 95) {7683aec}
+      (Total messages: 0, polling=true, quitting=false)
+
+MediaFocusControl dump time: 6:05:16 PM
+
+Audio Focus stack entries (last is top of stack):
+  source:android.os.BinderProxy@7dd2eb5 -- pack: com.android.music -- client: android.media.AudioManager@540b77ecom.android.music.AudioPreview$2@deab4df -- gain: GAIN_TRANSIENT -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10200 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0x800 tags= bundle=null -- sdk:29
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+
+ In ring or call: false
+
+
+
+Audio event log: focus commands as seen by MediaFocusControl
+12-27 18:04:11:293 requestAudioFocus() from uid/pid 10208/725 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@373aa49 callingPack=com.android.systemui req=3 flags=0x0 sdk=32
+12-27 18:04:13:190 abandonAudioFocus() from uid/pid 10208/725 clientId=android.media.AudioManager@373aa49
+12-27 18:04:58:375 requestAudioFocus() from uid/pid 10200/3484 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@540b77ecom.android.music.AudioPreview$2@deab4df callingPack=com.android.music req=2 flags=0x0 sdk=29
+Multi Audio Focus enabled :false
+
+Stream volumes (device: index)
+- STREAM_VOICE_CALL:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 5
+   streamVolume:3
+   Current: 2 (speaker): 3, 40000000 (default): 3
+   Devices: speaker
+- STREAM_SYSTEM:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 5
+   Devices: speaker
+- STREAM_RING:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 5
+   Devices: speaker
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 40000000 (default): 5
+   Devices: speaker
+- STREAM_ALARM:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 7
+   streamVolume:6
+   Current: 2 (speaker): 6, 40000000 (default): 6
+   Devices: speaker
+- STREAM_NOTIFICATION:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 5
+   Devices: speaker
+- STREAM_BLUETOOTH_SCO:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 7
+   Devices: speaker
+- STREAM_SYSTEM_ENFORCED:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 5
+   Devices: speaker
+- STREAM_DTMF:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 40000000 (default): 11
+   Devices: speaker
+- STREAM_TTS:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 40000000 (default): 5
+   Devices: speaker
+- STREAM_ACCESSIBILITY:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 15
+   streamVolume:15
+state: RUNNING
+owner_pid   : 3072
+trigger_time: 1798394698.397434702
+tstamp      : 1798394716.363343619
+delay       : 1038
+avail       : 3058
+avail_max   : 3584
+-----
+hw_ptr      : 863218
+appl_ptr    : 864256
+access: RW_INTERLEAVED
+format: S16_LE
+subformat: STD
+channels: 2
+rate: 48000 (48000/1)
+period_size: 512
+buffer_size: 4096

@@ -1,0 +1,57 @@
+355.27 676.91
+0.06 0.18 0.11 2/747 2215
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+Tasks: 149 total,   1 running, 148 sleeping,   0 stopped,   0 zombie
+  Mem:  2030680K total,  1669944K used,   360736K free,    10696K buffers
+ Swap:  1523008K total,        0K used,  1523008K free,  1080512K cached
+200%cpu   4%user   0%nice   4%sys 192%idle   0%iow   0%irq   0%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 2219 root         20   0 2.1G 5.1M 4.4M R  0.0   0.2   0:00.00 top -b -n 2 -d 5 -m 20
+ 2201 root         20   0    0    0    0 I  0.0   0.0   0:00.00 [kworker/1:0]
+ 1998 root         20   0 2.0G 3.3M 2.8M S  0.0   0.1   0:00.00 ip6tables-restore --noflush -w -v
+ 1997 root         20   0 2.0G 3.4M 2.8M S  0.0   0.1   0:00.00 iptables-restore --noflush -w -v
+ 1646 wifi         20   0 2.1G  15M  13M S  0.0   0.7   0:00.08 wpa_supplicant -dd -O/data/vendor/wifi/wpa/sockets -puse_p2p_group_interface=1 -g@android:wpa_wlan0
+ 1629 root         20   0 2.3M 0.9M 1.1M S  0.0   0.0   0:00.00 busybox udhcpd -f /mnt/halktest/ap/udhcpd.conf
+ 1627 root         20   0 2.0G 1.6M 1.0M S  0.0   0.0   0:00.00 sh /mnt/halktest/essai.sh
+ 1507 root         20   0  12M 6.3M 5.6M S  0.0   0.3   0:00.02 ld-linux-x86-64.so.2 --library-path /mnt/halktest/ap /mnt/halktest/ap/hostapd -t /mnt/halktest/ap/hostapd.conf
+ 1505 root         20   0 2.0G 1.5M 1.0M S  0.0   0.0   0:00.00 sh /mnt/halktest/essai.sh
+ 1499 root         20   0 2.0G 4.9M 4.2M S  0.0   0.2   0:00.00 sleep 100000
+ 1482 root         20   0 2.1G 4.9M 4.2M S  0.0   0.2   0:00.00 cat
+ 1480 root         20   0 2.0G 3.3M 2.8M S  0.0   0.1   0:00.00 sh -c sh /mnt/halktest/essai.sh 2>&1 | cat > /mnt/halktest/sortie.txt; sync
+ 1478 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/R-ext4-rsv-conversion]
+ 1477 root         20   0    0    0    0 S  0.0   0.0   0:00.00 [jbd2/vda-8]
+ 1453 root         20   0 2.1G 6.8M 5.6M S  0.0   0.3   0:00.15 adbd --root_seclabel=u:r:su:s0
+ 1376 u0_a173      20   0 4.9G  87M  44M S  0.0   4.3   0:00.01 com.android.externalstorage
+ 1338 u0_a169      20   0 4.9G  92M  49M S  0.0   4.6   0:00.03 com.android.providers.calendar
+ 1305 u0_a175      20   0 4.9G  86M  44M S  0.0   4.3   0:00.01 com.android.packageinstaller
+ 1286 u0_a172      20   0 4.9G  94M  51M S  0.0   4.7   0:00.04 android.process.media
+ 1206 u0_a168      20   0 4.9G 111M  66M S  0.0   5.5   0:00.09 android.process.acore
+
+
+
+Tasks: 149 total,   1 running, 148 sleeping,   0 stopped,   0 zombie
+  Mem:  2030680K total,  1669944K used,   360736K free,    10720K buffers
+ Swap:  1523008K total,        0K used,  1523008K free,  1080524K cached
+200%cpu   0%user   0%nice   0%sys 200%idle   0%iow   0%irq   0%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 2219 root         20   0 2.1G 5.3M 4.4M R  0.2   0.2   0:00.00 top -b -n 2 -d 5 -m 20
+ 2201 root         20   0    0    0    0 I  0.0   0.0   0:00.00 [kworker/1:0]
+ 1998 root         20   0 2.0G 3.3M 2.8M S  0.0   0.1   0:00.00 ip6tables-restore --noflush -w -v
+ 1997 root         20   0 2.0G 3.4M 2.8M S  0.0   0.1   0:00.00 iptables-restore --noflush -w -v
+ 1646 wifi         20   0 2.1G  15M  13M S  0.0   0.7   0:00.08 wpa_supplicant -dd -O/data/vendor/wifi/wpa/sockets -puse_p2p_group_interface=1 -g@android:wpa_wlan0
+ 1629 root         20   0 2.3M 0.9M 1.1M S  0.0   0.0   0:00.00 busybox udhcpd -f /mnt/halktest/ap/udhcpd.conf
+ 1627 root         20   0 2.0G 1.6M 1.0M S  0.0   0.0   0:00.00 sh /mnt/halktest/essai.sh
+ 1507 root         20   0  12M 6.3M 5.6M S  0.0   0.3   0:00.02 ld-linux-x86-64.so.2 --library-path /mnt/halktest/ap /mnt/halktest/ap/hostapd -t /mnt/halktest/ap/hostapd.conf
+ 1505 root         20   0 2.0G 1.5M 1.0M S  0.0   0.0   0:00.00 sh /mnt/halktest/essai.sh
+ 1499 root         20   0 2.0G 4.9M 4.2M S  0.0   0.2   0:00.00 sleep 100000
+ 1482 root         20   0 2.1G 4.9M 4.2M S  0.0   0.2   0:00.00 cat
+ 1480 root         20   0 2.0G 3.3M 2.8M S  0.0   0.1   0:00.00 sh -c sh /mnt/halktest/essai.sh 2>&1 | cat > /mnt/halktest/sortie.txt; sync
+ 1478 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/R-ext4-rsv-conversion]
+ 1477 root         20   0    0    0    0 S  0.0   0.0   0:00.00 [jbd2/vda-8]
+ 1453 root         20   0 2.1G 6.8M 5.6M S  0.0   0.3   0:00.15 adbd --root_seclabel=u:r:su:s0
+ 1376 u0_a173      20   0 4.9G  87M  44M S  0.0   4.3   0:00.01 com.android.externalstorage
+ 1338 u0_a169      20   0 4.9G  92M  49M S  0.0   4.6   0:00.03 com.android.providers.calendar
+ 1305 u0_a175      20   0 4.9G  86M  44M S  0.0   4.3   0:00.01 com.android.packageinstaller
+ 1286 u0_a172      20   0 4.9G  94M  51M S  0.0   4.7   0:00.04 android.process.media
+ 1206 u0_a168      20   0 4.9G 111M  66M S  0.0   5.5   0:00.09 android.process.acore

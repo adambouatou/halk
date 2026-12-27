@@ -1,0 +1,235 @@
+Enforcing
+/dev/block/vda /mnt/halktest ext4 rw,seclabel,relatime 0 0
+Loading module /system/lib/modules/6.18.71+/kernel/net/wireless/cfg80211.ko with args ''
+Loading module /system/lib/modules/6.18.71+/kernel/net/mac80211/mac80211.ko with args ''
+Loaded kernel module /system/lib/modules/6.18.71+/kernel/net/mac80211/mac80211.ko
+Loading module /system/lib/modules/6.18.71+/kernel/drivers/net/wireless/virtual/mac80211_hwsim.ko with args ' radios=2'
+Loaded kernel module /system/lib/modules/6.18.71+/kernel/drivers/net/wireless/virtual/mac80211_hwsim.ko
+modprobe : 0
+dummy0
+eth0
+hwsim0
+ip6_vti0
+ip6tnl0
+ip_vti0
+lo
+sit0
+wlan0
+wlan1
+phy0
+phy1
+mac80211_hwsim         94208  0 
+mac80211             1150976  1 mac80211_hwsim
+cfg80211             1138688  2 mac80211_hwsim,mac80211
+carte de la box : phy1
+deplacement : 0
+10: wlan1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether 02:00:00:00:01:00 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.77.1/24 scope global wlan1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::ff:fe00:100/64 scope link 
+       valid_lft forever preferred_lft forever
+Wifi is enabled
+Wifi scanning is only available when wifi is enabled
+==== ClientModeManager instance: ConcreteClientModeManager{id=74770 iface=wlan0 role=ROLE_CLIENT_PRIMARY} ====
+Wifi is not connected
+    BSSID              Frequency      RSSI           Age(sec)     SSID                                 Flags
+  02:00:00:00:01:00       2437        -30             19.655    HALK-Essai                        [WPA2-PSK-CCMP][RSN-PSK-CCMP][ESS]
+Connection initiated 
+== etat
+Wifi is enabled
+Wifi scanning is only available when wifi is enabled
+==== ClientModeManager instance: ConcreteClientModeManager{id=74770 iface=wlan0 role=ROLE_CLIENT_PRIMARY} ====
+Wifi is connected to "HALK-Essai"
+WifiInfo: SSID: "HALK-Essai", BSSID: 02:00:00:00:01:00, MAC: <none>, Security type: 2, Supplicant state: COMPLETED, Wi-Fi standard: 4, RSSI: -30, Link speed: 130Mbps, Tx Link speed: 130Mbps, Max Supported Tx Link speed: 144Mbps, Rx Link speed: 1Mbps, Max Supported Rx Link speed: 144Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1
+successfulTxPackets: 40
+successfulTxPacketsPerSecond: 0.8472215143340616
+retriedTxPackets: 0
+retriedTxPacketsPerSecond: 0.0
+lostTxPackets: 0
+lostTxPacketsPerSecond: 0.0
+successfulRxPackets: 18
+successfulRxPacketsPerSecond: 0.38295006783181734
+NetworkCapabilities: [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <SSID: <unknown ssid>, BSSID: 02:00:00:00:00:00, MAC: 02:00:00:00:00:00, Security type: 2, Supplicant state: COMPLETED, Wi-Fi standard: 4, RSSI: -30, Link speed: 117Mbps, Tx Link speed: 117Mbps, Max Supported Tx Link speed: 144Mbps, Rx Link speed: 1Mbps, Max Supported Rx Link speed: 144Mbps, Frequency: 2437MHz, Net ID: -1, Metered hint: false, score: 60, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1> SignalStrength: -30 SSID: "HALK-Essai"]
+9: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether 02:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.77.12/24 brd 192.168.77.255 scope global wlan0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::6224:7f08:8277:b7cd/64 scope link stable-privacy 
+       valid_lft forever preferred_lft forever
+Connected to 02:00:00:00:01:00 (on wlan0)
+	SSID: HALK-Essai
+	freq: 2437.0
+	RX: 38410 bytes (348 packets)
+	TX: 7958 bytes (48 packets)
+	signal: -30 dBm
+	rx bitrate: 1.0 MBit/s
+	tx bitrate: 130.0 MBit/s MCS 15
+	bss flags: short-slot-time
+	dtim period: 2
+	beacon int: 100
+== ping
+PING 192.168.77.1 (192.168.77.1) from 192.168.77.12 wlan0: 56(84) bytes of data.
+64 bytes from 192.168.77.1: icmp_seq=1 ttl=64 time=23.9 ms
+64 bytes from 192.168.77.1: icmp_seq=2 ttl=64 time=0.129 ms
+64 bytes from 192.168.77.1: icmp_seq=3 ttl=64 time=0.158 ms
+
+--- 192.168.77.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2016ms
+rtt min/avg/max/mdev = 0.129/8.078/23.949/11.222 ms
+== mauvais mot de passe refuse ?
+Forget successful
+Forget failed
+Forget failed
+Connection initiated 
+Wifi is enabled
+Wifi scanning is only available when wifi is enabled
+==== ClientModeManager instance: ConcreteClientModeManager{id=74770 iface=wlan0 role=ROLE_CLIENT_PRIMARY} ====
+Wifi is not connected
+== box
+1798398787.230299: rfkill: Cannot get wiphy information
+1798398787.310061: wlan1: interface state UNINITIALIZED->ENABLED
+1798398787.310088: wlan1: AP-ENABLED 
+1798398840.835510: 1798398840.835512: wlan1: STA 02:00:00:00:00:00 IEEE 802.11: authenticated
+1798398840.839737: 1798398840.839739: wlan1: STA 02:00:00:00:00:00 IEEE 802.11: associated (aid 1)
+1798398840.855543: wlan1: AP-STA-CONNECTED 02:00:00:00:00:00
+1798398840.855668: 1798398840.855668: wlan1: STA 02:00:00:00:00:00 RADIUS: starting accounting session 5EA6D1A878500A52
+1798398840.855693: 1798398840.855693: wlan1: STA 02:00:00:00:00:00 WPA: pairwise key handshake completed (RSN)
+1798398840.855702: wlan1: EAPOL-4WAY-HS-COMPLETED 02:00:00:00:00:00
+1798398840.894188: wlan1: STA-OPMODE-SMPS-MODE-CHANGED 02:00:00:00:00:00 off
+1798398842.969452: wlan1: STA-OPMODE-SMPS-MODE-CHANGED 02:00:00:00:00:00 dynamic
+1798398858.454075: wlan1: AP-STA-DISCONNECTED 02:00:00:00:00:00
+1798398858.622714: 1798398858.622715: wlan1: STA 02:00:00:00:00:00 IEEE 802.11: authenticated
+1798398858.628219: 1798398858.628221: wlan1: STA 02:00:00:00:00:00 IEEE 802.11: associated (aid 1)
+1798398858.632526: wlan1: AP-STA-POSSIBLE-PSK-MISMATCH 02:00:00:00:00:00
+1798398859.629926: wlan1: AP-STA-POSSIBLE-PSK-MISMATCH 02:00:00:00:00:00
+1798398860.750407: wlan1: AP-STA-POSSIBLE-PSK-MISMATCH 02:00:00:00:00:00
+1798398861.746413: wlan1: AP-STA-POSSIBLE-PSK-MISMATCH 02:00:00:00:00:00
+1798398867.631785: 1798398867.631787: wlan1: STA 02:00:00:00:00:00 IEEE 802.11: deauthenticated due to local deauth request
+1798398869.515584: 1798398869.515585: wlan1: STA 02:00:00:00:00:00 IEEE 802.11: authenticated
+1798398869.519512: 1798398869.519513: wlan1: STA 02:00:00:00:00:00 IEEE 802.11: associated (aid 1)
+1798398869.522960: wlan1: AP-STA-POSSIBLE-PSK-MISMATCH 02:00:00:00:00:00
+1798398870.521237: wlan1: AP-STA-POSSIBLE-PSK-MISMATCH 02:00:00:00:00:00
+1798398871.522535: wlan1: AP-STA-POSSIBLE-PSK-MISMATCH 02:00:00:00:00:00
+1798398872.523907: wlan1: AP-STA-POSSIBLE-PSK-MISMATCH 02:00:00:00:00:00
+1798398878.525995: 1798398878.525997: wlan1: STA 02:00:00:00:00:00 IEEE 802.11: deauthenticated due to local deauth request
+udhcpd: started, v1.36.1
+udhcpd: max_leases=235 is too big, setting to 11
+udhcpd: sending OFFER to 192.168.77.12
+udhcpd: sending OFFER to 192.168.77.12
+udhcpd: sending ACK to 192.168.77.12
+[   75.152308] journal: E/SupplicantStaIfaceHal(  518): Can't call setupIface, ISupplicantStaIface is null for iface=wlan0
+[   75.203939] journal: E/IpClient.wlan0(  518): Failed to set accept_ra to 2
+[  116.456052] wlan0: authenticate with 02:00:00:00:01:00 (local address=02:00:00:00:00:00)
+[  116.458544] wlan0: send auth to 02:00:00:00:01:00 (try 1/3)
+[  116.460732] wlan0: authenticated
+[  116.463231] wlan0: associate with 02:00:00:00:01:00 (try 1/3)
+[  116.464912] wlan0: RX AssocResp from 02:00:00:00:01:00 (capab=0x411 status=0 aid=1)
+[  116.466922] wlan0: associated
+[  118.695639] journal: E/IptablesRestoreController(  398): -A idletimer_raw_PREROUTING -i wlan0 -j IDLETIMER --timeout 15 --label 1 --send_nl_msg
+[  118.701790] journal: E/IptablesRestoreController(  398): -A idletimer_mangle_POSTROUTING -o wlan0 -j IDLETIMER --timeout 15 --label 1 --send_nl_msg
+[  134.064173] wlan0: deauthenticating from 02:00:00:00:01:00 by local choice (Reason: 3=DEAUTH_LEAVING)
+[  134.172309] journal: E/IptablesRestoreController(  398): -D idletimer_raw_PREROUTING -i wlan0 -j IDLETIMER --timeout 15 --label 1 --send_nl_msg
+[  134.184503] journal: E/IptablesRestoreController(  398): -D idletimer_mangle_POSTROUTING -o wlan0 -j IDLETIMER --timeout 15 --label 1 --send_nl_msg
+[  134.202352] journal: E/IptablesRestoreController(  398): -D idletimer_raw_PREROUTING -i wlan0 -j IDLETIMER --timeout 15 --label 1 --send_nl_msg
+[  134.208159] journal: E/IptablesRestoreController(  398): -D idletimer_mangle_POSTROUTING -o wlan0 -j IDLETIMER --timeout 15 --label 1 --send_nl_msg
+[  134.243987] wlan0: authenticate with 02:00:00:00:01:00 (local address=02:00:00:00:00:00)
+[  134.246042] wlan0: send auth to 02:00:00:00:01:00 (try 1/3)
+[  134.247990] wlan0: authenticated
+[  134.251933] wlan0: associate with 02:00:00:00:01:00 (try 1/3)
+[  134.253613] wlan0: RX AssocResp from 02:00:00:00:01:00 (capab=0x411 status=0 aid=1)
+[  134.256373] wlan0: associated
+[  144.258873] wlan0: deauthenticating from 02:00:00:00:01:00 by local choice (Reason: 3=DEAUTH_LEAVING)
+[  145.135037] wlan0: authenticate with 02:00:00:00:01:00 (local address=02:00:00:00:00:00)
+[  145.139199] wlan0: send auth to 02:00:00:00:01:00 (try 1/3)
+[  145.140875] wlan0: authenticated
+[  145.143213] wlan0: associate with 02:00:00:00:01:00 (try 1/3)
+[  145.144746] wlan0: RX AssocResp from 02:00:00:00:01:00 (capab=0x411 status=0 aid=1)
+[  145.146627] wlan0: associated
+[  149.150000] wlan0: deauthenticated from 02:00:00:00:01:00 (Reason: 15=4WAY_HANDSHAKE_TIMEOUT)
+[  149.193201] journal: E/WifiClientModeImpl[wlan0](  518): Error! unhandled message{ when=-10ms what=131145 arg1=11 target=com.android.wifi.x.com.android.internal.util.StateMachine$SmHandler }
+== pilotes et micrologiciels
+manque ath10k_pci.ko ath10k/QCA988X/hw2.0/firmware-2.bin
+manque ath10k_pci.ko ath10k/QCA988X/hw2.0/firmware-3.bin
+manque ath10k_pci.ko ath10k/QCA988X/hw2.0/board-2.bin
+manque ath10k_pci.ko ath10k/QCA9887/hw1.0/board-2.bin
+manque ath10k_pci.ko ath10k/QCA6174/hw2.1/firmware-4.bin
+manque ath10k_pci.ko ath10k/QCA6174/hw3.0/firmware-5.bin
+manque b43.ko b43/ucode11.fw
+manque b43.ko b43/ucode13.fw
+manque b43.ko b43/ucode14.fw
+manque b43.ko b43/ucode15.fw
+manque b43.ko b43/ucode16_lp.fw
+manque b43.ko b43/ucode16_mimo.fw
+manque b43.ko b43/ucode24_lcn.fw
+manque b43.ko b43/ucode25_lcn.fw
+manque b43.ko b43/ucode25_mimo.fw
+manque b43.ko b43/ucode26_mimo.fw
+manque b43.ko b43/ucode29_mimo.fw
+manque b43.ko b43/ucode33_lcn40.fw
+manque b43.ko b43/ucode30_mimo.fw
+manque b43.ko b43/ucode5.fw
+manque b43.ko b43/ucode40.fw
+manque b43.ko b43/ucode42.fw
+manque b43.ko b43/ucode9.fw
+manque brcmfmac.ko brcm/brcmfmac43430b0-sdio.bin
+manque brcmfmac.ko brcm/brcmfmac43439-sdio.bin
+manque brcmfmac.ko brcm/brcmfmac43439-sdio.clm_blob
+manque brcmfmac.ko brcm/brcmfmac43456-sdio.bin
+manque brcmfmac.ko brcm/brcmfmac4359-sdio.bin
+manque brcmfmac.ko brcm/brcmfmac43752-sdio.bin
+manque brcmfmac.ko brcm/brcmfmac43752-sdio.clm_blob
+/mnt/halktest/essai.sh[19]: [: /system/lib/firmware/brcm/brcmfmac43241b4-sdio.Intel Corp.-VALLEYVIEW C0 PLATFORM.txt: unexpected operator/operand
+manque brcmfmac.ko brcm/brcmfmac*-sdio.*.txt
+manque brcmfmac.ko brcm/brcmfmac*-sdio.*.bin
+manque iwlwifi.ko iwlwifi-6000-6.ucode
+manque iwlwifi.ko iwlwifi-bz-a0-fm-b0-c99.ucode
+manque iwlwifi.ko iwlwifi-bz-a0-fm-c0-c99.ucode
+manque iwlwifi.ko iwlwifi-bz-a0-fm4-b0-c99.ucode
+manque iwlwifi.ko iwlwifi-gl-b0-fm-b0-c99.ucode
+manque iwlwifi.ko iwlwifi-gl-c0-fm-c0-c99.ucode
+manque iwlwifi.ko iwlwifi-sc-a0-fm-b0-c99.ucode
+manque iwlwifi.ko iwlwifi-sc-a0-fm-c0-c99.ucode
+manque iwlwifi.ko iwlwifi-sc-a0-wh-a0-c99.ucode
+manque iwlwifi.ko iwlwifi-sc2-a0-fm-c0-c99.ucode
+manque iwlwifi.ko iwlwifi-sc2-a0-wh-a0-c99.ucode
+manque iwlwifi.ko iwlwifi-Qu-b0-hr-b0-100.ucode
+manque iwlwifi.ko iwlwifi-Qu-c0-hr-b0-100.ucode
+manque iwlwifi.ko iwlwifi-QuZ-a0-hr-b0-100.ucode
+manque iwlwifi.ko iwlwifi-so-a0-hr-b0-100.ucode
+manque iwlwifi.ko iwlwifi-ma-a0-hr-b0-100.ucode
+manque iwlwifi.ko iwlwifi-ma-b0-hr-b0-100.ucode
+manque iwlwifi.ko iwlwifi-bz-a0-hr-b0-100.ucode
+manque iwlwifi.ko iwlwifi-sc-a0-hr-b0-100.ucode
+manque iwlwifi.ko iwlwifi-sc-a0-hr-b0-100.ucode
+manque iwlwifi.ko iwlwifi-so-a0-gf-a0-100.ucode
+manque iwlwifi.ko iwlwifi-ty-a0-gf-a0-100.ucode
+manque iwlwifi.ko iwlwifi-ma-a0-gf-a0-100.ucode
+manque iwlwifi.ko iwlwifi-ma-a0-gf-a0.pnvm
+manque iwlwifi.ko iwlwifi-ma-b0-gf-a0-100.ucode
+manque iwlwifi.ko iwlwifi-ma-a0-gf4-a0-100.ucode
+manque iwlwifi.ko iwlwifi-ma-a0-gf4-a0.pnvm
+manque iwlwifi.ko iwlwifi-ma-b0-gf4-a0-100.ucode
+manque iwlwifi.ko iwlwifi-bz-a0-gf-a0-100.ucode
+manque iwlwifi.ko iwlwifi-bz-a0-gf4-a0-100.ucode
+manque iwlwifi.ko iwlwifi-sc-a0-gf4-a0-100.ucode
+manque rtl8xxxu.ko rtlwifi/rtl8723bu_bt.bin
+50
+/system/lib/firmware/regulatory.db
+/system/lib/firmware/regulatory.db.5.gz
+/system/lib/firmware/regulatory.db.p7s
+== retour a la normale
+Forget failed
+Forget successful
+Forget failed
+Forget failed
+Connection initiated 
+PING 192.168.77.1 (192.168.77.1) 56(84) bytes of data.
+64 bytes from 192.168.77.1: icmp_seq=1 ttl=64 time=18.5 ms
+64 bytes from 192.168.77.1: icmp_seq=2 ttl=64 time=0.136 ms
+64 bytes from 192.168.77.1: icmp_seq=3 ttl=64 time=0.058 ms
+
+--- 192.168.77.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2010ms
+rtt min/avg/max/mdev = 0.058/6.264/18.599/8.722 ms
+FIN

@@ -1,0 +1,1344 @@
+[  990.190441] init: Sending signal 9 to service 'exec 190 (/system/bin/halk-veille eteint)' (pid 5497) process group...
+[  990.193598] libprocessgroup: Successfully killed process cgroup uid 0 pid 5497 in 0ms
+[  990.203338] Filesystems sync: 0.024 seconds
+[  990.204395] Freezing user space processes
+[  990.207200] Freezing user space processes completed (elapsed 0.001 seconds)
+[  990.208865] OOM killer disabled.
+[  990.209627] Freezing remaining freezable tasks
+[  990.211495] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[  990.213231] printk: Suspending console(s) (use no_console_suspend to debug)
+[  990.231922] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[  990.830694] ACPI: PM: Preparing to enter system sleep state S3
+[  990.830742] ACPI: PM: Saving platform NVS memory
+[  990.830751] Disabling non-boot CPUs ...
+[  993.294016] ACPI: PM: Low-level resume complete
+[  993.294111] ACPI: PM: Restoring platform NVS memory
+[  993.296111] ACPI: PM: Waking up from system sleep state S3
+[  993.301387] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[  993.304195] usb usb1: root hub lost power or was reset
+[  993.460998] ata2: found unknown device (class 0)
+[  993.580495] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[  993.741169] OOM killer enabled.
+[  993.741912] Restarting tasks: Starting
+[  993.750799] Restarting tasks: Done
+[  993.751711] random: crng reseeded on system resumption
+[  993.755664] PM: suspend exit
+[  993.759920] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[  993.764151] init: starting service 'exec 191 (/system/bin/halk-veille allume)'...
+[  993.800581] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  993.831923] init: Service 'exec 191 (/system/bin/halk-veille allume)' (pid 5506) exited with status 0 oneshot service took 0.062000 seconds in background
+[  993.838199] init: Sending signal 9 to service 'exec 191 (/system/bin/halk-veille allume)' (pid 5506) process group...
+[  993.853899] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  993.856431] libprocessgroup: Successfully killed process cgroup uid 0 pid 5506 in 0ms
+[  993.870493] ueventd: 
+[  993.909803] audit: type=1325 audit(1798397935.025:435): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[  993.911236] audit: audit_lost=514 audit_rate_limit=5 audit_backlog_limit=8192
+[  993.912976] audit: type=1300 audit(1798397935.025:435): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[  993.914454] audit: rate limit exceeded
+[  993.921503] audit: type=1327 audit(1798397935.025:435): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[  993.925178] audit: type=1325 audit(1798397935.025:436): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[  993.931904] sd 2:0:0:0: Power-on or device reset occurred
+[  993.933590] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[  995.373111] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  997.389693] audit: type=1325 audit(1798397938.505:437): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[  997.389890] audit: audit_lost=517 audit_rate_limit=5 audit_backlog_limit=8192
+[  997.393382] audit: type=1300 audit(1798397938.505:437): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[  997.393385] audit: type=1327 audit(1798397938.505:437): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[  997.393386] audit: type=1325 audit(1798397938.505:438): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[  997.406198] audit: rate limit exceeded
+[  999.574823] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  999.574830] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  999.576247] rust_binder: 528:715 reply to 5534 failed: BR_DEAD_REPLY
+[ 1001.074499] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1001.081597] init: starting service 'exec 192 (/system/bin/halk-veille eteint)'...
+[ 1001.141345] init: Service 'exec 192 (/system/bin/halk-veille eteint)' (pid 5542) exited with status 0 oneshot service took 0.057000 seconds in background
+[ 1001.147165] smpboot: CPU 1 is now offline
+[ 1001.149173] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1001.159315] init: Sending signal 9 to service 'exec 192 (/system/bin/halk-veille eteint)' (pid 5542) process group...
+[ 1001.162306] PM: suspend entry (deep)
+[ 1001.163318] libprocessgroup: Successfully killed process cgroup uid 0 pid 5542 in 0ms
+[ 1001.165480] ueventd: 
+[ 1001.174248] Filesystems sync: 0.011 seconds
+[ 1001.175287] Freezing user space processes
+[ 1001.178267] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1001.179893] OOM killer disabled.
+[ 1001.180848] Freezing remaining freezable tasks
+[ 1001.183005] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1001.184719] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1001.200414] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1001.799873] ACPI: PM: Preparing to enter system sleep state S3
+[ 1001.799922] ACPI: PM: Saving platform NVS memory
+[ 1001.799931] Disabling non-boot CPUs ...
+[ 1004.274049] ACPI: PM: Low-level resume complete
+[ 1004.274145] ACPI: PM: Restoring platform NVS memory
+[ 1004.276143] ACPI: PM: Waking up from system sleep state S3
+[ 1004.281488] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1004.284314] usb usb1: root hub lost power or was reset
+[ 1004.440935] ata2: found unknown device (class 0)
+[ 1004.560429] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1004.721274] OOM killer enabled.
+[ 1004.722007] Restarting tasks: Starting
+[ 1004.727463] Restarting tasks: Done
+[ 1004.734256] random: crng reseeded on system resumption
+[ 1004.735464] PM: suspend exit
+[ 1004.741412] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1004.743628] init: starting service 'exec 193 (/system/bin/halk-veille allume)'...
+[ 1004.768456] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1004.821417] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1004.836959] init: Service 'exec 193 (/system/bin/halk-veille allume)' (pid 5551) exited with status 0 oneshot service took 0.081000 seconds in background
+[ 1004.842385] init: Sending signal 9 to service 'exec 193 (/system/bin/halk-veille allume)' (pid 5551) process group...
+[ 1004.845532] ueventd: 
+[ 1004.846240] libprocessgroup: Successfully killed process cgroup uid 0 pid 5551 in 0ms
+[ 1004.886982] audit: type=1325 audit(1798397946.001:439): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1004.890349] audit: audit_lost=520 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1004.891998] audit: rate limit exceeded
+[ 1004.892896] audit: type=1300 audit(1798397946.001:439): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1004.899958] audit: type=1327 audit(1798397946.001:439): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1004.903466] audit: type=1325 audit(1798397946.005:440): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1004.906177] sd 2:0:0:0: Power-on or device reset occurred
+[ 1004.908541] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1006.361051] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1008.376114] audit: type=1325 audit(1798397949.489:441): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1008.376416] audit: audit_lost=523 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1008.379264] audit: type=1300 audit(1798397949.489:441): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1008.380990] audit: rate limit exceeded
+[ 1008.389174] audit: type=1327 audit(1798397949.489:441): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1008.392374] audit: type=1325 audit(1798397949.493:442): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1010.065628] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1010.065635] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1010.067272] rust_binder: 528:2049 reply to 5579 failed: BR_DEAD_REPLY
+[ 1011.568915] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1011.578261] init: starting service 'exec 194 (/system/bin/halk-veille eteint)'...
+[ 1011.624045] smpboot: CPU 1 is now offline
+[ 1011.625629] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1011.635036] PM: suspend entry (deep)
+[ 1011.637528] ueventd: 
+[ 1011.660201] Filesystems sync: 0.024 seconds
+[ 1011.661529] Freezing user space processes
+[ 1011.664412] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1011.666018] OOM killer disabled.
+[ 1011.666782] Freezing remaining freezable tasks
+[ 1011.669210] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1011.670903] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1011.688908] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1012.287767] ACPI: PM: Preparing to enter system sleep state S3
+[ 1012.287815] ACPI: PM: Saving platform NVS memory
+[ 1012.287827] Disabling non-boot CPUs ...
+[ 1014.765027] ACPI: PM: Low-level resume complete
+[ 1014.765124] ACPI: PM: Restoring platform NVS memory
+[ 1014.767107] ACPI: PM: Waking up from system sleep state S3
+[ 1014.772227] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1014.776001] usb usb1: root hub lost power or was reset
+[ 1014.931862] ata2: found unknown device (class 0)
+[ 1015.055429] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1015.216676] OOM killer enabled.
+[ 1015.217427] Restarting tasks: Starting
+[ 1015.225284] Restarting tasks: Done
+[ 1015.226222] random: crng reseeded on system resumption
+[ 1015.229149] PM: suspend exit
+[ 1015.230789] init: Service 'exec 194 (/system/bin/halk-veille eteint)' (pid 5587) exited with status 0 oneshot service took 3.650000 seconds in background
+[ 1015.237193] init: Sending signal 9 to service 'exec 194 (/system/bin/halk-veille eteint)' (pid 5587) process group...
+[ 1015.248834] libprocessgroup: Successfully killed process cgroup uid 0 pid 5587 in 0ms
+[ 1015.256469] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1015.258842] init: starting service 'exec 195 (/system/bin/halk-veille allume)'...
+[ 1015.269720] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1015.329027] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1015.343860] ueventd: 
+[ 1015.349444] init: Service 'exec 195 (/system/bin/halk-veille allume)' (pid 5596) exited with status 0 oneshot service took 0.082000 seconds in background
+[ 1015.352854] init: Sending signal 9 to service 'exec 195 (/system/bin/halk-veille allume)' (pid 5596) process group...
+[ 1015.356328] libprocessgroup: Successfully killed process cgroup uid 0 pid 5596 in 0ms
+[ 1015.386517] audit: type=1325 audit(1798397956.500:443): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1015.390368] audit: audit_lost=526 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1015.392296] audit: type=1300 audit(1798397956.500:443): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1015.399345] audit: rate limit exceeded
+[ 1015.399598] audit: type=1327 audit(1798397956.500:443): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1015.403770] audit: type=1325 audit(1798397956.504:444): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1015.405490] sd 2:0:0:0: Power-on or device reset occurred
+[ 1015.410748] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1016.840087] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1018.857039] audit: type=1325 audit(1798397959.972:445): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1018.859738] audit: audit_lost=529 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1018.860298] audit: type=1300 audit(1798397959.972:445): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1018.861671] audit: rate limit exceeded
+[ 1018.869173] audit: type=1327 audit(1798397959.972:445): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1018.872854] audit: type=1325 audit(1798397959.976:446): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1021.041631] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1021.041639] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1021.043267] rust_binder: 528:3075 reply to 5624 failed: BR_DEAD_REPLY
+[ 1022.548923] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1022.552841] init: starting service 'exec 196 (/system/bin/halk-veille eteint)'...
+[ 1022.613952] smpboot: CPU 1 is now offline
+[ 1022.619220] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1022.631542] PM: suspend entry (deep)
+[ 1022.633832] init: Service 'exec 196 (/system/bin/halk-veille eteint)' (pid 5632) exited with status 0 oneshot service took 0.078000 seconds in background
+[ 1022.637342] ueventd: 
+[ 1022.637929] init: Sending signal 9 to service 'exec 196 (/system/bin/halk-veille eteint)' (pid 5632) process group...
+[ 1022.640539] libprocessgroup: Successfully killed process cgroup uid 0 pid 5632 in 0ms
+[ 1022.646375] Filesystems sync: 0.013 seconds
+[ 1022.647404] Freezing user space processes
+[ 1022.650190] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1022.651853] OOM killer disabled.
+[ 1022.652596] Freezing remaining freezable tasks
+[ 1022.654530] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1022.656322] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1022.675958] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1023.274759] ACPI: PM: Preparing to enter system sleep state S3
+[ 1023.274809] ACPI: PM: Saving platform NVS memory
+[ 1023.274819] Disabling non-boot CPUs ...
+[ 1025.740130] ACPI: PM: Low-level resume complete
+[ 1025.740227] ACPI: PM: Restoring platform NVS memory
+[ 1025.742221] ACPI: PM: Waking up from system sleep state S3
+[ 1025.747541] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1025.750529] usb usb1: root hub lost power or was reset
+[ 1025.907060] ata2: found unknown device (class 0)
+[ 1026.026561] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1026.187295] OOM killer enabled.
+[ 1026.188031] Restarting tasks: Starting
+[ 1026.194196] Restarting tasks: Done
+[ 1026.195105] random: crng reseeded on system resumption
+[ 1026.196277] PM: suspend exit
+[ 1026.206336] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1026.209996] init: starting service 'exec 197 (/system/bin/halk-veille allume)'...
+[ 1026.230648] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1026.266686] sd 2:0:0:0: Power-on or device reset occurred
+[ 1026.272841] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1026.278222] init: Service 'exec 197 (/system/bin/halk-veille allume)' (pid 5641) exited with status 0 oneshot service took 0.063000 seconds in background
+[ 1026.285879] init: Sending signal 9 to service 'exec 197 (/system/bin/halk-veille allume)' (pid 5641) process group...
+[ 1026.294243] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1026.302533] libprocessgroup: Successfully killed process cgroup uid 0 pid 5641 in 0ms
+[ 1026.311584] ueventd: 
+[ 1026.349175] audit: type=1325 audit(1798397967.463:447): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1026.352867] audit: audit_lost=532 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1026.354691] audit: type=1300 audit(1798397967.463:447): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1026.361428] audit: rate limit exceeded
+[ 1026.361689] audit: type=1327 audit(1798397967.463:447): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1026.365426] audit: type=1325 audit(1798397967.467:448): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1027.819199] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1029.831361] audit: type=1325 audit(1798397970.947:449): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1029.831490] audit: audit_lost=535 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1029.834530] audit: type=1300 audit(1798397970.947:449): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1029.837651] audit: rate limit exceeded
+[ 1029.842981] audit: type=1327 audit(1798397970.947:449): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1029.847096] audit: type=1325 audit(1798397970.947:450): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1032.517851] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1032.517858] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1032.522437] rust_binder: 528:2051 reply to 5670 failed: BR_DEAD_REPLY
+[ 1034.024121] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1034.034354] init: starting service 'exec 198 (/system/bin/halk-veille eteint)'...
+[ 1034.088527] smpboot: CPU 1 is now offline
+[ 1034.090775] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1034.102631] PM: suspend entry (deep)
+[ 1034.109181] ueventd: 
+[ 1034.120759] init: Service 'exec 198 (/system/bin/halk-veille eteint)' (pid 5678) exited with status 0 oneshot service took 0.083000 seconds in background
+[ 1034.124154] init: Sending signal 9 to service 'exec 198 (/system/bin/halk-veille eteint)' (pid 5678) process group...
+[ 1034.126836] libprocessgroup: Successfully killed process cgroup uid 0 pid 5678 in 0ms
+[ 1034.132057] Filesystems sync: 0.028 seconds
+[ 1034.133098] Freezing user space processes
+[ 1034.135754] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1034.137357] OOM killer disabled.
+[ 1034.138104] Freezing remaining freezable tasks
+[ 1034.140274] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1034.141981] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1034.166474] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1034.765966] ACPI: PM: Preparing to enter system sleep state S3
+[ 1034.766016] ACPI: PM: Saving platform NVS memory
+[ 1034.766026] Disabling non-boot CPUs ...
+[ 1037.223992] ACPI: PM: Low-level resume complete
+[ 1037.224086] ACPI: PM: Restoring platform NVS memory
+[ 1037.226031] ACPI: PM: Waking up from system sleep state S3
+[ 1037.231265] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1037.233956] usb usb1: root hub lost power or was reset
+[ 1037.390799] ata2: found unknown device (class 0)
+[ 1037.514222] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1037.675147] OOM killer enabled.
+[ 1037.675891] Restarting tasks: Starting
+[ 1037.685079] Restarting tasks: Done
+[ 1037.685948] random: crng reseeded on system resumption
+[ 1037.688271] PM: suspend exit
+[ 1037.693474] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1037.697522] init: starting service 'exec 199 (/system/bin/halk-veille allume)'...
+[ 1037.730551] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1037.762353] init: Service 'exec 199 (/system/bin/halk-veille allume)' (pid 5687) exited with status 0 oneshot service took 0.053000 seconds in background
+[ 1037.765696] init: Sending signal 9 to service 'exec 199 (/system/bin/halk-veille allume)' (pid 5687) process group...
+[ 1037.784465] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1037.794318] libprocessgroup: Successfully killed process cgroup uid 0 pid 5687 in 0ms
+[ 1037.800065] ueventd: 
+[ 1037.842447] audit: type=1325 audit(1798397978.959:451): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1037.844883] sd 2:0:0:0: Power-on or device reset occurred
+[ 1037.845971] audit: type=1300 audit(1798397978.959:451): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1037.850359] audit: audit_lost=538 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1037.854047] audit: type=1327 audit(1798397978.959:451): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1037.856049] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1037.859009] audit: type=1325 audit(1798397978.967:452): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1037.859019] audit: rate limit exceeded
+[ 1039.302889] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1041.316943] audit: type=1325 audit(1798397982.431:453): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1041.319721] audit: audit_lost=541 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1041.320197] audit: type=1300 audit(1798397982.431:453): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1041.321805] audit: rate limit exceeded
+[ 1041.321806] audit: type=1327 audit(1798397982.431:453): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1041.332595] audit: type=1325 audit(1798397982.435:454): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1043.503830] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1043.503837] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1043.505227] rust_binder: 528:2049 reply to 5715 failed: BR_DEAD_REPLY
+[ 1045.007137] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1045.014296] init: starting service 'exec 200 (/system/bin/halk-veille eteint)'...
+[ 1045.075958] smpboot: CPU 1 is now offline
+[ 1045.077869] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1045.088650] PM: suspend entry (deep)
+[ 1045.089788] ueventd: 
+[ 1045.103665] init: Service 'exec 200 (/system/bin/halk-veille eteint)' (pid 5723) exited with status 0 oneshot service took 0.087000 seconds in background
+[ 1045.107501] init: Sending signal 9 to service 'exec 200 (/system/bin/halk-veille eteint)' (pid 5723) process group...
+[ 1045.110016] libprocessgroup: Successfully killed process cgroup uid 0 pid 5723 in 0ms
+[ 1045.126140] Filesystems sync: 0.036 seconds
+[ 1045.127116] Freezing user space processes
+[ 1045.134258] Freezing user space processes completed (elapsed 0.006 seconds)
+[ 1045.135656] OOM killer disabled.
+[ 1045.136294] Freezing remaining freezable tasks
+[ 1045.138240] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1045.139742] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1045.158808] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1045.757255] ACPI: PM: Preparing to enter system sleep state S3
+[ 1045.757303] ACPI: PM: Saving platform NVS memory
+[ 1045.757312] Disabling non-boot CPUs ...
+[ 1048.203468] ACPI: PM: Low-level resume complete
+[ 1048.203551] ACPI: PM: Restoring platform NVS memory
+[ 1048.205480] ACPI: PM: Waking up from system sleep state S3
+[ 1048.209802] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1048.212321] usb usb1: root hub lost power or was reset
+[ 1048.366587] ata2: found unknown device (class 0)
+[ 1048.490189] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1048.649316] OOM killer enabled.
+[ 1048.649991] Restarting tasks: Starting
+[ 1048.655267] Restarting tasks: Done
+[ 1048.656057] random: crng reseeded on system resumption
+[ 1048.657115] PM: suspend exit
+[ 1048.659714] sd 2:0:0:0: Power-on or device reset occurred
+[ 1048.661284] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1048.686521] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1048.688605] init: starting service 'exec 201 (/system/bin/halk-veille allume)'...
+[ 1048.738166] init: Service 'exec 201 (/system/bin/halk-veille allume)' (pid 5732) exited with status 0 oneshot service took 0.040000 seconds in background
+[ 1048.742390] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1048.756021] init: Sending signal 9 to service 'exec 201 (/system/bin/halk-veille allume)' (pid 5732) process group...
+[ 1048.763528] libprocessgroup: Successfully killed process cgroup uid 0 pid 5732 in 0ms
+[ 1048.777395] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1048.786084] ueventd: 
+[ 1048.827880] audit: type=1325 audit(1798397989.942:455): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1048.828344] audit: audit_lost=544 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1048.831034] audit: type=1300 audit(1798397989.942:455): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1048.839774] audit: rate limit exceeded
+[ 1048.840776] audit: type=1327 audit(1798397989.942:455): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1048.844140] audit: type=1325 audit(1798397989.942:456): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1050.262757] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1052.277864] audit: type=1325 audit(1798397993.390:457): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1052.280742] audit: audit_lost=547 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1052.281752] audit: type=1300 audit(1798397993.390:457): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1052.282753] audit: rate limit exceeded
+[ 1052.288304] audit: type=1327 audit(1798397993.390:457): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1052.291962] audit: type=1325 audit(1798397993.394:458): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1054.480203] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1054.480210] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1054.481856] rust_binder: 528:883 reply to 5761 failed: BR_DEAD_REPLY
+[ 1055.972725] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1055.976309] init: starting service 'exec 202 (/system/bin/halk-veille eteint)'...
+[ 1056.074271] init: Service 'exec 202 (/system/bin/halk-veille eteint)' (pid 5769) exited with status 0 oneshot service took 0.095000 seconds in background
+[ 1056.077725] init: Sending signal 9 to service 'exec 202 (/system/bin/halk-veille eteint)' (pid 5769) process group...
+[ 1056.080065] libprocessgroup: Successfully killed process cgroup uid 0 pid 5769 in 0ms
+[ 1056.091890] smpboot: CPU 1 is now offline
+[ 1056.093777] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1056.103932] PM: suspend entry (deep)
+[ 1056.105670] ueventd: 
+[ 1056.123939] Filesystems sync: 0.019 seconds
+[ 1056.125011] Freezing user space processes
+[ 1056.128056] Freezing user space processes completed (elapsed 0.002 seconds)
+[ 1056.129744] OOM killer disabled.
+[ 1056.130504] Freezing remaining freezable tasks
+[ 1056.132667] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1056.134428] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1056.150106] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1056.749564] ACPI: PM: Preparing to enter system sleep state S3
+[ 1056.749615] ACPI: PM: Saving platform NVS memory
+[ 1056.749625] Disabling non-boot CPUs ...
+[ 1059.162886] ACPI: PM: Low-level resume complete
+[ 1059.162980] ACPI: PM: Restoring platform NVS memory
+[ 1059.164927] ACPI: PM: Waking up from system sleep state S3
+[ 1059.169962] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1059.172892] usb usb1: root hub lost power or was reset
+[ 1059.329665] ata2: found unknown device (class 0)
+[ 1059.453150] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1059.614858] OOM killer enabled.
+[ 1059.615599] Restarting tasks: Starting
+[ 1059.620189] Restarting tasks: Done
+[ 1059.622016] random: crng reseeded on system resumption
+[ 1059.623221] PM: suspend exit
+[ 1059.634135] sd 2:0:0:0: Power-on or device reset occurred
+[ 1059.636062] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1059.656034] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1059.659699] init: starting service 'exec 203 (/system/bin/halk-veille allume)'...
+[ 1059.673178] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1059.732097] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1059.743795] ueventd: 
+[ 1059.751082] init: Command 'exec_background - root root -- /system/bin/halk-veille allume' action=debug.tracing.screen_state=2 (/system/etc/init/halk.rc:36) took 91ms and succeeded
+[ 1059.758406] init: Service 'exec 203 (/system/bin/halk-veille allume)' (pid 5778) exited with status 0 oneshot service took 0.091000 seconds in background
+[ 1059.761164] init: Sending signal 9 to service 'exec 203 (/system/bin/halk-veille allume)' (pid 5778) process group...
+[ 1059.790359] audit: type=1325 audit(1798398000.906:459): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1059.793236] audit: audit_lost=550 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1059.794883] audit: rate limit exceeded
+[ 1059.795697] audit: type=1300 audit(1798398000.906:459): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1059.802566] audit: type=1327 audit(1798398000.906:459): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1059.805446] audit: type=1325 audit(1798398000.910:460): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1061.221735] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1063.236817] audit: type=1325 audit(1798398004.350:461): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1063.236949] audit: audit_lost=553 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1063.239929] audit: type=1300 audit(1798398004.350:461): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1063.242548] audit: rate limit exceeded
+[ 1063.248401] audit: type=1327 audit(1798398004.350:461): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1063.252336] audit: type=1325 audit(1798398004.350:462): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1064.680427] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1064.680434] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1064.682194] rust_binder: 528:2049 reply to 5807 failed: BR_DEAD_REPLY
+[ 1066.180739] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1066.187920] init: starting service 'exec 204 (/system/bin/halk-veille eteint)'...
+[ 1066.246712] init: Service 'exec 204 (/system/bin/halk-veille eteint)' (pid 5815) exited with status 0 oneshot service took 0.055000 seconds in background
+[ 1066.254419] smpboot: CPU 1 is now offline
+[ 1066.255767] init: Sending signal 9 to service 'exec 204 (/system/bin/halk-veille eteint)' (pid 5815) process group...
+[ 1066.259854] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1066.269118] PM: suspend entry (deep)
+[ 1066.273170] libprocessgroup: Successfully killed process cgroup uid 0 pid 5815 in 0ms
+[ 1066.279947] ueventd: 
+[ 1066.291321] Filesystems sync: 0.021 seconds
+[ 1066.292388] Freezing user space processes
+[ 1066.295046] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1066.296675] OOM killer disabled.
+[ 1066.297711] Freezing remaining freezable tasks
+[ 1066.299838] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1066.301545] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1066.325059] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1066.924167] ACPI: PM: Preparing to enter system sleep state S3
+[ 1066.924214] ACPI: PM: Saving platform NVS memory
+[ 1066.924223] Disabling non-boot CPUs ...
+[ 1069.381064] ACPI: PM: Low-level resume complete
+[ 1069.381158] ACPI: PM: Restoring platform NVS memory
+[ 1069.383128] ACPI: PM: Waking up from system sleep state S3
+[ 1069.388276] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1069.391128] usb usb1: root hub lost power or was reset
+[ 1069.548271] ata2: found unknown device (class 0)
+[ 1069.667794] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1069.828882] OOM killer enabled.
+[ 1069.829621] Restarting tasks: Starting
+[ 1069.834891] Restarting tasks: Done
+[ 1069.835784] random: crng reseeded on system resumption
+[ 1069.836965] PM: suspend exit
+[ 1069.844018] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1069.846325] init: starting service 'exec 205 (/system/bin/halk-veille allume)'...
+[ 1069.870316] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1069.916095] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1069.937304] init: Command 'exec_background - root root -- /system/bin/halk-veille allume' action=debug.tracing.screen_state=2 (/system/etc/init/halk.rc:36) took 91ms and succeeded
+[ 1069.943343] init: Service 'exec 205 (/system/bin/halk-veille allume)' (pid 5824) exited with status 0 oneshot service took 0.091000 seconds in background
+[ 1069.947801] ueventd: 
+[ 1069.948429] init: Sending signal 9 to service 'exec 205 (/system/bin/halk-veille allume)' (pid 5824) process group...
+[ 1069.984116] audit: type=1325 audit(1798398011.100:463): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1069.987621] audit: audit_lost=556 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1069.989348] audit: type=1300 audit(1798398011.100:463): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1069.995787] sd 2:0:0:0: Power-on or device reset occurred
+[ 1069.996586] audit: rate limit exceeded
+[ 1069.999339] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1070.001188] audit: type=1327 audit(1798398011.100:463): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1070.004440] audit: type=1325 audit(1798398011.100:464): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1071.456323] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1073.471596] audit: type=1325 audit(1798398014.584:465): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1073.474863] audit: type=1300 audit(1798398014.584:465): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1073.474998] audit: audit_lost=559 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1073.481461] audit: type=1327 audit(1798398014.584:465): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1073.481462] audit: type=1325 audit(1798398014.588:466): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1073.489590] audit: rate limit exceeded
+[ 1075.676638] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1075.676646] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1075.678291] rust_binder: 528:902 reply to 5852 failed: BR_DEAD_REPLY
+[ 1077.176328] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1077.183402] init: starting service 'exec 206 (/system/bin/halk-veille eteint)'...
+[ 1077.229506] smpboot: CPU 1 is now offline
+[ 1077.231263] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1077.241048] PM: suspend entry (deep)
+[ 1077.248842] ueventd: 
+[ 1077.260976] init: Service 'exec 206 (/system/bin/halk-veille eteint)' (pid 5860) exited with status 0 oneshot service took 0.075000 seconds in background
+[ 1077.264686] init: Sending signal 9 to service 'exec 206 (/system/bin/halk-veille eteint)' (pid 5860) process group...
+[ 1077.267361] libprocessgroup: Successfully killed process cgroup uid 0 pid 5860 in 0ms
+[ 1077.276276] Filesystems sync: 0.034 seconds
+[ 1077.277313] Freezing user space processes
+[ 1077.279794] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1077.281404] OOM killer disabled.
+[ 1077.282219] Freezing remaining freezable tasks
+[ 1077.284430] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1077.286329] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1077.303678] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1077.903175] ACPI: PM: Preparing to enter system sleep state S3
+[ 1077.903224] ACPI: PM: Saving platform NVS memory
+[ 1077.903234] Disabling non-boot CPUs ...
+[ 1080.377970] ACPI: PM: Low-level resume complete
+[ 1080.378063] ACPI: PM: Restoring platform NVS memory
+[ 1080.380076] ACPI: PM: Waking up from system sleep state S3
+[ 1080.385280] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1080.387805] usb usb1: root hub lost power or was reset
+[ 1080.544786] ata2: found unknown device (class 0)
+[ 1080.664225] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1080.824771] OOM killer enabled.
+[ 1080.825494] Restarting tasks: Starting
+[ 1080.830524] Restarting tasks: Done
+[ 1080.831405] random: crng reseeded on system resumption
+[ 1080.832830] PM: suspend exit
+[ 1080.836283] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1080.838462] init: starting service 'exec 207 (/system/bin/halk-veille allume)'...
+[ 1080.844488] sd 2:0:0:0: Power-on or device reset occurred
+[ 1080.846160] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1080.868407] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1080.921436] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1080.937228] init: Service 'exec 207 (/system/bin/halk-veille allume)' (pid 5869) exited with status 0 oneshot service took 0.088000 seconds in background
+[ 1080.939997] init: Sending signal 9 to service 'exec 207 (/system/bin/halk-veille allume)' (pid 5869) process group...
+[ 1080.942174] ueventd: 
+[ 1080.942753] libprocessgroup: Successfully killed process cgroup uid 0 pid 5869 in 0ms
+[ 1080.985510] audit: type=1325 audit(1798398022.101:467): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1080.988794] audit: audit_lost=562 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1080.990204] audit: rate limit exceeded
+[ 1080.991534] audit: type=1300 audit(1798398022.101:467): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1080.997951] audit: type=1327 audit(1798398022.101:467): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1081.000778] audit: type=1325 audit(1798398022.105:468): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1082.444913] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1084.461614] audit: type=1325 audit(1798398025.577:469): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1084.461770] audit: audit_lost=565 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1084.466569] audit: rate limit exceeded
+[ 1084.466683] audit: type=1300 audit(1798398025.577:469): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1084.474498] audit: type=1327 audit(1798398025.577:469): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1084.478285] audit: type=1325 audit(1798398025.577:470): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1086.647448] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1086.647454] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1086.652174] rust_binder: 528:714 reply to 5897 failed: BR_DEAD_REPLY
+[ 1088.152867] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1088.160112] init: starting service 'exec 208 (/system/bin/halk-veille eteint)'...
+[ 1088.208316] init: Service 'exec 208 (/system/bin/halk-veille eteint)' (pid 5905) exited with status 0 oneshot service took 0.046000 seconds in background
+[ 1088.211689] init: Sending signal 9 to service 'exec 208 (/system/bin/halk-veille eteint)' (pid 5905) process group...
+[ 1088.213904] libprocessgroup: Successfully killed process cgroup uid 0 pid 5905 in 0ms
+[ 1088.222050] smpboot: CPU 1 is now offline
+[ 1088.223590] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1088.232935] PM: suspend entry (deep)
+[ 1088.234748] ueventd: 
+[ 1088.244671] Filesystems sync: 0.011 seconds
+[ 1088.245608] Freezing user space processes
+[ 1088.248210] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1088.249582] OOM killer disabled.
+[ 1088.250300] Freezing remaining freezable tasks
+[ 1088.252198] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1088.253659] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1088.272200] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1088.871652] ACPI: PM: Preparing to enter system sleep state S3
+[ 1088.871698] ACPI: PM: Saving platform NVS memory
+[ 1088.871707] Disabling non-boot CPUs ...
+[ 1091.351245] ACPI: PM: Low-level resume complete
+[ 1091.351341] ACPI: PM: Restoring platform NVS memory
+[ 1091.353259] ACPI: PM: Waking up from system sleep state S3
+[ 1091.358300] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1091.361129] usb usb1: root hub lost power or was reset
+[ 1091.518042] ata2: found unknown device (class 0)
+[ 1091.641538] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1091.802068] OOM killer enabled.
+[ 1091.802797] Restarting tasks: Starting
+[ 1091.809099] Restarting tasks: Done
+[ 1091.810001] random: crng reseeded on system resumption
+[ 1091.811173] PM: suspend exit
+[ 1091.819462] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1091.822775] init: starting service 'exec 209 (/system/bin/halk-veille allume)'...
+[ 1091.841670] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1091.875968] init: Service 'exec 209 (/system/bin/halk-veille allume)' (pid 5914) exited with status 0 oneshot service took 0.041000 seconds in background
+[ 1091.879332] init: Sending signal 9 to service 'exec 209 (/system/bin/halk-veille allume)' (pid 5914) process group...
+[ 1091.884110] libprocessgroup: Successfully killed process cgroup uid 0 pid 5914 in 0ms
+[ 1091.887872] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1091.897530] ueventd: 
+[ 1091.930987] audit: type=1325 audit(1798398033.046:471): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1091.934136] audit: audit_lost=568 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1091.935623] audit: rate limit exceeded
+[ 1091.937082] audit: type=1300 audit(1798398033.046:471): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1091.938208] sd 2:0:0:0: Power-on or device reset occurred
+[ 1091.944116] audit: type=1327 audit(1798398033.046:471): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1091.947595] audit: type=1325 audit(1798398033.050:472): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1091.953860] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1093.438161] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1095.452701] audit: type=1325 audit(1798398036.566:473): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1095.454890] audit: audit_lost=571 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1095.455994] audit: type=1300 audit(1798398036.566:473): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1095.457823] audit: rate limit exceeded
+[ 1095.464341] audit: type=1327 audit(1798398036.566:473): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1095.468458] audit: type=1325 audit(1798398036.570:474): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1097.738401] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1097.738408] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1097.740044] rust_binder: 528:2049 reply to 5942 failed: BR_DEAD_REPLY
+[ 1099.252717] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1099.257545] init: starting service 'exec 210 (/system/bin/halk-veille eteint)'...
+[ 1099.308066] smpboot: CPU 1 is now offline
+[ 1099.309773] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1099.321354] PM: suspend entry (deep)
+[ 1099.323552] ueventd: 
+[ 1099.343475] init: Service 'exec 210 (/system/bin/halk-veille eteint)' (pid 5950) exited with status 0 oneshot service took 0.083000 seconds in background
+[ 1099.347040] init: Sending signal 9 to service 'exec 210 (/system/bin/halk-veille eteint)' (pid 5950) process group...
+[ 1099.349650] Filesystems sync: 0.027 seconds
+[ 1099.350649] Freezing user space processes
+[ 1099.353668] Freezing user space processes completed (elapsed 0.002 seconds)
+[ 1099.355415] OOM killer disabled.
+[ 1099.356161] Freezing remaining freezable tasks
+[ 1099.358347] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1099.360035] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1099.378101] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1099.976878] ACPI: PM: Preparing to enter system sleep state S3
+[ 1099.976927] ACPI: PM: Saving platform NVS memory
+[ 1099.976941] Disabling non-boot CPUs ...
+[ 1102.439133] ACPI: PM: Low-level resume complete
+[ 1102.439228] ACPI: PM: Restoring platform NVS memory
+[ 1102.441166] ACPI: PM: Waking up from system sleep state S3
+[ 1102.446461] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1102.449353] usb usb1: root hub lost power or was reset
+[ 1102.606018] ata2: found unknown device (class 0)
+[ 1102.725539] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1102.886045] OOM killer enabled.
+[ 1102.886777] Restarting tasks: Starting
+[ 1102.890784] libprocessgroup: Successfully killed process cgroup uid 0 pid 5950 in 0ms
+[ 1102.893966] Restarting tasks: Done
+[ 1102.894812] random: crng reseeded on system resumption
+[ 1102.895980] PM: suspend exit
+[ 1102.900215] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1102.904736] init: starting service 'exec 211 (/system/bin/halk-veille allume)'...
+[ 1102.922300] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1102.976676] init: Service 'exec 211 (/system/bin/halk-veille allume)' (pid 5959) exited with status 0 oneshot service took 0.066000 seconds in background
+[ 1102.986211] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1102.997503] init: Sending signal 9 to service 'exec 211 (/system/bin/halk-veille allume)' (pid 5959) process group...
+[ 1103.007391] libprocessgroup: Successfully killed process cgroup uid 0 pid 5959 in 0ms
+[ 1103.009369] ueventd: 
+[ 1103.035196] audit: type=1325 audit(1798398044.150:475): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1103.038951] audit: audit_lost=574 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1103.040708] audit: rate limit exceeded
+[ 1103.042420] audit: type=1300 audit(1798398044.150:475): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1103.049613] audit: type=1327 audit(1798398044.150:475): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1103.053234] audit: type=1325 audit(1798398044.154:476): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1103.061878] sd 2:0:0:0: Power-on or device reset occurred
+[ 1103.063660] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1104.510063] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1106.527180] audit: type=1325 audit(1798398047.642:477): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1106.529579] audit: audit_lost=577 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1106.529902] audit: type=1300 audit(1798398047.642:477): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1106.531486] audit: rate limit exceeded
+[ 1106.538926] audit: type=1327 audit(1798398047.642:477): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1106.542441] audit: type=1325 audit(1798398047.646:478): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1108.979510] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1108.979516] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1108.981132] rust_binder: 528:910 reply to 5987 failed: BR_DEAD_REPLY
+[ 1110.481885] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1110.489011] init: starting service 'exec 212 (/system/bin/halk-veille eteint)'...
+[ 1110.559611] init: Service 'exec 212 (/system/bin/halk-veille eteint)' (pid 5995) exited with status 0 oneshot service took 0.067000 seconds in background
+[ 1110.565445] init: Sending signal 9 to service 'exec 212 (/system/bin/halk-veille eteint)' (pid 5995) process group...
+[ 1110.572923] smpboot: CPU 1 is now offline
+[ 1110.574486] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1110.583248] libprocessgroup: Successfully killed process cgroup uid 0 pid 5995 in 11ms
+[ 1110.589562] PM: suspend entry (deep)
+[ 1110.595841] ueventd: 
+[ 1110.605277] Filesystems sync: 0.014 seconds
+[ 1110.606400] Freezing user space processes
+[ 1110.609231] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1110.610913] OOM killer disabled.
+[ 1110.611649] Freezing remaining freezable tasks
+[ 1110.613421] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1110.615157] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1110.642056] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1111.240868] ACPI: PM: Preparing to enter system sleep state S3
+[ 1111.240917] ACPI: PM: Saving platform NVS memory
+[ 1111.240926] Disabling non-boot CPUs ...
+[ 1113.681531] ACPI: PM: Low-level resume complete
+[ 1113.681627] ACPI: PM: Restoring platform NVS memory
+[ 1113.683592] ACPI: PM: Waking up from system sleep state S3
+[ 1113.688855] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1113.691729] usb usb1: root hub lost power or was reset
+[ 1113.848366] ata2: found unknown device (class 0)
+[ 1113.971870] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1114.132721] OOM killer enabled.
+[ 1114.133479] Restarting tasks: Starting
+[ 1114.138926] Restarting tasks: Done
+[ 1114.139803] random: crng reseeded on system resumption
+[ 1114.141063] PM: suspend exit
+[ 1114.147139] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1114.151396] init: starting service 'exec 213 (/system/bin/halk-veille allume)'...
+[ 1114.176400] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1114.214550] init: Service 'exec 213 (/system/bin/halk-veille allume)' (pid 6004) exited with status 0 oneshot service took 0.054000 seconds in background
+[ 1114.232994] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1114.242226] init: Sending signal 9 to service 'exec 213 (/system/bin/halk-veille allume)' (pid 6004) process group...
+[ 1114.251107] libprocessgroup: Successfully killed process cgroup uid 0 pid 6004 in 0ms
+[ 1114.252995] ueventd: 
+[ 1114.292039] audit: type=1325 audit(1798398055.408:479): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1114.295342] audit: audit_lost=580 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1114.296811] audit: type=1300 audit(1798398055.408:479): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1114.302860] audit: rate limit exceeded
+[ 1114.304605] audit: type=1327 audit(1798398055.408:479): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1114.307890] audit: type=1325 audit(1798398055.408:480): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1114.313289] sd 2:0:0:0: Power-on or device reset occurred
+[ 1114.314754] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1115.752382] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1117.764513] audit: type=1325 audit(1798398058.880:481): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1117.767721] audit: type=1300 audit(1798398058.880:481): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1117.767929] audit: audit_lost=583 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1117.775736] audit: type=1327 audit(1798398058.880:481): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1117.776508] audit: rate limit exceeded
+[ 1117.779375] audit: type=1325 audit(1798398058.880:482): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1119.955984] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1119.955990] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1119.957620] rust_binder: 528:1130 reply to 6034 failed: BR_DEAD_REPLY
+[ 1121.456090] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1121.462885] init: starting service 'exec 214 (/system/bin/halk-veille eteint)'...
+[ 1121.513893] smpboot: CPU 1 is now offline
+[ 1121.515411] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1121.526755] PM: suspend entry (deep)
+[ 1121.527874] ueventd: 
+[ 1121.536389] init: Service 'exec 214 (/system/bin/halk-veille eteint)' (pid 6042) exited with status 0 oneshot service took 0.071000 seconds in background
+[ 1121.539840] init: Sending signal 9 to service 'exec 214 (/system/bin/halk-veille eteint)' (pid 6042) process group...
+[ 1121.542617] libprocessgroup: Successfully killed process cgroup uid 0 pid 6042 in 0ms
+[ 1121.549055] Filesystems sync: 0.021 seconds
+[ 1121.550118] Freezing user space processes
+[ 1121.552592] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1121.554208] OOM killer disabled.
+[ 1121.555006] Freezing remaining freezable tasks
+[ 1121.557157] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1121.558903] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1121.580347] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1122.183356] ACPI: PM: Preparing to enter system sleep state S3
+[ 1122.183406] ACPI: PM: Saving platform NVS memory
+[ 1122.183415] Disabling non-boot CPUs ...
+[ 1124.655318] ACPI: PM: Low-level resume complete
+[ 1124.655415] ACPI: PM: Restoring platform NVS memory
+[ 1124.657312] ACPI: PM: Waking up from system sleep state S3
+[ 1124.662464] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1124.665397] usb usb1: root hub lost power or was reset
+[ 1124.822105] ata2: found unknown device (class 0)
+[ 1124.941562] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1125.102321] OOM killer enabled.
+[ 1125.103064] Restarting tasks: Starting
+[ 1125.110892] Restarting tasks: Done
+[ 1125.111837] random: crng reseeded on system resumption
+[ 1125.113010] PM: suspend exit
+[ 1125.120573] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1125.124973] init: starting service 'exec 215 (/system/bin/halk-veille allume)'...
+[ 1125.164464] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1125.207005] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1125.221471] ueventd: 
+[ 1125.229521] init: Command 'exec_background - root root -- /system/bin/halk-veille allume' action=debug.tracing.screen_state=2 (/system/etc/init/halk.rc:36) took 104ms and succeeded
+[ 1125.233306] init: Service 'exec 215 (/system/bin/halk-veille allume)' (pid 6051) exited with status 0 oneshot service took 0.102000 seconds in background
+[ 1125.237551] init: Sending signal 9 to service 'exec 215 (/system/bin/halk-veille allume)' (pid 6051) process group...
+[ 1125.266736] audit: type=1325 audit(1798398066.382:483): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1125.269992] audit: audit_lost=586 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1125.271661] audit: rate limit exceeded
+[ 1125.273190] audit: type=1300 audit(1798398066.382:483): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1125.280419] audit: type=1327 audit(1798398066.382:483): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1125.283757] audit: type=1325 audit(1798398066.386:484): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1125.287968] sd 2:0:0:0: Power-on or device reset occurred
+[ 1125.289722] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1126.738181] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1128.755979] audit: type=1325 audit(1798398069.870:485): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1128.759134] audit: type=1300 audit(1798398069.870:485): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1128.759294] audit: audit_lost=589 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1128.765703] audit: type=1327 audit(1798398069.870:485): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1128.765706] audit: type=1325 audit(1798398069.874:486): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1128.773995] audit: rate limit exceeded
+[ 1131.201837] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1131.201844] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1131.203492] rust_binder: 528:2049 reply to 6079 failed: BR_DEAD_REPLY
+[ 1132.705571] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1132.716139] init: starting service 'exec 216 (/system/bin/halk-veille eteint)'...
+[ 1132.779025] init: Service 'exec 216 (/system/bin/halk-veille eteint)' (pid 6087) exited with status 0 oneshot service took 0.059000 seconds in background
+[ 1132.782102] init: Sending signal 9 to service 'exec 216 (/system/bin/halk-veille eteint)' (pid 6087) process group...
+[ 1132.786085] smpboot: CPU 1 is now offline
+[ 1132.788257] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1132.796333] PM: suspend entry (deep)
+[ 1132.797144] libprocessgroup: Successfully killed process cgroup uid 0 pid 6087 in 12ms
+[ 1132.799041] ueventd: 
+[ 1132.808203] Filesystems sync: 0.011 seconds
+[ 1132.809110] Freezing user space processes
+[ 1132.811844] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1132.813249] OOM killer disabled.
+[ 1132.813934] Freezing remaining freezable tasks
+[ 1132.815914] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1132.817385] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1132.841463] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1133.440526] ACPI: PM: Preparing to enter system sleep state S3
+[ 1133.440573] ACPI: PM: Saving platform NVS memory
+[ 1133.440582] Disabling non-boot CPUs ...
+[ 1135.901830] ACPI: PM: Low-level resume complete
+[ 1135.901933] ACPI: PM: Restoring platform NVS memory
+[ 1135.903762] ACPI: PM: Waking up from system sleep state S3
+[ 1135.908577] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1135.911078] usb usb1: root hub lost power or was reset
+[ 1136.068671] ata2: found unknown device (class 0)
+[ 1136.188528] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1136.346945] OOM killer enabled.
+[ 1136.347568] Restarting tasks: Starting
+[ 1136.352890] Restarting tasks: Done
+[ 1136.353634] random: crng reseeded on system resumption
+[ 1136.354645] PM: suspend exit
+[ 1136.361049] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1136.363013] init: starting service 'exec 217 (/system/bin/halk-veille allume)'...
+[ 1136.392589] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1136.435396] init: Service 'exec 217 (/system/bin/halk-veille allume)' (pid 6096) exited with status 0 oneshot service took 0.067000 seconds in background
+[ 1136.451150] init: Sending signal 9 to service 'exec 217 (/system/bin/halk-veille allume)' (pid 6096) process group...
+[ 1136.459369] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1136.468896] libprocessgroup: Successfully killed process cgroup uid 0 pid 6096 in 0ms
+[ 1136.475581] ueventd: 
+[ 1136.506141] sd 2:0:0:0: Power-on or device reset occurred
+[ 1136.507622] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1136.529855] audit: type=1325 audit(1798398077.644:487): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1136.533283] audit: audit_lost=592 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1136.535046] audit: rate limit exceeded
+[ 1136.536477] audit: type=1300 audit(1798398077.644:487): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1136.543416] audit: type=1327 audit(1798398077.644:487): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1136.546784] audit: type=1325 audit(1798398077.648:488): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1137.969076] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1139.984484] audit: type=1325 audit(1798398081.100:489): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1139.985925] audit: audit_lost=595 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1139.987665] audit: type=1300 audit(1798398081.100:489): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1139.989282] audit: rate limit exceeded
+[ 1139.995799] audit: type=1327 audit(1798398081.100:489): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1139.999691] audit: type=1325 audit(1798398081.100:490): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1142.090434] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1142.090441] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1142.092072] rust_binder: 528:1130 reply to 6125 failed: BR_DEAD_REPLY
+[ 1143.587502] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1143.597566] init: starting service 'exec 218 (/system/bin/halk-veille eteint)'...
+[ 1143.659704] smpboot: CPU 1 is now offline
+[ 1143.661765] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1143.671042] PM: suspend entry (deep)
+[ 1143.672961] init: Service 'exec 218 (/system/bin/halk-veille eteint)' (pid 6133) exited with status 0 oneshot service took 0.071000 seconds in background
+[ 1143.675947] init: Sending signal 9 to service 'exec 218 (/system/bin/halk-veille eteint)' (pid 6133) process group...
+[ 1143.678258] ueventd: 
+[ 1143.678813] libprocessgroup: Successfully killed process cgroup uid 0 pid 6133 in 0ms
+[ 1143.688709] Filesystems sync: 0.016 seconds
+[ 1143.689624] Freezing user space processes
+[ 1143.692269] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1143.693701] OOM killer disabled.
+[ 1143.694372] Freezing remaining freezable tasks
+[ 1143.696334] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1143.697815] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1143.716501] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1144.315903] ACPI: PM: Preparing to enter system sleep state S3
+[ 1144.315952] ACPI: PM: Saving platform NVS memory
+[ 1144.315961] Disabling non-boot CPUs ...
+[ 1146.787776] ACPI: PM: Low-level resume complete
+[ 1146.787859] ACPI: PM: Restoring platform NVS memory
+[ 1146.789772] ACPI: PM: Waking up from system sleep state S3
+[ 1146.794455] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1146.797181] usb usb1: root hub lost power or was reset
+[ 1146.954542] ata2: found unknown device (class 0)
+[ 1147.074116] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1147.232616] OOM killer enabled.
+[ 1147.233259] Restarting tasks: Starting
+[ 1147.238455] Restarting tasks: Done
+[ 1147.239275] random: crng reseeded on system resumption
+[ 1147.240284] PM: suspend exit
+[ 1147.244249] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1147.247350] init: starting service 'exec 219 (/system/bin/halk-veille allume)'...
+[ 1147.267164] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1147.297692] init: Service 'exec 219 (/system/bin/halk-veille allume)' (pid 6142) exited with status 0 oneshot service took 0.042000 seconds in background
+[ 1147.300601] init: Sending signal 9 to service 'exec 219 (/system/bin/halk-veille allume)' (pid 6142) process group...
+[ 1147.316677] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1147.326065] libprocessgroup: Successfully killed process cgroup uid 0 pid 6142 in 0ms
+[ 1147.329590] ueventd: 
+[ 1147.332638] sd 2:0:0:0: Power-on or device reset occurred
+[ 1147.334320] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1147.356596] audit: type=1325 audit(1798398088.470:491): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1147.360107] audit: type=1300 audit(1798398088.470:491): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1147.360559] audit: audit_lost=598 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1147.366831] audit: type=1327 audit(1798398088.470:491): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1147.366834] audit: type=1325 audit(1798398088.474:492): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1147.377983] audit: rate limit exceeded
+[ 1148.858653] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1150.873116] audit: type=1325 audit(1798398091.986:493): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1150.876173] audit: type=1300 audit(1798398091.986:493): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1150.876327] audit: audit_lost=601 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1150.882162] audit: type=1327 audit(1798398091.986:493): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1150.882165] audit: type=1325 audit(1798398091.990:494): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1150.890656] audit: rate limit exceeded
+[ 1153.059911] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1153.059918] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1153.061606] rust_binder: 528:715 reply to 6170 failed: BR_DEAD_REPLY
+[ 1154.555437] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1154.560986] init: starting service 'exec 220 (/system/bin/halk-veille eteint)'...
+[ 1154.624269] smpboot: CPU 1 is now offline
+[ 1154.626148] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1154.640954] PM: suspend entry (deep)
+[ 1154.645665] ueventd: 
+[ 1154.659745] Filesystems sync: 0.017 seconds
+[ 1154.660841] Freezing user space processes
+[ 1154.663120] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1154.664792] OOM killer disabled.
+[ 1154.665578] Freezing remaining freezable tasks
+[ 1154.667769] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1154.669582] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1154.686607] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1155.285548] ACPI: PM: Preparing to enter system sleep state S3
+[ 1155.285597] ACPI: PM: Saving platform NVS memory
+[ 1155.285605] Disabling non-boot CPUs ...
+[ 1157.757321] ACPI: PM: Low-level resume complete
+[ 1157.757417] ACPI: PM: Restoring platform NVS memory
+[ 1157.759386] ACPI: PM: Waking up from system sleep state S3
+[ 1157.764622] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1157.767413] usb usb1: root hub lost power or was reset
+[ 1157.923843] ata2: found unknown device (class 0)
+[ 1158.043601] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1158.204770] OOM killer enabled.
+[ 1158.205555] Restarting tasks: Starting
+[ 1158.210543] init: Service 'exec 220 (/system/bin/halk-veille eteint)' (pid 6178) exited with status 0 oneshot service took 3.640000 seconds in background
+[ 1158.215700] Restarting tasks: Done
+[ 1158.216563] random: crng reseeded on system resumption
+[ 1158.217746] PM: suspend exit
+[ 1158.224821] init: Sending signal 9 to service 'exec 220 (/system/bin/halk-veille eteint)' (pid 6178) process group...
+[ 1158.227331] libprocessgroup: Successfully killed process cgroup uid 0 pid 6178 in 0ms
+[ 1158.235772] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1158.237990] init: starting service 'exec 221 (/system/bin/halk-veille allume)'...
+[ 1158.255773] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1158.302762] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1158.311943] init: Service 'exec 221 (/system/bin/halk-veille allume)' (pid 6187) exited with status 0 oneshot service took 0.062000 seconds in background
+[ 1158.315502] ueventd: 
+[ 1158.316208] init: Sending signal 9 to service 'exec 221 (/system/bin/halk-veille allume)' (pid 6187) process group...
+[ 1158.318789] libprocessgroup: Successfully killed process cgroup uid 0 pid 6187 in 0ms
+[ 1158.371003] audit: type=1325 audit(1798398099.484:495): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1158.374180] audit: type=1300 audit(1798398099.484:495): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1158.374432] audit: audit_lost=604 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1158.380782] audit: type=1327 audit(1798398099.484:495): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1158.385909] audit: type=1325 audit(1798398099.488:496): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1158.391149] audit: rate limit exceeded
+[ 1158.394153] sd 2:0:0:0: Power-on or device reset occurred
+[ 1158.396089] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1159.844240] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1161.859975] audit: type=1325 audit(1798398102.976:497): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1161.860111] audit: audit_lost=607 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1161.863042] audit: type=1300 audit(1798398102.976:497): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1161.865680] audit: rate limit exceeded
+[ 1161.871660] audit: type=1327 audit(1798398102.976:497): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1161.875316] audit: type=1325 audit(1798398102.976:498): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1163.549083] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1163.549089] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1163.550707] rust_binder: 528:712 reply to 6215 failed: BR_DEAD_REPLY
+[ 1165.055597] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1165.061253] init: starting service 'exec 222 (/system/bin/halk-veille eteint)'...
+[ 1165.117401] smpboot: CPU 1 is now offline
+[ 1165.119205] PM: suspend entry (deep)
+[ 1165.120285] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1165.129327] ueventd: 
+[ 1165.144749] init: Service 'exec 222 (/system/bin/halk-veille eteint)' (pid 6223) exited with status 0 oneshot service took 0.080000 seconds in background
+[ 1165.148220] init: Sending signal 9 to service 'exec 222 (/system/bin/halk-veille eteint)' (pid 6223) process group...
+[ 1165.150864] libprocessgroup: Successfully killed process cgroup uid 0 pid 6223 in 0ms
+[ 1165.155453] Filesystems sync: 0.035 seconds
+[ 1165.156500] Freezing user space processes
+[ 1165.159300] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1165.160921] OOM killer disabled.
+[ 1165.161661] Freezing remaining freezable tasks
+[ 1165.163541] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1165.165433] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1165.183524] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1165.782947] ACPI: PM: Preparing to enter system sleep state S3
+[ 1165.782997] ACPI: PM: Saving platform NVS memory
+[ 1165.783006] Disabling non-boot CPUs ...
+[ 1168.245274] ACPI: PM: Low-level resume complete
+[ 1168.245368] ACPI: PM: Restoring platform NVS memory
+[ 1168.247340] ACPI: PM: Waking up from system sleep state S3
+[ 1168.252551] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1168.255353] usb usb1: root hub lost power or was reset
+[ 1168.412207] ata2: found unknown device (class 0)
+[ 1168.531656] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1168.692184] OOM killer enabled.
+[ 1168.692915] Restarting tasks: Starting
+[ 1168.697987] Restarting tasks: Done
+[ 1168.698838] random: crng reseeded on system resumption
+[ 1168.700202] PM: suspend exit
+[ 1168.704243] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1168.706453] init: starting service 'exec 223 (/system/bin/halk-veille allume)'...
+[ 1168.732520] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1168.779348] init: Service 'exec 223 (/system/bin/halk-veille allume)' (pid 6232) exited with status 0 oneshot service took 0.061000 seconds in background
+[ 1168.788371] init: Sending signal 9 to service 'exec 223 (/system/bin/halk-veille allume)' (pid 6232) process group...
+[ 1168.791830] libprocessgroup: Successfully killed process cgroup uid 0 pid 6232 in 0ms
+[ 1168.792221] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1168.816497] ueventd: 
+[ 1168.849415] audit: type=1325 audit(1798398109.964:499): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1168.852701] audit: audit_lost=610 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1168.854342] audit: rate limit exceeded
+[ 1168.855373] audit: type=1300 audit(1798398109.964:499): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1168.862218] audit: type=1327 audit(1798398109.964:499): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1168.866120] audit: type=1325 audit(1798398109.968:500): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1168.867296] sd 2:0:0:0: Power-on or device reset occurred
+[ 1168.871279] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1170.308174] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1172.325590] audit: type=1325 audit(1798398113.440:501): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1172.327891] audit: audit_lost=613 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1172.328576] audit: type=1300 audit(1798398113.440:501): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1172.330199] audit: rate limit exceeded
+[ 1172.337981] audit: type=1327 audit(1798398113.440:501): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1172.341153] audit: type=1325 audit(1798398113.444:502): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1174.512246] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1174.512253] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1174.513883] rust_binder: 528:910 reply to 6260 failed: BR_DEAD_REPLY
+[ 1176.010119] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1176.013497] init: starting service 'exec 224 (/system/bin/halk-veille eteint)'...
+[ 1176.081845] smpboot: CPU 1 is now offline
+[ 1176.086198] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1176.099874] PM: suspend entry (deep)
+[ 1176.101395] init: Service 'exec 224 (/system/bin/halk-veille eteint)' (pid 6268) exited with status 0 oneshot service took 0.082000 seconds in background
+[ 1176.104883] ueventd: 
+[ 1176.105473] init: Sending signal 9 to service 'exec 224 (/system/bin/halk-veille eteint)' (pid 6268) process group...
+[ 1176.108164] libprocessgroup: Successfully killed process cgroup uid 0 pid 6268 in 0ms
+[ 1176.119935] Filesystems sync: 0.019 seconds
+[ 1176.120985] Freezing user space processes
+[ 1176.123603] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1176.125225] OOM killer disabled.
+[ 1176.125970] Freezing remaining freezable tasks
+[ 1176.128082] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1176.129996] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1176.156175] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1176.755034] ACPI: PM: Preparing to enter system sleep state S3
+[ 1176.755085] ACPI: PM: Saving platform NVS memory
+[ 1176.755094] Disabling non-boot CPUs ...
+[ 1179.207433] ACPI: PM: Low-level resume complete
+[ 1179.207528] ACPI: PM: Restoring platform NVS memory
+[ 1179.209490] ACPI: PM: Waking up from system sleep state S3
+[ 1179.214770] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1179.217577] usb usb1: root hub lost power or was reset
+[ 1179.374328] ata2: found unknown device (class 0)
+[ 1179.493805] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1179.654417] OOM killer enabled.
+[ 1179.655150] Restarting tasks: Starting
+[ 1179.660995] Restarting tasks: Done
+[ 1179.661888] random: crng reseeded on system resumption
+[ 1179.663063] PM: suspend exit
+[ 1179.668543] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1179.672544] init: starting service 'exec 225 (/system/bin/halk-veille allume)'...
+[ 1179.693837] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1179.746349] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1179.755883] init: Service 'exec 225 (/system/bin/halk-veille allume)' (pid 6277) exited with status 0 oneshot service took 0.074000 seconds in background
+[ 1179.761801] init: Sending signal 9 to service 'exec 225 (/system/bin/halk-veille allume)' (pid 6277) process group...
+[ 1179.764268] libprocessgroup: Successfully killed process cgroup uid 0 pid 6277 in 0ms
+[ 1179.766302] ueventd: 
+[ 1179.792594] sd 2:0:0:0: Power-on or device reset occurred
+[ 1179.795399] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1179.803732] audit: type=1325 audit(1798398120.918:503): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1179.807535] audit: audit_lost=616 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1179.809274] audit: rate limit exceeded
+[ 1179.810467] audit: type=1300 audit(1798398120.918:503): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1179.817727] audit: type=1327 audit(1798398120.918:503): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1179.821278] audit: type=1325 audit(1798398120.922:504): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1181.274300] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1183.288271] audit: type=1325 audit(1798398124.402:505): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1183.291225] audit: audit_lost=619 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1183.291517] audit: type=1300 audit(1798398124.402:505): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1183.293126] audit: rate limit exceeded
+[ 1183.300854] audit: type=1327 audit(1798398124.402:505): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1183.304387] audit: type=1325 audit(1798398124.406:506): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1185.478456] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1185.478463] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1185.480161] rust_binder: 528:712 reply to 6305 failed: BR_DEAD_REPLY
+[ 1186.988407] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1186.991997] init: starting service 'exec 226 (/system/bin/halk-veille eteint)'...
+[ 1187.043519] smpboot: CPU 1 is now offline
+[ 1187.045126] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1187.058588] PM: suspend entry (deep)
+[ 1187.064476] ueventd: 
+[ 1187.078390] init: Service 'exec 226 (/system/bin/halk-veille eteint)' (pid 6313) exited with status 0 oneshot service took 0.083000 seconds in background
+[ 1187.081955] init: Sending signal 9 to service 'exec 226 (/system/bin/halk-veille eteint)' (pid 6313) process group...
+[ 1187.084907] libprocessgroup: Successfully killed process cgroup uid 0 pid 6313 in 0ms
+[ 1187.093648] Filesystems sync: 0.033 seconds
+[ 1187.094730] Freezing user space processes
+[ 1187.097584] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1187.099300] OOM killer disabled.
+[ 1187.100082] Freezing remaining freezable tasks
+[ 1187.101700] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1187.103605] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1187.122280] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1187.721246] ACPI: PM: Preparing to enter system sleep state S3
+[ 1187.721301] ACPI: PM: Saving platform NVS memory
+[ 1187.721311] Disabling non-boot CPUs ...
+[ 1190.180451] ACPI: PM: Low-level resume complete
+[ 1190.180545] ACPI: PM: Restoring platform NVS memory
+[ 1190.182515] ACPI: PM: Waking up from system sleep state S3
+[ 1190.187868] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1190.191638] usb usb1: root hub lost power or was reset
+[ 1190.347235] ata2: found unknown device (class 0)
+[ 1190.470737] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1190.631414] OOM killer enabled.
+[ 1190.632150] Restarting tasks: Starting
+[ 1190.637596] Restarting tasks: Done
+[ 1190.638473] random: crng reseeded on system resumption
+[ 1190.639675] PM: suspend exit
+[ 1190.643743] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1190.645971] init: starting service 'exec 227 (/system/bin/halk-veille allume)'...
+[ 1190.671616] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1190.709893] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1190.721460] init: Service 'exec 227 (/system/bin/halk-veille allume)' (pid 6322) exited with status 0 oneshot service took 0.065000 seconds in background
+[ 1190.729883] init: Sending signal 9 to service 'exec 227 (/system/bin/halk-veille allume)' (pid 6322) process group...
+[ 1190.732361] libprocessgroup: Successfully killed process cgroup uid 0 pid 6322 in 0ms
+[ 1190.734687] ueventd: 
+[ 1190.786285] audit: type=1325 audit(1798398131.899:507): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1190.789453] audit: audit_lost=622 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1190.791329] audit: rate limit exceeded
+[ 1190.792308] audit: type=1300 audit(1798398131.899:507): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1190.798960] audit: type=1327 audit(1798398131.899:507): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1190.802190] audit: type=1325 audit(1798398131.903:508): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1190.802531] sd 2:0:0:0: Power-on or device reset occurred
+[ 1190.807056] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1192.247317] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1194.261389] audit: type=1325 audit(1798398135.375:509): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1194.262898] audit: audit_lost=625 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1194.265056] audit: type=1300 audit(1798398135.375:509): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1194.268714] audit: rate limit exceeded
+[ 1194.273487] audit: type=1327 audit(1798398135.375:509): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1194.277133] audit: type=1325 audit(1798398135.379:510): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1196.955664] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1196.955671] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1196.957338] rust_binder: 528:602 reply to 6350 failed: BR_DEAD_REPLY
+[ 1198.458739] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1198.462763] init: starting service 'exec 228 (/system/bin/halk-veille eteint)'...
+[ 1198.520951] smpboot: CPU 1 is now offline
+[ 1198.523329] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1198.534988] PM: suspend entry (deep)
+[ 1198.542639] ueventd: 
+[ 1198.556938] Filesystems sync: 0.021 seconds
+[ 1198.558043] Freezing user space processes
+[ 1198.561632] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1198.563323] OOM killer disabled.
+[ 1198.564068] Freezing remaining freezable tasks
+[ 1198.566405] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1198.568171] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1198.587235] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1199.185612] ACPI: PM: Preparing to enter system sleep state S3
+[ 1199.185658] ACPI: PM: Saving platform NVS memory
+[ 1199.185668] Disabling non-boot CPUs ...
+[ 1201.649873] ACPI: PM: Low-level resume complete
+[ 1201.649958] ACPI: PM: Restoring platform NVS memory
+[ 1201.651935] ACPI: PM: Waking up from system sleep state S3
+[ 1201.656410] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1201.658886] usb usb1: root hub lost power or was reset
+[ 1201.813173] ata2: found unknown device (class 0)
+[ 1201.932732] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1202.092553] OOM killer enabled.
+[ 1202.093330] Restarting tasks: Starting
+[ 1202.098083] init: Service 'exec 228 (/system/bin/halk-veille eteint)' (pid 6358) exited with status 0 oneshot service took 3.633000 seconds in background
+[ 1202.104617] Restarting tasks: Done
+[ 1202.105490] random: crng reseeded on system resumption
+[ 1202.106660] PM: suspend exit
+[ 1202.109958] init: Sending signal 9 to service 'exec 228 (/system/bin/halk-veille eteint)' (pid 6358) process group...
+[ 1202.120832] libprocessgroup: Successfully killed process cgroup uid 0 pid 6358 in 0ms
+[ 1202.128811] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1202.131041] init: starting service 'exec 229 (/system/bin/halk-veille allume)'...
+[ 1202.148749] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1202.205493] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1202.216723] init: Service 'exec 229 (/system/bin/halk-veille allume)' (pid 6367) exited with status 0 oneshot service took 0.076000 seconds in background
+[ 1202.221861] init: Sending signal 9 to service 'exec 229 (/system/bin/halk-veille allume)' (pid 6367) process group...
+[ 1202.224517] ueventd: 
+[ 1202.225253] libprocessgroup: Successfully killed process cgroup uid 0 pid 6367 in 0ms
+[ 1202.286766] audit: type=1325 audit(1798398143.400:511): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1202.290185] audit: audit_lost=628 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1202.291814] audit: rate limit exceeded
+[ 1202.292653] audit: type=1300 audit(1798398143.400:511): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1202.299993] audit: type=1327 audit(1798398143.400:511): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1202.303425] audit: type=1325 audit(1798398143.404:512): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1202.306499] sd 2:0:0:0: Power-on or device reset occurred
+[ 1202.308515] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1203.705201] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1205.720066] audit: type=1325 audit(1798398146.832:513): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1205.720214] audit: audit_lost=631 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1205.723164] audit: type=1300 audit(1798398146.832:513): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1205.724567] audit: rate limit exceeded
+[ 1205.732839] audit: type=1327 audit(1798398146.832:513): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1205.735869] audit: type=1325 audit(1798398146.832:514): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1207.307762] healthd: battery none chg=
+[ 1207.909706] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1207.909713] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1207.911343] rust_binder: 528:602 reply to 6395 failed: BR_DEAD_REPLY
+[ 1209.408055] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1209.415316] init: starting service 'exec 230 (/system/bin/halk-veille eteint)'...
+[ 1209.483946] init: Service 'exec 230 (/system/bin/halk-veille eteint)' (pid 6403) exited with status 0 oneshot service took 0.065000 seconds in background
+[ 1209.487177] init: Sending signal 9 to service 'exec 230 (/system/bin/halk-veille eteint)' (pid 6403) process group...
+[ 1209.491668] smpboot: CPU 1 is now offline
+[ 1209.492872] libprocessgroup: Successfully killed process cgroup uid 0 pid 6403 in 2ms
+[ 1209.495545] PM: suspend entry (deep)
+[ 1209.496568] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1209.505558] ueventd: 
+[ 1209.510536] Filesystems sync: 0.014 seconds
+[ 1209.511549] Freezing user space processes
+[ 1209.514295] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1209.515890] OOM killer disabled.
+[ 1209.516660] Freezing remaining freezable tasks
+[ 1209.518754] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1209.520469] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1209.537231] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1210.136061] ACPI: PM: Preparing to enter system sleep state S3
+[ 1210.136114] ACPI: PM: Saving platform NVS memory
+[ 1210.136124] Disabling non-boot CPUs ...
+[ 1212.604401] ACPI: PM: Low-level resume complete
+[ 1212.604495] ACPI: PM: Restoring platform NVS memory
+[ 1212.606429] ACPI: PM: Waking up from system sleep state S3
+[ 1212.611589] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1212.614461] usb usb1: root hub lost power or was reset
+[ 1212.771260] ata2: found unknown device (class 0)
+[ 1212.890746] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1213.051647] OOM killer enabled.
+[ 1213.052410] Restarting tasks: Starting
+[ 1213.061865] Restarting tasks: Done
+[ 1213.065703] random: crng reseeded on system resumption
+[ 1213.070302] PM: suspend exit
+[ 1213.082266] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1213.087814] init: starting service 'exec 231 (/system/bin/halk-veille allume)'...
+[ 1213.106773] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1213.137662] init: Service 'exec 231 (/system/bin/halk-veille allume)' (pid 6412) exited with status 0 oneshot service took 0.038000 seconds in background
+[ 1213.148528] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1213.157323] init: Sending signal 9 to service 'exec 231 (/system/bin/halk-veille allume)' (pid 6412) process group...
+[ 1213.158649] ueventd: 
+[ 1213.161600] libprocessgroup: Successfully killed process cgroup uid 0 pid 6412 in 0ms
+[ 1213.211731] audit: type=1325 audit(1798398154.327:515): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1213.215001] audit: audit_lost=634 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1213.216668] audit: rate limit exceeded
+[ 1213.217817] audit: type=1300 audit(1798398154.327:515): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1213.225317] audit: type=1327 audit(1798398154.327:515): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1213.228844] audit: type=1325 audit(1798398154.331:516): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1213.231983] sd 2:0:0:0: Power-on or device reset occurred
+[ 1213.234958] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1214.687342] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1216.700969] audit: type=1325 audit(1798398157.815:517): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1216.702773] audit: audit_lost=637 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1216.703682] audit: type=1300 audit(1798398157.815:517): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1216.705293] audit: rate limit exceeded
+[ 1216.712211] audit: type=1327 audit(1798398157.815:517): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1216.715323] audit: type=1325 audit(1798398157.819:518): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1218.390325] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1218.390333] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1218.394624] rust_binder: 528:715 reply to 6440 failed: BR_DEAD_REPLY
+[ 1226.187916] logd: logdr: UID=0 GID=0 PID=6468 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[ 1226.301128] logd: logdr: UID=0 GID=0 PID=6473 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[ 1226.715741] logd: logdr: UID=0 GID=0 PID=6478 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[ 1227.659663] input: Capot essai as /devices/virtual/input/input6
+[ 1227.660268] ueventd: LoadWithAliases was unable to load input:b0003v0001p0001e0001-e0,5,kramlsfw0,
+[ 1227.865540] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1227.865546] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1227.867283] rust_binder: 528:602 reply to 6497 failed: BR_DEAD_REPLY
+[ 1231.681200] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1231.686419] init: starting service 'exec 232 (/system/bin/halk-veille eteint)'...
+[ 1231.783572] init: Service 'exec 232 (/system/bin/halk-veille eteint)' (pid 6501) exited with status 0 oneshot service took 0.093000 seconds in background
+[ 1231.787766] init: Sending signal 9 to service 'exec 232 (/system/bin/halk-veille eteint)' (pid 6501) process group...
+[ 1231.791340] libprocessgroup: Successfully killed process cgroup uid 0 pid 6501 in 0ms
+[ 1231.912719] smpboot: CPU 1 is now offline
+[ 1231.915214] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1231.923991] PM: suspend entry (deep)
+[ 1231.925053] ueventd: 
+[ 1231.962193] Filesystems sync: 0.037 seconds
+[ 1231.963280] Freezing user space processes
+[ 1231.966676] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1231.968326] OOM killer disabled.
+[ 1231.969063] Freezing remaining freezable tasks
+[ 1231.971306] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1231.973058] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1231.998657] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1232.598249] ACPI: PM: Preparing to enter system sleep state S3
+[ 1232.598301] ACPI: PM: Saving platform NVS memory
+[ 1232.598311] Disabling non-boot CPUs ...
+[ 1233.659487] ACPI: PM: Low-level resume complete
+[ 1233.659582] ACPI: PM: Restoring platform NVS memory
+[ 1233.661560] ACPI: PM: Waking up from system sleep state S3
+[ 1233.666861] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1233.669448] usb usb1: root hub lost power or was reset
+[ 1233.826299] ata2: found unknown device (class 0)
+[ 1233.949729] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1234.110343] OOM killer enabled.
+[ 1234.111063] Restarting tasks: Starting
+[ 1234.124022] Restarting tasks: Done
+[ 1234.124854] random: crng reseeded on system resumption
+[ 1234.126857] PM: suspend exit
+[ 1234.128763] sd 2:0:0:0: Power-on or device reset occurred
+[ 1234.130473] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1234.196588] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1234.199109] init: starting service 'exec 233 (/system/bin/halk-veille allume)'...
+[ 1234.223324] init: Service 'exec 233 (/system/bin/halk-veille allume)' (pid 6510) exited with status 0 oneshot service took 0.022000 seconds in background
+[ 1234.227470] init: Sending signal 9 to service 'exec 233 (/system/bin/halk-veille allume)' (pid 6510) process group...
+[ 1234.230260] libprocessgroup: Successfully killed process cgroup uid 0 pid 6510 in 0ms
+[ 1234.274450] ueventd: LoadWithAliases was unable to load input:b0003v0001p0001e0001-e0,5,kramlsfw0,
+[ 1234.313730] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1234.333249] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1234.344733] ueventd: 
+[ 1234.436764] audit: type=1325 audit(1798398175.550:519): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1234.440407] audit: audit_lost=640 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1234.441603] audit: type=1300 audit(1798398175.550:519): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1234.442369] audit: rate limit exceeded
+[ 1234.452489] audit: type=1327 audit(1798398175.550:519): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1234.455994] audit: type=1325 audit(1798398175.554:520): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1235.718338] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1237.749262] audit: type=1325 audit(1798398178.862:521): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1237.749413] audit: audit_lost=643 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1237.752501] audit: type=1300 audit(1798398178.862:521): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1237.754068] audit: rate limit exceeded
+[ 1237.760892] audit: type=1327 audit(1798398178.862:521): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1237.764924] audit: type=1325 audit(1798398178.862:522): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1310.347554] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[ 1310.347560] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[ 1310.349236] rust_binder: 528:602 reply to 6539 failed: BR_DEAD_REPLY
+[ 1310.927291] init: processing action (halk.alarme=*) from (/system/etc/init/halk.rc:38)
+[ 1310.931358] init: starting service 'exec 234 (/system/bin/halk-veille alarme)'...
+[ 1310.965192] init: Service 'exec 234 (/system/bin/halk-veille alarme)' (pid 6570) exited with status 0 oneshot service took 0.031000 seconds in background
+[ 1310.969692] init: Sending signal 9 to service 'exec 234 (/system/bin/halk-veille alarme)' (pid 6570) process group...
+[ 1310.972359] libprocessgroup: Successfully killed process cgroup uid 0 pid 6570 in 0ms
+[ 1322.479112] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:32)
+[ 1322.482074] init: starting service 'exec 235 (/system/bin/halk-veille eteint)'...
+[ 1322.590086] init: Service 'exec 235 (/system/bin/halk-veille eteint)' (pid 6594) exited with status 0 oneshot service took 0.105000 seconds in background
+[ 1322.594637] init: Sending signal 9 to service 'exec 235 (/system/bin/halk-veille eteint)' (pid 6594) process group...
+[ 1322.598449] libprocessgroup: Successfully killed process cgroup uid 0 pid 6594 in 0ms
+[ 1322.815580] smpboot: CPU 1 is now offline
+[ 1322.818154] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1322.829670] PM: suspend entry (deep)
+[ 1322.835779] ueventd: 
+[ 1322.877710] Filesystems sync: 0.047 seconds
+[ 1322.878659] Freezing user space processes
+[ 1322.883829] Freezing user space processes completed (elapsed 0.004 seconds)
+[ 1322.885386] OOM killer disabled.
+[ 1322.886076] Freezing remaining freezable tasks
+[ 1322.888137] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1322.889729] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1322.906208] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[ 1323.504753] ACPI: PM: Preparing to enter system sleep state S3
+[ 1323.504812] ACPI: PM: Saving platform NVS memory
+[ 1323.504823] Disabling non-boot CPUs ...
+[ 1459.498408] ACPI: PM: Low-level resume complete
+[ 1459.498482] ACPI: PM: Restoring platform NVS memory
+[ 1459.500387] ACPI: PM: Waking up from system sleep state S3
+[ 1459.504745] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[ 1459.507262] usb usb1: root hub lost power or was reset
+[ 1459.661407] ata2: found unknown device (class 0)
+[ 1459.784995] usb 1-1: reset high-speed USB device number 2 using ehci-pci
+[ 1459.945926] OOM killer enabled.
+[ 1459.946684] Restarting tasks: Starting
+[ 1459.953209] Restarting tasks: Done
+[ 1459.954109] random: crng reseeded on system resumption
+[ 1459.956380] PM: suspend exit
+[ 1459.959699] sd 2:0:0:0: Power-on or device reset occurred
+[ 1459.961421] ueventd: LoadWithAliases was unable to load scsi:t-0x00
+[ 1460.007170] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:35)
+[ 1460.010833] init: starting service 'exec 236 (/system/bin/halk-veille allume)'...
+[ 1460.028979] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[ 1460.054913] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[ 1460.065010] ueventd: 
+[ 1460.073868] init: Service 'exec 236 (/system/bin/halk-veille allume)' (pid 6604) exited with status 0 oneshot service took 0.056000 seconds in background
+[ 1460.077744] init: Sending signal 9 to service 'exec 236 (/system/bin/halk-veille allume)' (pid 6604) process group...
+[ 1460.080609] libprocessgroup: Successfully killed process cgroup uid 0 pid 6604 in 0ms
+[ 1460.187273] audit: type=1325 audit(1798398401.300:523): table=mangle family=2 entries=31 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1460.190613] audit: type=1300 audit(1798398401.300:523): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1460.190765] audit: audit_lost=646 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1460.197650] audit: type=1327 audit(1798398401.300:523): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1460.197662] audit: type=1325 audit(1798398401.304:524): table=mangle family=10 entries=30 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1460.205342] audit: rate limit exceeded
+[ 1461.569447] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[ 1463.619927] audit: type=1325 audit(1798398404.732:525): table=mangle family=2 entries=30 op=xt_replace pid=454 subj=u:r:netd:s0 comm="iptables-restor"
+[ 1463.620137] audit: audit_lost=649 audit_rate_limit=5 audit_backlog_limit=8192
+[ 1463.623496] audit: type=1300 audit(1798398404.732:525): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7b0974e11800 items=0 ppid=408 pid=454 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[ 1463.625511] audit: rate limit exceeded
+[ 1463.633135] audit: type=1327 audit(1798398404.732:525): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[ 1463.638274] audit: type=1325 audit(1798398404.732:526): table=mangle family=10 entries=29 op=xt_replace pid=455 subj=u:r:netd:s0 comm="ip6tables-resto"
+[ 1479.229144] init: processing action (halk.alarme=*) from (/system/etc/init/halk.rc:38)
+[ 1479.231177] init: starting service 'exec 237 (/system/bin/halk-veille alarme)'...
+[ 1479.271578] init: Service 'exec 237 (/system/bin/halk-veille alarme)' (pid 6643) exited with status 0 oneshot service took 0.037000 seconds in background
+[ 1479.274916] init: Sending signal 9 to service 'exec 237 (/system/bin/halk-veille alarme)' (pid 6643) process group...
+[ 1479.277442] libprocessgroup: Successfully killed process cgroup uid 0 pid 6643 in 0ms
