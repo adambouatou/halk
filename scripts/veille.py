@@ -36,8 +36,8 @@ def dort(): # veille legere : la machine virtuelle ne le signale pas, on regarde
 def reveille(i=0): mon('system_wakeup' if not leger else 'system_powerdown' if i%2 else 'sendkey shift',.1)
 def stats(): return sh('for f in success fail failed_freeze failed_prepare failed_suspend failed_suspend_noirq failed_resume last_failed_dev last_failed_step; do echo "$f=$(cat /sys/power/suspend_stats/$f)"; done').split('\n')
 sp.run('timeout 30 adb -s 127.0.0.1:5555 root; sleep 6; timeout 20 adb connect 127.0.0.1:5555; sleep 2',shell=True); garde['x']=1
-sh('settings put system screen_off_timeout 1800000; mkdir -p /data/local/tmp; r=$(find /system/media/audio /system/product/media/audio -name "*.ogg" | grep ringtone | head -1); mkdir -p /sdcard/Music; cp $r /sdcard/Music/essai.ogg; runcon u:r:shell:s0 content call --uri content://media/ --method scan_volume --arg external_primary >/dev/null; sleep 6; runcon u:r:shell:s0 content query --uri content://media/external/audio/media --projection _id:_data | grep -o "_id=[0-9]*" | tail -1 | cut -d= -f2 > /data/local/tmp/i',60)
-dit('fichier : '+sh('cat /data/local/tmp/i').strip())
+sh('settings put system screen_off_timeout 1800000; mkdir -p /data/local/tmp; r=$(find /system/media/audio /system/product/media/audio -name "*.ogg" | grep ringtone | head -1); mkdir -p /sdcard/Music; cp $r /sdcard/Music/essai.ogg; content call --uri content://media/ --method scan_volume --arg external_primary >/dev/null; sleep 6; content query --uri content://media/external/audio/media --projection _id:_data | grep -o "_id=[0-9]*" | tail -1 | cut -d= -f2 > /data/local/tmp/i',60)
+sh('echo 1 > /sys/power/pm_debug_messages; echo 1 > /sys/power/pm_print_times; echo 1 > /proc/sys/kernel/printk_devkmsg'); dit('fichier : '+sh('cat /data/local/tmp/i').strip())
 def cycle(nom,son,d,avant=''):
     if son: sh('am start -W -a android.intent.action.VIEW -t audio/ogg -d content://media/external/audio/media/$(cat /data/local/tmp/i) -p com.android.music >/dev/null; sleep 5',30)
     e=sh('head -1 /proc/asound/card0/pcm0p/sub0/status').strip()
@@ -48,8 +48,7 @@ def cycle(nom,son,d,avant=''):
         sp.run('timeout 10 adb disconnect 127.0.0.1:5555; timeout 10 adb connect 127.0.0.1:5555',shell=True,stdout=sp.DEVNULL)
         if k==3: reveille(0); touche='TOUCHE '
     dit(f'{nom} : {e} ; {touche}'+sh('cat /data/local/tmp/b; echo avant; cat /data/local/tmp/a; grep -E "rtc_time|alrm|alarm_IRQ|HPET" /data/local/tmp/r').replace('\n',' | ')); sh('input keyevent WAKEUP; am force-stop com.android.music; rm /data/local/tmp/b'); time.sleep(5)
-for q in range(3): cycle('sans son 12',False,12)
-for q in range(3): cycle('avec son 12',True,12)
-for q in range(2): cycle('sans son 60',False,60)
-for q in range(2): cycle('avec son 60',True,60)
+for q in range(4): cycle('avec son 12',True,12)
+for q in range(3): cycle('avec son 60',True,60)
+cycle('sans son 12',False,12)
 dit('FIN'); sys.exit()
