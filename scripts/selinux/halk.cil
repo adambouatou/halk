@@ -78,6 +78,7 @@
 (call halk_ecrire (halk vendor_data_file)) (allow halk vendor_data_file (file (create)))
 (allow halk system_data_file halk_rd) (allow halk system_data_root_file halk_rd) (allow halk wifi_data_file halk_wd) (allow halk wifi_data_file halk_w)
 (allow halk misc_user_data_file halk_rd)
+(allow halk shell_data_file (dir (search write add_name remove_name getattr))) (allow halk shell_data_file halk_w) ; verrou de alsa_ctl
 ; reseau : etat des cartes, telechargement du micrologiciel b43
 (allow halk self (bluetooth_socket (create ioctl bind getopt setopt read write))) (allowx halk self (ioctl bluetooth_socket (0x48d2 0x48d3))) (allow halk self (netlink_route_socket (create read write nlmsg_read bind getattr setopt)))
 ; proprietes
@@ -102,7 +103,7 @@
 (dontaudit kernel halk_pilotes (process (noatsecure)))
 (typetransition kernel toolbox_exec process halk_pilotes)
 (allow halk_pilotes toolbox_exec (file (entrypoint read getattr map execute open)))
-(allow halk_pilotes kernel (process (sigchld))) (allow halk_pilotes kernel (fd (use))) (allow halk_pilotes kernel (system (module_request))) (allow halk_pilotes kernel (key (search write link)))
+(allow halk_pilotes kernel (process (sigchld))) (allow halk_pilotes kernel (fd (use))) (allow halk_pilotes kernel (system (module_request))) (allow halk_pilotes kernel (key (search write link))) (allow halk_pilotes self (key (search write link))) (allow kernel halk_pilotes (key (search))) (allow kernel self (system (module_request)))
 (allow halk_pilotes self (capability (sys_module)))
 (allow halk_pilotes system_lib_file (system (module_load))) (allow halk_pilotes system_file (system (module_load))) (call halk_lire (halk_pilotes system_lib_file)) (call halk_lire (halk_pilotes system_file))
 (allow halk_pilotes proc_modules halk_r) (allow halk_pilotes proc_cmdline halk_r) (allow halk_pilotes sysfs halk_rd) (allow halk_pilotes sysfs halk_r) (allow halk_pilotes sysfs halk_l) (allow halk_pilotes kmsg_device (chr_file (write open)))
@@ -114,7 +115,12 @@
 (allow kernel input_device (chr_file (unlink getattr setattr))) (allow kernel audio_device (chr_file (unlink getattr setattr))) (allow kernel video_device (chr_file (unlink getattr setattr))) (allow kernel usb_device (chr_file (unlink getattr setattr))) (allow kernel tty_device (chr_file (unlink getattr setattr))) (allow kernel gpu_device (chr_file (unlink getattr setattr))) (allow kernel graphics_device (chr_file (unlink getattr setattr))) (allow kernel uhid_device (chr_file (unlink getattr setattr))) (allow kernel block_device (blk_file (unlink getattr setattr))) (allow kernel halk_disque (blk_file (unlink getattr setattr)))
 (allow kernel input_device halk_wd) (allow kernel audio_device halk_wd) (allow kernel usb_device halk_wd) (allow kernel gpu_device halk_wd) (allow kernel block_device halk_wd)
 
+; dossiers vus par "mount", "ps" et "df" : sans interet pour ces services
+(dontaudit halk cache_file (dir (getattr))) (dontaudit halk linkerconfig_file (dir (getattr))) (dontaudit halk mnt_user_file (dir (getattr))) (dontaudit halk self (capability (sys_ptrace dac_override dac_read_search)))
+(allowx halk loop_device (ioctl blk_file (range 0x4c00 0x4c82))) (allow halk selinuxfs halk_rd) (allow halk selinuxfs halk_r)
+
 ; ---- affichage de HALK : images partagees en memoire (memfd de l'allocateur), sans carte graphique
+(typeattributeset mlstrustedobject (hal_graphics_allocator_default_tmpfs))
 (macro halk_image ((type d)) (allow d hal_graphics_allocator_default_tmpfs (file (read write getattr map))) (allow d hal_graphics_allocator_default (fd (use))))
 (call halk_image (surfaceflinger)) (call halk_image (system_server)) (call halk_image (hal_graphics_composer_default)) (call halk_image (mediacodec)) (call halk_image (mediaserver)) (call halk_image (cameraserver)) (call halk_image (bootanim)) (call halk_image (hal_camera_default)) (call halk_image (mediaswcodec))
 (allow appdomain hal_graphics_allocator_default_tmpfs (file (read write getattr map))) (allow appdomain hal_graphics_allocator_default (fd (use)))

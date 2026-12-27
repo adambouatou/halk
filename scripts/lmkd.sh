@@ -1,7 +1,8 @@
 #!/system/bin/sh
 # Essais seulement : suit lmkd depuis le demarrage
 grep -q halk.essai=1 /proc/cmdline || grep -qx HALK-ESSAI /sys/class/dmi/id/product_name || exit 0
-[ "$(getenforce)" = Enforcing ] && exit 0
+if [ "$(getenforce)" = Enforcing ]; then # les plantages sont recopies sur la console, meme si Android ne demarre pas
+  logcat -b crash,system,main -v brief '*:E' | head -n 1500 | while read -r l; do echo "journal: $l" > /dev/kmsg; done; exit 0; fi
 echo 40000 > /sys/module/halk_sse4/parameters/trace
 mkdir -p /data/local/tmp; o=/data/local/tmp/lmkd.txt; echo "debut" > $o; chmod 666 $o
 logcat -v uptime -s lowmemorykiller:V lmkd:V | head -n 400 >> $o &
