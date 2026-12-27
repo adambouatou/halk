@@ -25,4 +25,4 @@ if [ "$(sha512sum a.tar.bz2 2>/dev/null | cut -d' ' -f1)" = $s ]; then
 else echo "empreinte incorrecte ou telechargement impossible"; fi
 cd /; rm -rf $T; echo "b43 : $(ls $D/b43 2>/dev/null | wc -l) fichiers installes"
 [ "$1" = essai ] && exit 0
-charge && { svc wifi disable; sleep 2; svc wifi enable; }
+charge && { cmd wifi set-wifi-enabled disabled; sleep 2; cmd wifi set-wifi-enabled enabled; }

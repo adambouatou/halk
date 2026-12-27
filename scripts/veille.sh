@@ -23,11 +23,13 @@ case $1 in
   eteint) if [ "$(getprop halk.veille)" = active ]; then horloge; touch $M; sync $M; log -t halk "marque posee"; fi;;
   allume) if [ -e $M ]; then rm $M; log -t halk "marque retiree"; [ -e $N ] && rm $N; fi;;
   arret) [ -e $M ] && rm $M; sync;;
-  alarmes) # surveille les reglages : Android y note le prochain reveil de l'utilisateur
-    $0 alarme; exec inotifyd $0 /data/system/users/0:wy;;
-  alarme|w|y) case "$3" in ""|settings_system.xml) ;; *) exit 0;; esac
-    t=$(dumpsys alarm | sed -n '/Next alarm clock information/,/^$/s/.*user:0 .*time:\([0-9]*\).*/\1/p' | head -1); [ -n "$t" ] && t=$((t/1000)) || t=0
-    [ "$t" = "$(cat $A 2>/dev/null)" ] && exit 0
+  alarmes) # utilisateur "system" : Android note le prochain reveil dans ce fichier de reglages
+    $0 lire; exec inotifyd $0 /data/system/users/0:wy;;
+  lire|w|y) case "$3" in ""|settings_system.xml) ;; *) exit 0;; esac
+    # heure en millisecondes, trop grande pour les calculs du shell : on retire les trois derniers chiffres
+    t=$(dumpsys alarm | sed -n '/Next alarm clock information/,/^$/s/.*user:0 .*time:\([0-9]*\)[0-9][0-9][0-9]\([^0-9].*\)*$/\1/p' | head -1)
+    [ "${t:-0}" = "$(getprop halk.alarme)" ] || setprop halk.alarme "${t:-0}";;
+  alarme) t=$(getprop halk.alarme); [ "$t" = "$(cat $A 2>/dev/null)" ] && exit 0
     echo $t > $A; horloge; log -t halk "prochain reveil : $t, horloge : $(cat $R/wakealarm)";;
 esac
 exit 0

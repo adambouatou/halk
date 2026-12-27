@@ -17,7 +17,7 @@ if grep -q halk.essai=1 /proc/cmdline || grep -q HALK-ESSAI /sys/class/dmi/id/pr
   setprop service.adb.listen_addrs tcp:5555; setprop ctl.restart adbd
   # disque d'essai (etiquette HALKTEST) : commandes executees en root, seulement en machine virtuelle d'essai
   d=$(blkid /dev/block/[hmnsv]* | grep HALKTEST | cut -d: -f1 | head -1)
-  if [ -n "$d" ]; then mkdir -p /mnt/halktest; mount -t ext4 "$d" /mnt/halktest && sh /mnt/halktest/essai.sh > /mnt/halktest/sortie.txt 2>&1; sync; fi
+  if [ -n "$d" ] && [ "$(getenforce)" != Enforcing ]; then mkdir -p /mnt/halktest; mount -t ext4 "$d" /mnt/halktest && sh /mnt/halktest/essai.sh > /mnt/halktest/sortie.txt 2>&1; sync; fi
   exit 0
 fi
 settings put global adb_enabled 0; settings put global adb_wifi_enabled 0

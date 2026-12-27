@@ -36,7 +36,7 @@ essai(){ # nom processeur memoire noyau initrd delai
   while [ $(( $(date +%s) - s )) -lt "$6" ] && kill -0 $p 2>/dev/null; do sleep 10; adb connect 127.0.0.1:5555 >/dev/null 2>&1
     [ "$(timeout 20 adb -s 127.0.0.1:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { ok=oui; break; }; done
   note "| $n | $2 | $3 Mo | demarre : $ok | $(( $(date +%s) - s )) s |"
-  [ $n = wifi ] && sleep 250
+  [ $n = wifi ] && { adb -s 127.0.0.1:5555 root; sleep 6; adb connect 127.0.0.1:5555; sleep 2; timeout 30 adb -s 127.0.0.1:5555 shell 'mkdir -p /mnt/halktest; mount -t ext4 $(blkid /dev/block/[hmnsv]* | grep HALKTEST | cut -d: -f1 | head -1) /mnt/halktest; setsid sh -c "sh /mnt/halktest/essai.sh > /mnt/halktest/sortie.txt 2>&1; sync" >/dev/null 2>&1 < /dev/null &'; sleep 250; }
   if [ $ok = oui ]; then sleep ${ATTENTE:-60}; A="timeout 25 adb -s 127.0.0.1:5555 shell"; $A settings put system screen_off_timeout 1800000
     { $A uname -a; $A getprop ro.build.version.release; $A getprop ro.build.version.sdk; $A cat /proc/meminfo; $A cat /sys/module/halk_sse4/parameters/count /sys/module/halk_sse4/parameters/exceptions; $A cat /sys/module/halk_sse4/parameters/histo; $A cat /proc/vmstat; $A dumpsys meminfo; $A ps -A -o RSS,LABEL,NAME; } > rapport/$n-android.txt 2>&1
     $A cat /data/local/tmp/lmkd.txt > rapport/$n-lmkd.txt 2>&1; $A cat /data/local/tmp/temps.txt > rapport/$n-temps.txt; $A cat /data/local/tmp/amorcage.txt > rapport/$n-amorcage.txt

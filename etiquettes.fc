@@ -719,6 +719,12 @@
 /vendor/bin/hw/android\.hardware\.graphics\.allocator@4\.0-service\.minigbm_gbm_mesa        u:object_r:hal_graphics_allocator_default_exec:s0
 /system/bin/halk-[a-z0-9]+      u:object_r:halk_exec:s0
 /data/halk(/.*)?                u:object_r:halk_data_file:s0
+/system/vendor/bin/boringssl_self_test(32|64)?      u:object_r:vendor_boringssl_self_test_exec:s0
+/system/vendor/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.software      u:object_r:hal_gatekeeper_default_exec:s0
+/system/vendor/bin/hw/android\.hardware\.media\.c2@1\.[0-9]-(ffmpeg-)?service.*      u:object_r:mediacodec_exec:s0
+/system/vendor/bin/hw/android\.hardware\.bluetooth@1\.1-service\.(vbt|btlinux)      u:object_r:hal_bluetooth_btlinux_exec:s0
+/dev/block/(sd[a-z]+|hd[a-z]+|vd[a-z]+)[0-9]*      u:object_r:halk_disque:s0
+/dev/block/(mmcblk[0-9]+(p[0-9]+)?|nvme[0-9]+n[0-9]+(p[0-9]+)?|nbd[0-9]+(p[0-9]+)?)      u:object_r:halk_disque:s0
 
 /(vendor|system/vendor)/bin/hw/android\.hardware\.atrace@1\.0-service         u:object_r:hal_atrace_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.audio(@2\.0-|\.)service     u:object_r:hal_audio_default_exec:s0

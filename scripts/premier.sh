@@ -20,7 +20,7 @@ svc power shutdown
 S
 bash scripts/disque-essai.sh hote2 img/hote2.img 200M
 qemu-img create -q -f qcow2 -b halk.img -F raw img/premier.qcow2
-timeout 700 qemu-system-x86_64 -accel kvm -cpu Nehalem -smp 4 -m 2048 -display none -vga virtio -serial file:rapport/premier-serie.txt -nic none -smbios type=1,product=HALK-ESSAI \
+timeout 700 qemu-system-x86_64 -accel kvm -cpu Nehalem -smp 4 -m 2048 -display none -vga virtio -serial file:rapport/premier-serie.txt -nic none -smbios type=1,product=HALK-ESSAI-PREPARATION \
   -drive file=img/premier.qcow2,format=qcow2,if=none,id=h,cache=unsafe -device ide-hd,drive=h -drive file=img/hote2.img,format=raw,if=virtio,cache=unsafe || true
 mkdir -p t e; sudo mount -o loop img/hote2.img t; sudo cp t/sortie.txt "$R/premier.txt" || true; sudo chmod a+r "$R/premier.txt" || true; sudo umount t; rm -f img/hote2.img
 grep -q PRET "$R/premier.txt" || { echo "PREMIER DEMARRAGE SANS RESULTAT"; rm -f img/premier.qcow2; exit 1; }
