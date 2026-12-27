@@ -48,9 +48,9 @@ bash scripts/capot.sh
 convert -size 1024x640 gradient:'#17465a'-'#0a1a24' -quality 88 fond.jpg; sudo install -m 644 fond.jpg arbre/system/etc/halk-fond.jpg; sudo install -m 644 scripts/halk-composants.xml arbre/system/etc/sysconfig/halk-composants.xml
 sudo install -o 0 -g 2000 -m 755 scripts/temps.sh arbre/system/bin/halk-temps
 sudo tee -a arbre/system/build.prop < scripts/halk.prop >/dev/null
-# detection du materiel (init.sh d'Android-x86) : dans le domaine SELinux de HALK et non dans celui d'init
+# detection du materiel (init.sh d'Android-x86), avec les groupes dont elle a besoin (sans passe-droit sur les fichiers des autres) : dans le domaine SELinux de HALK et non dans celui d'init
 printf '#!/system/bin/sh\n. /system/etc/init.sh\n' > materiel.sh; sudo install -o 0 -g 2000 -m 755 materiel.sh arbre/system/bin/halk-materiel
-sudo sed -i -E 's#exec u:r:init:s0 -- /system/bin/logwrapper /system/bin/sh /system/etc/init.sh#exec - -- /system/bin/halk-materiel#' arbre/init.*.rc; sudo grep -n halk-materiel arbre/init.*.rc
+sudo sed -i -E 's#exec u:r:init:s0 -- /system/bin/logwrapper /system/bin/sh /system/etc/init.sh#exec - root root system audio wifi bluetooth input graphics log -- /system/bin/halk-materiel#' arbre/init.*.rc; sudo grep -n halk-materiel arbre/init.*.rc
 # alsa_ctl : verrou deplace dans le dossier de HALK (meme longueur ; pas a cote de ses reglages, ou il se bloquerait lui-meme), le dossier d'essai d'adb lui est interdit
 for f in $(sudo find arbre/system -name alsa_ctl -type f); do sudo grep -c -a '/data/local/tmp' $f; sudo sed -i 's#/data/local/tmp#/data/halk/////#g' $f; echo "verrou deplace : $f"; done
 bash scripts/regles.sh arbre

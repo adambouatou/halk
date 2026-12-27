@@ -117,7 +117,7 @@
 (dontaudit init proc (file (write))) (dontaudit init sysfs (file (setattr))) (dontaudit platform_app vendor_default_prop (file (read getattr map open))) (dontaudit system_server default_android_hwservice (hwservice_manager (find))) (dontaudit vold hal_bootctl_hwservice (hwservice_manager (find)))
 (allow crash_dump unlabeled (dir (search)))
 ; dossiers vus par "mount", "ps" et "df" : sans interet pour ces services
-(dontaudit halk cache_file (dir (getattr))) (dontaudit halk linkerconfig_file (dir (getattr))) (dontaudit halk mnt_user_file (dir (getattr))) (dontaudit halk self (capability (sys_ptrace dac_override dac_read_search)))
+(dontaudit halk cache_file (dir (getattr))) (dontaudit halk linkerconfig_file (dir (getattr))) (dontaudit halk mnt_user_file (dir (getattr))) (dontaudit halk self (capability (sys_ptrace)))
 (allowx halk loop_device (ioctl blk_file (range 0x4c00 0x4c82))) (allow halk selinuxfs halk_rd) (allow halk selinuxfs halk_r)
 
 ; ---- affichage de HALK : images partagees en memoire (memfd de l'allocateur), sans carte graphique
