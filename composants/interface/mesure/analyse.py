@@ -5,7 +5,9 @@ for l in gzip.open(R+'/images.txt.gz','rt',errors='replace'):
     if m: F.append((float(m[1]),*map(int,m.groups()[1:])))
 print(f'\n{len(F)} envois a l\'ecran releves\n\n| Serie | Ouvertures | 1re image, mediane | la plus lente | > 100 ms | images du mouvement | en 1 periode | 2 images perdues de suite | la plus longue |\n|---|---|---|---|---|---|---|---|---|')
 for f in sorted(glob.glob(R+'/*.json')):
-    d=json.load(open(f)); E=d['evenements']; prem=[]; inter=[]
+    d=json.load(open(f))
+    if 'recherche' in f: T=d; continue
+    E=d['evenements']; prem=[]; inter=[]
     vrai=[m[1] for l in d['application'] for m in [re.search(r': (OUVRE|FERME) ',l)] if m]; assert len(vrai)==len(E),(f,len(vrai),len(E)) # ce que le menu a reellement fait
     for i,((_,t),s) in enumerate(zip(E,vrai)):
         fin=min(t+1.0,E[i+1][1] if i+1<len(E) else t+1.0); v=[]
@@ -14,3 +16,5 @@ for f in sorted(glob.glob(R+'/*.json')):
         if s=='OUVRE': prem.append((v[0]-t)*1000 if v else 9999)
         inter+=[(b-a)*1000 for a,b in zip(v,v[1:]) if b-v[0]<(.23 if s=='OUVRE' else .13)] # au-dela, le mouvement est fini : l'image suivante vient d'ailleurs
     p=sorted(prem); n=max(1,len(inter)); print(f"| {d['nom']} | {len(p)} | {p[len(p)//2]:.0f} ms | {p[-1]:.0f} ms | {sum(x>100 for x in p)} | {len(inter)} | {100*sum(x<=25 for x in inter)/n:.1f} % | {sum(x>41.7 for x in inter)} | {max(inter,default=0):.0f} ms |")
+
+v=sorted(min([(x[0]-t)*1000 for x in F if x[0]>t] or [9999]) for _,t in T['evenements']); print(f"\nRecherche : {len(v)} touches, image a jour en {v[len(v)//2]:.0f} ms (mediane), {v[-1]:.0f} ms au pire, {sum(x>100 for x in v)} au-dela de 100 ms ; contenus refaits {sum('REFAIT touche' in l for l in T['application'])}")

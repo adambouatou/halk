@@ -28,4 +28,36 @@ def serie(nom,n,quoi='clic',pause=1.5):
             if i==0 and s=='OUVRE': photo(nom)
     json.dump({'nom':nom,'evenements':e,'application':[l for l in sh('logcat -d -s HALKV:*').splitlines() if 'HALKV' in l]},open(f'rapport/{nom}.json','w'),indent=0)
     print(nom,len(e),flush=True)
-if __name__=='__main__': serie(sys.argv[1],int(sys.argv[2]),*(sys.argv[3:4]))
+def tape(k): t=time.time(); qmp('input-send-event',events=[{'type':'key','data':{'down':True,'key':{'type':'qcode','data':k}}}]); time.sleep(.03); qmp('input-send-event',events=[{'type':'key','data':{'down':False,'key':{'type':'qcode','data':k}}}]); return t
+def journal(): return [l for l in sh('logcat -d -s HALKV:*').splitlines() if 'HALKV' in l]
+def ferme():
+    if re.findall(r': (OUVRE|FERME) ',sh('logcat -d -s HALKV:*'))[-1:]==['OUVRE']: clic(800,300); time.sleep(2)
+def frappe(nom):
+    ferme(); sh('logcat -c'); e=[]
+    for mot in ('par','horl','calc','mis','fich','gal','aur','doc','res','mag'):
+        clic(36,566); time.sleep(2)
+        for c in mot: e.append([mot,tape(c)]); time.sleep(.5)
+        if mot=='par': photo(nom)
+        for c in mot: e.append(['efface',tape('backspace')]); time.sleep(.5)
+        if mot=='mag': photo(nom+'-vide')
+        tape('esc'); time.sleep(1.5)
+    json.dump({'nom':nom,'evenements':e,'application':journal()},open(f'rapport/{nom}.json','w'),indent=0)
+def devant(): m=re.search(r'topResumedActivity=.*? ([\w.]+)/',sh('dumpsys activity activities')); return m[1] if m else '?'
+def fonctions():
+    ferme(); sh('input keyevent HOME'); time.sleep(3); sh('logcat -c'); noms=['com.amaze.filemanager','org.eu.droid_ng.jellyfish','com.android.gallery3d','com.android.settings','com.android.deskclock','com.android.calculator2','com.android.documentsui','com.aurora.store','com.machiav3lli.fdroid','de.marmaro.krt.ffupdater','org.blissos.ethernetmanager']; bon=0
+    for i,n in enumerate(noms):
+        clic(36,566); time.sleep(1); clic(71+i%6*86.67,375+i//6*94)
+        for _ in range(8):
+            time.sleep(1.5); d=devant()
+            if d==n: break
+        bon+=d==n; print('clic',n,'->','bon' if d==n else 'ECHEC : '+d); photo('appli-%02d'%i); sh('input keyevent HOME'); time.sleep(1.5)
+    cl=0
+    for mot,n in (('regl','com.android.settings'),('alarme','com.android.deskclock'),('calc','com.android.calculator2')):
+        clic(36,566); time.sleep(1); [ (tape(c),time.sleep(.12)) for c in mot ]; time.sleep(.3); tape('ret'); time.sleep(4); d=devant(); cl+=d==n; print('clavier',mot,'->','bon' if d==n else 'ECHEC : '+d); sh('input keyevent HOME'); time.sleep(1.5)
+    clic(36,566); time.sleep(1); q=lambda x,y: qmp('input-send-event',events=abs_(x,y)); q(400,375); time.sleep(.5); photo('survol'); [tape('down') for _ in 'x']; time.sleep(.5); photo('fleche'); [ (tape(c),time.sleep(.1)) for c in 'zzz' ]; time.sleep(.5); photo('aucun'); tape('esc'); time.sleep(1)
+    # la touche Super ouvre le menu par-dessus l'application, sans la quitter
+    sh('am start -W -n com.android.calculator2/.Calculator'); time.sleep(3); touche('meta_l'); time.sleep(1.5); photo('super-sur-application'); s=devant()=='com.android.calculator2' and re.findall(r': (OUVRE|FERME) ',sh('logcat -d -s HALKV:*'))[-1:]==['OUVRE']; touche('meta_l'); time.sleep(1); print('touche Super par-dessus une application :','bon' if s else 'ECHEC')
+    print(f'applications ouvertes au clic : {bon}/11, au clavier : {cl}/3'); open('rapport/fonctions.txt','w').write('\n'.join(journal()))
+if __name__=='__main__' and sys.argv[3:4]==['frappe']: frappe(sys.argv[1])
+elif __name__=='__main__' and sys.argv[3:4]==['fonctions']: fonctions()
+elif __name__=='__main__': serie(sys.argv[1],int(sys.argv[2]),*(sys.argv[3:4]))

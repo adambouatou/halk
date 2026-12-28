@@ -4,4 +4,6 @@ final class Verre {
     static native long creer(byte[] fichier);
     static native int mesure(long p, int i);
     static native int peindre(long p, android.hardware.HardwareBuffer fond, android.view.Surface s);
+    static native int contenu(long p, android.graphics.Bitmap b);
+    static native int recomposer(long p, android.view.Surface s);
 }

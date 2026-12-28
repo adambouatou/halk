@@ -49,9 +49,11 @@ pub struct Image { pub base: *const u8, pub pas: usize, pub w: i32, pub h: i32, 
 #[derive(Clone, PartialEq, Debug)]
 struct Geo { cadre: Rect, crop: RectF, z: u32, melange: i32, alpha: f32, transfo: i32, genre: i32, couleur: [u8; 4] }
 #[derive(Clone)]
-struct Couche { geo: Geo, image: Option<Image>, barriere: i32, neuf: bool, degats: Vec<Rect>, degats_complets: bool, demande: i32 }
+struct Couche { geo: Geo, image: Option<Image>, barriere: i32, neuf: bool, degats: Vec<Rect>, degats_complets: bool, demande: i32,
+    /// Partie entierement opaque de l'image (dans ses propres coordonnees), cherchee une seule fois par image.
+    plein: Option<Rect>, a_chercher: bool }
 impl Default for Couche {
-    fn default() -> Self { Couche { geo: Geo { cadre: Rect::default(), crop: RectF::default(), z: 0, melange: 1, alpha: 1.0, transfo: 0, genre: CLIENT, couleur: [0; 4] }, image: None, barriere: -1, neuf: false, degats: vec![], degats_complets: true, demande: CLIENT } }
+    fn default() -> Self { Couche { geo: Geo { cadre: Rect::default(), crop: RectF::default(), z: 0, melange: 1, alpha: 1.0, transfo: 0, genre: CLIENT, couleur: [0; 4] }, image: None, barriere: -1, neuf: false, degats: vec![], degats_complets: true, demande: CLIENT, plein: None, a_chercher: true } }
 }
 #[derive(Default)]
 struct Mesures { images: u64, client: u64, ns: u64, pixels: u64, vides: u64 }
@@ -163,27 +165,44 @@ impl Etat {
     fn simple(g: &Geo) -> bool {
         proche(g.crop.g) && proche(g.crop.h) && (g.crop.d - g.crop.g - (g.cadre.droite - g.cadre.gauche) as f32).abs() < 0.01 && (g.crop.b - g.crop.h - (g.cadre.bas - g.cadre.haut) as f32).abs() < 0.01
     }
-    fn presenter(&mut self) {
-        let t = Instant::now();
-        let l = self.ordre();
-        for c in self.couches.values_mut().chain([&mut self.cible]) { attendre(&mut c.barriere); }
-        let z = self.zones(&l);
-        // liste a dessiner, du fond vers le dessus ; la cible client prend la place de ses couches
-        let mut d: Vec<(Geo, Option<Image>)> = vec![];
-        let mut client = false;
-        for i in &l {
+    /// Ce qu'il faut dessiner, du fond vers le dessus, avec la partie opaque a l'ecran ; la cible client prend la place de ses couches.
+    fn liste(&self, l: &[u64]) -> (Vec<Dessin>, bool) {
+        let (mut d, mut client) = (vec![], false);
+        for i in l {
             let c = &self.couches[i];
             if c.geo.genre == CLIENT {
                 if !client {
                     client = true;
                     if let Some(im) = self.cible.image {
                         let r = Rect { gauche: 0, haut: 0, droite: self.w, bas: self.h };
-                        d.push((Geo { cadre: r, crop: RectF { g: 0.0, h: 0.0, d: self.w as f32, b: self.h as f32 }, z: 0, melange: 2, alpha: 1.0, transfo: 0, genre: DEVICE, couleur: [0; 4] }, Some(im)));
+                        d.push((Geo { cadre: r, crop: RectF { g: 0.0, h: 0.0, d: self.w as f32, b: self.h as f32 }, z: 0, melange: 2, alpha: 1.0, transfo: 0, genre: DEVICE, couleur: [0; 4] }, Some(im), None));
                     }
                 }
-            } else { d.push((c.geo.clone(), c.image)); }
+            } else {
+                let g = &c.geo;
+                let p = c.plein.filter(|_| g.alpha >= 0.999 && g.melange == 2 && Self::simple(g)).map(|p| {
+                    let (dx, dy) = (g.cadre.gauche - g.crop.g.round() as i32, g.cadre.haut - g.crop.h.round() as i32);
+                    Rect { gauche: p.gauche + dx, haut: p.haut + dy, droite: p.droite + dx, bas: p.bas + dy }.inter(&g.cadre)
+                }).filter(|p| !p.vide());
+                d.push((g.clone(), c.image, p));
+            }
         }
-        for r in &z { composer(&mut self.image, self.w, r, &d); self.mesures.pixels += r.aire() as u64; }
+        (d, client)
+    }
+    fn presenter(&mut self) {
+        let t = Instant::now();
+        let l = self.ordre();
+        for c in self.couches.values_mut().chain([&mut self.cible]) { attendre(&mut c.barriere); }
+        let z = self.zones(&l);
+        if !z.is_empty() { for c in self.couches.values_mut() {
+            // une image qui change a chaque fois n'est pas examinee ; une image que l'on deplace l'est une fois
+            if c.neuf { c.plein = None; c.a_chercher = true; } else if c.a_chercher { c.a_chercher = false; c.plein = c.image.filter(|i| c.geo.genre == DEVICE && c.geo.melange == 2 && i.format == RGBA_8888 && i.w as i64 * i.h as i64 >= ASSEZ_GRAND).and_then(|i| unsafe { partie_opaque(&i) }); }
+        } }
+        let (d, client) = self.liste(&l);
+        let pleins: Vec<Rect> = d.iter().filter_map(|x| x.2).collect();
+        let mut m = vec![];
+        for r in &z { decouper(*r, &pleins, &mut m); }
+        for r in &m { composer(&mut self.image, self.w, r, &d); self.mesures.pixels += r.aire() as u64; }
         for c in self.couches.values_mut().chain([&mut self.cible]) { c.neuf = false; }
         if let Some(e) = &mut self.ecran { e.presenter(&self.image, &z); }
         self.menage();
@@ -208,18 +227,47 @@ fn attendre(f: &mut i32) {
     }
 }
 
+type Dessin = (Geo, Option<Image>, Option<Rect>);
+const ASSEZ_GRAND: i64 = if cfg!(test) { 1000 } else { 40_000 };
+/// Plus grand rectangle opaque autour du centre de l'image. Une image transparente au centre est ecartee aussitot.
+unsafe fn partie_opaque(i: &Image) -> Option<Rect> {
+    if i.w < 8 || i.h < 8 { return None; }
+    let ligne = |y: i32| std::slice::from_raw_parts(i.base.add(y as usize * i.pas) as *const u32, i.w as usize);
+    let (cx, cy) = (i.w as usize / 2, i.h / 2);
+    let l = ligne(cy);
+    if l[cx] >> 24 != 255 { return None; }
+    let g = l[..cx].iter().rposition(|p| p >> 24 != 255).map_or(0, |x| x + 1);
+    let d = l[cx..].iter().position(|p| p >> 24 != 255).map_or(l.len(), |x| x + cx);
+    if (d - g) * 2 < l.len() { return None; }
+    let ok = |y: &i32| ligne(*y)[g..d].iter().fold(!0u32, |a, p| a & p) >> 24 == 255;
+    let haut = (0..cy).rev().take_while(ok).last().unwrap_or(cy);
+    let bas = (cy..i.h).take_while(ok).last().unwrap_or(cy) + 1;
+    Some(Rect { gauche: g as i32, haut, droite: d as i32, bas })
+}
+/// Coupe la zone `r` pour isoler ce qu'une couche opaque recouvre entierement : dessous, rien n'est plus dessine.
+fn decouper(r: Rect, pleins: &[Rect], s: &mut Vec<Rect>) {
+    if r.vide() { return; }
+    let p = pleins.iter().map(|p| p.inter(&r)).filter(|p| p.aire() >= ASSEZ_GRAND / 4 && *p != r).max_by_key(|p| p.aire());
+    let Some(p) = p else { s.push(r); return };
+    s.push(p);
+    decouper(Rect { bas: p.haut, ..r }, pleins, s);
+    decouper(Rect { haut: p.bas, ..r }, pleins, s);
+    decouper(Rect { haut: p.haut, bas: p.bas, droite: p.gauche, ..r }, pleins, s);
+    decouper(Rect { haut: p.haut, bas: p.bas, gauche: p.droite, ..r }, pleins, s);
+}
 /// Dessine les couches `d` (du fond vers le dessus) dans la zone `z`.
-fn composer(dst: &mut [u32], w: i32, z: &Rect, d: &[(Geo, Option<Image>)]) {
+fn composer(dst: &mut [u32], w: i32, z: &Rect, d: &[Dessin]) {
     let opaque = |g: &Geo, i: &Option<Image>| g.alpha >= 0.999 && (g.genre != UNI || g.couleur[3] == 255) && (g.genre == UNI || g.melange == 1 || i.is_some_and(|i| matches!(i.format, RGBX_8888 | RGB_565 | RGB_888)));
-    let fond = d.iter().rposition(|(g, i)| g.cadre.contient(z) && opaque(g, i));
+    let couvre = |p: &Option<Rect>| p.is_some_and(|p| p.contient(z));
+    let fond = d.iter().rposition(|(g, i, p)| couvre(p) || g.cadre.contient(z) && opaque(g, i));
     if fond.is_none() { for y in z.haut..z.bas { dst[(y * w + z.gauche) as usize..(y * w + z.droite) as usize].fill(0xFF00_0000); } }
     let mut tmp = vec![0u32; (z.droite - z.gauche).max(0) as usize];
-    for (g, im) in &d[fond.unwrap_or(0)..] {
+    for (g, im, p) in &d[fond.unwrap_or(0)..] {
         let c = g.cadre.inter(z);
         if c.vide() { continue; }
         let n = (c.droite - c.gauche) as usize;
         let pa = (g.alpha.clamp(0.0, 1.0) * 255.0).round() as u32;
-        let op = opaque(g, im);
+        let op = opaque(g, im) || couvre(p);
         if g.genre == UNI {
             let [r, v, b, a] = g.couleur.map(u32::from);
             let mut p = [r | v << 8 | b << 16 | a << 24];
@@ -459,10 +507,12 @@ mod tests {
         let (w, h) = (160, 100);
         let fond: Vec<u32> = (0..w * h).map(|_| alea(&mut g) | 0xFF00_0000).collect();
         let mut fen: Vec<Vec<u32>> = (0..4).map(|_| (0..64 * 48).map(|_| { let a = alea(&mut g) >> 24; a << 24 | (a / 2) << 8 | a / 3 }).collect()).collect();
+        for f in &mut fen[..3] { for y in 3..45 { for x in 5..60 { f[y * 64 + x] |= 0xFF00_0000; } } }
+        let mut coupes = 0;
         let mut e = Etat::nouveau(None, w, h);
         cree(&mut e, 0, r(0, 0, w, h), &fond, w, h, 1);
         let ids: Vec<u64> = (0..4).map(|k| cree(&mut e, k as u32 + 1, r(k * 20, k * 10, k * 20 + 64, k * 10 + 48), &fen[k as usize], 64, 48, 2)).collect();
-        for tour in 0..400 {
+        for tour in 0..4000 {
             let k = (alea(&mut g) % 4) as usize;
             match alea(&mut g) % 6 {
                 0 => { let (x, y) = ((alea(&mut g) % 200) as i32 - 40, (alea(&mut g) % 140) as i32 - 30); e.couches.get_mut(&ids[k]).unwrap().geo.cadre = r(x, y, x + 64, y + 48); }
@@ -470,15 +520,19 @@ mod tests {
                 2 => e.couches.get_mut(&ids[k]).unwrap().geo.alpha = (alea(&mut g) % 100) as f32 / 99.0,
                 3 => e.couches.get_mut(&ids[k]).unwrap().geo.z = alea(&mut g) % 9 + 1,
                 4 => { let c = e.couches.get_mut(&ids[k]).unwrap(); let f = (alea(&mut g) % 90) as i32 + 10; c.geo.cadre.droite = c.geo.cadre.gauche + f; c.geo.crop = RectF { g: 0.0, h: 0.0, d: 64.0, b: 48.0 }; }
-                _ => {}
+                _ => { let g = &mut e.couches.get_mut(&ids[k]).unwrap().geo; g.alpha = 1.0; g.cadre = r(g.cadre.gauche, g.cadre.haut, g.cadre.gauche + 64, g.cadre.haut + 48); }
             }
             assert!(e.valider().is_empty());
             e.presenter();
             let partiel = e.image.clone();
             e.tout = true; e.presenter();
             assert!(partiel == e.image, "ecart au tour {tour}");
+            let l = e.ordre(); let mut d = e.liste(&l).0; coupes += d.iter().filter(|x| x.2.is_some()).count(); for x in &mut d { x.2 = None; }
+            let mut naif = vec![0; (w * h) as usize]; composer(&mut naif, w, &r(0, 0, w, h), &d);
+            assert!(naif == e.image, "ecart avec le dessin complet au tour {tour}");
         }
         assert!(e.mesures.pixels / e.mesures.images < (w * h) as u64);
+        assert!(coupes > 300, "raccourci peu employe : {coupes}");
     }
     #[test]
     fn couches_client_contigues() {
@@ -491,6 +545,22 @@ mod tests {
         assert_eq!(ch, vec![(l[1], CLIENT), (l[2], CLIENT)]);
         assert_eq!(e.couches[&l[0]].geo.genre, DEVICE);
         assert_eq!(e.couches[&l[4]].geo.genre, DEVICE);
+    }
+    /// Un menu a coeur opaque que l'on deplace sur le fond d'ecran.
+    #[test]
+    fn vitesse_menu() {
+        let (w, h, l, k) = (1024, 600, 616, 350);
+        let a = vec![0xFF10_2030u32; (w * h) as usize];
+        let m: Vec<u32> = (0..l * k).map(|i| { let (x, y) = (i % l, i / l); if (8..568).contains(&x) && y >= 32 && y < 342 { 0xFF40_5060 } else { 0x3000_0000 } }).collect();
+        for raccourci in [false, true] {
+            let mut e = Etat::nouveau(None, w, h);
+            cree(&mut e, 0, r(0, 0, w, h), &a, w, h, 1);
+            let i = cree(&mut e, 1, r(0, 190, l, 540), &m, l, k, 2);
+            e.valider(); e.presenter();
+            let t = Instant::now();
+            for n in 0..200 { let y = 190 + n % 20; let c = e.couches.get_mut(&i).unwrap(); c.geo.cadre = r(0, y, l, 540); c.geo.crop.b = (540 - y) as f32; if !raccourci { c.a_chercher = false; c.plein = None; } e.valider(); e.presenter(); }
+            eprintln!("menu deplace, raccourci {raccourci} : {:.3} ms par image", t.elapsed().as_secs_f64() * 5.0);
+        }
     }
     #[test]
     fn vitesse() {

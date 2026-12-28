@@ -20,8 +20,7 @@ impl Panneau {
         if l > 4096 || h > 4096 || x + pl > l || y + ph > h || pl < 32 || ph < 32 || o.len() != 32 + l * h * 4 { return None }
         let dessus = o[32..].chunks_exact(4).map(|b| u32::from_le_bytes(b.try_into().unwrap())).collect();
         let dessus: Vec<u32> = dessus;
-        let pleins = (0..ph).map(|v| { let q = &dessus[(y + v) * l + x..][..pl]; let mut t: Vec<(u16, u16)> = vec![];
-            for (i, b) in q.chunks(8).enumerate() { if b.iter().any(|p| *p != 0) { let (a, f) = ((i * 8) as u16, (i * 8 + b.len()) as u16); match t.last_mut() { Some(d) if d.1 == a => d.1 = f, _ => t.push((a, f)) } } } t }).collect();
+        let pleins = morceaux(&dessus, l, x, y, pl, ph);
         let n = pl.div_ceil(CASE) * ph.div_ceil(CASE); let r = NUIT.rayon as usize;
         // part du verre dans le coin arrondi, 0 a 256
         let coin = (0..r * r).map(|i| { let (dx, dy) = (NUIT.rayon - (i % r) as f32 - 0.5, NUIT.rayon - (i / r) as f32 - 0.5); ((NUIT.rayon + 0.5 - (dx * dx + dy * dy).sqrt()).clamp(0.0, 1.0) * 256.0) as u32 }).collect();
@@ -30,9 +29,16 @@ impl Panneau {
     /// Taille de l'image de derriere attendue, et zone de l'ecran qu'elle couvre (gauche, haut, largeur, hauteur).
     pub fn prise(&self) -> (usize, usize, [usize; 4]) { let (a, b) = (self.pl.div_ceil(CASE), self.ph.div_ceil(CASE)); (a * 2, b * 2, [self.ecran.0 as usize + self.x, self.ecran.1 as usize + self.y, a * CASE, b * CASE]) }
     /// `fond` : octets R V B x, `pas` pixels par ligne, aux dimensions de `prise`.
-    pub fn peint(&mut self, fond: &[u32], pas: usize, dst: &mut [u32], pas_dst: usize, s: &Aspect) {
+    pub fn peint(&mut self, fond: &[u32], pas: usize, dst: &mut [u32], pas_dst: usize, s: &Aspect) { self.floute(fond, pas, s); self.compose(dst, pas_dst, s) }
+    /// Nouveau contenu, aux dimensions de la surface.
+    pub fn contenu(&mut self, px: &[u32], pas: usize) {
+        assert!(pas >= self.l && px.len() >= pas * (self.h - 1) + self.l);
+        for (d, s) in self.dessus.chunks_exact_mut(self.l).zip(px.chunks(pas)) { d.copy_from_slice(&s[..self.l]) }
+        self.pleins = morceaux(&self.dessus, self.l, self.x, self.y, self.pl, self.ph);
+    }
+    pub fn floute(&mut self, fond: &[u32], pas: usize, s: &Aspect) {
         let (cl, ch) = (self.pl.div_ceil(CASE), self.ph.div_ceil(CASE));
-        assert!(pas >= cl * 2 && fond.len() >= pas * (ch * 2 - 1) + cl * 2 && pas_dst >= self.l && dst.len() >= pas_dst * (self.h - 1) + self.l);
+        assert!(pas >= cl * 2 && fond.len() >= pas * (ch * 2 - 1) + cl * 2);
         unsafe {
             let z = _mm_setzero_si128();
             for y in 0..ch { let (p, q) = (&fond[y * 2 * pas..][..cl * 2], &fond[(y * 2 + 1) * pas..][..cl * 2]);
@@ -50,6 +56,10 @@ impl Panneau {
                 *c = _mm_mul_ps(v, haut);
             }
         }
+    }
+    /// Verre et contenu dans `dst`, a partir du flou deja calcule.
+    pub fn compose(&mut self, dst: &mut [u32], pas_dst: usize, s: &Aspect) {
+        let (cl, ch) = (self.pl.div_ceil(CASE), self.ph.div_ceil(CASE)); assert!(pas_dst >= self.l && dst.len() >= pas_dst * (self.h - 1) + self.l);
         // sortie = fond * (1 - part) * (1 - grain) + teinte * part * (1 - grain) + bruit * grain
         let g = 1.0 - s.grain; let garde = ((1.0 - s.part) * g * 65536.0) as u16;
         let base: [u16; 4] = [s.teinte[0], s.teinte[1], s.teinte[2], 0.0].map(|t| (t * s.part * g * 64.0) as u16);
@@ -68,6 +78,11 @@ impl Panneau {
             for &(a, b) in &self.pleins[v] { let (a, b) = (a as usize, b as usize); unsafe { pose(&mut w[a..b], &o[self.x + a..self.x + b]) } }
         }
     }
+}
+/// Morceaux de chaque ligne du panneau ou il y a quelque chose a poser sur le verre.
+fn morceaux(dessus: &[u32], l: usize, x: usize, y: usize, pl: usize, ph: usize) -> Vec<Vec<(u16, u16)>> {
+    (0..ph).map(|v| { let q = &dessus[(y + v) * l + x..][..pl]; let mut t: Vec<(u16, u16)> = vec![];
+        for (i, b) in q.chunks(8).enumerate() { if b.iter().fold(0, |a, p| a | p) != 0 { let (a, f) = ((i * 8) as u16, (i * 8 + b.len()) as u16); match t.last_mut() { Some(d) if d.1 == a => d.1 = f, _ => t.push((a, f)) } } } t }).collect()
 }
 fn attenue(p: u32, k: u32) -> u32 { ((p & 0xFF00FF) * k >> 8 & 0xFF00FF) | ((p >> 8 & 0xFF00FF) * k & 0xFF00FF00) }
 /// Somme glissante sur 9 cases dans un sens, et ecrit l'image tournee : deux passes la remettent droite.

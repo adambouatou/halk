@@ -6,13 +6,14 @@ public final class Bureau extends Activity {
     static final String T = "HALKV"; static final int TYPE = 2041; // fenetre du systeme, sous l'ecran verrouille
     static Coeur coeur;
     @Override protected void onCreate(Bundle b) { super.onCreate(b); setContentView(new Vide(this)); if (coeur == null) coeur = new Coeur(getApplicationContext()); }
+    @Override public void onBackPressed() {}
     /** Bureau vide : Android n'a pas a le melanger au fond d'ecran, ni a agrandir celui-ci de 10 % a chaque image. */
     static final class Vide extends View { Vide(Context c) { super(c); setWillNotDraw(true); }
         public boolean gatherTransparentRegion(Region r) { if (r != null) r.set(0, 0, 4096, 4096); return false; }
         @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); getParent().requestTransparentRegion(this); try { WallpaperManager.class.getMethod("setWallpaperZoomOut", IBinder.class, float.class).invoke(getContext().getSystemService(WallpaperManager.class), getWindowToken(), 1f); } catch (Throwable e) { Log.e(T, "ECHEC fond", e); } } }
     static final class Couche { long p; SurfaceControl sc; Surface s; int x, y, l, h; }
     static final class Coeur implements Choreographer.FrameCallback {
-        final Context c; final WindowManager wm; final Choreographer ch = Choreographer.getInstance(); FrameLayout support; Couche menu, barre; View dehors; WindowManager.LayoutParams dp; Handler fil;
+        final Context c; final WindowManager wm; final Choreographer ch = Choreographer.getInstance(); FrameLayout support; Couche menu, barre; Menu contenu; View dehors; WindowManager.LayoutParams dp; Handler fil;
         Method jeton, capture, tampon; Class<?> args; boolean ouvert, anime; long debut; int dernier; StringBuilder trace = new StringBuilder();
         final PathInterpolator entre = new PathInterpolator(0f, 0f, 0f, 1f), sort = new PathInterpolator(1f, 0f, 1f, 1f);
         static final int HAUT_BARRE = 540, ENTREE = 200, SORTIE = 100;
@@ -27,14 +28,17 @@ public final class Bureau extends Activity {
             wm.addView(support, place("support HALK", 0, 0, 1024, 600, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE));
             // fenetre qui recoit les clics hors du menu et le clavier : sur son propre fil, pour ne jamais retenir le mouvement
             HandlerThread h = new HandlerThread("entree"); h.start(); fil = new Handler(h.getLooper());
-            fil.post(() -> { dehors = new FrameLayout(c); dehors.setWillNotDraw(true); dehors.setOnTouchListener((v, e) -> { if (e.getAction() == MotionEvent.ACTION_DOWN) support.post(() -> bascule(e.getEventTime(), "dehors")); return true; });
-                dehors.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { public void onViewAttachedToWindow(View v) { v.getParent().requestTransparentRegion(v); } public void onViewDetachedFromWindow(View v) {} });
+            fil.post(() -> { dehors = new FrameLayout(c); dehors.setWillNotDraw(true); dehors.setOnTouchListener((v, e) -> { int q = e.getAction(); float x = e.getX(), y = e.getY(); long t = e.getEventTime(); if (q == MotionEvent.ACTION_DOWN || q == MotionEvent.ACTION_UP) support.post(() -> pointe(q, x, y, t)); return true; });
+                dehors.setOnHoverListener((v, e) -> { float x = e.getX(), y = e.getY(); long t = e.getEventTime(); support.post(() -> survole(x, y, t)); return true; });
+                dehors.setOnGenericMotionListener((v, e) -> { if (e.getAction() != MotionEvent.ACTION_SCROLL) return false; int n = e.getAxisValue(MotionEvent.AXIS_VSCROLL) > 0 ? -1 : 1; long t = e.getEventTime(); support.post(() -> { if (ouvert && contenu.defile(n)) refait("molette", t); }); return true; });
+                dehors.setFocusableInTouchMode(true); dehors.setDefaultFocusHighlightEnabled(false); dehors.setOnKeyListener((v, k, e) -> { if (e.isSystem() && k != KeyEvent.KEYCODE_BACK) return false; if (e.getAction() == KeyEvent.ACTION_DOWN) { KeyEvent f = new KeyEvent(e); support.post(() -> tape(f)); } return true; });
+                dehors.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { public void onViewAttachedToWindow(View v) { v.getParent().requestTransparentRegion(v); v.requestFocus(); } public void onViewDetachedFromWindow(View v) {} });
                 wm.addView(dehors, dp = place("entree HALK", 0, 0, 1024, HAUT_BARRE, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)); });
             FrameLayout b = new FrameLayout(c); b.setWillNotDraw(true); b.setOnTouchListener((v, e) -> { if (e.getAction() == MotionEvent.ACTION_DOWN) bascule(e.getEventTime(), "clic"); return true; });
             b.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { public void onViewAttachedToWindow(View v) { v.getParent().requestTransparentRegion(v); } public void onViewDetachedFromWindow(View v) {} });
             wm.addView(b, place("bouton HALK", 8, HAUT_BARRE, 56, 52, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE));
             c.registerReceiver(new BroadcastReceiver() { public void onReceive(Context x, Intent i) { try { for (int r : new int[]{1, 2, 4, 16}) { long[] v = new long[15]; for (int k = 0; k < 15; k++) { long a = System.nanoTime(); photo(menu, r).close(); v[k] = (System.nanoTime() - a) / 1000; Thread.sleep(60); } java.util.Arrays.sort(v); Log.i(T, "PHOTO reduite " + r + " : " + v[7] + " us, pire " + v[14]); } } catch (Throwable e) { Log.e(T, "ECHEC photos", e); } } }, new IntentFilter("org.halk.essai.PHOTOS"));
-            c.registerReceiver(new BroadcastReceiver() { public void onReceive(Context x, Intent i) { Log.i(T, "fermeture demandee : " + i.getStringExtra("reason")); if ("assist".equals(i.getStringExtra("reason")) || "homekey".equals(i.getStringExtra("reason"))) bascule(SystemClock.uptimeMillis(), "super"); } }, new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS));
+            c.registerReceiver(new BroadcastReceiver() { public void onReceive(Context x, Intent i) { Log.i(T, "fermeture demandee : " + i.getStringExtra("reason")); if ("assist".equals(i.getStringExtra("reason"))) bascule(SystemClock.uptimeMillis(), "super"); } }, new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS));
         }
         WindowManager.LayoutParams place(String n, int x, int y, int l, int h, int d) { WindowManager.LayoutParams p = new WindowManager.LayoutParams(l, h, x, y, TYPE, d | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT); p.gravity = Gravity.TOP | Gravity.LEFT; p.setTitle(n); p.setFitInsetsTypes(0); p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS; return p; }
         Couche couche(String n, int z) throws IOException {
@@ -43,7 +47,7 @@ public final class Bureau extends Activity {
             k.sc = new SurfaceControl.Builder().setName("HALK " + n).setBufferSize(k.l, k.h).setFormat(PixelFormat.TRANSLUCENT).setHidden(true).build(); k.s = new Surface(k.sc);
             SurfaceControl.Transaction t = support.getRootSurfaceControl().buildReparentTransaction(k.sc); t.setLayer(k.sc, z).apply(); return k;
         }
-        void prepare() { try { menu = couche("menu", 1); barre = couche("barre", 2); peint(barre); new SurfaceControl.Transaction().setGeometry(barre.sc, new Rect(0, 0, barre.l, barre.h), new Rect(barre.x, barre.y, barre.x + barre.l, barre.y + barre.h), 0).setVisibility(barre.sc, true).apply(); Log.i(T, "PRET"); } catch (Throwable e) { Log.e(T, "ECHEC barre", e); } }
+        void prepare() { try { menu = couche("menu", 1); contenu = new Menu(c); Verre.contenu(menu.p, contenu.contenu); barre = couche("barre", 2); peint(barre); new SurfaceControl.Transaction().setGeometry(barre.sc, new Rect(0, 0, barre.l, barre.h), new Rect(barre.x, barre.y, barre.x + barre.l, barre.y + barre.h), 0).setVisibility(barre.sc, true).apply(); Log.i(T, "PRET"); } catch (Throwable e) { Log.e(T, "ECHEC barre", e); } }
         HardwareBuffer photo(Couche k, int r) throws Exception { int[] m = new int[6]; for (int i = 0; i < 6; i++) m[i] = Verre.mesure(k.p, i);
             Object q = Class.forName("android.view.SurfaceControl$DisplayCaptureArgs$Builder").getConstructor(IBinder.class).newInstance(jeton.invoke(null)); Class<?> K = q.getClass();
             K.getMethod("setSourceCrop", Rect.class).invoke(q, new Rect(m[2], m[3], m[2] + m[4], m[3] + m[5])); K.getMethod("setSize", int.class, int.class).invoke(q, m[0] / r, m[1] / r);
@@ -54,11 +58,20 @@ public final class Bureau extends Activity {
                 trace.append(" photo=").append((b - a) / 1000).append(" verre=").append((d - b) / 1000).append(" erreur=").append(e);
             } catch (Throwable e) { Log.e(T, "ECHEC verre", e); } }
         void bascule(long evt, String quoi) { if (menu == null) return; if (anime) { anime = false; ch.removeFrameCallback(this); }
+            if (!ouvert && (!contenu.recherche.isEmpty() || contenu.choix >= 0 || contenu.premier > 0)) { contenu.filtre(""); Verre.contenu(menu.p, contenu.contenu); }
             ouvert = !ouvert; trace.setLength(0); trace.append(ouvert ? "OUVRE " : "FERME ").append(quoi).append(" retard=").append(SystemClock.uptimeMillis() - evt);
             // zone de clic : changee pendant le calcul du verre a l'ouverture, apres le mouvement a la fermeture ; jamais pendant le mouvement
             if (ouvert) { recoit(true); peint(menu); } // montre par la premiere image du mouvement
             debut = 0; dernier = -1; anime = true; ch.postFrameCallback(this); }
         void recoit(boolean o) { fil.post(() -> { int n = WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE; int v = o ? dp.flags & ~n : dp.flags | n; if (v != dp.flags) { dp.flags = v; wm.updateViewLayout(dehors, dp); } }); }
+        /** Le contenu a change : le verre deja calcule est garde. */
+        void refait(String quoi, long evt) { long a = System.nanoTime(); Verre.contenu(menu.p, contenu.contenu); int e = Verre.recomposer(menu.p, menu.s); Log.i(T, "REFAIT " + quoi + " retard=" + (SystemClock.uptimeMillis() - evt) + " compose=" + (System.nanoTime() - a) / 1000 + " erreur=" + e); }
+        boolean dansMenu(float x, float y) { return x >= 8 && x < 568 && y >= 222 && y < 532; }
+        int appuye = -1;
+        void pointe(int q, float x, float y, long t) { if (!ouvert) return; if (q == MotionEvent.ACTION_DOWN) { appuye = contenu.sous(x, y); if (!dansMenu(x, y)) bascule(t, "dehors"); else if (appuye >= 0 && contenu.choisit(appuye)) refait("appui", t); } else if (appuye >= 0) { if (contenu.sous(x, y) == appuye) lance(appuye, t); appuye = -1; } }
+        void survole(float x, float y, long t) { if (!ouvert) return; int n = contenu.sous(x, y); if (n >= 0 && contenu.choisit(n)) refait("survol", t); }
+        void tape(KeyEvent e) { if (!ouvert) return; switch (e.getKeyCode()) { case KeyEvent.KEYCODE_ESCAPE: case KeyEvent.KEYCODE_BACK: bascule(e.getEventTime(), "echap"); return; case KeyEvent.KEYCODE_ENTER: case KeyEvent.KEYCODE_NUMPAD_ENTER: if (contenu.choix >= 0) lance(contenu.choix, e.getEventTime()); return; } if (contenu.touche(e)) refait("touche", e.getEventTime()); }
+        void lance(int n, long t) { ComponentName q = contenu.vues.get(n).c; bascule(t, "lance"); Log.i(T, "LANCE " + q.getPackageName()); try { c.startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(q).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)); } catch (RuntimeException e) { Log.e(T, "ECHEC lancement", e); } }
         static final int MONTEE = 350;
         /** Descend le menu de `d` pixels ; il est coupe au bord haut de la barre. */
         void pose(int d, boolean montre) { SurfaceControl.Transaction t = new SurfaceControl.Transaction(); int v = Math.max(1, menu.h - d); t.setGeometry(menu.sc, new Rect(0, 0, menu.l, v), new Rect(menu.x, HAUT_BARRE - v, menu.x + menu.l, HAUT_BARRE), 0); if (montre) t.setVisibility(menu.sc, true); t.apply(); }
