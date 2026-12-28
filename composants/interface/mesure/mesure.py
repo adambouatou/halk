@@ -24,7 +24,10 @@ def serie(nom,n,quoi='clic',pause=1.5):
     sh('logcat -c'); time.sleep(8); e=[] # la commande precedente ne doit pas peser sur la premiere ouverture
     for i in range(n):
         for s in ('OUVRE','FERME'):
-            e.append([s,clic(36,566) if quoi=='clic' else touche('meta_l')]); time.sleep(pause)
+            if quoi=='souris' and s=='OUVRE': # la main amene la souris sur le bouton, puis clique 0,12 s apres
+                for x,y in ((420,250),(300,360),(200,450),(110,520),(60,555),(36,566)): qmp('input-send-event',events=abs_(x,y)); time.sleep(.025)
+                time.sleep(.1)
+            e.append([s,touche('meta_l') if quoi=='super' else clic(36,566)]); time.sleep(pause)
             if i==0 and s=='OUVRE': photo(nom)
     json.dump({'nom':nom,'evenements':e,'application':[l for l in sh('logcat -d -s HALKV:*').splitlines() if 'HALKV' in l]},open(f'rapport/{nom}.json','w'),indent=0)
     print(nom,len(e),flush=True)
@@ -60,4 +63,4 @@ def fonctions():
     print(f'applications ouvertes au clic : {bon}/11, au clavier : {cl}/3'); open('rapport/fonctions.txt','w').write('\n'.join(journal()))
 if __name__=='__main__' and sys.argv[3:4]==['frappe']: frappe(sys.argv[1])
 elif __name__=='__main__' and sys.argv[3:4]==['fonctions']: fonctions()
-elif __name__=='__main__': serie(sys.argv[1],int(sys.argv[2]),*(sys.argv[3:4]))
+elif __name__=='__main__': serie(sys.argv[1],int(sys.argv[2]),(sys.argv[3:4] or ['clic'])[0],float((sys.argv[4:5] or ['1.5'])[0]))

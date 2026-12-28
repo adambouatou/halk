@@ -6,6 +6,7 @@ for l in gzip.open(R+'/images.txt.gz','rt',errors='replace'):
 print(f'\n{len(F)} envois a l\'ecran releves\n\n| Serie | Ouvertures | 1re image, mediane | la plus lente | > 100 ms | images du mouvement | en 1 periode | 2 images perdues de suite | la plus longue |\n|---|---|---|---|---|---|---|---|---|')
 for f in sorted(glob.glob(R+'/*.json')):
     d=json.load(open(f))
+    if 'trace' in f or 'profil' in f: continue
     if 'recherche' in f: T=d; continue
     E=d['evenements']; prem=[]; inter=[]
     vrai=[m[1] for l in d['application'] for m in [re.search(r': (OUVRE|FERME) ',l)] if m]; assert len(vrai)==len(E),(f,len(vrai),len(E)) # ce que le menu a reellement fait
@@ -18,3 +19,7 @@ for f in sorted(glob.glob(R+'/*.json')):
     p=sorted(prem); n=max(1,len(inter)); print(f"| {d['nom']} | {len(p)} | {p[len(p)//2]:.0f} ms | {p[-1]:.0f} ms | {sum(x>100 for x in p)} | {len(inter)} | {100*sum(x<=25 for x in inter)/n:.1f} % | {sum(x>41.7 for x in inter)} | {max(inter,default=0):.0f} ms |")
 
 v=sorted(min([(x[0]-t)*1000 for x in F if x[0]>t] or [9999]) for _,t in T['evenements']); print(f"\nRecherche : {len(v)} touches, image a jour en {v[len(v)//2]:.0f} ms (mediane), {v[-1]:.0f} ms au pire, {sum(x>100 for x in v)} au-dela de 100 ms ; contenus refaits {sum('REFAIT touche' in l for l in T['application'])}")
+
+import statistics as S
+m=open(R+'/resume.md').read(); q=lambda n:S.median(int(x) for l in json.load(open(f'{R}/{n}.json'))['application'] if 'OUVRE' in l for x in re.findall(r'verre=(\d+)',l))
+a=int(re.search(r'pleine vitesse : (\d+)',m)[1]); b=int(re.findall(r'us sur 2 ms -> (\d+) ms',m)[-1]); v=q('n450-parametres')/q('rapide-parametres'); print(f"\nFidelite : calcul simple ralenti {b/a:.1f} fois, verre ralenti {v:.1f} fois, deformation {v*a/b:.2f} (1 = simulation juste)")
