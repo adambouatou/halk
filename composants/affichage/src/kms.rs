@@ -84,6 +84,8 @@ pub struct Ecran {
     calme: u32,
     /// Images des mouvements de l'interface, et celles qui ne suivent pas la precedente d'un battement.
     internes: u64, sautees: u64,
+    /// Vrai ecran : heure de la derniere image, images de mouvement verifiees, images montrees un battement de trop.
+    vue: i64, vues: u64, trous: u64,
     arrivee: i64,
 }
 unsafe impl Send for Ecran {}
@@ -126,8 +128,10 @@ fn rattraper(t: &mut [Tampon], i: usize, zones: &[Rect], echange: bool) -> Toile
 impl Ecran {
     pub fn ouvrir() -> Option<Ecran> {
         // le vrai pilote d'abord : simpledrm peut encore exister a cote
+        // essai du chemin des vrais ecrans : un ecran factice du noyau, avec un vrai rythme, absent de l'image livree
+        let essai = crate::abi::propriete(c"hwc.essai.vkms") == "1";
         let mut l: Vec<(bool, String)> = (0..8).map(|i| format!("card{i}")).filter(|c| fs::metadata(format!("/dev/dri/{c}")).is_ok())
-            .map(|c| { let p = fs::read_link(format!("/sys/class/drm/{c}/device/driver")).ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default(); (p.contains("simple") || p.is_empty(), c) }).collect();
+            .map(|c| { let p = fs::read_link(format!("/sys/class/drm/{c}/device/driver")).ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default(); (p.contains("simple") || p.is_empty() || p.contains("vkms") != essai, c) }).collect();
         l.sort();
         l.into_iter().find_map(|(_, c)| Self::carte(&c))
     }
@@ -158,7 +162,7 @@ impl Ecran {
             let hz = if mode.clock > 0 && total > 0 { mode.clock as f64 * 1000.0 / total as f64 } else { mode.vrefresh as f64 };
             let hz = if (20.0..=240.0).contains(&hz) { hz } else { 60.0 };
             let pilote = fs::read_link(format!("/sys/class/drm/{c}/device/driver")).ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default();
-            let mut s = Ecran { fd: f.into(), crtc, conn: id, mode, largeur: w, hauteur: h, mm: (q.mmw as i32, q.mmh as i32), periode: (1e9 / hz) as i64, echange: false, pilote, tampons: vec![], fbs: vec![], affiche: 0, libre: Arc::default(), allume: false, en_attente: false, flips: true, direct: false, virtuel: false, dernier: 0, suivies: 0, manquees: 0, reserve: 0, calme: 0, internes: 0, sautees: 0, arrivee: 0 };
+            let mut s = Ecran { fd: f.into(), crtc, conn: id, mode, largeur: w, hauteur: h, mm: (q.mmw as i32, q.mmh as i32), periode: (1e9 / hz) as i64, echange: false, pilote, tampons: vec![], fbs: vec![], affiche: 0, libre: Arc::default(), allume: false, en_attente: false, flips: true, direct: false, virtuel: false, dernier: 0, suivies: 0, manquees: 0, reserve: 0, calme: 0, internes: 0, sautees: 0, vue: 0, vues: 0, trous: 0, arrivee: 0 };
             s.virtuel = ["virtio", "vmwgfx", "bochs", "vbox", "qxl", "cirrus", "hyperv"].iter().any(|v| s.pilote.contains(v));
             // XBGR evite une permutation par pixel ; sinon XRGB, accepte partout
             if !s.creer(XBGR) || !s.montrer(0) { s.tampons.clear(); s.echange = true; if !s.creer(XRGB) || !s.montrer(0) { trace(&format!("{c} : affichage refuse")); return None; } }
@@ -199,7 +203,9 @@ impl Ecran {
         let mut p = libc::pollfd { fd: self.fd.as_raw_fd(), events: libc::POLLIN, revents: 0 };
         if unsafe { libc::poll(&mut p, 1, 200) } > 0 {
             let mut b = [0u8; 256];
-            unsafe { libc::read(p.fd, b.as_mut_ptr() as *mut c_void, b.len()) };
+            let n = unsafe { libc::read(p.fd, b.as_mut_ptr() as *mut c_void, b.len()) };
+            // heure exacte a laquelle l'ecran a pris l'image, donnee par la carte graphique
+            if n >= 32 && b[0] == 2 { let v = |i: usize| u32::from_ne_bytes(b[i..i + 4].try_into().unwrap()) as i64; self.vue = v(16) * 1_000_000_000 + v(20) * 1000; }
         }
         self.en_attente = false;
     }
@@ -216,7 +222,7 @@ impl Ecran {
         self.libre.1.notify_all();
     }
     pub fn peintre(&mut self) -> Peintre { Peintre { tampons: std::mem::take(&mut self.tampons), echange: self.echange, tout: Rect { gauche: 0, haut: 0, droite: self.largeur, bas: self.hauteur }, libre: self.libre.clone() } }
-    pub fn cadence(&self) -> String { format!("{} images de mouvement, {} manquees, reserve {}, interface {} images dont {} en retard", self.suivies, self.manquees, self.reserve, self.internes, self.sautees) }
+    pub fn cadence(&self) -> String { format!("{} images de mouvement, {} manquees, reserve {}, interface {} images dont {} en retard, ecran {} images controlees dont {} trous", self.suivies, self.manquees, self.reserve, self.internes, self.sautees, self.vues, self.trous) }
     /// Choisit l'instant d'affichage. Pendant un mouvement, chaque image suit la precedente d'exactement un battement.
     /// Si la machine a manque une image, on garde ensuite une image de reserve : un retard passager ne se voit plus.
     /// Une petite zone (souris) hors mouvement part tout de suite.
@@ -268,7 +274,7 @@ impl Ecran {
         } else if self.flips {
             let mut f = Flip { crtc: self.crtc, fb: self.fbs[i], flags: 1, ..Default::default() };
             let r = ioc(self.fd.as_raw_fd(), 0xB0, &mut f);
-            if r == 0 { self.en_attente = true; self.attendre(); } else if r == -libc::EBUSY { self.montrer(i); } else { trace(&format!("PAGE_FLIP : erreur {}, passage a SETCRTC", -r)); self.flips = false; }
+            if r == 0 { let avant = std::mem::take(&mut self.vue); self.en_attente = true; self.attendre(); if rang > 1 && avant > 0 && self.vue > 0 { self.vues += 1; if self.vue - avant > self.periode * 3 / 2 { self.trous += 1; trace(&format!("ecran : image {rang} montree {:.1} ms apres la precedente", (self.vue - avant) as f64 / 1e6)); } } } else if r == -libc::EBUSY { self.montrer(i); } else { trace(&format!("PAGE_FLIP : erreur {}, passage a SETCRTC", -r)); self.flips = false; }
         }
         if !self.flips {
             self.montrer(i);

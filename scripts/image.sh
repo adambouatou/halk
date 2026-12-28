@@ -28,7 +28,7 @@ sudo find arbre/system -path '*/hw/*' \( -name 'gralloc*' -o -name 'hwcomposer*'
 if [ ! -f scripts/sans-affichage-halk ]; then for l in lib64 lib; do
   for f in sortie-composants/$l/*.so; do sudo install -o 0 -g 0 -m 644 "$f" "arbre/system/vendor/$l/hw/$(basename "$f")"; done; done; fi
 # modules du noyau HALK a la place de ceux de BlissOS
-sudo rm -rf arbre/system/lib/modules/* ; sudo mkdir -p arbre/system/lib/modules; sudo tar -C arbre/system/lib/modules --zstd -xf sortie/modules.tar.zst; sudo find arbre/system/lib/modules -name build -delete
+sudo rm -rf arbre/system/lib/modules/* ; sudo mkdir -p arbre/system/lib/modules; sudo tar -C arbre/system/lib/modules --zstd -xf sortie/modules.tar.zst; sudo find arbre/system/lib/modules -name build -delete; sudo find arbre/system/lib/modules -name 'vkms.ko*' -delete # ecran factice, pour les essais seulement
 sudo cp scripts/halk.rc arbre/system/etc/init/halk.rc; sudo cp scripts/halk-zram.sh arbre/system/bin/halk-zram; sudo chown 0:2000 arbre/system/bin/halk-zram; sudo chmod 755 arbre/system/bin/halk-zram; sudo chmod 644 arbre/system/etc/init/halk.rc; sudo install -o 0 -g 2000 -m 755 scripts/lmkd.sh arbre/system/bin/halk-lmkd; sudo install -o 0 -g 2000 -m 755 scripts/essai.sh arbre/system/bin/halk-essai; sudo install -o 0 -g 2000 -m 755 scripts/rapport.sh arbre/system/bin/halk-rapport
 bash scripts/firmware.sh
 # 64 bits seulement : un seul Android en memoire au lieu de deux

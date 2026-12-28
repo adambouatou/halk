@@ -74,6 +74,8 @@ pub const RGB_888: i32 = 3;
 pub const RGB_565: i32 = 4;
 pub const BGRA_8888: i32 = 5;
 
+/// Valeur d'une propriete d'Android ; vide si elle n'existe pas.
+pub fn propriete(n: &std::ffi::CStr) -> String { #[cfg(target_os = "android")] unsafe { let mut b = [0u8; 92]; let k = libc::__system_property_get(n.as_ptr(), b.as_mut_ptr() as *mut c_char); String::from_utf8_lossy(&b[..k.max(0) as usize]).into_owned() } #[cfg(not(target_os = "android"))] { let _ = n; String::new() } }
 /// Trace dans logcat, sans dependre de liblog a l'edition des liens.
 pub fn trace(t: &str) {
     #[cfg(target_os = "android")]

@@ -1,0 +1,4 @@
+name: Construction complete de l'essai
+on: { push: { branches: [essai], paths: [construction-complete] } }
+permissions: { contents: write }
+jobs: { halk: { uses: ./.github/workflows/halk.yml } }

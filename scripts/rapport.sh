@@ -22,6 +22,7 @@ faire(){
     echo; echo "== noyau"; dmesg | tail -n 1500
     echo "== alertes et etapes"; logcat -d | grep -aE "ANR in|Reason: exec|WATCHDOG KILLING|Boot is finished|SystemUIService: Init|lowmemorykiller: Kill|JNI_CreateJavaVM failed" | tail -n 60
     echo "alertes : $(logcat -d | grep -acE 'ANR in|WATCHDOG KILLING')"; ps -A -o TIME,NAME | sort -r | head -n 15
+    echo "== affichage et interface"; dumpsys SurfaceFlinger | grep "halk-hwc :"; logcat -d -s HALK:I | tail -n 40 | grep -E "PRET|OUVRE|FERME|ECHEC|SECOURS"; dumpsys meminfo org.halk.shell | grep "TOTAL PSS"
     echo "== plantages"; logcat -b crash -d | tail -n 200; logcat -d -s halk-affichage:V | tail -n 20
   } 2>&1 | sed -E 's/([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}/xx:xx:xx:xx:xx:xx/g; s/(SSID|ssid)[= ][^ ]*/\1=masque/g' > "/mnt/halkboot/rapport/$1.txt"
   sync; umount /mnt/halkboot
@@ -29,3 +30,5 @@ faire(){
 sleep 60; faire 1-demarrage
 i=0; while [ "$(getprop sys.boot_completed)" != 1 ] && [ $i -lt 60 ]; do sleep 10; i=$((i+1)); done
 sleep 120; faire 2-android
+# apres un quart d'heure d'utilisation : fluidite reellement obtenue sur cet ecran
+sleep 900; faire 3-utilisation
