@@ -77,6 +77,8 @@ pub struct Ecran {
     dernier: i64,
     suivies: u64,
     manquees: u64,
+    reserve: i64,
+    calme: u32,
     a_montrer: Vec<super::hwc::Rect>,
 }
 unsafe impl Send for Ecran {}
@@ -116,7 +118,7 @@ impl Ecran {
             let hz = if mode.clock > 0 && total > 0 { mode.clock as f64 * 1000.0 / total as f64 } else { mode.vrefresh as f64 };
             let hz = if (20.0..=240.0).contains(&hz) { hz } else { 60.0 };
             let pilote = fs::read_link(format!("/sys/class/drm/{c}/device/driver")).ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default();
-            let mut s = Ecran { fd: f.into(), crtc, conn: id, mode, largeur: w, hauteur: h, mm: (q.mmw as i32, q.mmh as i32), periode: (1e9 / hz) as i64, echange: false, pilote, tampons: vec![], cache: 0, allume: false, en_attente: false, flips: true, direct: false, virtuel: false, dernier: 0, suivies: 0, manquees: 0, a_montrer: vec![] };
+            let mut s = Ecran { fd: f.into(), crtc, conn: id, mode, largeur: w, hauteur: h, mm: (q.mmw as i32, q.mmh as i32), periode: (1e9 / hz) as i64, echange: false, pilote, tampons: vec![], cache: 0, allume: false, en_attente: false, flips: true, direct: false, virtuel: false, dernier: 0, suivies: 0, manquees: 0, reserve: 0, calme: 0, a_montrer: vec![] };
             s.virtuel = ["virtio", "vmwgfx", "bochs", "vbox", "qxl", "cirrus", "hyperv"].iter().any(|v| s.pilote.contains(v));
             // XBGR evite une permutation par pixel ; sinon XRGB, accepte partout
             if !s.creer(XBGR) || !s.montrer(0) { s.tampons.clear(); s.echange = true; if !s.creer(XRGB) || !s.montrer(0) { trace(&format!("{c} : affichage refuse")); return None; } }
@@ -183,21 +185,30 @@ impl Ecran {
         self.a_montrer = a.clone();
         Some((self.tampons[i].base, self.tampons[i].pas, self.echange, a))
     }
-    pub fn cadence(&self) -> String { format!("{} mouvements suivis, {} images manquees", self.suivies, self.manquees) }
-    /// Un ecran de machine virtuelle n'a pas de rythme propre : on attend le battement que tous les autres suivent,
-    /// sinon les images d'un mouvement arrivent a intervalles inegaux. Une petite zone (souris) part tout de suite.
+    pub fn cadence(&self) -> String { format!("{} images de mouvement, {} manquees, reserve {}", self.suivies, self.manquees, self.reserve) }
+    /// Choisit l'instant d'affichage. Pendant un mouvement, chaque image suit la precedente d'exactement un battement.
+    /// Si la machine a manque une image, on garde ensuite une image de reserve : un retard passager ne se voit plus.
+    /// Une petite zone (souris) hors mouvement part tout de suite.
     fn rythme(&mut self, zones: &[super::hwc::Rect]) {
+        let heure = || { let mut n = libc::timespec { tv_sec: 0, tv_nsec: 0 }; unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut n) }; n.tv_sec as i64 * 1_000_000_000 + n.tv_nsec as i64 };
         let aire: i64 = zones.iter().map(|r| (r.droite - r.gauche) as i64 * (r.bas - r.haut) as i64).sum();
-        if aire < 40_000 { return; }
-        let mut n = libc::timespec { tv_sec: 0, tv_nsec: 0 };
-        unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut n) };
-        let m = n.tv_sec as i64 * 1_000_000_000 + n.tv_nsec as i64;
-        let t = m - m % self.periode + self.periode;
-        let ecart = (t - self.dernier + self.periode / 2) / self.periode;
-        if ecart <= 4 { self.suivies += 1; if ecart > 1 { self.manquees += ecart as u64 - 1; } }
+        let (m, per) = (heure(), self.periode);
+        let suite = m < self.dernier + per * 3;
+        if aire < 40_000 && !(m < self.dernier + per) { return; }
+        let tot = m - m % per + per;
+        let t = if suite { tot.max(self.dernier + per) } else { tot + self.reserve * per };
+        if suite {
+            self.suivies += 1;
+            let marge = self.dernier + per - m;
+            if t > self.dernier + per { self.manquees += 1; self.calme = 0; self.reserve = 1; }
+            // la reserve n'est rendue qu'apres une longue periode ou elle n'aurait servi a rien
+            else if self.reserve == 1 { if marge > per + per / 5 { self.calme += 1; if self.calme > 3000 { self.reserve = 0; } } else { self.calme = 0; } }
+        }
         self.dernier = t;
-        if !self.virtuel { return; }
-        let a = libc::timespec { tv_sec: (t / 1_000_000_000) as _, tv_nsec: (t % 1_000_000_000) as _ };
+        // vrai ecran : l'image demandee apparait au battement suivant, on la demande donc un battement plus tot
+        let a = if self.virtuel { t } else { t - per + per / 16 };
+        if a <= m { return; }
+        let a = libc::timespec { tv_sec: (a / 1_000_000_000) as _, tv_nsec: (a % 1_000_000_000) as _ };
         while unsafe { libc::clock_nanosleep(libc::CLOCK_MONOTONIC, libc::TIMER_ABSTIME, &a, ptr::null_mut()) } == libc::EINTR {}
     }
     /// Affiche l'image preparee.

@@ -53,7 +53,7 @@ public final class Bureau extends Activity {
             k.sc = new SurfaceControl.Builder().setName("HALK " + n).setBufferSize(k.l, k.h).setFormat(PixelFormat.TRANSLUCENT).setHidden(true).build(); k.s = new Surface(k.sc);
             SurfaceControl.Transaction t = support.getRootSurfaceControl().buildReparentTransaction(k.sc); t.setLayer(k.sc, z).apply(); return k;
         }
-        void prepare() { try { menu = couche("menu", 1); contenu = new Menu(c); Verre.contenu(menu.p, contenu.contenu); barre = couche("barre", 2); peint(barre); new SurfaceControl.Transaction().setGeometry(barre.sc, new Rect(0, 0, barre.l, barre.h), new Rect(barre.x, barre.y, barre.x + barre.l, barre.y + barre.h), 0).setVisibility(barre.sc, true).apply(); Log.i(T, "PRET"); } catch (Throwable e) { Log.e(T, "ECHEC barre", e); } }
+        void prepare() { try { periode = (long) (1e9 / wm.getDefaultDisplay().getRefreshRate()); ch.postFrameCallback(this); menu = couche("menu", 1); contenu = new Menu(c); Verre.contenu(menu.p, contenu.contenu); barre = couche("barre", 2); peint(barre); new SurfaceControl.Transaction().setGeometry(barre.sc, new Rect(0, 0, barre.l, barre.h), new Rect(barre.x, barre.y, barre.x + barre.l, barre.y + barre.h), 0).setVisibility(barre.sc, true).apply(); Log.i(T, "PRET"); } catch (Throwable e) { Log.e(T, "ECHEC barre", e); } }
         HardwareBuffer photo(Couche k, int r) throws Exception { int[] m = new int[6]; for (int i = 0; i < 6; i++) m[i] = Verre.mesure(k.p, i);
             Object q = Class.forName("android.view.SurfaceControl$DisplayCaptureArgs$Builder").getConstructor(IBinder.class).newInstance(jeton.invoke(null)); Class<?> K = q.getClass();
             K.getMethod("setSourceCrop", Rect.class).invoke(q, new Rect(m[2], m[3], m[2] + m[4], m[3] + m[5])); K.getMethod("setSize", int.class, int.class).invoke(q, m[0] / r, m[1] / r);
@@ -73,8 +73,8 @@ public final class Bureau extends Activity {
             if (!ouvert) propre();
             ouvert = !ouvert; trace.setLength(0); trace.append(ouvert ? "OUVRE " : "FERME ").append(quoi).append(" retard=").append(SystemClock.uptimeMillis() - evt);
             if (ouvert) { boolean pret = fondBureau || SystemClock.uptimeMillis() - vu < 1000; vu = 0; if (pret) trace.append(" pret erreur=0"); else peint(menu); }
-            // la premiere image part tout de suite ; les suivantes sont envoyees d'avance (AVANCE images), chacune avec son heure
-            debut = 0; rang = 1; dernier = -1; anime = true; envoie(position(1), true, 0); ch.postFrameCallback(this); recoit(ouvert); }
+            // chaque image du mouvement a son heure d'affichage, la premiere comprise ; AVANCE images sont envoyees tout de suite
+            long m = System.nanoTime(); debut = m - Math.floorMod(m - phase, periode) + periode; rang = 0; dernier = -1; fin = (int) Math.ceil((ouvert ? ENTREE : SORTIE) * 1e6 / periode); anime = true; avance(1); ch.postFrameCallback(this); recoit(ouvert); }
         static IBinder jetonDe(View v) throws Exception { Object r = View.class.getMethod("getViewRootImpl").invoke(v); return (IBinder) r.getClass().getMethod("getInputToken").invoke(r); }
         IBinder clavier;
         IBinder jetonClavier() throws Exception { if (clavier != null) return clavier;
@@ -97,22 +97,19 @@ public final class Bureau extends Activity {
         void tape(KeyEvent e) { if (!ouvert) return; switch (e.getKeyCode()) { case KeyEvent.KEYCODE_ESCAPE: case KeyEvent.KEYCODE_BACK: bascule(e.getEventTime(), "echap"); return; case KeyEvent.KEYCODE_ENTER: case KeyEvent.KEYCODE_NUMPAD_ENTER: if (contenu.choix >= 0) lance(contenu.choix, e.getEventTime()); return; } if (contenu.touche(e)) refait("touche", e.getEventTime()); }
         void lance(int n, long t) { ComponentName q = contenu.vues.get(n).c; bascule(t, "lance"); Log.i(T, "LANCE " + q.getPackageName()); try { c.startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(q).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)); } catch (RuntimeException e) { Log.e(T, "ECHEC lancement", e); } }
         static final int MONTEE = 350;
-        static final int AVANCE = 4; static final long PERIODE = 16666667L; int rang, images; java.lang.reflect.Field natif;
+        static final int AVANCE = 4; long periode = 16666667L, phase; int rang, fin; java.lang.reflect.Field natif;
         /** Descente du menu, en pixels, a l'image `k` du mouvement. */
-        int position(int k) { float f = Math.min(1f, k * (PERIODE / 1e6f) / (ouvert ? ENTREE : SORTIE)); return ouvert ? Math.round((1 - entre.getInterpolation(f)) * (MONTEE - 1)) : Math.round(sort.getInterpolation(f) * (MONTEE - 1)); }
+        int position(int k) { float f = Math.min(1f, k * (periode / 1e6f) / (ouvert ? ENTREE : SORTIE)); return ouvert ? Math.round((1 - entre.getInterpolation(f)) * (MONTEE - 1)) : Math.round(sort.getInterpolation(f) * (MONTEE - 1)); }
         /** Place le menu, coupe au bord haut de la barre. `heure` : pas avant cette image de l'ecran (0 : des que possible). Android l'applique seul, meme si l'application est occupee. */
         void envoie(int d, boolean premiere, long heure) { if (d == dernier) return; SurfaceControl.Transaction t = new SurfaceControl.Transaction(); int v = Math.max(1, menu.h - d);
             if (!ouvert && d >= MONTEE - 1) t.setVisibility(menu.sc, false); else { t.setGeometry(menu.sc, new Rect(0, 0, menu.l, v), new Rect(menu.x, HAUT_BARRE - v, menu.x + menu.l, HAUT_BARRE), 0); if (premiere && ouvert) t.setVisibility(menu.sc, true); }
             if (heure != 0) try { if (natif == null) { natif = SurfaceControl.Transaction.class.getDeclaredField("mNativeObject"); natif.setAccessible(true); } Verre.heure(natif.getLong(t), heure); } catch (Throwable e) { Log.e(T, "ECHEC heure", e); }
             t.apply(); dernier = d; trace.append(' ').append(d); }
-        public void doFrame(long n) { if (!anime) return;
-            // la premiere image, envoyee avant ce battement, s'affiche une image avant celle que l'on prepare ici
-            if (debut == 0) debut = n; int fin = (int) Math.ceil((ouvert ? ENTREE : SORTIE) * 1e6 / PERIODE); int courant = 2 + (int) ((n - debut + PERIODE / 2) / PERIODE);
-            for (; rang < fin && rang < courant + AVANCE - 1; ) { rang++; envoie(position(rang), false, debut + (rang - 2) * PERIODE + PERIODE * 3 / 2); }
+        void avance(int courant) { while (rang < fin && rang < courant + AVANCE - 1) { rang++; envoie(position(rang), rang == 1, debut + (rang - 2) * periode + periode * 3 / 2); } }
+        public void doFrame(long n) { phase = n; if (!anime) return;
+            int courant = 2 + (int) Math.floorDiv(n - debut + periode / 2, periode); avance(courant);
             trace.append(" |").append((System.nanoTime() - n) / 1000);
-            if (rang < fin) { ch.postFrameCallback(this); return; }
-            // tout est envoye : le mouvement se termine sans l'application
-            support.postDelayed(finit, (fin - courant + 3) * PERIODE / 1000000); }
+            if (rang < fin) ch.postFrameCallback(this); else support.postDelayed(finit, (fin - courant + 4) * periode / 1000000); } // tout est envoye : le mouvement se termine sans l'application
         final Runnable finit = () -> { if (!anime) return; anime = false; Log.i(T, trace.toString()); if (!ouvert) support.postDelayed(() -> { if (!ouvert && !anime) { if (!(dessus && focus)) { fondBureau = false; } propre(); bureau(dessus, focus); } }, 400); };
     }
 }

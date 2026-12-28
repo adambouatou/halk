@@ -11,13 +11,13 @@ for i in $(seq 60); do sleep 10; adb connect 127.0.0.1:5555 >/dev/null 2>&1; [ "
 D="adb -s 127.0.0.1:5555"; $D root; sleep 8; adb connect 127.0.0.1:5555; sleep 2
 $D push sortie-composants/lib64/hwcomposer.default.so /data/local/tmp/hwc.so; $A grep -nE "'^key +(125|126) '" /system/usr/keylayout/Generic.kl | tee -a rapport/resume.md
 $A 'cd /data/local/tmp; sed -E "s/^key +125 .*/key 125   META_LEFT/" /system/usr/keylayout/Generic.kl > g.kl; O=/vendor/lib64/hw/hwcomposer.default.so; K=/system/usr/keylayout/Generic.kl
-  c(){ ls -Z $1 | cut -d" " -f1; }; chcon $(c $O) hwc.so; chcon $(c $K) g.kl; chmod 644 hwc.so g.kl; setprop persist.sys.locale fr-FR; stop; sleep 3
+  c(){ ls -Z $1 | cut -d" " -f1; }; chcon $(c $O) hwc.so; chcon $(c $K) g.kl; chmod 644 hwc.so g.kl; setprop persist.sys.locale fr-FR; setprop qemu.hw.mainkeys 1; stop; sleep 3
   nsenter -t 1 -m -- mount --bind $PWD/hwc.so $(realpath $O); nsenter -t 1 -m -- mount --bind $PWD/g.kl $K; pkill -f "graphics[.]composer@2";  sleep 2; setprop sys.boot_completed 0; start'
 for i in $(seq 40); do sleep 4; [ "$($A getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; done; sleep 25
 note "affichage allege en place : $($A 'cat /proc/$(pgrep -f "graphics[.]composer@2" | head -1)/maps | grep -c "hwc.so\|hwcomposer"; sha256sum /vendor/lib64/hw/hwcomposer.default.so | cut -c1-12' | tr '\r\n' '  ') attendu $(sha256sum sortie-composants/lib64/hwcomposer.default.so | cut -c1-12), $($A getprop persist.sys.locale)"
 # barre d'etat d'Android : hauteur nulle (le bureau HALK a deja l'heure, le reseau et la batterie)
 $A 'n=0; for r in status_bar_height status_bar_height_default status_bar_height_portrait status_bar_height_landscape; do n=$((n+1)); cmd overlay fabricate --target android --name HalkBarre$n android:dimen/$r 0x05 0x1; cmd overlay enable --user 0 com.android.shell:HalkBarre$n; done; cmd overlay list | grep -i halk; pkill -f com.android.systemui' 2>&1 | tee -a rapport/resume.md; sleep 12
-note "barre d'etat : $($A 'dumpsys window' | grep -m2 -E 'ITYPE_STATUS_BAR.*frame' | tr -s ' ' | tr '\n' ' ')"
+note "barre d'etat : $($A 'dumpsys window' | grep -E 'ITYPE_(STATUS|NAVIGATION)_BAR.*frame' | sort -u | head -3 | tr -s ' ' | tr '\n' ' ')"
 adb -s 127.0.0.1:5555 install -g composants/interface/android/essai.apk 2>&1 | tail -3 | tee -a rapport/resume.md; $A cmd package compile -m speed -f org.halk.essai
 $A 'settings put system screen_off_timeout 1800000; settings put secure immersive_mode_confirmations confirmed; logcat -c; cmd package set-home-activity org.halk.essai/.Bureau; pm disable-user --user 0 com.android.launcher3; am force-stop com.android.launcher3; input keyevent HOME'
 for i in $(seq 12); do sleep 5; $A logcat -d -s HALKV:* | grep -q PRET && break; done; note "menu $($A logcat -d | grep -c 'HALKV.*PRET')"; $A 'logcat -d' > rapport/logcat-debut.txt; sleep 15

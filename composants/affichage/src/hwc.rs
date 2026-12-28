@@ -3,7 +3,7 @@
 //! est rendu a SurfaceFlinger, qui le dessine dans la « cible client ».
 use crate::{abi::*, kms::Ecran, pixels};
 use libc::{c_char, c_int, c_void};
-use std::{collections::HashMap, ptr, sync::{Condvar, Mutex, MutexGuard}, time::Instant};
+use std::{collections::HashMap, ptr, sync::{Arc, Condvar, Mutex, MutexGuard}, time::Instant};
 
 #[repr(C)]
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -58,7 +58,7 @@ impl Default for Couche {
 #[derive(Default)]
 struct Mesures { images: u64, client: u64, ns: u64, pixels: u64, vides: u64, pire: u64, longues: u64 }
 pub struct Etat {
-    ecran: Option<Ecran>,
+    ecran: Option<Sortie>,
     w: i32,
     h: i32,
     /// Ecran des essais ; vide quand il y a un vrai ecran.
@@ -81,7 +81,7 @@ unsafe impl Send for Etat {}
 
 fn proche(a: f32) -> bool { (a - a.round()).abs() < 0.01 }
 impl Etat {
-    fn nouveau(ecran: Option<Ecran>, w: i32, h: i32) -> Etat {
+    fn nouveau(ecran: Option<Sortie>, w: i32, h: i32) -> Etat {
         let image = if ecran.is_none() { vec![0xFF00_0000; (w * h) as usize] } else { vec![] };
         Etat { ecran, w, h, image, couches: HashMap::new(), suivant: 1, cible: Couche::default(), avant: vec![], tout: true, matrice: false, valide: false, cartes: HashMap::new(), tour: 0, mesures: Mesures::default(), bande: vec![], #[cfg(test)] vues: vec![] }
     }
@@ -195,6 +195,7 @@ impl Etat {
         (d, client)
     }
     fn presenter(&mut self) {
+        if let Some(e) = &self.ecran { e.dessine(); }
         let t = Instant::now();
         let l = self.ordre();
         for c in self.couches.values_mut().chain([&mut self.cible]) { attendre(&mut c.barriere); }
@@ -206,13 +207,13 @@ impl Etat {
         #[cfg(test)]
         { self.vues = z.clone(); }
         let (d, client) = self.liste(&l);
-        let w = self.w as usize;
-        // zones a refaire dans l'image cachee : celles qui changent, plus celles de l'affichage precedent
-        let but = match &mut self.ecran { Some(e) => e.preparer(&z).map(|(b, pas, ech, zones)| (b, pas, ech, zones)), None => Some((self.image.as_mut_ptr(), w, false, z.clone())) };
-        if let Some((base, pas, ech, zones)) = but { self.mesures.pixels += unsafe { rendre(base, pas, ech, &zones, &d, &mut self.bande) }; }
         for c in self.couches.values_mut().chain([&mut self.cible]) { c.neuf = false; }
+        match &self.ecran {
+            // le dessin se fait sur un autre fil, pendant qu'Android prepare l'image suivante
+            Some(e) => if !z.is_empty() { e.confier(z.clone(), d); },
+            None => { self.mesures.pixels += unsafe { rendre(self.image.as_mut_ptr(), self.w as usize, false, &z, &d, &mut self.bande) }; }
+        }
         let duree = t.elapsed().as_nanos() as u64;
-        if let Some(e) = &mut self.ecran { e.envoyer(&z); }
         self.menage();
         let m = &mut self.mesures;
         m.images += 1;
@@ -224,7 +225,7 @@ impl Etat {
     fn resume(&self) -> String {
         let m = &self.mesures;
         let n = m.images.max(1);
-        format!("halk-hwc : {} images, {} avec aide de SurfaceFlinger, {} sans changement, {:.2} ms par image, {} pixels par image, {} tampons, {} couches, pire {:.1} ms, {} au-dela de 12 ms, {}", m.images, m.client, m.vides, m.ns as f64 / n as f64 / 1e6, m.pixels / n, self.cartes.len(), self.couches.len(), m.pire as f64 / 1e6, m.longues, self.ecran.as_ref().map_or(String::new(), |e| e.cadence()))
+        format!("halk-hwc : {} images, {} avec aide de SurfaceFlinger, {} sans changement, {:.2} ms par image, {} pixels par image, {} tampons, {} couches, pire {:.1} ms, {} au-dela de 12 ms, {}", m.images, m.client, m.vides, m.ns as f64 / n as f64 / 1e6, m.pixels / n, self.cartes.len(), self.couches.len(), m.pire as f64 / 1e6, m.longues, self.ecran.as_ref().map_or(String::new(), |e| e.journal()))
     }
 }
 fn attendre(f: &mut i32) {
@@ -263,6 +264,53 @@ fn decouper(r: Rect, pleins: &[Rect], s: &mut Vec<Rect>) {
     decouper(Rect { haut: p.haut, bas: p.bas, droite: p.gauche, ..r }, pleins, s);
     decouper(Rect { haut: p.haut, bas: p.bas, gauche: p.droite, ..r }, pleins, s);
 }
+/// Une image a dessiner. Les adresses restent valables : Android ne reprend une image qu'apres l'affichage suivant,
+/// et celui-ci attend que ce dessin soit fini.
+struct Travail { zones: Vec<Rect>, d: Vec<Dessin> }
+unsafe impl Send for Travail {}
+#[derive(Default)]
+struct Poste { travail: Option<Travail>, dessin: bool, occupe: bool, marche: Option<bool>, journal: String }
+/// Fil qui dessine et envoie les images a l'ecran.
+pub struct Sortie { poste: Arc<(Mutex<Poste>, Condvar)>, periode: i64, mm: (i32, i32) }
+impl Sortie {
+    fn lancer(mut e: Ecran) -> Sortie {
+        let s = Sortie { poste: Arc::default(), periode: e.periode, mm: e.mm };
+        let q = s.poste.clone();
+        std::thread::spawn(move || {
+            prioritaire("affichage");
+            let (m, c) = &*q;
+            let (mut bande, mut n, mut ns, mut pire, mut longues, mut pixels) = (vec![], 0u64, 0u64, 0u64, 0u64, 0u64);
+            loop {
+                let mut p = verrou(m);
+                p.occupe = false; c.notify_all();
+                while p.travail.is_none() && p.marche.is_none() { p = c.wait(p).unwrap_or_else(|e| e.into_inner()); }
+                p.occupe = true;
+                if let Some(t) = p.travail.take() {
+                    p.dessin = true; drop(p);
+                    let mut debut = Instant::now();
+                    if let Some((base, pas, ech, zones)) = e.preparer(&t.zones) { debut = Instant::now(); pixels += unsafe { rendre(base, pas, ech, &zones, &t.d, &mut bande) }; }
+                    let d = debut.elapsed().as_nanos() as u64;
+                    n += 1; ns += d; pire = pire.max(d); longues += (d > 12_000_000) as u64;
+                    let mut p = verrou(m);
+                    p.dessin = false;
+                    if n % 50 == 0 { p.journal = format!("dessin {:.2} ms par image, {} pixels, pire {:.1} ms, {longues} au-dela de 12 ms, {}", ns as f64 / n as f64 / 1e6, pixels / n, pire as f64 / 1e6, e.cadence()); }
+                    c.notify_all(); drop(p);
+                    e.envoyer(&t.zones);
+                } else if let Some(v) = p.marche.take() { drop(p); e.alimenter(v); }
+            }
+        });
+        s
+    }
+    /// Attend que l'image precedente soit dessinee (pas forcement affichee).
+    fn dessine(&self) { let (m, c) = &*self.poste; let mut p = verrou(m); while p.travail.is_some() || p.dessin { p = c.wait(p).unwrap_or_else(|e| e.into_inner()); } }
+    fn confier(&self, zones: Vec<Rect>, d: Vec<Dessin>) { let (m, c) = &*self.poste; verrou(m).travail = Some(Travail { zones, d }); c.notify_all(); }
+    /// Allume ou eteint l'ecran, une fois tout le reste fini.
+    fn alimenter(&self, marche: bool) { self.dessine(); let (m, c) = &*self.poste; let mut p = verrou(m); p.marche = Some(marche); c.notify_all(); while p.marche.is_some() || p.occupe { p = c.wait(p).unwrap_or_else(|e| e.into_inner()); } }
+    fn journal(&self) -> String { verrou(&self.poste.0).journal.clone() }
+}
+fn verrou<T>(m: &Mutex<T>) -> MutexGuard<'_, T> { m.lock().unwrap_or_else(|e| e.into_inner()) }
+/// Meme rang que l'affichage d'Android : jamais retarde par un calcul ordinaire.
+fn prioritaire(quoi: &str) { unsafe { let p = libc::sched_param { sched_priority: 2 }; if libc::sched_setscheduler(0, libc::SCHED_FIFO, &p) != 0 { trace(&format!("{quoi} : priorite refusee")); } } }
 /// Dessine les zones dans l'image `base`. Ce qui est opaque est copie tel quel ; le reste est assemble par bandes
 /// qui tiennent dans le cache du processeur, puis ecrit une seule fois : l'image de l'ecran n'est jamais relue.
 unsafe fn rendre(base: *mut u32, pas: usize, echange: bool, zones: &[Rect], d: &[Dessin], bande: &mut Vec<u32>) -> u64 {
@@ -398,8 +446,7 @@ fn avec(d: u64, f: impl FnOnce(&mut Etat) -> i32) -> i32 { if d != 0 { return MA
 fn couche(d: u64, l: u64, f: impl FnOnce(&mut Couche)) -> i32 { avec(d, |e| { e.valide = false; match e.couches.get_mut(&l) { Some(c) => { f(c); BON } None => MAUVAISE_COUCHE } }) }
 
 fn metronome() {
-    // battement de l'ecran : jamais retarde par un calcul ordinaire (meme rang que l'affichage)
-    unsafe { let p = libc::sched_param { sched_priority: 2 }; if libc::sched_setscheduler(0, libc::SCHED_FIFO, &p) != 0 { trace("battement : priorite refusee"); } }
+    prioritaire("battement");
     let mut t = 0i64;
     loop {
         let (r, per) = { let mut s = SYNC.lock().unwrap_or_else(|e| e.into_inner()); while !s.actif || s.rappel.f == 0 { s = REVEIL.wait(s).unwrap_or_else(|e| e.into_inner()); t = 0; } (s.rappel, s.periode) };
@@ -498,7 +545,7 @@ unsafe extern "C" fn c_transfo(_: D, d: u64, l: u64, t: i32) -> i32 { couche(d, 
 unsafe extern "C" fn c_visible(_: D, d: u64, l: u64, _r: Region) -> i32 { couche(d, l, |_| ()) }
 unsafe extern "C" fn c_z(_: D, d: u64, l: u64, z: u32) -> i32 { couche(d, l, |c| c.geo.z = z) }
 unsafe extern "C" fn sortie(_: D, _d: u64, _h: *const Poignee, f: i32) -> i32 { let mut f = f; attendre(&mut f); 8 }
-unsafe extern "C" fn alimentation(_: D, d: u64, m: i32) -> i32 { avec(d, |e| { if !(0..=3).contains(&m) { return 4; } if m == 1 || m == 3 { return 8; } if let Some(s) = &mut e.ecran { s.alimenter(m == 2); } e.tout = true; BON }) }
+unsafe extern "C" fn alimentation(_: D, d: u64, m: i32) -> i32 { avec(d, |e| { if !(0..=3).contains(&m) { return 4; } if m == 1 || m == 3 { return 8; } if let Some(s) = &e.ecran { s.alimenter(m == 2); } e.tout = true; BON }) }
 unsafe extern "C" fn synchro(_: D, d: u64, a: i32) -> i32 { if d != 0 { return MAUVAIS_ECRAN; } SYNC.lock().unwrap_or_else(|e| e.into_inner()).actif = a == 1; REVEIL.notify_all(); BON }
 unsafe extern "C" fn valider(_: D, d: u64, n: *mut u32, r: *mut u32) -> i32 { avec(d, |e| { let c = e.valider(); *n = c.len() as u32; *r = 0; if c.is_empty() { BON } else { 5 } }) }
 
@@ -522,7 +569,7 @@ unsafe extern "C" fn ouvrir(m: *const Module, n: *const c_char, o: *mut *mut App
         let Some(e) = e else { trace("halk-hwc : aucun ecran utilisable"); return -libc::ENODEV };
         SYNC.lock().unwrap_or_else(|e| e.into_inner()).periode = e.periode;
         let (w, h) = (e.largeur, e.hauteur);
-        *g = Some(Etat::nouveau(Some(e), w, h));
+        *g = Some(Etat::nouveau(Some(Sortie::lancer(e)), w, h));
         std::thread::spawn(metronome);
     }
     *o = Box::into_raw(Box::new(Hwc { commun: Appareil { tag: HARDWARE_DEVICE_TAG, version: 0x0200_0000, module: m, reserved: [0; 12], close: fermer }, capacites, fonction })) as *mut Appareil;
