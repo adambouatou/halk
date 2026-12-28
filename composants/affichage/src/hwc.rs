@@ -297,14 +297,19 @@ impl Sortie {
             prioritaire("dessin", 1);
             let (m, c) = &*q;
             let (mut bande, mut n, mut ns, mut pire, mut longues, mut pixels) = (vec![], 0u64, 0u64, 0u64, 0u64, 0u64);
-            let mut rapide = 1; let (mut sc, mut rang, mut arrivee, mut suite) = (Scene::nouvelle(w, h, per), 0u32, 0i64, 0i64);
+            let mut rapide = 1; let mut repos: Option<i64> = None; let (mut sc, mut rang, mut arrivee, mut suite) = (Scene::nouvelle(w, h, per), 0u32, 0i64, 0i64);
             loop {
                 let mut p = verrou(m);
                 p.occupe = false; c.notify_all();
                 while p.travail.is_none() && p.marche.is_none() && !sc.anime() {
                     // au repos : le verre du prochain menu est prepare par petits morceaux
-                    match sc.a_preparer() { None => p = c.wait(p).unwrap_or_else(|e| e.into_inner()), Some(t) => { let d = t - maintenant();
-                        if d > 0 { p = c.wait_timeout(p, std::time::Duration::from_nanos(d as u64)).unwrap_or_else(|e| e.into_inner()).0; } else { p.dessin = true; drop(p); sc.preparer(); p = verrou(m); p.dessin = false; c.notify_all(); } } }
+                    let t = match (sc.a_preparer(), repos) { (Some(a), Some(b)) => a.min(b), (a, b) => match a.or(b) { Some(t) => t, None => { p = c.wait(p).unwrap_or_else(|e| e.into_inner()); continue } } };
+                    let d = t - maintenant();
+                    if d > 0 { p = c.wait_timeout(p, std::time::Duration::from_nanos(d as u64)).unwrap_or_else(|e| e.into_inner()).0; continue; }
+                    p.dessin = true; drop(p);
+                    // les images d'ecran en attente sont aussi remises a jour, pour que la premiere image d'un mouvement soit legere
+                    if repos.is_some_and(|r| r <= t) { match peintre.en_retard() { Some(i) => { let o = peintre.toile(i, &[]); unsafe { rendre(o.base, o.pas, o.echange, &o.zones, &sc.liste(), &mut bande) }; peintre.rendre(i); } None => repos = None } } else { sc.preparer(); }
+                    p = verrou(m); p.dessin = false; c.notify_all();
                 }
                 p.occupe = true;
                 if let (None, Some(v)) = (&p.travail, p.marche) { drop(p); sc.finir(); let (a, b) = std::sync::mpsc::sync_channel(1); let _ = tx.send(Envoi::Marche(v, a)); let _ = b.recv(); verrou(m).marche = None; continue; }
@@ -328,6 +333,7 @@ impl Sortie {
                 p.dessin = false;
                 if n % 50 == 0 && n > 0 { p.journal = format!("dessin {:.2} ms par image, {} pixels, pire {:.1} ms, {longues} au-dela de 12 ms, {}, {}", ns as f64 / n as f64 / 1e6, pixels / n, pire as f64 / 1e6, verrou(&cadence), sc.journal()); }
                 c.notify_all(); drop(p);
+                if toile.is_some() { repos = Some(maintenant() + 50_000_000); }
                 if let Some(o) = toile { let _ = tx.send(Envoi::Image(o, z, arrivee, rang)); }
             }
         });

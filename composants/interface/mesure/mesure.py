@@ -58,6 +58,7 @@ def fonctions():
     for mot,n in (('regl','com.android.settings'),('alarme','com.android.deskclock'),('calc','com.android.calculator2')):
         clic(36,566); time.sleep(1); [ (tape(c),time.sleep(.12)) for c in mot ]; time.sleep(.3); tape('ret'); time.sleep(4); d=devant(); cl+=d==n; print('clavier',mot,'->','bon' if d==n else 'ECHEC : '+d); sh('input keyevent HOME'); time.sleep(1.5)
     clic(36,566); time.sleep(1); q=lambda x,y: qmp('input-send-event',events=abs_(x,y)); q(400,375); time.sleep(.5); photo('survol'); [tape('down') for _ in 'x']; time.sleep(.5); photo('fleche'); [ (tape(c),time.sleep(.1)) for c in 'zzz' ]; time.sleep(.5); photo('aucun'); tape('esc'); time.sleep(1)
+    clic(36,566); time.sleep(1); o=sh('dumpsys SurfaceFlinger'); open('rapport/sf-ouvert.txt','w').write(o); print('couches, menu ouvert :',(re.search(r'\d+ couches',o) or ['?'])[0]); clic(800,300); time.sleep(1)
     # la touche Super ouvre le menu par-dessus l'application, sans la quitter
     sh('am start -W -n com.android.calculator2/.Calculator'); time.sleep(3); touche('meta_l'); time.sleep(1.5); photo('super-sur-application'); s=devant()=='com.android.calculator2' and re.findall(r': (OUVRE|FERME) ',sh('logcat -d -s HALKV:*'))[-1:]==['OUVRE']; touche('meta_l'); time.sleep(1); print('touche Super par-dessus une application :','bon' if s else 'ECHEC')
     # menu ferme : le clavier revient a l'application, quelle que soit la facon de fermer

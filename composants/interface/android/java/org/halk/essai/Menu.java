@@ -3,7 +3,7 @@ import android.content.*; import android.content.pm.*; import android.graphics.*
 import java.io.*; import java.nio.*; import java.text.Normalizer; import java.util.*;
 /** Contenu du menu : applications, recherche, choix. Dessine en direct, seulement quand quelque chose change. */
 final class Menu {
-    static final class Appli { String nom, cle; ComponentName c; int icone = -1; Bitmap image; }
+    static final class Appli { String nom, cle, court, ecrit; float large; ComponentName c; int icone = -1; Bitmap image; }
     static final int L = 616, H = 350, Y0 = 190, COL = 6, VISIBLES = 12; // surface du menu et sa position a l'ecran
     static final float CX = 29, CY = 329, CL = 84.664f, CH = 92, PASX = 86.666f, PASY = 94;
     final Context c; final Bitmap base, icones, choixFond, contenu = Bitmap.createBitmap(L, H, Bitmap.Config.ARGB_8888); final Canvas toile = new Canvas(contenu);
@@ -26,14 +26,14 @@ final class Menu {
     void liste() throws IOException { boolean fr = "fr".equals(Locale.getDefault().getLanguage()); Map<String, String[]> connues = new LinkedHashMap<>(); for (String l : new String(lit("applications.tsv"), "UTF-8").split("\n")) { String[] t = l.split("\t"); connues.put(t[0], t); }
         List<String> ordre = new ArrayList<>(connues.keySet()); List<Appli> r = new ArrayList<>(); PackageManager pm = c.getPackageManager();
         for (ResolveInfo i : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)) { Appli a = new Appli(); a.c = new ComponentName(i.activityInfo.packageName, i.activityInfo.name); String[] t = connues.get(a.c.getPackageName()); String n = i.loadLabel(pm).toString();
-            if (t != null) { a.nom = t[fr ? 1 : 2]; a.icone = ordre.indexOf(t[0]); a.cle = simple(t[1] + " " + t[2] + " " + t[3] + " " + n); } else { a.nom = n; a.cle = simple(n); a.image = plaque(i.loadIcon(pm)); } r.add(a); }
+            if (t != null) { a.nom = t[fr ? 1 : 2]; a.icone = ordre.indexOf(t[0]); a.cle = simple(t[1] + " " + t[2] + " " + t[3] + " " + n); } else { a.nom = n; a.cle = simple(n); a.image = plaque(i.loadIcon(pm)); } a.court = simple(a.nom); String e = a.nom; float l = nomP.measureText(e); if (l > CL - 4) { int f = e.length(); while (f > 1 && (l = nomP.measureText(e.substring(0, f).trim() + "…")) > CL - 4) f--; e = e.substring(0, f).trim() + "…"; } a.ecrit = e; a.large = l; r.add(a); }
         java.text.Collator tri = java.text.Collator.getInstance(); r.sort((x, y) -> x.icone >= 0 && y.icone >= 0 ? x.icone - y.icone : x.icone >= 0 ? -1 : y.icone >= 0 ? 1 : tri.compare(x.nom, y.nom)); toutes = r; filtre(""); }
     /** Icone d'origine sur une plaque de verre. */
     Bitmap plaque(Drawable d) { Bitmap b = Bitmap.createBitmap(60, 60, Bitmap.Config.ARGB_8888); Canvas k = new Canvas(b); forme.setStyle(Paint.Style.FILL); forme.setColor(0x33FFFFFF); k.drawRoundRect(8, 8, 52, 52, 10, 10, forme); forme.setStyle(Paint.Style.STROKE); forme.setColor(0x33FFFFFF); k.drawRoundRect(8.5f, 8.5f, 51.5f, 51.5f, 9.5f, 9.5f, forme); d.setBounds(14, 14, 46, 46); d.draw(k); return b; }
     void filtre(String t) { recherche = t; premier = 0; String[] mots = simple(t).trim().split("\\s+"); List<Appli> debut = new ArrayList<>(), dedans = new ArrayList<>();
         for (Appli a : toutes) { boolean d = true, m = true; for (String q : mots) { if (!a.cle.contains(q)) m = false; if (!(" " + a.cle).contains(" " + q)) d = false; } if (d) debut.add(a); else if (m) dedans.add(a); }
         // le nom affiche compte plus que les autres mots
-        String q = simple(t).trim(); debut.sort((x, y) -> Boolean.compare(!simple(x.nom).startsWith(q), !simple(y.nom).startsWith(q))); debut.addAll(dedans); vues = debut; choix = q.isEmpty() || vues.isEmpty() ? -1 : 0; dessine(); }
+        String q = simple(t).trim(); debut.sort((x, y) -> Boolean.compare(!x.court.startsWith(q), !y.court.startsWith(q))); debut.addAll(dedans); vues = debut; choix = q.isEmpty() || vues.isEmpty() ? -1 : 0; dessine(); }
     boolean choisit(int n) { if (n < -1 || n >= vues.size() || n == choix) return false; choix = n; if (n >= 0) { while (n < premier) premier -= COL; while (n >= premier + VISIBLES) premier += COL; } dessine(); return true; }
     boolean defile(int rangs) { int p = Math.max(0, Math.min(premier + rangs * COL, (vues.size() - 1) / COL * COL - COL)); if (p == premier || p < 0) return false; premier = p; choix = -1; dessine(); return true; }
     /** Case sous le point (coordonnees de l'ecran), ou -1. */
@@ -43,7 +43,7 @@ final class Menu {
         toile.drawText(vide ? "Applications" : vues.isEmpty() ? fr("Aucune application trouvée", "No app found") : fr("Résultats", "Results"), 33, 316 - Y0, grasP);
         for (int k = 0; k < VISIBLES && premier + k < vues.size(); k++) { Appli a = vues.get(premier + k); float x = CX + k % COL * PASX, y = CY + k / COL * PASY - Y0; if (premier + k == choix) toile.drawBitmap(choixFond, Math.round(x) - 10, Math.round(y) - 10, null);
             int ix = Math.round(x + 20.33f) - 8, iy = Math.round(y + 11.5f) - 8; if (a.icone >= 0) toile.drawBitmap(icones, new Rect(0, a.icone * 60, 60, a.icone * 60 + 60), new Rect(ix, iy, ix + 60, iy + 60), null); else toile.drawBitmap(a.image, ix, iy, null);
-            String n = a.nom; float l = nomP.measureText(n); if (l > CL - 4) { int f = n.length(); while (f > 1 && (l = nomP.measureText(n.substring(0, f).trim() + "…")) > CL - 4) f--; n = n.substring(0, f).trim() + "…"; } toile.drawText(n, x + (CL - l) / 2, y + 77, nomP); } }
+            toile.drawText(a.ecrit, x + (CL - a.large) / 2, y + 77, nomP); } }
     static String fr(String f, String e) { return "fr".equals(Locale.getDefault().getLanguage()) ? f : e; }
     /** Vrai si le contenu a change. */
     boolean touche(KeyEvent e) { int k = e.getKeyCode();

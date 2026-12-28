@@ -106,6 +106,8 @@ impl Peintre {
             l = c.wait(l).unwrap_or_else(|e| e.into_inner());
         }
     }
+    /// Une image libre a laquelle il manque des changements : la remettre a jour au repos allege le prochain mouvement.
+    pub fn en_retard(&mut self) -> Option<usize> { let mut l = verrou(&self.libre.0); if !l.allume || l.direct.is_some() || l.refaire { return None; } let k = l.libres.iter().position(|i| self.tampons[*i].retard.iter().any(|r| !r.vide()))?; Some(l.libres.remove(k)) }
     /// L'image prise, avec les zones a y refaire.
     pub fn toile(&mut self, i: usize, zones: &[Rect]) -> Toile { rattraper(&mut self.tampons, i, zones, self.echange) }
     /// Rend une image prise pour rien.
