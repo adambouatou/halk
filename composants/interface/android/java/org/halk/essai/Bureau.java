@@ -35,7 +35,7 @@ public final class Bureau extends Activity {
                 dehors.setOnGenericMotionListener((v, e) -> { if (e.getAction() != MotionEvent.ACTION_SCROLL) return false; int n = e.getAxisValue(MotionEvent.AXIS_VSCROLL) > 0 ? -1 : 1; long t = e.getEventTime(); support.post(() -> { if (ouvert && contenu.defile(n)) refait("molette", t); }); return true; });
                 dehors.setFocusableInTouchMode(true); dehors.setDefaultFocusHighlightEnabled(false); dehors.setOnKeyListener((v, k, e) -> { if (e.isSystem() && k != KeyEvent.KEYCODE_BACK) return false; if (e.getAction() == KeyEvent.ACTION_DOWN) { KeyEvent f = new KeyEvent(e); support.post(() -> tape(f)); } return true; });
                 dehors.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { public void onViewAttachedToWindow(View v) { v.getParent().requestTransparentRegion(v); v.requestFocus(); } public void onViewDetachedFromWindow(View v) {} });
-                SurfaceControlViewHost hote = new SurfaceControlViewHost(c, wm.getDefaultDisplay(), support.getHostToken()); hote.setView(dehors, 1024, HAUT_BARRE);
+                SurfaceControlViewHost hote = new SurfaceControlViewHost(c, wm.getDefaultDisplay(), jetonDe(support)); hote.setView(dehors, 1024, HAUT_BARRE);
                 Object paquet = hote.getSurfacePackage(); entrees = (SurfaceControl) paquet.getClass().getMethod("getSurfaceControl").invoke(paquet);
                 session = Class.forName("android.view.WindowManagerGlobal").getMethod("getWindowSession").invoke(null); cible = Class.forName("android.view.IWindowSession").getMethod("grantEmbeddedWindowFocus", Class.forName("android.view.IWindow"), IBinder.class, boolean.class);
                 SurfaceControl.Transaction t = support.getRootSurfaceControl().buildReparentTransaction(entrees); t.setLayer(entrees, 3).setVisibility(entrees, false).apply(); Log.i(T, "ENTREES pretes"); } catch (Throwable e) { Log.e(T, "ECHEC entrees", e); } }), 3000);
@@ -75,8 +75,9 @@ public final class Bureau extends Activity {
             if (ouvert) { boolean pret = fondBureau || SystemClock.uptimeMillis() - vu < 1000; vu = 0; if (pret) trace.append(" pret erreur=0"); else peint(menu); }
             // la premiere image part tout de suite ; les suivantes au rythme de l'ecran
             debut = System.nanoTime() - 16666667L; dernier = -1; anime = true; avance(System.nanoTime(), true); if (anime) ch.postFrameCallback(this); recoit(ouvert); }
+        static IBinder jetonDe(View v) throws Exception { Object r = View.class.getMethod("getViewRootImpl").invoke(v); return (IBinder) r.getClass().getMethod("getInputToken").invoke(r); }
         /** Clavier pour le menu, ou rendu a l'application. Les clics suivent l'affichage de la couche : Android n'a rien a reorganiser. */
-        void recoit(boolean o) { if (entrees != null) fil.post(() -> { try { Object racine = View.class.getMethod("getViewRootImpl").invoke(dehors); cible.invoke(session, null, racine.getClass().getMethod("getInputToken").invoke(racine), o); } catch (Throwable e) { Log.e(T, "ECHEC clavier", e); } }); }
+        void recoit(boolean o) { if (entrees != null) fil.post(() -> { try { cible.invoke(session, null, jetonDe(dehors), o); } catch (Throwable e) { Log.e(T, "ECHEC clavier", e); } }); }
         /** Efface la recherche une fois le menu ferme. */
         void propre() { if (!contenu.recherche.isEmpty() || contenu.choix >= 0 || contenu.premier > 0) { contenu.filtre(""); Verre.contenu(menu.p, contenu.contenu); if (fondBureau) Verre.recomposer(menu.p, menu.s); } }
         /** Le contenu a change : le verre deja calcule est garde. */
