@@ -15,7 +15,7 @@ public final class Bureau extends Activity {
         @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); getParent().requestTransparentRegion(this); try { WallpaperManager.class.getMethod("setWallpaperZoomOut", IBinder.class, float.class).invoke(getContext().getSystemService(WallpaperManager.class), getWindowToken(), 1f); } catch (Throwable e) { Log.e(T, "ECHEC fond", e); } } }
     static final class Couche { long p; SurfaceControl sc; Surface s; int x, y, l, h; }
     static final class Coeur implements Choreographer.FrameCallback {
-        final Context c; final WindowManager wm; final Choreographer ch = Choreographer.getInstance(); FrameLayout support; Couche menu, barre; Menu contenu; View dehors; SurfaceControl entrees; Object session; Method cible; Handler fil;
+        final Context c; final WindowManager wm; final Choreographer ch = Choreographer.getInstance(); FrameLayout support; Couche menu, barre; Menu contenu; View dehors; SurfaceControlViewHost hote; /* garde : sans reference, Android la detruit */ SurfaceControl entrees; Object session; Method cible; Handler fil;
         Method jeton, capture, tampon; Class<?> args; boolean ouvert, anime; long debut; int dernier; StringBuilder trace = new StringBuilder();
         final PathInterpolator entre = new PathInterpolator(0f, 0f, 0f, 1f), sort = new PathInterpolator(1f, 0f, 1f, 1f);
         static final int HAUT_BARRE = 540, ENTREE = 200, SORTIE = 100;
@@ -35,7 +35,7 @@ public final class Bureau extends Activity {
                 dehors.setOnGenericMotionListener((v, e) -> { if (e.getAction() != MotionEvent.ACTION_SCROLL) return false; int n = e.getAxisValue(MotionEvent.AXIS_VSCROLL) > 0 ? -1 : 1; long t = e.getEventTime(); support.post(() -> { if (ouvert && contenu.defile(n)) refait("molette", t); }); return true; });
                 dehors.setFocusableInTouchMode(true); dehors.setDefaultFocusHighlightEnabled(false); dehors.setOnKeyListener((v, k, e) -> { if (e.isSystem() && k != KeyEvent.KEYCODE_BACK) return false; if (e.getAction() == KeyEvent.ACTION_DOWN) { KeyEvent f = new KeyEvent(e); support.post(() -> tape(f)); } return true; });
                 dehors.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { public void onViewAttachedToWindow(View v) { v.getParent().requestTransparentRegion(v); v.requestFocus(); } public void onViewDetachedFromWindow(View v) {} });
-                SurfaceControlViewHost hote = new SurfaceControlViewHost(c, wm.getDefaultDisplay(), jetonDe(support)); hote.setView(dehors, 1024, HAUT_BARRE);
+                hote = new SurfaceControlViewHost(c, wm.getDefaultDisplay(), jetonDe(support)); hote.setView(dehors, 1024, HAUT_BARRE);
                 Object paquet = hote.getSurfacePackage(); entrees = (SurfaceControl) paquet.getClass().getMethod("getSurfaceControl").invoke(paquet);
                 session = Class.forName("android.view.WindowManagerGlobal").getMethod("getWindowSession").invoke(null); cible = Class.forName("android.view.IWindowSession").getMethod("grantEmbeddedWindowFocus", Class.forName("android.view.IWindow"), IBinder.class, boolean.class);
                 SurfaceControl.Transaction t = support.getRootSurfaceControl().buildReparentTransaction(entrees); t.setLayer(entrees, 3).setVisibility(entrees, false).apply(); Log.i(T, "ENTREES pretes"); } catch (Throwable e) { Log.e(T, "ECHEC entrees", e); } }), 3000);

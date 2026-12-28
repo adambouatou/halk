@@ -19,6 +19,7 @@ adb -s 127.0.0.1:5555 install -g composants/interface/android/essai.apk 2>&1 | t
 $A 'settings put system screen_off_timeout 1800000; settings put secure immersive_mode_confirmations confirmed; logcat -c; cmd package set-home-activity org.halk.essai/.Bureau; pm disable-user --user 0 com.android.launcher3; am force-stop com.android.launcher3; input keyevent HOME'
 for i in $(seq 12); do sleep 5; $A logcat -d -s HALKV:* | grep -q PRET && break; done; note "menu $($A logcat -d | grep -c 'HALKV.*PRET')"; $A 'logcat -d' > rapport/logcat-debut.txt; sleep 15
 grep -q 'HALKV.*PRET' rapport/logcat-debut.txt || { note 'ECHEC : le menu ne demarre pas'; $A 'ps -A' > rapport/ps.txt; $A 'logcat -d -b all' > rapport/logcat-tout.txt; kill $P; exit 1; }
+python3 $M/mesure.py fonctions 0 fonctions | tee -a rapport/resume.md; grep -q 'clic : 11/11, au clavier : 3/3' rapport/resume.md || { note 'ECHEC : le menu ne repond pas'; $A 'logcat -d' > rapport/logcat-fin.txt; $A 'dumpsys input' > rapport/entrees.txt; $A 'dumpsys SurfaceFlinger' > rapport/sf.txt; kill $P; exit 1; }
 python3 $M/mesure.py rapide-bureau 20
 python3 $M/mesure.py rapide-super 3 super
 $A logcat -d > rapport/logcat-super.txt
@@ -38,9 +39,6 @@ python3 $M/mesure.py n450-recherche 0 frappe
 timeout 90 adb -s 127.0.0.1:5555 shell am start -W -a android.settings.SETTINGS >/dev/null; sleep 25; python3 $M/mesure.py n450-parametres 50
 python3 $M/mesure.py n450-souris 30 souris
 python3 $M/mesure.py n450-repos 10 clic 8
-# ou part le temps : ordonnancement et appels pendant trois ouvertures apres repos
-$A 'atrace --async_start -c -b 30000 gfx input view wm am sched freq binder_driver >/dev/null'; python3 $M/mesure.py trace 3 clic 8; $A 'atrace --async_stop -z -o /data/local/tmp/t.z'; $D pull /data/local/tmp/t.z rapport/trace.z
-$A 'simpleperf record -a -e cpu-clock -c 500000 --duration 45 -o /data/local/tmp/p.data >/dev/null 2>&1' & SP=$!; sleep 5; python3 $M/mesure.py profil 12; wait $SP; $A 'cd /data/local/tmp; simpleperf report -i p.data --sort comm,dso,symbol 2>/dev/null | head -90' > rapport/profil.txt
-sudo pkill frein; sleep 3; python3 $M/mesure.py fonctions 0 fonctions | tee -a rapport/resume.md; $A 'dumpsys SurfaceFlinger' > rapport/sf.txt; $A 'input keyevent HOME; sleep 3; dumpsys SurfaceFlinger' > rapport/sf-bureau.txt; $A 'dumpsys meminfo org.halk.essai' > rapport/memoire.txt; $A 'logcat -d' > rapport/logcat-fin.txt; $A 'dumpsys window windows' | grep -A12 HALK > rapport/fenetres.txt
+sudo pkill frein; sleep 3; $A 'dumpsys SurfaceFlinger' > rapport/sf.txt; $A 'input keyevent HOME; sleep 3; dumpsys SurfaceFlinger' > rapport/sf-bureau.txt; $A 'dumpsys meminfo org.halk.essai' > rapport/memoire.txt; $A 'logcat -d' > rapport/logcat-fin.txt; $A 'dumpsys window windows' | grep -A12 HALK > rapport/fenetres.txt
 gzip -9 < images.txt > rapport/images.txt.gz; note "plantages $(grep -c 'FATAL EXC\|Fatal signal' rapport/logcat-*.txt | tr '\n' ' ')"; kill $P; for x in bureau parametres; do for z in 560x310+8+222 1008x52+8+540; do note "aspect, $x, zone $z : $(convert rapport/rapide-$x.png -crop $z +repage r1.png; convert rapport/n450-$x.png -crop $z +repage r2.png; compare -metric AE r1.png r2.png null: 2>&1) pixel(s) differents"; done; done
 python3 $M/analyse.py rapport | tee -a rapport/resume.md
