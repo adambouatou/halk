@@ -54,10 +54,12 @@ public final class Bureau extends Activity {
             SurfaceControl.Transaction t = support.getRootSurfaceControl().buildReparentTransaction(k.sc); t.setLayer(k.sc, z).apply(); return k;
         }
         void prepare() { try { periode = (long) (1e9 / wm.getDefaultDisplay().getRefreshRate()); ch.postFrameCallback(this); menu = couche("menu", 1); contenu = new Menu(c); Verre.contenu(menu.p, contenu.contenu); barre = couche("barre", 2); peint(barre); new SurfaceControl.Transaction().setGeometry(barre.sc, new Rect(0, 0, barre.l, barre.h), new Rect(barre.x, barre.y, barre.x + barre.l, barre.y + barre.h), 0).setVisibility(barre.sc, true).apply(); Log.i(T, "PRET"); } catch (Throwable e) { Log.e(T, "ECHEC barre", e); } }
-        HardwareBuffer photo(Couche k, int r) throws Exception { int[] m = new int[6]; for (int i = 0; i < 6; i++) m[i] = Verre.mesure(k.p, i);
-            Object q = Class.forName("android.view.SurfaceControl$DisplayCaptureArgs$Builder").getConstructor(IBinder.class).newInstance(jeton.invoke(null)); Class<?> K = q.getClass();
-            K.getMethod("setSourceCrop", Rect.class).invoke(q, new Rect(m[2], m[3], m[2] + m[4], m[3] + m[5])); K.getMethod("setSize", int.class, int.class).invoke(q, m[0] / r, m[1] / r);
-            return (HardwareBuffer) tampon.invoke(capture.invoke(null, K.getMethod("build").invoke(q))); }
+        final java.util.HashMap<Couche, Object> demandes = new java.util.HashMap<>();
+        /** Photo reduite de ce qui est derriere. La demande est preparee une seule fois. */
+        HardwareBuffer photo(Couche k, int r) throws Exception { Object d = r == 1 ? demandes.get(k) : null; if (d == null) { int[] m = new int[6]; for (int i = 0; i < 6; i++) m[i] = Verre.mesure(k.p, i);
+                Object q = Class.forName("android.view.SurfaceControl$DisplayCaptureArgs$Builder").getConstructor(IBinder.class).newInstance(jeton.invoke(null)); Class<?> K = q.getClass();
+                K.getMethod("setSourceCrop", Rect.class).invoke(q, new Rect(m[2], m[3], m[2] + m[4], m[3] + m[5])); K.getMethod("setSize", int.class, int.class).invoke(q, m[0] / r, m[1] / r); d = K.getMethod("build").invoke(q); if (r == 1) demandes.put(k, d); }
+            return (HardwareBuffer) tampon.invoke(capture.invoke(null, d)); }
         /** Photographie ce qui est derriere, en reduction, puis calcule le verre dans la surface. */
         void peint(Couche k) {
             try { long a = System.nanoTime(); HardwareBuffer f = photo(k, 1); long b = System.nanoTime(); int e = Verre.peindre(k.p, f, k.s); f.close(); long d = System.nanoTime();

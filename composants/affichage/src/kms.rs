@@ -214,18 +214,14 @@ impl Ecran {
         let heure = || { let mut n = libc::timespec { tv_sec: 0, tv_nsec: 0 }; unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut n) }; n.tv_sec as i64 * 1_000_000_000 + n.tv_nsec as i64 };
         let aire: i64 = zones.iter().map(|r| (r.droite - r.gauche) as i64 * (r.bas - r.haut) as i64).sum();
         let (m, per) = (heure(), self.periode);
-        // suite d'un mouvement : l'image precedente a ete demandee il y a un battement, pas plus (sinon, nouveau depart avec sa reserve)
-        let suite = m < self.dernier + per * 3 && arrivee - self.arrivee < per * 3 / 2;
-        if aire < 40_000 && !(m < self.dernier + per) { return; }
+        if aire < 40_000 && m >= self.dernier + per { return; }
         let tot = m - m % per + per;
-        let t = if suite { tot.max(self.dernier + per) } else { tot + self.reserve * per };
-        if suite {
+        let t = prochain(tot, m, self.dernier, per, arrivee - self.arrivee, self.reserve);
+        if t == self.dernier + per {
             self.suivies += 1;
-            let marge = self.dernier + per - m;
-            if t > self.dernier + per { self.manquees += 1; self.calme = 0; self.reserve = 1; }
             // la reserve n'est rendue qu'apres une longue periode ou elle n'aurait servi a rien
-            else if self.reserve == 1 { if marge > per + per / 5 { self.calme += 1; if self.calme > 1000 { self.reserve = 0; } } else { self.calme = 0; } }
-        }
+            if self.reserve == 1 { if t - m > per + per / 5 { self.calme += 1; if self.calme > 1000 { self.reserve = 0; } } else { self.calme = 0; } }
+        } else if arrivee - self.arrivee < per * 3 / 2 { self.suivies += 1; self.manquees += 1; self.calme = 0; self.reserve = 1; }
         self.dernier = t;
         self.arrivee = arrivee;
         // vrai ecran : l'image demandee apparait au battement suivant, on la demande donc un battement plus tot
@@ -273,9 +269,29 @@ impl Ecran {
         if avant != i { verrou(&self.libre.0).libres.push(avant); self.libre.1.notify_all(); }
     }
 }
+/// Battement ou afficher une image prete a l'instant `m` (`tot` : premier battement possible, `ecart` : temps depuis la demande precedente).
+fn prochain(tot: i64, m: i64, dernier: i64, per: i64, ecart: i64, reserve: i64) -> i64 {
+    // le battement qui suit l'image precedente est encore devant nous : le mouvement continue sans trou
+    if m < dernier + per { return dernier + per; }
+    // en retard au milieu d'un mouvement : au plus vite, la suite retrouve d'elle-meme sa marge
+    if ecart < per * 3 / 2 { return tot; }
+    // nouveau depart
+    tot + reserve * per
+}
 #[cfg(test)]
 mod tests {
     use super::*;
+    /// Avec une image de reserve, un travail irregulier (jusqu'a un battement de retard) donne un affichage parfaitement regulier.
+    #[test]
+    fn cadence_sans_trou() {
+        let mut g = 0x5555_1234_9876_AAAAu64; let mut alea = |n: i64| { g ^= g << 13; g ^= g >> 7; g ^= g << 17; (g >> 20) as i64 % n };
+        let per = 16_666_666; let mut trous = [0, 0];
+        for reserve in 0..2i64 { let mut dernier = 0; let mut avant = 0; let mut base = 1_000_000_000i64;
+            for _ in 0..500 { base += per * (20 + alea(40)); let mut vus = vec![];
+                for k in 0..12 { let arrivee = base + k * per + 5_000_000 + alea(9_000_000); let m = (arrivee + 3_000_000 + alea(6_000_000)).max(dernier); let t = prochain(m - m % per + per, m, dernier, per, arrivee - avant, reserve); vus.push(t); dernier = t; avant = arrivee; }
+                trous[reserve as usize] += vus.windows(2).filter(|w| w[1] - w[0] != per).count(); } }
+        assert!(trous[0] > 100, "essai trop facile : {trous:?}"); assert_eq!(trous[1], 0);
+    }
     /// Trois images prises dans un ordre quelconque : apres rattrapage, chacune est toujours a jour.
     #[test]
     fn trois_images_a_jour() {
