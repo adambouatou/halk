@@ -56,11 +56,12 @@ impl Default for Couche {
     fn default() -> Self { Couche { geo: Geo { cadre: Rect::default(), crop: RectF::default(), z: 0, melange: 1, alpha: 1.0, transfo: 0, genre: CLIENT, couleur: [0; 4] }, image: None, barriere: -1, neuf: false, degats: vec![], degats_complets: true, demande: CLIENT, plein: None, a_chercher: true } }
 }
 #[derive(Default)]
-struct Mesures { images: u64, client: u64, ns: u64, pixels: u64, vides: u64 }
+struct Mesures { images: u64, client: u64, ns: u64, pixels: u64, vides: u64, pire: u64, longues: u64 }
 pub struct Etat {
     ecran: Option<Ecran>,
     w: i32,
     h: i32,
+    /// Ecran des essais ; vide quand il y a un vrai ecran.
     image: Vec<u32>,
     couches: HashMap<u64, Couche>,
     suivant: u64,
@@ -72,13 +73,17 @@ pub struct Etat {
     cartes: HashMap<u64, Carte>,
     tour: u64,
     mesures: Mesures,
+    bande: Vec<u32>,
+    #[cfg(test)]
+    vues: Vec<Rect>,
 }
 unsafe impl Send for Etat {}
 
 fn proche(a: f32) -> bool { (a - a.round()).abs() < 0.01 }
 impl Etat {
     fn nouveau(ecran: Option<Ecran>, w: i32, h: i32) -> Etat {
-        Etat { ecran, w, h, image: vec![0xFF00_0000; (w * h) as usize], couches: HashMap::new(), suivant: 1, cible: Couche::default(), avant: vec![], tout: true, matrice: false, valide: false, cartes: HashMap::new(), tour: 0, mesures: Mesures::default() }
+        let image = if ecran.is_none() { vec![0xFF00_0000; (w * h) as usize] } else { vec![] };
+        Etat { ecran, w, h, image, couches: HashMap::new(), suivant: 1, cible: Couche::default(), avant: vec![], tout: true, matrice: false, valide: false, cartes: HashMap::new(), tour: 0, mesures: Mesures::default(), bande: vec![], #[cfg(test)] vues: vec![] }
     }
     unsafe fn image(&mut self, h: *const Poignee) -> Option<Image> {
         let p = Poignee::lire(h)?;
@@ -198,25 +203,28 @@ impl Etat {
             // une image qui change a chaque fois n'est pas examinee ; une image que l'on deplace l'est une fois
             if c.neuf { c.plein = None; c.a_chercher = true; } else if c.a_chercher { c.a_chercher = false; c.plein = c.image.filter(|i| c.geo.genre == DEVICE && c.geo.melange == 2 && i.format == RGBA_8888 && i.w as i64 * i.h as i64 >= ASSEZ_GRAND).and_then(|i| unsafe { partie_opaque(&i) }); }
         } }
+        #[cfg(test)]
+        { self.vues = z.clone(); }
         let (d, client) = self.liste(&l);
-        let pleins: Vec<Rect> = d.iter().filter_map(|x| x.2).collect();
-        let mut m = vec![];
-        for r in &z { decouper(*r, &pleins, &mut m); }
-        for r in &m { composer(&mut self.image, self.w, r, &d); self.mesures.pixels += r.aire() as u64; }
+        let w = self.w as usize;
+        // zones a refaire dans l'image cachee : celles qui changent, plus celles de l'affichage precedent
+        let but = match &mut self.ecran { Some(e) => e.preparer(&z).map(|(b, pas, ech, zones)| (b, pas, ech, zones)), None => Some((self.image.as_mut_ptr(), w, false, z.clone())) };
+        if let Some((base, pas, ech, zones)) = but { self.mesures.pixels += unsafe { rendre(base, pas, ech, &zones, &d, &mut self.bande) }; }
         for c in self.couches.values_mut().chain([&mut self.cible]) { c.neuf = false; }
-        if let Some(e) = &mut self.ecran { e.presenter(&self.image, &z); }
+        let duree = t.elapsed().as_nanos() as u64;
+        if let Some(e) = &mut self.ecran { e.envoyer(&z); }
         self.menage();
         let m = &mut self.mesures;
         m.images += 1;
         m.client += client as u64;
         m.vides += z.is_empty() as u64;
-        m.ns += t.elapsed().as_nanos() as u64;
+        m.ns += duree; m.pire = m.pire.max(duree); m.longues += (duree > 12_000_000) as u64;
         if m.images % 1000 == 0 { trace(&self.resume()); }
     }
     fn resume(&self) -> String {
         let m = &self.mesures;
         let n = m.images.max(1);
-        format!("halk-hwc : {} images, {} avec aide de SurfaceFlinger, {} sans changement, {:.2} ms par image, {} pixels par image, {} tampons, {} couches", m.images, m.client, m.vides, m.ns as f64 / n as f64 / 1e6, m.pixels / n, self.cartes.len(), self.couches.len())
+        format!("halk-hwc : {} images, {} avec aide de SurfaceFlinger, {} sans changement, {:.2} ms par image, {} pixels par image, {} tampons, {} couches, pire {:.1} ms, {} au-dela de 12 ms, {}", m.images, m.client, m.vides, m.ns as f64 / n as f64 / 1e6, m.pixels / n, self.cartes.len(), self.couches.len(), m.pire as f64 / 1e6, m.longues, self.ecran.as_ref().map_or(String::new(), |e| e.cadence()))
     }
 }
 fn attendre(f: &mut i32) {
@@ -255,12 +263,42 @@ fn decouper(r: Rect, pleins: &[Rect], s: &mut Vec<Rect>) {
     decouper(Rect { haut: p.haut, bas: p.bas, droite: p.gauche, ..r }, pleins, s);
     decouper(Rect { haut: p.haut, bas: p.bas, gauche: p.droite, ..r }, pleins, s);
 }
+/// Dessine les zones dans l'image `base`. Ce qui est opaque est copie tel quel ; le reste est assemble par bandes
+/// qui tiennent dans le cache du processeur, puis ecrit une seule fois : l'image de l'ecran n'est jamais relue.
+unsafe fn rendre(base: *mut u32, pas: usize, echange: bool, zones: &[Rect], d: &[Dessin], bande: &mut Vec<u32>) -> u64 {
+    let pleins: Vec<Rect> = d.iter().filter_map(|x| x.2).collect();
+    let (mut m, mut n) = (vec![], 0);
+    for r in zones { decouper(*r, &pleins, &mut m); }
+    for r in m.iter().filter(|r| !r.vide()) {
+        n += r.aire() as u64;
+        let l = (r.droite - r.gauche) as usize;
+        let ecrit = |y: i32, s: &[u32]| pixels::vers_ecran(std::slice::from_raw_parts_mut(base.add(y as usize * pas + r.gauche as usize), l), s, echange);
+        let utiles: Vec<Dessin> = d.iter().filter(|x| !x.0.cadre.inter(r).vide()).cloned().collect();
+        if let Some((g, Some(i), p)) = utiles.last() {
+            let (sx, sy) = (g.crop.g.round() as i32 + r.gauche - g.cadre.gauche, g.crop.h.round() as i32 - g.cadre.haut);
+            if g.genre != UNI && p.is_some_and(|p| p.contient(r)) && i.format == RGBA_8888 && sx >= 0 && sx + l as i32 <= i.w && sy + r.haut >= 0 && sy + r.bas <= i.h {
+                for y in r.haut..r.bas { ecrit(y, std::slice::from_raw_parts((i.base.add((sy + y) as usize * i.pas) as *const u32).add(sx as usize), l)); }
+                continue;
+            }
+        }
+        let pas_y = if utiles.iter().all(|x| x.0.genre == UNI || Etat::simple(&x.0)) { (4096 / l as i32).clamp(1, 16) } else { 64 };
+        bande.resize(bande.len().max(l * pas_y as usize), 0);
+        let mut y = r.haut;
+        while y < r.bas {
+            let z = Rect { haut: y, bas: (y + pas_y).min(r.bas), ..*r };
+            composer(bande, l as i32, (r.gauche, y), &z, &utiles);
+            for k in z.haut..z.bas { ecrit(k, &bande[(k - y) as usize * l..][..l]); }
+            y = z.bas;
+        }
+    }
+    n
+}
 /// Dessine les couches `d` (du fond vers le dessus) dans la zone `z`.
-fn composer(dst: &mut [u32], w: i32, z: &Rect, d: &[Dessin]) {
+fn composer(dst: &mut [u32], w: i32, (ox, oy): (i32, i32), z: &Rect, d: &[Dessin]) {
     let opaque = |g: &Geo, i: &Option<Image>| g.alpha >= 0.999 && (g.genre != UNI || g.couleur[3] == 255) && (g.genre == UNI || g.melange == 1 || i.is_some_and(|i| matches!(i.format, RGBX_8888 | RGB_565 | RGB_888)));
     let couvre = |p: &Option<Rect>| p.is_some_and(|p| p.contient(z));
     let fond = d.iter().rposition(|(g, i, p)| couvre(p) || g.cadre.contient(z) && opaque(g, i));
-    if fond.is_none() { for y in z.haut..z.bas { dst[(y * w + z.gauche) as usize..(y * w + z.droite) as usize].fill(0xFF00_0000); } }
+    if fond.is_none() { for y in z.haut..z.bas { let o = ((y - oy) * w + z.gauche - ox) as usize; dst[o..o + (z.droite - z.gauche) as usize].fill(0xFF00_0000); } }
     let mut tmp = vec![0u32; (z.droite - z.gauche).max(0) as usize];
     for (g, im, p) in &d[fond.unwrap_or(0)..] {
         let c = g.cadre.inter(z);
@@ -274,7 +312,7 @@ fn composer(dst: &mut [u32], w: i32, z: &Rect, d: &[Dessin]) {
             pixels::premultiplie(&mut p);
             tmp[..n].fill(p[0]);
             for y in c.haut..c.bas {
-                let o = (y * w + c.gauche) as usize;
+                let o = ((y - oy) * w + c.gauche - ox) as usize;
                 if op { dst[o..o + n].fill(p[0]); } else { pixels::melange(&mut dst[o..o + n], &tmp[..n], pa); }
             }
             continue;
@@ -287,7 +325,7 @@ fn composer(dst: &mut [u32], w: i32, z: &Rect, d: &[Dessin]) {
         let (fx, fy) = ((g.crop.d - g.crop.g) / (g.cadre.droite - g.cadre.gauche) as f32, (g.crop.b - g.crop.h) / (g.cadre.bas - g.cadre.haut) as f32);
         let (mut la, mut lb, mut colonnes) = ((-1, vec![]), (-1, vec![]), Vec::<(u32, u32)>::new());
         for y in c.haut..c.bas {
-            let o = (y * w + c.gauche) as usize;
+            let o = ((y - oy) * w + c.gauche - ox) as usize;
             let ligne = &mut dst[o..o + n];
             unsafe {
                 if direct {
@@ -360,6 +398,8 @@ fn avec(d: u64, f: impl FnOnce(&mut Etat) -> i32) -> i32 { if d != 0 { return MA
 fn couche(d: u64, l: u64, f: impl FnOnce(&mut Couche)) -> i32 { avec(d, |e| { e.valide = false; match e.couches.get_mut(&l) { Some(c) => { f(c); BON } None => MAUVAISE_COUCHE } }) }
 
 fn metronome() {
+    // battement de l'ecran : jamais retarde par un calcul ordinaire (meme rang que l'affichage)
+    unsafe { let p = libc::sched_param { sched_priority: 2 }; if libc::sched_setscheduler(0, libc::SCHED_FIFO, &p) != 0 { trace("battement : priorite refusee"); } }
     let mut t = 0i64;
     loop {
         let (r, per) = { let mut s = SYNC.lock().unwrap_or_else(|e| e.into_inner()); while !s.actif || s.rappel.f == 0 { s = REVEIL.wait(s).unwrap_or_else(|e| e.into_inner()); t = 0; } (s.rappel, s.periode) };
@@ -513,6 +553,7 @@ mod tests {
         let mut fen: Vec<Vec<u32>> = (0..4).map(|_| (0..64 * 48).map(|_| { let a = alea(&mut g) >> 24; a << 24 | (a / 2) << 8 | a / 3 }).collect()).collect();
         for f in &mut fen[..3] { for y in 3..45 { for x in 5..60 { f[y * 64 + x] |= 0xFF00_0000; } } }
         let mut coupes = 0;
+        let mut deux = [vec![0u32; (w * h) as usize], vec![0u32; (w * h) as usize]]; let mut retard = [vec![r(0, 0, w, h)], vec![r(0, 0, w, h)]];
         let mut e = Etat::nouveau(None, w, h);
         cree(&mut e, 0, r(0, 0, w, h), &fond, w, h, 1);
         let ids: Vec<u64> = (0..4).map(|k| cree(&mut e, k as u32 + 1, r(k * 20, k * 10, k * 20 + 64, k * 10 + 48), &fen[k as usize], 64, 48, 2)).collect();
@@ -528,11 +569,16 @@ mod tests {
             }
             assert!(e.valider().is_empty());
             e.presenter();
+            let zt = e.vues.clone();
             let partiel = e.image.clone();
             e.tout = true; e.presenter();
             assert!(partiel == e.image, "ecart au tour {tour}");
             let l = e.ordre(); let mut d = e.liste(&l).0; coupes += d.iter().filter(|x| x.2.is_some()).count(); for x in &mut d { x.2 = None; }
-            let mut naif = vec![0; (w * h) as usize]; composer(&mut naif, w, &r(0, 0, w, h), &d);
+            let mut naif = vec![0; (w * h) as usize]; composer(&mut naif, w, (0, 0), &r(0, 0, w, h), &d);
+            // deux images affichees tour a tour, comme sur un vrai ecran : chacune rattrape les zones de l'autre
+            let z = zt; let k = tour as usize % 2; let mut a = std::mem::take(&mut retard[k]); a.extend_from_slice(&z); reduire(&mut a); retard[1 - k].extend_from_slice(&z); reduire(&mut retard[1 - k]);
+            let d2 = e.liste(&e.ordre()).0; let mut bande = vec![]; unsafe { rendre(deux[k].as_mut_ptr(), w as usize, false, &a, &d2, &mut bande); }
+            assert!(naif == deux[k], "image {k} fausse au tour {tour}");
             assert!(naif == e.image, "ecart avec le dessin complet au tour {tour}");
         }
         assert!(e.mesures.pixels / e.mesures.images < (w * h) as u64);

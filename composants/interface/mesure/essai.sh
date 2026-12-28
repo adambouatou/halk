@@ -15,11 +15,14 @@ $A 'cd /data/local/tmp; sed -E "s/^key +125 .*/key 125   META_LEFT/" /system/usr
   nsenter -t 1 -m -- mount --bind $PWD/hwc.so $(realpath $O); nsenter -t 1 -m -- mount --bind $PWD/g.kl $K; pkill -f "graphics[.]composer@2";  sleep 2; setprop sys.boot_completed 0; start'
 for i in $(seq 40); do sleep 4; [ "$($A getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; done; sleep 25
 note "affichage allege en place : $($A 'cat /proc/$(pgrep -f "graphics[.]composer@2" | head -1)/maps | grep -c "hwc.so\|hwcomposer"; sha256sum /vendor/lib64/hw/hwcomposer.default.so | cut -c1-12' | tr '\r\n' '  ') attendu $(sha256sum sortie-composants/lib64/hwcomposer.default.so | cut -c1-12), $($A getprop persist.sys.locale)"
+# barre d'etat d'Android : hauteur nulle (le bureau HALK a deja l'heure, le reseau et la batterie)
+$A 'n=0; for r in status_bar_height status_bar_height_default status_bar_height_portrait status_bar_height_landscape; do n=$((n+1)); cmd overlay fabricate --target android --name HalkBarre$n android:dimen/$r 0x05 0x1; cmd overlay enable --user 0 com.android.shell:HalkBarre$n; done; cmd overlay list | grep -i halk; pkill -f com.android.systemui' 2>&1 | tee -a rapport/resume.md; sleep 12
+note "barre d'etat : $($A 'dumpsys window' | grep -m2 -E 'ITYPE_STATUS_BAR.*frame' | tr -s ' ' | tr '\n' ' ')"
 adb -s 127.0.0.1:5555 install -g composants/interface/android/essai.apk 2>&1 | tail -3 | tee -a rapport/resume.md; $A cmd package compile -m speed -f org.halk.essai
 $A 'settings put system screen_off_timeout 1800000; settings put secure immersive_mode_confirmations confirmed; logcat -c; cmd package set-home-activity org.halk.essai/.Bureau; pm disable-user --user 0 com.android.launcher3; am force-stop com.android.launcher3; input keyevent HOME'
 for i in $(seq 12); do sleep 5; $A logcat -d -s HALKV:* | grep -q PRET && break; done; note "menu $($A logcat -d | grep -c 'HALKV.*PRET')"; $A 'logcat -d' > rapport/logcat-debut.txt; sleep 15
 grep -q 'HALKV.*PRET' rapport/logcat-debut.txt || { note 'ECHEC : le menu ne demarre pas'; $A 'ps -A' > rapport/ps.txt; $A 'logcat -d -b all' > rapport/logcat-tout.txt; kill $P; exit 1; }
-python3 $M/mesure.py fonctions 0 fonctions | tee -a rapport/resume.md; { grep -q 'clic : 11/11, au clavier : 3/3' rapport/resume.md && grep -q 'clavier rendu : 5/5' rapport/resume.md; } || { note 'ECHEC : le menu ne repond pas'; $A 'logcat -d' > rapport/logcat-fin.txt; $A 'dumpsys input' > rapport/entrees.txt; $A 'dumpsys SurfaceFlinger' > rapport/sf.txt; kill $P; exit 1; }
+python3 $M/mesure.py fonctions 0 fonctions | tee -a rapport/resume.md; { grep -q 'clic : 11/11, au clavier : 3/3' rapport/resume.md && grep -q 'clavier rendu : 5/5' rapport/resume.md; } || { note 'ECHEC : le menu ne repond pas'; $A 'logcat -d' > rapport/logcat-fin.txt; $A 'dumpsys input' > rapport/entrees.txt; $A 'dumpsys SurfaceFlinger' > rapport/sf.txt; note "$(grep -h 'halk-hwc :' rapport/sf.txt | head -1)"; kill $P; exit 1; }
 $A input keyevent HOME; sleep 5; python3 $M/mesure.py rapide-bureau 20
 python3 $M/mesure.py rapide-super 3 super
 $A logcat -d > rapport/logcat-super.txt

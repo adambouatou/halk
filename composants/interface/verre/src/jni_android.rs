@@ -10,7 +10,8 @@ type P = *mut c_void;
 #[link(name = "jnigraphics")]
 extern "C" { fn AndroidBitmap_getInfo(e: P, b: P, i: *mut Infos) -> i32; fn AndroidBitmap_lockPixels(e: P, b: P, p: *mut P) -> i32; fn AndroidBitmap_unlockPixels(e: P, b: P) -> i32; }
 #[link(name = "android")]
-extern "C" { fn AHardwareBuffer_fromHardwareBuffer(e: P, o: P) -> P; fn AHardwareBuffer_describe(b: P, d: *mut Description); fn AHardwareBuffer_lock(b: P, u: u64, f: i32, r: *const Zone, p: *mut P) -> i32; fn AHardwareBuffer_unlock(b: P, f: *mut i32) -> i32;
+extern "C" { fn ASurfaceTransaction_setDesiredPresentTime(t: P, ns: i64);
+    fn AHardwareBuffer_fromHardwareBuffer(e: P, o: P) -> P; fn AHardwareBuffer_describe(b: P, d: *mut Description); fn AHardwareBuffer_lock(b: P, u: u64, f: i32, r: *const Zone, p: *mut P) -> i32; fn AHardwareBuffer_unlock(b: P, f: *mut i32) -> i32;
     fn ANativeWindow_fromSurface(e: P, s: P) -> P; fn ANativeWindow_release(w: P); fn ANativeWindow_setBuffersGeometry(w: P, l: i32, h: i32, f: i32) -> i32; fn ANativeWindow_lock(w: P, t: *mut Tampon, r: *mut Zone) -> i32; fn ANativeWindow_unlockAndPost(w: P) -> i32; }
 #[no_mangle] pub extern "system" fn Java_org_halk_essai_Verre_creer(e: JNIEnv, _: JClass, o: JByteArray) -> jlong { e.convert_byte_array(o).ok().and_then(|o| Panneau::lit(&o)).map_or(0, |p| Box::into_raw(Box::new(p)) as jlong) }
 /// 0 et 1 : largeur et hauteur de l'image de derriere ; 2 a 5 : zone de l'ecran ; 6 a 9 : surface a l'ecran.
@@ -39,3 +40,5 @@ unsafe fn montre(p: &mut Panneau, env: P, surface: P) -> jint {
     if AndroidBitmap_getInfo(env, im, &mut i) != 0 || i.format != 1 || i.l as usize != p.l || i.h as usize != p.h || i.pas < i.l * 4 || AndroidBitmap_lockPixels(env, im, &mut b) != 0 { return 1 }
     p.contenu(slice::from_raw_parts(b as *const u32, i.pas as usize / 4 * (p.h - 1) + p.l), i.pas as usize / 4); AndroidBitmap_unlockPixels(env, im); 0
 }
+/// Heure avant laquelle Android ne doit pas appliquer ce changement. `t` : objet interne d'une SurfaceControl.Transaction vivante.
+#[no_mangle] pub unsafe extern "system" fn Java_org_halk_essai_Verre_heure(_: JNIEnv, _: JClass, t: jlong, ns: jlong) { if t != 0 { ASurfaceTransaction_setDesiredPresentTime(t as P, ns) } }
