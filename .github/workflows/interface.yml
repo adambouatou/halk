@@ -12,7 +12,7 @@ jobs:
       - run: mkdir -p rapport; bash composants/interface/android/construire.sh 2>&1 | tee rapport/construction.txt; test -s composants/interface/android/essai.apk || { cp -r composants/interface/android rapport/; exit 1; }
       - uses: actions/download-artifact@v4
         with: { name: HALK-cle-USB, run-id: 52146276150, github-token: "${{ github.token }}", path: . }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb imagemagick >/dev/null; ATTENTE_ACTIVE=$(( ${{ matrix.n }} % 3 != 0 )) bash composants/interface/mesure/essai.sh
+      - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb imagemagick >/dev/null; bash composants/interface/mesure/essai.sh
       - if: always()
         run: |
           cd rapport; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm "essai ${{ github.run_id }} ${{ github.sha }}"
