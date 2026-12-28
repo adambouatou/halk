@@ -31,7 +31,7 @@ abstract class Panneau {
     boolean appuie(float x, float y, boolean droit) { Zone z = sous(x, y); clavier = false; survol = z == null ? -1 : z.id; prise = droit ? null : z; if (droit) { if (z != null && z.droit != null) z.droit.run(); return false; } if (z != null && z.curseur != null) { glisse(x, false); } return true; }
     private void glisse(float x, boolean fini) { RectF r = prise.r; float g = r.left + 34; prise.curseur.regle(Math.max(0, Math.min(1, (x - g) / (r.right - g))), fini); }
     boolean bouge(float x) { if (prise == null || prise.curseur == null) return false; glisse(x, false); return true; }
-    void lache(float x, float y) { Zone z = prise; prise = null; if (z == null) return; if (z.curseur != null) { prise = z; glisse(x, true); prise = null; return; } Zone q = sous(x, y); if (q != null && q.id == z.id && q.clic != null) q.clic.run(); }
+    void lache(float x, float y) { Zone z = prise; prise = null; if (z == null) return; if (z.curseur != null) { prise = z; glisse(x, true); prise = null; return; } Zone q = sous(x, y); android.util.Log.d(Coeur.T, "CLIC " + z.nom + " > " + (q == null ? null : q.nom)); if (q != null && q.id == z.id && q.clic != null) q.clic.run(); }
     /** Molette : `n` crans vers le bas. */
     boolean defile(int n) { return false; }
     // --- clavier

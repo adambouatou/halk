@@ -2,7 +2,7 @@ package org.halk.shell;
 import android.app.*; import android.content.*; import android.graphics.*; import android.os.*; import android.text.format.DateFormat; import android.util.Log; import android.view.*; import java.util.*;
 /** Le bureau : l'heure et la date sur le fond d'ecran. */
 public final class Bureau extends Activity {
-    static Heure heure; @Override protected void onCreate(Bundle b) { super.onCreate(b); Coeur.demarre(getApplicationContext()); heure = new Heure(this); setContentView(heure); }
+    static Heure heure; @Override protected void onCreate(Bundle b) { super.onCreate(b); Coeur.demarre(getApplicationContext()); Window w = getWindow(); w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS); w.setStatusBarColor(0); w.setNavigationBarColor(0); w.setStatusBarContrastEnforced(false); w.setNavigationBarContrastEnforced(false); w.setDecorFitsSystemWindows(false); heure = new Heure(this); setContentView(heure); }
     @Override protected void onDestroy() { if (heure != null && heure.getContext() == this) heure = null; super.onDestroy(); }
     @Override public void onBackPressed() {}
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); if (Coeur.moi != null) Coeur.moi.ferme(); }

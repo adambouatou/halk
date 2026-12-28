@@ -33,6 +33,13 @@ pub fn pose(im: &mut [u32], (l, h, pas): (usize, usize, usize), contenu: &[u32],
     let Some(o) = Image::prend(e, sortie) else { return 1 }; let Some(f) = Image::prend(e, fond) else { return 2 }; let Some(mut v) = panneau(o.l, o.h, [px, py, pl, ph]) else { return 3 };
     let s = sommes(f.lit(), f.l, f.h, f.pas, x + px, y + py, v.grille()); v.fond(&s, aspect(clair)); let pas = o.pas; v.compose(o.ecrit(), pas, aspect(clair)); 0
 }
+#[cfg(target_os = "android")]
+mod photo { use super::*; #[repr(C)] #[derive(Default)] struct Description { l: u32, h: u32, couches: u32, format: u32, usage: u64, pas: u32, r0: u32, r1: u64 }
+    #[link(name = "android")] extern "C" { fn AHardwareBuffer_fromHardwareBuffer(e: P, o: P) -> P; fn AHardwareBuffer_describe(b: P, d: *mut Description); fn AHardwareBuffer_lock(b: P, u: u64, f: i32, r: P, p: *mut P) -> i32; fn AHardwareBuffer_unlock(b: P, f: *mut i32) -> i32; }
+    #[no_mangle] pub unsafe extern "system" fn Java_org_halk_shell_Verre_copie(e: P, _: P, sortie: P, photo: P) -> i32 {
+        let Some(o) = Image::prend(e, sortie) else { return 1 }; let f = AHardwareBuffer_fromHardwareBuffer(e, photo); if f.is_null() { return 2; } let mut d = Description::default(); AHardwareBuffer_describe(f, &mut d); if (d.format != 1 && d.format != 2) || (d.l as usize) < o.l || (d.h as usize) < o.h || (d.pas as usize) < o.l { return 3; }
+        let mut s = null_mut(); if AHardwareBuffer_lock(f, 3, -1, null_mut(), &mut s) != 0 || s.is_null() { return 4; } let s = s as *const u32; for y in 0..o.h { let q = slice::from_raw_parts(s.add(y * d.pas as usize), o.l); for (a, b) in o.ecrit()[y * o.pas..][..o.l].iter_mut().zip(q) { *a = b | 0xFF00_0000; } } AHardwareBuffer_unlock(f, null_mut()); 0 }
+}
 #[cfg(test)]
 mod tests { use super::*;
     #[test] fn pose_exacte_et_bornee() { let (l, h) = (300usize, 200usize); let fond: Vec<u32> = (0..l * h).map(|i| 0xFF00_0000 | (i as u32).wrapping_mul(2654435761) >> 8).collect(); let (cl, ch) = (160usize, 120usize); let c = vec![0u32; cl * ch];
