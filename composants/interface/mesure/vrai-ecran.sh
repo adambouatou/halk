@@ -21,3 +21,4 @@ python3 $M/mesure.py n450-bureau 60; note "N450, bureau : $(j)"; python3 $M/mesu
 timeout 90 adb -s 127.0.0.1:5555 shell am start -W -a android.settings.SETTINGS >/dev/null; sleep 25; python3 $M/mesure.py n450-parametres 60; note "N450, sur une application : $(j)"
 sudo pkill frein; $A 'logcat -d' > rapport/logcat-fin.txt; $A dumpsys SurfaceFlinger > rapport/sf.txt; note "$(grep -c 'montree' rapport/logcat-fin.txt) image(s) montree(s) trop longtemps, plantages $(grep -c 'FATAL EXC' rapport/logcat-fin.txt)"; kill $P
 # 1798493828
+# 2
