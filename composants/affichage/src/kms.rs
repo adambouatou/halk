@@ -2,7 +2,8 @@
 //! simpledrm, i915, gma500, virtio, bochs et vmwgfx.
 use crate::abi::trace;
 use libc::{c_int, c_void};
-use std::{fs, os::fd::{AsRawFd, OwnedFd}, ptr};
+use std::{fs, os::fd::{AsRawFd, OwnedFd}, ptr, sync::{Arc, Condvar, Mutex}};
+use super::hwc::{reduire, verrou, Rect};
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -55,7 +56,7 @@ fn ioc<T>(fd: c_int, nr: u64, a: &mut T) -> c_int {
 const XRGB: u32 = u32::from_le_bytes(*b"XR24");
 const XBGR: u32 = u32::from_le_bytes(*b"XB24");
 
-struct Tampon { fb: u32, pas: usize, base: *mut u32, retard: Vec<super::hwc::Rect> }
+struct Tampon { fb: u32, pas: usize, base: *mut u32, retard: Vec<Rect> }
 pub struct Ecran {
     fd: OwnedFd,
     crtc: u32,
@@ -68,7 +69,9 @@ pub struct Ecran {
     pub echange: bool,
     pub pilote: String,
     tampons: Vec<Tampon>,
-    cache: usize,
+    fbs: Vec<u32>,
+    affiche: usize,
+    libre: Arc<(Mutex<Libre>, Condvar)>,
     allume: bool,
     en_attente: bool,
     flips: bool,
@@ -79,9 +82,36 @@ pub struct Ecran {
     manquees: u64,
     reserve: i64,
     calme: u32,
-    a_montrer: Vec<super::hwc::Rect>,
+    arrivee: i64,
 }
 unsafe impl Send for Ecran {}
+/// Ce que se disent le fil qui dessine et celui qui affiche.
+#[derive(Default)]
+struct Libre { libres: Vec<usize>, direct: Option<usize>, allume: bool, refaire: bool }
+/// Images de travail : une affichee, une prete, une en dessin. Aucune n'attend les autres.
+pub struct Peintre { tampons: Vec<Tampon>, echange: bool, tout: Rect, libre: Arc<(Mutex<Libre>, Condvar)> }
+unsafe impl Send for Peintre {}
+pub struct Toile { pub i: usize, pub base: *mut u32, pub pas: usize, pub echange: bool, pub zones: Vec<Rect> }
+impl Peintre {
+    /// Prend une image libre et donne les zones a y refaire. `None` : ecran eteint.
+    pub fn preparer(&mut self, zones: &[Rect]) -> Option<Toile> {
+        let (m, c) = &*self.libre; let mut l = verrou(m);
+        let i = loop {
+            if !l.allume { return None; }
+            if l.refaire { l.refaire = false; for t in &mut self.tampons { t.retard = vec![self.tout]; } }
+            if let Some(i) = l.direct { break i; }
+            if !l.libres.is_empty() { break l.libres.remove(0); }
+            l = c.wait(l).unwrap_or_else(|e| e.into_inner());
+        };
+        drop(l);
+        Some(rattraper(&mut self.tampons, i, zones, self.echange))
+    }
+}
+fn rattraper(t: &mut [Tampon], i: usize, zones: &[Rect], echange: bool) -> Toile {
+    for (j, x) in t.iter_mut().enumerate() { x.retard.extend_from_slice(zones); reduire(&mut x.retard); if j == i { continue; } }
+    let zones = std::mem::take(&mut t[i].retard);
+    Toile { i, base: t[i].base, pas: t[i].pas, echange, zones }
+}
 
 impl Ecran {
     pub fn ouvrir() -> Option<Ecran> {
@@ -118,14 +148,15 @@ impl Ecran {
             let hz = if mode.clock > 0 && total > 0 { mode.clock as f64 * 1000.0 / total as f64 } else { mode.vrefresh as f64 };
             let hz = if (20.0..=240.0).contains(&hz) { hz } else { 60.0 };
             let pilote = fs::read_link(format!("/sys/class/drm/{c}/device/driver")).ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default();
-            let mut s = Ecran { fd: f.into(), crtc, conn: id, mode, largeur: w, hauteur: h, mm: (q.mmw as i32, q.mmh as i32), periode: (1e9 / hz) as i64, echange: false, pilote, tampons: vec![], cache: 0, allume: false, en_attente: false, flips: true, direct: false, virtuel: false, dernier: 0, suivies: 0, manquees: 0, reserve: 0, calme: 0, a_montrer: vec![] };
+            let mut s = Ecran { fd: f.into(), crtc, conn: id, mode, largeur: w, hauteur: h, mm: (q.mmw as i32, q.mmh as i32), periode: (1e9 / hz) as i64, echange: false, pilote, tampons: vec![], fbs: vec![], affiche: 0, libre: Arc::default(), allume: false, en_attente: false, flips: true, direct: false, virtuel: false, dernier: 0, suivies: 0, manquees: 0, reserve: 0, calme: 0, arrivee: 0 };
             s.virtuel = ["virtio", "vmwgfx", "bochs", "vbox", "qxl", "cirrus", "hyperv"].iter().any(|v| s.pilote.contains(v));
             // XBGR evite une permutation par pixel ; sinon XRGB, accepte partout
             if !s.creer(XBGR) || !s.montrer(0) { s.tampons.clear(); s.echange = true; if !s.creer(XRGB) || !s.montrer(0) { trace(&format!("{c} : affichage refuse")); return None; } }
-            s.cache = 1;
             s.allume = true;
             // simpledrm recopie tout l'ecran a chaque PAGE_FLIP : on dessine dans l'image affichee et on ne signale que les zones changees
             s.direct = s.pilote.contains("simple");
+            { let mut l = verrou(&s.libre.0); *l = Libre { libres: vec![1, 2], direct: s.direct.then_some(0), allume: true, refaire: false }; }
+            s.fbs = s.tampons.iter().map(|t| t.fb).collect();
             trace(&format!("ecran {c} ({}) {w}x{h} a {hz:.1} Hz, permutation {}", s.pilote, s.echange));
             return Some(s);
         }
@@ -133,7 +164,7 @@ impl Ecran {
     }
     fn creer(&mut self, format: u32) -> bool {
         let fd = self.fd.as_raw_fd();
-        for _ in 0..2 {
+        for _ in 0..3 {
             let mut c = Creer { w: self.largeur as u32, h: self.hauteur as u32, bpp: 32, ..Default::default() };
             if ioc(fd, 0xB2, &mut c) != 0 { return false; }
             let mut f = Fb2 { w: c.w, h: c.h, format, handles: [c.handle, 0, 0, 0], pitches: [c.pitch, 0, 0, 0], ..Default::default() };
@@ -148,7 +179,7 @@ impl Ecran {
     }
     fn montrer(&mut self, i: usize) -> bool {
         let mut k = self.conn;
-        let mut c = Crtc { conns: &mut k as *mut u32 as u64, nconns: 1, id: self.crtc, fb: self.tampons[i].fb, valide: 1, mode: self.mode, ..Default::default() };
+        let mut c = Crtc { conns: &mut k as *mut u32 as u64, nconns: 1, id: self.crtc, fb: if self.fbs.is_empty() { self.tampons[i].fb } else { self.fbs[i] }, valide: 1, mode: self.mode, ..Default::default() };
         let r = ioc(self.fd.as_raw_fd(), 0xA2, &mut c);
         if r != 0 { trace(&format!("SETCRTC : erreur {}", -r)); }
         r == 0
@@ -168,28 +199,18 @@ impl Ecran {
             let mut c = Crtc { id: self.crtc, ..Default::default() };
             ioc(self.fd.as_raw_fd(), 0xA2, &mut c);
         } else if marche && !self.allume {
-            let i = 1 - self.cache;
-            self.montrer(i);
+            self.montrer(self.affiche);
         }
         self.allume = marche;
+        verrou(&self.libre.0).allume = marche;
+        self.libre.1.notify_all();
     }
-    /// Image a remplir (adresse, pas, permutation) et zones a y refaire. `None` : ecran eteint ou rien a faire.
-    pub fn preparer(&mut self, zones: &[super::hwc::Rect]) -> Option<(*mut u32, usize, bool, Vec<super::hwc::Rect>)> {
-        self.a_montrer.clear();
-        if !self.allume || zones.is_empty() { return None; }
-        self.attendre();
-        let i = if self.direct { 1 - self.cache } else { self.cache };
-        let mut a = std::mem::take(&mut self.tampons[i].retard);
-        a.extend_from_slice(zones);
-        super::hwc::reduire(&mut a);
-        self.a_montrer = a.clone();
-        Some((self.tampons[i].base, self.tampons[i].pas, self.echange, a))
-    }
+    pub fn peintre(&mut self) -> Peintre { Peintre { tampons: std::mem::take(&mut self.tampons), echange: self.echange, tout: Rect { gauche: 0, haut: 0, droite: self.largeur, bas: self.hauteur }, libre: self.libre.clone() } }
     pub fn cadence(&self) -> String { format!("{} images de mouvement, {} manquees, reserve {}", self.suivies, self.manquees, self.reserve) }
     /// Choisit l'instant d'affichage. Pendant un mouvement, chaque image suit la precedente d'exactement un battement.
     /// Si la machine a manque une image, on garde ensuite une image de reserve : un retard passager ne se voit plus.
     /// Une petite zone (souris) hors mouvement part tout de suite.
-    fn rythme(&mut self, zones: &[super::hwc::Rect]) {
+    fn rythme(&mut self, zones: &[Rect], arrivee: i64) {
         let heure = || { let mut n = libc::timespec { tv_sec: 0, tv_nsec: 0 }; unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut n) }; n.tv_sec as i64 * 1_000_000_000 + n.tv_nsec as i64 };
         let aire: i64 = zones.iter().map(|r| (r.droite - r.gauche) as i64 * (r.bas - r.haut) as i64).sum();
         let (m, per) = (heure(), self.periode);
@@ -200,52 +221,71 @@ impl Ecran {
         if suite {
             self.suivies += 1;
             let marge = self.dernier + per - m;
-            if t > self.dernier + per { self.manquees += 1; self.calme = 0; self.reserve = 1; }
+            // manquee par la machine, et non parce que l'application n'avait rien a montrer
+            if t > self.dernier + per && arrivee - self.arrivee < per * 3 / 2 { self.manquees += 1; self.calme = 0; self.reserve = 1; }
             // la reserve n'est rendue qu'apres une longue periode ou elle n'aurait servi a rien
-            else if self.reserve == 1 { if marge > per + per / 5 { self.calme += 1; if self.calme > 3000 { self.reserve = 0; } } else { self.calme = 0; } }
+            else if self.reserve == 1 { if marge > per + per / 5 { self.calme += 1; if self.calme > 1000 { self.reserve = 0; } } else { self.calme = 0; } }
         }
         self.dernier = t;
+        self.arrivee = arrivee;
         // vrai ecran : l'image demandee apparait au battement suivant, on la demande donc un battement plus tot
         let a = if self.virtuel { t } else { t - per + per / 16 };
         if a <= m { return; }
         let a = libc::timespec { tv_sec: (a / 1_000_000_000) as _, tv_nsec: (a % 1_000_000_000) as _ };
         while unsafe { libc::clock_nanosleep(libc::CLOCK_MONOTONIC, libc::TIMER_ABSTIME, &a, ptr::null_mut()) } == libc::EINTR {}
     }
-    /// Affiche l'image preparee.
-    pub fn envoyer(&mut self, zones: &[super::hwc::Rect]) {
-        if self.a_montrer.is_empty() { return; }
-        let a_copier = std::mem::take(&mut self.a_montrer);
-        let i = if self.direct { 1 - self.cache } else { self.cache };
-        self.rythme(zones);
+    /// Affiche l'image dessinee, puis libere celle qu'elle remplace.
+    pub fn envoyer(&mut self, t: &Toile, zones: &[Rect], arrivee: i64) {
+        let i = t.i;
         if self.direct {
             // le noyau reprend l'ecran de force quand une console repasse en mode texte : dans ce cas on le reprend
             let mut q = Crtc { id: self.crtc, ..Default::default() };
-            if ioc(self.fd.as_raw_fd(), 0xA1, &mut q) == 0 && q.fb != self.tampons[i].fb { trace("ecran repris a la console"); self.montrer(i); return; }
-            let mut c: Vec<[u16; 4]> = a_copier.iter().filter(|r| r.droite > r.gauche && r.bas > r.haut).map(|r| [r.gauche as u16, r.haut as u16, r.droite as u16, r.bas as u16]).collect();
+            if ioc(self.fd.as_raw_fd(), 0xA1, &mut q) == 0 && q.fb != self.fbs[i] { trace("ecran repris a la console"); self.montrer(i); return; }
+            let mut c: Vec<[u16; 4]> = t.zones.iter().filter(|r| !r.vide()).map(|r| [r.gauche as u16, r.haut as u16, r.droite as u16, r.bas as u16]).collect();
             if c.is_empty() { return; }
             c.truncate(256);
-            let mut s = Sale { fb: self.tampons[i].fb, n: c.len() as u32, clips: c.as_mut_ptr() as u64, ..Default::default() };
+            let mut s = Sale { fb: self.fbs[i], n: c.len() as u32, clips: c.as_mut_ptr() as u64, ..Default::default() };
             let r = ioc(self.fd.as_raw_fd(), 0xB1, &mut s);
             if r == 0 { return; }
             trace(&format!("DIRTYFB : erreur {}, passage a PAGE_FLIP", -r));
             self.direct = false;
-            let tout = super::hwc::Rect { gauche: 0, haut: 0, droite: self.largeur, bas: self.hauteur };
-            self.tampons[1 - i].retard = vec![tout];
+            self.affiche = i;
+            { let mut l = verrou(&self.libre.0); l.direct = None; l.refaire = true; l.libres = (0..self.fbs.len()).filter(|j| *j != i).collect(); }
+            self.libre.1.notify_all();
             self.montrer(i);
             return;
         }
-        self.tampons[1 - i].retard.extend_from_slice(zones);
-        super::hwc::reduire(&mut self.tampons[1 - i].retard);
+        self.rythme(zones, arrivee);
         if self.flips {
-            let mut f = Flip { crtc: self.crtc, fb: self.tampons[i].fb, flags: 1, ..Default::default() };
+            let mut f = Flip { crtc: self.crtc, fb: self.fbs[i], flags: 1, ..Default::default() };
             let r = ioc(self.fd.as_raw_fd(), 0xB0, &mut f);
-            if r == 0 { self.en_attente = true; } else if r == -libc::EBUSY { self.montrer(i); } else { trace(&format!("PAGE_FLIP : erreur {}, passage a SETCRTC", -r)); self.flips = false; }
+            if r == 0 { self.en_attente = true; self.attendre(); } else if r == -libc::EBUSY { self.montrer(i); } else { trace(&format!("PAGE_FLIP : erreur {}, passage a SETCRTC", -r)); self.flips = false; }
         }
         if !self.flips {
             self.montrer(i);
-            let mut s = Sale { fb: self.tampons[i].fb, ..Default::default() };
+            let mut s = Sale { fb: self.fbs[i], ..Default::default() };
             ioc(self.fd.as_raw_fd(), 0xB1, &mut s);
         }
-        self.cache = 1 - i;
+        let avant = std::mem::replace(&mut self.affiche, i);
+        if avant != i { verrou(&self.libre.0).libres.push(avant); self.libre.1.notify_all(); }
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    /// Trois images prises dans un ordre quelconque : apres rattrapage, chacune est toujours a jour.
+    #[test]
+    fn trois_images_a_jour() {
+        let mut g = 0x1234_5678_9ABC_DEF1u64; let mut alea = |n: u32| { g ^= g << 13; g ^= g >> 7; g ^= g << 17; (g >> 20) as u32 % n };
+        let (w, h) = (64usize, 48usize); let mut mem = vec![vec![0u32; w * h]; 3]; let mut vrai = vec![1u32; w * h];
+        let tout = Rect { gauche: 0, haut: 0, droite: w as i32, bas: h as i32 };
+        let mut t: Vec<Tampon> = mem.iter_mut().map(|m| Tampon { fb: 0, pas: w, base: m.as_mut_ptr(), retard: vec![tout] }).collect();
+        for tour in 2..5000u32 {
+            let z: Vec<Rect> = (0..1 + alea(3)).map(|_| { let (x, y) = (alea(60) as i32, alea(44) as i32); Rect { gauche: x, haut: y, droite: (x + 1 + alea(30) as i32).min(64), bas: (y + 1 + alea(30) as i32).min(48) } }).collect();
+            for q in &z { for y in q.haut..q.bas { for x in q.gauche..q.droite { vrai[y as usize * w + x as usize] = tour; } } }
+            let o = rattraper(&mut t, alea(3) as usize, &z, false);
+            for q in &o.zones { for y in q.haut as usize..q.bas as usize { for x in q.gauche as usize..q.droite as usize { unsafe { *o.base.add(y * w + x) = vrai[y * w + x]; } } } }
+            assert!((0..w * h).all(|k| unsafe { *o.base.add(k) } == vrai[k]), "image {} en retard au tour {tour}", o.i);
+        }
     }
 }

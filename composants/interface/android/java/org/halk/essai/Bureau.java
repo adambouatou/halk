@@ -74,7 +74,7 @@ public final class Bureau extends Activity {
             ouvert = !ouvert; trace.setLength(0); trace.append(ouvert ? "OUVRE " : "FERME ").append(quoi).append(" retard=").append(SystemClock.uptimeMillis() - evt);
             if (ouvert) { boolean pret = fondBureau || SystemClock.uptimeMillis() - vu < 1000; vu = 0; if (pret) trace.append(" pret erreur=0"); else peint(menu); }
             // chaque image du mouvement a son heure d'affichage, la premiere comprise ; AVANCE images sont envoyees tout de suite
-            long m = System.nanoTime(); debut = m - Math.floorMod(m - phase, periode) + periode; rang = 0; dernier = -1; fin = (int) Math.ceil((ouvert ? ENTREE : SORTIE) * 1e6 / periode); anime = true; avance(1); ch.postFrameCallback(this); recoit(ouvert); }
+            long m = System.nanoTime(); debut = m - Math.floorMod(m - phase, periode) + periode; if (debut - m < 3500000) debut += periode; /* trop pres du battement : la premiere image serait fusionnee avec la deuxieme */ rang = 0; dernier = -1; fin = (int) Math.ceil((ouvert ? ENTREE : SORTIE) * 1e6 / periode); anime = true; avance(1); ch.postFrameCallback(this); recoit(ouvert); }
         static IBinder jetonDe(View v) throws Exception { Object r = View.class.getMethod("getViewRootImpl").invoke(v); return (IBinder) r.getClass().getMethod("getInputToken").invoke(r); }
         IBinder clavier;
         IBinder jetonClavier() throws Exception { if (clavier != null) return clavier;

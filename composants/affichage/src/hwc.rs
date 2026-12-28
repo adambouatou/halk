@@ -1,9 +1,9 @@
 //! hwcomposer.halk.so : assemble les fenetres avec le processeur (interface HWC2).
 //! Ne recalcule que les zones modifiees. Ce qui n'est pas gere (rotation, coins arrondis)
 //! est rendu a SurfaceFlinger, qui le dessine dans la « cible client ».
-use crate::{abi::*, kms::Ecran, pixels};
+use crate::{abi::*, kms::{Ecran, Toile}, pixels};
 use libc::{c_char, c_int, c_void};
-use std::{collections::HashMap, ptr, sync::{Arc, Condvar, Mutex, MutexGuard}, time::Instant};
+use std::{collections::HashMap, ptr, sync::{mpsc::SyncSender, Arc, Condvar, Mutex, MutexGuard}, time::Instant};
 
 #[repr(C)]
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -266,7 +266,10 @@ fn decouper(r: Rect, pleins: &[Rect], s: &mut Vec<Rect>) {
 }
 /// Une image a dessiner. Les adresses restent valables : Android ne reprend une image qu'apres l'affichage suivant,
 /// et celui-ci attend que ce dessin soit fini.
-struct Travail { zones: Vec<Rect>, d: Vec<Dessin> }
+struct Travail { zones: Vec<Rect>, d: Vec<Dessin>, arrivee: i64 }
+/// Image dessinee, a afficher ; ou allumage de l'ecran, avec sa reponse.
+enum Envoi { Image(Toile, Vec<Rect>, i64), Marche(bool, SyncSender<()>) }
+unsafe impl Send for Envoi {}
 unsafe impl Send for Travail {}
 #[derive(Default)]
 struct Poste { travail: Option<Travail>, dessin: bool, occupe: bool, marche: Option<bool>, journal: String }
@@ -276,8 +279,14 @@ impl Sortie {
     fn lancer(mut e: Ecran) -> Sortie {
         let s = Sortie { poste: Arc::default(), periode: e.periode, mm: e.mm };
         let q = s.poste.clone();
+        let mut peintre = e.peintre();
+        let (tx, rx) = std::sync::mpsc::sync_channel::<Envoi>(3);
+        let cadence = Arc::new(Mutex::new(String::new())); let cadence2 = cadence.clone();
+        // fil qui affiche, au rythme de l'ecran
+        std::thread::spawn(move || { prioritaire("ecran"); let mut n = 0u64; for m in rx { match m { Envoi::Image(t, z, a) => { e.envoyer(&t, &z, a); n += 1; if n % 50 == 0 { *verrou(&cadence2) = e.cadence(); } } Envoi::Marche(v, r) => { e.alimenter(v); let _ = r.send(()); } } } });
+        // fil qui dessine
         std::thread::spawn(move || {
-            prioritaire("affichage");
+            prioritaire("dessin");
             let (m, c) = &*q;
             let (mut bande, mut n, mut ns, mut pire, mut longues, mut pixels) = (vec![], 0u64, 0u64, 0u64, 0u64, 0u64);
             loop {
@@ -287,28 +296,30 @@ impl Sortie {
                 p.occupe = true;
                 if let Some(t) = p.travail.take() {
                     p.dessin = true; drop(p);
-                    let mut debut = Instant::now();
-                    if let Some((base, pas, ech, zones)) = e.preparer(&t.zones) { debut = Instant::now(); pixels += unsafe { rendre(base, pas, ech, &zones, &t.d, &mut bande) }; }
+                    let toile = peintre.preparer(&t.zones);
+                    let debut = Instant::now();
+                    if let Some(o) = &toile { pixels += unsafe { rendre(o.base, o.pas, o.echange, &o.zones, &t.d, &mut bande) }; }
                     let d = debut.elapsed().as_nanos() as u64;
                     n += 1; ns += d; pire = pire.max(d); longues += (d > 12_000_000) as u64;
                     let mut p = verrou(m);
                     p.dessin = false;
-                    if n % 50 == 0 { p.journal = format!("dessin {:.2} ms par image, {} pixels, pire {:.1} ms, {longues} au-dela de 12 ms, {}", ns as f64 / n as f64 / 1e6, pixels / n, pire as f64 / 1e6, e.cadence()); }
+                    if n % 50 == 0 { p.journal = format!("dessin {:.2} ms par image, {} pixels, pire {:.1} ms, {longues} au-dela de 12 ms, {}", ns as f64 / n as f64 / 1e6, pixels / n, pire as f64 / 1e6, verrou(&cadence)); }
                     c.notify_all(); drop(p);
-                    e.envoyer(&t.zones);
-                } else if let Some(v) = p.marche.take() { drop(p); e.alimenter(v); }
+                    if let Some(o) = toile { let _ = tx.send(Envoi::Image(o, t.zones, t.arrivee)); }
+                } else if let Some(v) = p.marche { drop(p); let (a, b) = std::sync::mpsc::sync_channel(1); let _ = tx.send(Envoi::Marche(v, a)); let _ = b.recv(); verrou(m).marche = None; }
             }
         });
         s
     }
     /// Attend que l'image precedente soit dessinee (pas forcement affichee).
     fn dessine(&self) { let (m, c) = &*self.poste; let mut p = verrou(m); while p.travail.is_some() || p.dessin { p = c.wait(p).unwrap_or_else(|e| e.into_inner()); } }
-    fn confier(&self, zones: Vec<Rect>, d: Vec<Dessin>) { let (m, c) = &*self.poste; verrou(m).travail = Some(Travail { zones, d }); c.notify_all(); }
+    fn confier(&self, zones: Vec<Rect>, d: Vec<Dessin>) { let (m, c) = &*self.poste; verrou(m).travail = Some(Travail { zones, d, arrivee: maintenant() }); c.notify_all(); }
     /// Allume ou eteint l'ecran, une fois tout le reste fini.
     fn alimenter(&self, marche: bool) { self.dessine(); let (m, c) = &*self.poste; let mut p = verrou(m); p.marche = Some(marche); c.notify_all(); while p.marche.is_some() || p.occupe { p = c.wait(p).unwrap_or_else(|e| e.into_inner()); } }
     fn journal(&self) -> String { verrou(&self.poste.0).journal.clone() }
 }
-fn verrou<T>(m: &Mutex<T>) -> MutexGuard<'_, T> { m.lock().unwrap_or_else(|e| e.into_inner()) }
+fn maintenant() -> i64 { let mut n = libc::timespec { tv_sec: 0, tv_nsec: 0 }; unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut n) }; n.tv_sec as i64 * 1_000_000_000 + n.tv_nsec as i64 }
+pub fn verrou<T>(m: &Mutex<T>) -> MutexGuard<'_, T> { m.lock().unwrap_or_else(|e| e.into_inner()) }
 /// Meme rang que l'affichage d'Android : jamais retarde par un calcul ordinaire.
 fn prioritaire(quoi: &str) { unsafe { let p = libc::sched_param { sched_priority: 2 }; if libc::sched_setscheduler(0, libc::SCHED_FIFO, &p) != 0 { trace(&format!("{quoi} : priorite refusee")); } } }
 /// Dessine les zones dans l'image `base`. Ce qui est opaque est copie tel quel ; le reste est assemble par bandes
