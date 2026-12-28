@@ -10,13 +10,13 @@ construire(){ mkdir -p $O; W=$(mktemp -d); J=$(ls -d $S/platforms/android-3[2-9]
   (cd $I/pont; CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER=$N/x86_64-linux-android31-clang RUSTFLAGS="-C target-cpu=core2 -C target-feature=-sse4.1,-sse4.2,-popcnt" cargo build --release --target x86_64-linux-android)
   mkdir -p $W/c $W/lib/x86_64; cp $I/pont/target/x86_64-linux-android/release/libhalkverre_pont.so $W/lib/x86_64/libhalkverre.so
   javac -nowarn --release 11 -cp $O/android-tout.jar:"$J" -d $W/c $I/android/java/org/halk/shell/*.java; "$B/d8" --release --min-api 32 --lib $O/android-tout.jar --lib "$J" --output $W $(find $W/c -name '*.class')
-  "$B/aapt2" link --manifest $I/android/AndroidManifest.xml -I "$J" -A $I/android/assets -0 jpg -0 png -o $W/a.apk; cp $W/a.apk $O/ressources.apk; (cd $W; zip -q a.apk classes.dex; zip -q -0 a.apk lib/x86_64/libhalkverre.so); "$B/zipalign" -f -p 4 $W/a.apk $W/z.apk
+  "$B/aapt2" link --manifest $I/android/AndroidManifest.xml -I "$J" -A $I/android/assets -0 jpg -0 png -0 ttf -o $W/a.apk; cp $W/a.apk $O/ressources.apk; (cd $W; zip -q a.apk classes.dex; zip -q -0 a.apk lib/x86_64/libhalkverre.so); "$B/zipalign" -f -p 4 $W/a.apk $W/z.apk
   for f in platform.pk8 platform.x509.pem; do curl -fsSL --retry 5 "https://android.googlesource.com/platform/build/+/refs/heads/android12L-release/target/product/security/$f?format=TEXT" | base64 -d > $W/$f; done
   signe(){ "$B/apksigner" sign --key $W/platform.pk8 --cert $W/platform.x509.pem --min-sdk-version 32 --out $2 $1; "$B/apksigner" verify --min-sdk-version 32 $2; }
   signe $W/z.apk $O/HalkShell.apk
-  # reglages d'Android : pas de barre d'etat, pas de barre de navigation d'origine, captures par HALK. Ils peuvent etre retires par le secours.
+  # reglages d'Android : pas de barre d'etat, pas de barre de navigation d'origine. Ils peuvent etre retires par le secours.
   mkdir -p $W/r/values; cat > $W/r/values/v.xml <<'V'
-<resources><dimen name="status_bar_height">0px</dimen><dimen name="status_bar_height_default">0px</dimen><dimen name="status_bar_height_portrait">0px</dimen><dimen name="status_bar_height_landscape">0px</dimen><dimen name="quick_qs_offset_height">0px</dimen><bool name="config_showNavigationBar">false</bool><string name="config_screenshotServiceComponent" translatable="false">org.halk.shell/.Capture</string></resources>
+<resources><dimen name="status_bar_height">0px</dimen><dimen name="status_bar_height_default">0px</dimen><dimen name="status_bar_height_portrait">0px</dimen><dimen name="status_bar_height_landscape">0px</dimen><dimen name="quick_qs_offset_height">0px</dimen><bool name="config_showNavigationBar">false</bool></resources>
 V
   cat > $W/m.xml <<'V'
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.halk.cadre" android:versionCode="1" android:versionName="1"><uses-sdk android:minSdkVersion="32" android:targetSdkVersion="32"/><overlay android:targetPackage="android" android:priority="950" android:isStatic="false"/><application android:hasCode="false"/></manifest>
@@ -26,7 +26,7 @@ poser(){ A=$1; D=$A/system/product/overlay; sudo mkdir -p $A/system/priv-app/Hal
   sudo test -s $D/config/config.xml && { sudo cat $D/config/config.xml; echo "config d'habillage deja presente"; } || echo '<config><overlay package="org.halk.cadre" mutable="true" enabled="true"/></config>' | sudo tee $D/config/config.xml >/dev/null
   sudo install -o 0 -g 2000 -m 755 scripts/interface-secours.sh $A/system/bin/halk-interface
   # touche Super : elle ouvre le menu
-  sudo sed -i -E 's/^key +125 .*/key 125   META_LEFT/; s/^key +126 .*/key 126   META_RIGHT/' $A/system/usr/keylayout/Generic.kl; sudo grep -nE '^key +(125|126) ' $A/system/usr/keylayout/Generic.kl
+  sudo sed -i -E 's/^key +125 .*/key 125   META_LEFT/; s/^key +126 .*/key 126   META_RIGHT/; s/^key +99 .*/key 99    TV_TIMER_PROGRAMMING/' $A/system/usr/keylayout/Generic.kl; sudo grep -nE '^key +(99|125|126) ' $A/system/usr/keylayout/Generic.kl
   # deux icones possibles pour l'accueil : HALK est choisi d'office, Launcher3 reste pour le secours
   P=$A/system/etc/preferred-apps; sudo mkdir -p $P; sudo tee $P/halk.xml >/dev/null <<'V'
 <preferred-activities><item name="org.halk.shell/.Bureau" match="100000" always="true" set="1"><set name="org.halk.shell/.Bureau"/><filter><action name="android.intent.action.MAIN"/><cat name="android.intent.category.HOME"/><cat name="android.intent.category.DEFAULT"/></filter></item></preferred-activities>

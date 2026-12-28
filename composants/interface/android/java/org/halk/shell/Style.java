@@ -21,9 +21,12 @@ final class Style {
         // le fichier est en niveaux de gris : ils deviennent l'opacite
         int l = b.getWidth(), h = b.getHeight(); int[] p = new int[l]; byte[] o = new byte[l * h]; for (int y = 0; y < h; y++) { b.getPixels(p, 0, l, 0, y, l, 1); for (int x = 0; x < l; x++) o[y * l + x] = (byte) p[x]; }
         Bitmap m = Bitmap.createBitmap(l, h, Bitmap.Config.ALPHA_8); int pas = m.getRowBytes(); java.nio.ByteBuffer t = java.nio.ByteBuffer.allocate(pas * h); for (int y = 0; y < h; y++) { t.position(y * pas); t.put(o, y * l, l); } t.position(0); m.copyPixelsFromBuffer(t); return m; } }
-    private static Paint police(AssetManager a, int taille, int gras, int couleur) throws IOException { Typeface.CustomFallbackBuilder b = null;
+    /** Une police par graisse, partagee : chacune est longue a preparer. */
+    private static final Map<Integer, Typeface> POLICES = new HashMap<>();
+    private static Typeface police(AssetManager a, int gras) throws IOException { Typeface t = POLICES.get(gras); if (t != null) return t; Typeface.CustomFallbackBuilder b = null;
         for (String n : new String[]{"inter-latin.ttf", "inter-latin-ext.ttf"}) { android.graphics.fonts.FontFamily k = new android.graphics.fonts.FontFamily.Builder(new Font.Builder(a, n).setFontVariationSettings("'wght' " + gras).setWeight(gras).build()).build(); if (b == null) b = new Typeface.CustomFallbackBuilder(k); else b.addCustomFallback(k); }
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG); p.setTypeface(b.setStyle(new FontStyle(gras, FontStyle.FONT_SLANT_UPRIGHT)).setSystemFallback("sans-serif").build()); p.setTextSize(taille); p.setLetterSpacing(-.006f); p.setColor(couleur); p.setHinting(Paint.HINTING_OFF); return p; }
+        t = b.setStyle(new FontStyle(gras, FontStyle.FONT_SLANT_UPRIGHT)).setSystemFallback("sans-serif").build(); POLICES.put(gras, t); return t; }
+    private static Paint police(AssetManager a, int taille, int gras, int couleur) throws IOException { Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG); p.setTypeface(police(a, gras)); p.setTextSize(taille); p.setLetterSpacing(-.006f); p.setColor(couleur); p.setHinting(Paint.HINTING_OFF); return p; }
     // --- texte
     static String court(String s, Paint p, float l) { s = s.replace('\n', ' ').trim(); if (p.measureText(s) <= l) return s; int n = p.breakText(s, true, Math.max(0, l - p.measureText("…")), null); return s.substring(0, n).trim() + "…"; }
     void ecrit(Canvas c, String s, float x, float base, Paint p) { c.drawText(s, x, base, p); }
