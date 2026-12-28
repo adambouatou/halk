@@ -21,9 +21,13 @@ V
   cat > $W/m.xml <<'V'
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.halk.cadre" android:versionCode="1" android:versionName="1"><uses-sdk android:minSdkVersion="32" android:targetSdkVersion="32"/><overlay android:targetPackage="android" android:priority="950" android:isStatic="false"/><application android:hasCode="false"/></manifest>
 V
-  "$B/aapt2" compile --dir $W/r -o $W/r.zip; "$B/aapt2" link -I "$J" --manifest $W/m.xml -o $W/o.apk $W/r.zip --no-resource-deduping 2>/dev/null || "$B/aapt2" link -I "$J" --manifest $W/m.xml -o $W/o.apk $W/r.zip; "$B/zipalign" -f 4 $W/o.apk $W/oz.apk; signe $W/oz.apk $O/HalkCadre.apk; ls -la $O; }
-poser(){ A=$1; D=$A/system/product/overlay; sudo mkdir -p $A/system/priv-app/HalkShell $D/config; sudo install -m 644 $O/HalkShell.apk $A/system/priv-app/HalkShell/HalkShell.apk; sudo install -m 644 $O/HalkCadre.apk $D/HalkCadre.apk
-  sudo test -s $D/config/config.xml && { sudo cat $D/config/config.xml; echo "config d'habillage deja presente"; } || echo '<config><overlay package="org.halk.cadre" mutable="true" enabled="true"/></config>' | sudo tee $D/config/config.xml >/dev/null
+  "$B/aapt2" compile --dir $W/r -o $W/r.zip; "$B/aapt2" link -I "$J" --manifest $W/m.xml -o $W/o.apk $W/r.zip --no-resource-deduping 2>/dev/null || "$B/aapt2" link -I "$J" --manifest $W/m.xml -o $W/o.apk $W/r.zip; "$B/zipalign" -f 4 $W/o.apk $W/oz.apk; signe $W/oz.apk $O/HalkCadre.apk
+  # Super et une lettre : Android en reserve plusieurs (Super+A, Super+E...). Elles reviennent a HALK ; Super+B ouvre toujours le navigateur. Regle fixe : lue des le debut du demarrage
+  rm -rf $W/r; mkdir -p $W/r/xml; echo '<bookmarks><bookmark category="android.intent.category.APP_BROWSER" shortcut="b"/></bookmarks>' > $W/r/xml/bookmarks.xml; sed 's/org.halk.cadre/org.halk.touches/; s/isStatic="false"/isStatic="true"/' $W/m.xml > $W/m2.xml
+  "$B/aapt2" compile --dir $W/r -o $W/r2.zip; "$B/aapt2" link -I "$J" --manifest $W/m2.xml -o $W/t.apk $W/r2.zip; "$B/zipalign" -f 4 $W/t.apk $W/tz.apk; signe $W/tz.apk $O/HalkTouches.apk; ls -la $O; }
+poser(){ A=$1; D=$A/system/product/overlay; sudo mkdir -p $A/system/priv-app/HalkShell $D/config; sudo install -m 644 $O/HalkShell.apk $A/system/priv-app/HalkShell/HalkShell.apk; sudo install -m 644 $O/HalkCadre.apk $D/HalkCadre.apk; sudo install -m 644 $O/HalkTouches.apk $D/HalkTouches.apk
+  # des que ce fichier existe, Android ne lit plus que lui : les autres reglages de HALK y sont donc aussi
+  echo '<config><overlay package="org.halk.capot" mutable="false" enabled="true"/><overlay package="org.halk.demarre" mutable="false" enabled="true"/><overlay package="org.halk.touches" mutable="false" enabled="true"/><overlay package="org.halk.cadre" mutable="true" enabled="true"/></config>' | sudo tee $D/config/config.xml >/dev/null
   sudo install -o 0 -g 2000 -m 755 scripts/interface-secours.sh $A/system/bin/halk-interface
   # touche Super : elle ouvre le menu
   sudo sed -i -E 's/^key +125 .*/key 125   META_LEFT/; s/^key +126 .*/key 126   META_RIGHT/; s/^key +99 .*/key 99    TV_TIMER_PROGRAMMING/' $A/system/usr/keylayout/Generic.kl; sudo grep -nE '^key +(99|125|126) ' $A/system/usr/keylayout/Generic.kl
