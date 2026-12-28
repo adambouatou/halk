@@ -214,15 +214,15 @@ impl Ecran {
         let heure = || { let mut n = libc::timespec { tv_sec: 0, tv_nsec: 0 }; unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut n) }; n.tv_sec as i64 * 1_000_000_000 + n.tv_nsec as i64 };
         let aire: i64 = zones.iter().map(|r| (r.droite - r.gauche) as i64 * (r.bas - r.haut) as i64).sum();
         let (m, per) = (heure(), self.periode);
-        let suite = m < self.dernier + per * 3;
+        // suite d'un mouvement : l'image precedente a ete demandee il y a un battement, pas plus (sinon, nouveau depart avec sa reserve)
+        let suite = m < self.dernier + per * 3 && arrivee - self.arrivee < per * 3 / 2;
         if aire < 40_000 && !(m < self.dernier + per) { return; }
         let tot = m - m % per + per;
         let t = if suite { tot.max(self.dernier + per) } else { tot + self.reserve * per };
         if suite {
             self.suivies += 1;
             let marge = self.dernier + per - m;
-            // manquee par la machine, et non parce que l'application n'avait rien a montrer
-            if t > self.dernier + per && arrivee - self.arrivee < per * 3 / 2 { self.manquees += 1; self.calme = 0; self.reserve = 1; }
+            if t > self.dernier + per { self.manquees += 1; self.calme = 0; self.reserve = 1; }
             // la reserve n'est rendue qu'apres une longue periode ou elle n'aurait servi a rien
             else if self.reserve == 1 { if marge > per + per / 5 { self.calme += 1; if self.calme > 1000 { self.reserve = 0; } } else { self.calme = 0; } }
         }
@@ -256,7 +256,10 @@ impl Ecran {
             return;
         }
         self.rythme(zones, arrivee);
-        if self.flips {
+        if self.flips && self.virtuel {
+            // ecran virtuel : affichage fait ici meme, sans passer par une tache peu prioritaire du noyau
+            if !self.montrer(i) { self.virtuel = false; }
+        } else if self.flips {
             let mut f = Flip { crtc: self.crtc, fb: self.fbs[i], flags: 1, ..Default::default() };
             let r = ioc(self.fd.as_raw_fd(), 0xB0, &mut f);
             if r == 0 { self.en_attente = true; self.attendre(); } else if r == -libc::EBUSY { self.montrer(i); } else { trace(&format!("PAGE_FLIP : erreur {}, passage a SETCRTC", -r)); self.flips = false; }
