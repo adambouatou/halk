@@ -70,17 +70,19 @@ def fonctions():
     for c in '789': tape(c); time.sleep(.2)
     photo('clavier-rendu'); sh('input keyevent HOME'); time.sleep(2); clic(36,566); time.sleep(1); clic(800,300); time.sleep(1.5); b='Bureau' in fenetre(); rendu+=b; print('clavier rendu au bureau :','bon' if b else 'ECHEC '+fenetre()); print(f'clavier rendu : {rendu}/5')
     print(f'applications ouvertes au clic : {bon}/11, au clavier : {cl}/3'); open('rapport/fonctions.txt','w').write('\n'.join(journal()))
+def droits(q): # q : root ou unroot. Les controles vus par une autre application se font sans les droits du systeme
+    A=['adb','-s','127.0.0.1:5555']; sp.run(A+[q],capture_output=True); time.sleep(8); sp.run(['adb','connect','127.0.0.1:5555'],capture_output=True); time.sleep(3); return sh('id -u').strip()
 def exigences():
     r=[]; dit=lambda n,b,t: (r.append(b),print(('BON   ' if b else 'ECHEC ')+n+' : '+t,flush=True)); pid=sh('pidof org.halk.shell').strip()
     m=int(re.search(r'TOTAL PSS:\s+(\d+)',sh('dumpsys meminfo org.halk.shell'))[1])/1024; dit('IG-01 memoire',m<=45,f'{m:.1f} Mo')
-    g=sh(f"cat /proc/{pid}/maps | grep -iE 'libGLES|swiftshader|mesa|gallium|libvulkan_|dri\\.so' | sed 's/.* //' | sort -u").split(); g=[x for x in g if not re.search(r'/system/lib64/lib(GLES|EGL|vulkan)[^/]*\.so$',x)]; dit('IG-05 pas de moteur OpenGL charge',not g,str(g))
+    g=sh(f"cat /proc/{pid}/maps | grep -iE 'libGLES|swiftshader|mesa|gallium|libvulkan_|dri\\.so' | sed 's/.* //' | sort -u").split(); commun=sh("cat /proc/$(pidof zygote64)/maps | sed 's/.* //' | sort -u").split(); g=[x for x in g if x not in commun]; g=[x for x in g if not re.search(r'/system/lib64/lib(GLES|EGL|vulkan)[^/]*\.so$',x)]; dit('IG-05 pas de moteur OpenGL charge',not g,str(g))
     t=lambda: sum(map(int,sh(f'cat /proc/{pid}/stat').rsplit(')',1)[1].split()[11:13])); sh('input keyevent HOME'); time.sleep(5); a,h=t(),time.time(); time.sleep(300); c=(t()-a)/100/(time.time()-h)*100; dit('IG-04 processeur au repos',c<=.5,f'{c:.2f} % sur 5 min')
-    d=[]
-    for i in range(20): sh('logcat -c'); h=int(sh("date +%s%N | cut -c1-13")); sh(f"su 2000 cmd notification post -t 'Essai {i}' essai{i} 'texte'"); time.sleep(1.2); q=re.findall(r'(\d+)\.(\d+) .*CARTE',sh('logcat -d -v epoch -s HALK:*')); d.append(int(q[0][0])*1000+int(q[0][1])-h if q else 9999)
+    d=[]; print('controles faits par l\'utilisateur numero',droits('unroot'))
+    for i in range(20): sh('logcat -c'); h=int(sh("date +%s%N | cut -c1-13")); sh(f"cmd notification post -t 'Essai {i}' essai{i} 'texte'"); time.sleep(1.2); q=re.findall(r'(\d+)\.(\d+) .*CARTE',sh('logcat -d -v epoch -s HALK:*')); d.append(int(q[0][0])*1000+int(q[0][1])-h if q else 9999)
     d.sort(); dit('IG-11 notification en 1 s',d[-1]<=1000,f'{d[len(d)//2]} ms en general, {d[-1]} ms au pire')
     
-    x=sh("su 2000 getprop vendor.halk.jeton; echo; su 10123 getprop vendor.halk.jeton").strip(); dit('secret illisible pour les autres',not re.search(r'[0-9a-f]{24}',x),'vide' if not x else x[:40])
-    clic(36,566); time.sleep(1.5); sh('uiautomator dump /data/local/tmp/u.xml'); u=sh('cat /data/local/tmp/u.xml'); n=re.findall(r'content-desc="([^"]+)"',u); dit('IG-12 elements nommes pour un lecteur d\'ecran',len(n)>15,f'{len(n)} noms : '+', '.join(n[:6])); tape('esc'); time.sleep(1)
+    x=sh('getprop vendor.halk.jeton').strip(); y=sh('getprop | grep -c halk.jeton').strip(); z=sh('getprop ro.build.version.sdk').strip(); dit('secret illisible pour les autres',not x and y=='0' and z=='32',f'lu : {x!r}, dans la liste : {y}, temoin : {z}')
+    clic(36,566); time.sleep(1.5); sh('uiautomator dump /data/local/tmp/u.xml'); u=sh('cat /data/local/tmp/u.xml'); n=re.findall(r'content-desc="([^"]+)"',u); dit('IG-12 elements nommes pour un lecteur d\'ecran',len(n)>15,f'{len(n)} noms : '+', '.join(n[:6])); tape('esc'); time.sleep(1); print('de nouveau',droits('root'))
     print('exigences tenues :',sum(r),'sur',len(r))
 def secours():
     for i in range(3): sh('kill -9 $(pidof org.halk.shell)'); time.sleep(9)

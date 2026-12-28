@@ -62,8 +62,7 @@ impl Scene {
         for (i, a) in avant.iter().enumerate() {
             if self.l.iter().any(|n| n.id == a.id) { continue; }
             let Some(s) = self.spec.get_mut(&a.id) else { continue };
-            s.g = a.d.0.clone(); s.dessus = avant[i + 1..].iter().map(|x| x.id).collect(); let h = s.h;
-            let mut v = a.d.0.cadre.bas - a.d.0.cadre.haut;
+            s.g = a.d.0.clone(); s.dessus = avant[i + 1..].iter().map(|x| x.id).collect(); let mut v = a.d.0.cadre.bas - a.d.0.cadre.haut; let h = v;
             if let Some(p) = self.anims.iter().position(|x| x.id == a.id) { v = self.anims.remove(p).v; }
             let k = (0..100).find(|k| visible(false, k + 1, self.periode, h) < v).unwrap_or(0);
             self.anims.push(Anim { id: a.id, ouvre: false, k, v, g: a.d.0.clone() });
@@ -88,7 +87,7 @@ impl Scene {
                     s.p.fond(&q, aspect(&e)); s.sale.fill(true); s.fond = Some(fond);
                 } else { self.prets += 1; }
                 self.spec.insert(id, s); self.prepa = None;
-                if !place { let k = (0..100).find(|k| visible(true, k + 1, self.periode, im.h) > v).unwrap_or(0); self.anims.push(Anim { id, ouvre: true, k, v, g: g.clone() }); }
+                if !place { let k = (0..100).find(|k| visible(true, k + 1, self.periode, g.cadre.bas - g.cadre.haut) > v).unwrap_or(0); self.anims.push(Anim { id, ouvre: true, k, v, g: g.clone() }); }
             }
             let bouge = self.anims.iter().any(|a| a.id == id);
             let s = self.spec.get_mut(&id).unwrap();
@@ -173,7 +172,7 @@ impl Scene {
             let v = visible(a.ouvre, a.k, per, h).clamp(0, h);
             self.sales.push(Rect { haut: a.g.cadre.bas - v.max(a.v), ..a.g.cadre });
             a.v = v;
-            if a.k as i64 * per >= if a.ouvre { 200_000_000 } else { 100_000_000 } { let a = self.anims.remove(i); if let (false, Some(s)) = (a.ouvre, if a.ouvre { None } else { self.spec.remove(&a.id) }) { self.gardes.retain(|g| g.e != s.e); if self.gardes.len() > 3 { self.gardes.remove(0); } self.gardes.push(s); self.prevoir(); } else if let Some(s) = self.spec.get_mut(&a.id) { s.finit(0..s.h as usize); } } else { if let Some(s) = self.spec.get_mut(&a.id) { s.finit(0..v as usize + s.g.crop.h.max(0.0).ceil() as usize); } i += 1; }
+            if a.k as i64 * per + per / 2 >= if a.ouvre { 200_000_000 } else { 100_000_000 } { let a = self.anims.remove(i); if let (false, Some(s)) = (a.ouvre, if a.ouvre { None } else { self.spec.remove(&a.id) }) { self.gardes.retain(|g| g.e != s.e); if self.gardes.len() > 3 { self.gardes.remove(0); } self.gardes.push(s); self.prevoir(); } else if let Some(s) = self.spec.get_mut(&a.id) { s.finit(0..s.h as usize); } } else { if let Some(s) = self.spec.get_mut(&a.id) { s.finit(0..v as usize + s.g.crop.h.max(0.0).ceil() as usize); } i += 1; }
         }
     }
     /// Termine tout mouvement d'un coup (ecran eteint).
@@ -261,6 +260,14 @@ mod tests {
         eprintln!("{n} images de mouvement, {verifies} verres verifies, {} prets d'avance", s.prets);
         assert!(verifies > 50 && s.prets > 10); assert!(n > 500 && coupes > 30, "{n} images de mouvement, {coupes} interruptions");
         s.finir(); assert!(!s.anime());
+    }
+    /// Un panneau plus petit que son image (acces rapide, menu court) fait lui aussi les 12 images d'ouverture et les 6 de fermeture.
+    #[test]
+    fn panneau_court_complet() {
+        let _ = JETON.set(J); let e = Entete { repli: false, clair: false, epoque: 0, x: 8, y: 100, pl: 200, ph: 70 }; let mut m = vec![0x0300_0000u32; 240 * 180]; m[..64].copy_from_slice(&ecrire(&e)); let i = image(&m, 240, 180);
+        let mut g = geo(4, 120, 240, 100, 1); g.crop.h = 80.0; g.crop.b = 180.0; let mut s = Scene::nouvelle(400, 260, 16_666_666);
+        s.adopter(vec![Element { id: 5, d: (g, i, None), neuf: true, special: special(&i) }], &[]); let mut n = 0; while s.anime() { s.avancer(); n += 1; } assert_eq!(n, 12);
+        s.adopter(vec![], &[]); let mut v = vec![100]; while s.anime() { s.avancer(); v.push(s.anims.first().map_or(0, |a| a.v)); } assert_eq!(v.len(), 7, "{v:?}"); assert!(v.windows(2).all(|p| p[0] > p[1]), "{v:?}");
     }
     #[test]
     fn courbe_complete() {

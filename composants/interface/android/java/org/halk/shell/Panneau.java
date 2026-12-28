@@ -4,7 +4,7 @@ import java.util.*;
 /** Un panneau de verre : ses zones cliquables, son clavier, son dessin. Le verre et le mouvement sont faits par halk-hwc. */
 abstract class Panneau {
     /** Ce que l'on peut choisir : au clic, au clavier et avec un lecteur d'ecran. */
-    static final class Zone { final RectF r; final String nom; final Runnable clic, droit; Curseur curseur; float valeur = -1; Boolean coche; boolean cachee; final int id;
+    static final class Zone { final RectF r; final String nom; final Runnable clic, droit; Curseur curseur; float valeur = -1; Boolean coche; boolean cachee, vite; final int id;
         Zone(int id, float g, float h, float d, float b, String nom, Runnable clic, Runnable droit) { this.id = id; r = new RectF(g, h, d, b); this.nom = nom; this.clic = clic; this.droit = droit; } }
     interface Curseur { void regle(float v, boolean fini); }
     final Coeur m; float x, y, l, h; final List<Zone> zones = new ArrayList<>(); int choix = -1, survol = -1; boolean clavier; Couche couche;
@@ -26,9 +26,9 @@ abstract class Panneau {
     Zone sous(float x, float y) { for (int i = zones.size() - 1; i >= 0; i--) if (zones.get(i).r.contains(x, y)) return zones.get(i); return null; }
     void dessine0(Canvas c, Style s) { zones.clear(); dessine(c, s); }
     // --- souris et doigt
-    private Zone prise; 
+    private Zone prise; /** Vrai pour une souris : un bouton `vite` agit alors des l'appui, sans attendre que le doigt se leve. */ static boolean souris;
     boolean survole(float x, float y) { Zone z = sous(x, y); int n = z == null ? -1 : z.id; if (n == survol && !clavier) return false; survol = n; clavier = false; return true; }
-    boolean appuie(float x, float y, boolean droit) { Zone z = sous(x, y); clavier = false; survol = z == null ? -1 : z.id; prise = droit ? null : z; if (droit) { if (z != null && z.droit != null) z.droit.run(); return false; } if (z != null && z.curseur != null) { glisse(x, false); } return true; }
+    boolean appuie(float x, float y, boolean droit) { Zone z = sous(x, y); clavier = false; survol = z == null ? -1 : z.id; prise = droit ? null : z; if (droit) { if (z != null && z.droit != null) z.droit.run(); return false; } if (z != null && z.curseur != null) { glisse(x, false); } if (z != null && z.vite && souris) { prise = null; z.clic.run(); return false; } return true; }
     private void glisse(float x, boolean fini) { RectF r = prise.r; float g = r.left + 34; prise.curseur.regle(Math.max(0, Math.min(1, (x - g) / (r.right - g))), fini); }
     boolean bouge(float x) { if (prise == null || prise.curseur == null) return false; glisse(x, false); return true; }
     void lache(float x, float y) { Zone z = prise; prise = null; if (z == null) return; if (z.curseur != null) { prise = z; glisse(x, true); prise = null; return; } Zone q = sous(x, y); android.util.Log.d(Coeur.T, "CLIC " + z.nom + " > " + (q == null ? null : q.nom)); if (q != null && q.id == z.id && q.clic != null) q.clic.run(); }
