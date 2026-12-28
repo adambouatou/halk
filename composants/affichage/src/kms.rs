@@ -86,6 +86,8 @@ pub struct Ecran {
     internes: u64, sautees: u64,
     /// Vrai ecran : heure de la derniere image, images de mouvement verifiees, images montrees un battement de trop.
     vue: i64, vues: u64, trous: u64,
+    /// Decalage du battement du vrai ecran par rapport a l'horloge ; 0 pour un ecran virtuel.
+    phase: i64,
     arrivee: i64,
 }
 unsafe impl Send for Ecran {}
@@ -162,7 +164,7 @@ impl Ecran {
             let hz = if mode.clock > 0 && total > 0 { mode.clock as f64 * 1000.0 / total as f64 } else { mode.vrefresh as f64 };
             let hz = if (20.0..=240.0).contains(&hz) { hz } else { 60.0 };
             let pilote = fs::read_link(format!("/sys/class/drm/{c}/device/driver")).ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default();
-            let mut s = Ecran { fd: f.into(), crtc, conn: id, mode, largeur: w, hauteur: h, mm: (q.mmw as i32, q.mmh as i32), periode: (1e9 / hz) as i64, echange: false, pilote, tampons: vec![], fbs: vec![], affiche: 0, libre: Arc::default(), allume: false, en_attente: false, flips: true, direct: false, virtuel: false, dernier: 0, suivies: 0, manquees: 0, reserve: 0, calme: 0, internes: 0, sautees: 0, vue: 0, vues: 0, trous: 0, arrivee: 0 };
+            let mut s = Ecran { fd: f.into(), crtc, conn: id, mode, largeur: w, hauteur: h, mm: (q.mmw as i32, q.mmh as i32), periode: (1e9 / hz) as i64, echange: false, pilote, tampons: vec![], fbs: vec![], affiche: 0, libre: Arc::default(), allume: false, en_attente: false, flips: true, direct: false, virtuel: false, dernier: 0, suivies: 0, manquees: 0, reserve: 0, calme: 0, internes: 0, sautees: 0, vue: 0, vues: 0, trous: 0, phase: 0, arrivee: 0 };
             s.virtuel = ["virtio", "vmwgfx", "bochs", "vbox", "qxl", "cirrus", "hyperv"].iter().any(|v| s.pilote.contains(v));
             // XBGR evite une permutation par pixel ; sinon XRGB, accepte partout
             if !s.creer(XBGR) || !s.montrer(0) { s.tampons.clear(); s.echange = true; if !s.creer(XRGB) || !s.montrer(0) { trace(&format!("{c} : affichage refuse")); return None; } }
@@ -230,7 +232,7 @@ impl Ecran {
         let aire: i64 = zones.iter().map(|r| (r.droite - r.gauche) as i64 * (r.bas - r.haut) as i64).sum();
         let (m, per) = (maintenant(), self.periode);
         if rang == 0 && aire < 40_000 && m >= self.dernier + per { return; }
-        let tot = m - m % per + per;
+        let tot = battement(m, per, self.phase);
         // mouvement de l'interface : les images suivantes sont dessinees d'avance, la premiere n'a pas a attendre
         let t = if rang > 0 { let t = if m < self.dernier + per { self.dernier + per } else { tot }; self.internes += 1; if rang > 1 && t != self.dernier + per { self.sautees += 1; let d = |i: usize| (m - temps[i]) / 1000; trace(&format!("image {rang} en retard de {} us ; avant : image libre {}, etat {}, dessin {} a {} (calcul {} us)", (m - self.dernier - per) / 1000, d(0), d(1), d(2), d(3), temps[4] / 1000)); } t }
             else { prochain(tot, m, self.dernier, per, arrivee - self.arrivee, self.reserve) };
@@ -274,7 +276,7 @@ impl Ecran {
         } else if self.flips {
             let mut f = Flip { crtc: self.crtc, fb: self.fbs[i], flags: 1, ..Default::default() };
             let r = ioc(self.fd.as_raw_fd(), 0xB0, &mut f);
-            if r == 0 { let avant = std::mem::take(&mut self.vue); self.en_attente = true; self.attendre(); if rang > 1 && avant > 0 && self.vue > 0 { self.vues += 1; if self.vue - avant > self.periode * 3 / 2 { self.trous += 1; trace(&format!("ecran : image {rang} montree {:.1} ms apres la precedente", (self.vue - avant) as f64 / 1e6)); } } } else if r == -libc::EBUSY { self.montrer(i); } else { trace(&format!("PAGE_FLIP : erreur {}, passage a SETCRTC", -r)); self.flips = false; }
+            if r == 0 { let avant = std::mem::take(&mut self.vue); self.en_attente = true; self.attendre(); /* la suite se regle sur l'heure ou l'ecran a vraiment change d'image */ if self.vue > 0 { self.phase = self.vue % self.periode; self.dernier = self.vue; } if rang > 1 && avant > 0 && self.vue > 0 { self.vues += 1; if self.vue - avant > self.periode * 3 / 2 { self.trous += 1; trace(&format!("ecran : image {rang} montree {:.1} ms apres la precedente", (self.vue - avant) as f64 / 1e6)); } } } else if r == -libc::EBUSY { self.montrer(i); } else { trace(&format!("PAGE_FLIP : erreur {}, passage a SETCRTC", -r)); self.flips = false; }
         }
         if !self.flips {
             self.montrer(i);
@@ -285,6 +287,8 @@ impl Ecran {
         if avant != i { verrou(&self.libre.0).libres.push(avant); self.libre.1.notify_all(); }
     }
 }
+/// Premier battement de l'ecran apres l'instant `m`.
+fn battement(m: i64, per: i64, phase: i64) -> i64 { m - (m - phase).rem_euclid(per) + per }
 /// Battement ou afficher une image prete a l'instant `m` (`tot` : premier battement possible, `ecart` : temps depuis la demande precedente).
 fn prochain(tot: i64, m: i64, dernier: i64, per: i64, ecart: i64, reserve: i64) -> i64 {
     // le battement qui suit l'image precedente est encore devant nous : le mouvement continue sans trou
@@ -297,6 +301,8 @@ fn prochain(tot: i64, m: i64, dernier: i64, per: i64, ecart: i64, reserve: i64) 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn battement_du_vrai_ecran() { for ph in [0, 1, 5_000_000, 16_000_000] { for m in [0i64, 3, 99_999_999, 1_234_567_890] { let t = battement(m, 16_666_666, ph); assert!(t > m && t <= m + 16_666_666 && (t - ph) % 16_666_666 == 0); } } }
     /// Avec une image de reserve, un travail irregulier (jusqu'a un battement de retard) donne un affichage parfaitement regulier.
     #[test]
     fn cadence_sans_trou() {

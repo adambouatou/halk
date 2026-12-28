@@ -25,3 +25,4 @@ sudo pkill frein; $A 'logcat -d' > rapport/logcat-fin.txt; $A dumpsys SurfaceFli
 # 1798493828
 # 2
 # 3
+# 4
