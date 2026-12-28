@@ -39,21 +39,6 @@
     <activity android:name=".Bureau" android:exported="true" android:launchMode="singleTask" android:clearTaskOnLaunch="true" android:stateNotNeeded="true" android:excludeFromRecents="true" android:resizeableActivity="true" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density|keyboard|keyboardHidden|navigation|locale|layoutDirection|fontScale" android:theme="@android:style/Theme.Wallpaper.NoTitleBar">
       <intent-filter android:priority="10"><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
     </activity>
-    <activity android:name=".Raccourci" android:exported="false" android:theme="@android:style/Theme.NoDisplay" android:taskAffinity="" android:excludeFromRecents="true" android:noHistory="true" android:launchMode="singleInstance"/>
-    <activity-alias android:name=".ToucheA" android:targetActivity=".Raccourci" android:exported="true" android:permission="android.permission.STATUS_BAR_SERVICE"/>
-    <activity-alias android:name=".ToucheN" android:targetActivity=".Raccourci" android:exported="true" android:permission="android.permission.STATUS_BAR_SERVICE"/>
-    <activity-alias android:name=".ToucheE" android:targetActivity=".Raccourci" android:exported="true" android:permission="android.permission.STATUS_BAR_SERVICE"/>
-    <activity-alias android:name=".ToucheD" android:targetActivity=".Raccourci" android:exported="true" android:permission="android.permission.STATUS_BAR_SERVICE"/>
-    <activity-alias android:name=".ToucheL" android:targetActivity=".Raccourci" android:exported="true" android:permission="android.permission.STATUS_BAR_SERVICE"/>
-    <activity-alias android:name=".Touche1" android:targetActivity=".Raccourci" android:exported="true" android:permission="android.permission.STATUS_BAR_SERVICE"/>
-    <activity-alias android:name=".Touche2" android:targetActivity=".Raccourci" android:exported="true" android:permission="android.permission.STATUS_BAR_SERVICE"/>
-    <activity-alias android:name=".Touche3" android:targetActivity=".Raccourci" android:exported="true" android:permission="android.permission.STATUS_BAR_SERVICE"/>
-    <activity-alias android:name=".Touche4" android:targetActivity=".Raccourci" android:exported="true" android:permission="android.permission.STATUS_BAR_SERVICE"/>
-    <activity-alias android:name=".Touche5" android:targetActivity=".Raccourci" android:exported="true" android:permission="android.permission.STATUS_BAR_SERVICE"/>
-    <activity-alias android:name=".Touche6" android:targetActivity=".Raccourci" android:exported="true" android:permission="android.permission.STATUS_BAR_SERVICE"/>
-    <activity-alias android:name=".Touche7" android:targetActivity=".Raccourci" android:exported="true" android:permission="android.permission.STATUS_BAR_SERVICE"/>
-    <activity-alias android:name=".Touche8" android:targetActivity=".Raccourci" android:exported="true" android:permission="android.permission.STATUS_BAR_SERVICE"/>
-    <activity-alias android:name=".Touche9" android:targetActivity=".Raccourci" android:exported="true" android:permission="android.permission.STATUS_BAR_SERVICE"/>
     <service android:name=".Ecoute" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"/>
     <service android:name=".Capture" android:exported="true" android:permission="com.android.systemui.permission.SELF"/>
   </application>
