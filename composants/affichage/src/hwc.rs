@@ -283,10 +283,10 @@ impl Sortie {
         let (tx, rx) = std::sync::mpsc::sync_channel::<Envoi>(3);
         let cadence = Arc::new(Mutex::new(String::new())); let cadence2 = cadence.clone();
         // fil qui affiche, au rythme de l'ecran
-        std::thread::spawn(move || { prioritaire("ecran"); let mut n = 0u64; for m in rx { match m { Envoi::Image(t, z, a) => { e.envoyer(&t, &z, a); n += 1; if n % 50 == 0 { *verrou(&cadence2) = e.cadence(); } } Envoi::Marche(v, r) => { e.alimenter(v); let _ = r.send(()); } } } });
+        std::thread::spawn(move || { prioritaire("ecran", 3); let mut n = 0u64; for m in rx { match m { Envoi::Image(t, z, a) => { e.envoyer(&t, &z, a); n += 1; if n % 50 == 0 { *verrou(&cadence2) = e.cadence(); } } Envoi::Marche(v, r) => { e.alimenter(v); let _ = r.send(()); } } } });
         // fil qui dessine
         std::thread::spawn(move || {
-            prioritaire("dessin");
+            prioritaire("dessin", 1);
             let (m, c) = &*q;
             let (mut bande, mut n, mut ns, mut pire, mut longues, mut pixels) = (vec![], 0u64, 0u64, 0u64, 0u64, 0u64);
             loop {
@@ -320,8 +320,8 @@ impl Sortie {
 }
 fn maintenant() -> i64 { let mut n = libc::timespec { tv_sec: 0, tv_nsec: 0 }; unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut n) }; n.tv_sec as i64 * 1_000_000_000 + n.tv_nsec as i64 }
 pub fn verrou<T>(m: &Mutex<T>) -> MutexGuard<'_, T> { m.lock().unwrap_or_else(|e| e.into_inner()) }
-/// Meme rang que l'affichage d'Android : jamais retarde par un calcul ordinaire.
-fn prioritaire(quoi: &str) { unsafe { let p = libc::sched_param { sched_priority: 2 }; if libc::sched_setscheduler(0, libc::SCHED_FIFO, &p) != 0 { trace(&format!("{quoi} : priorite refusee")); } } }
+/// Jamais retarde par un calcul ordinaire. Android assemble au rang 2 : le battement et l'envoi, tres courts, passent avant (3) ; le dessin, qui a une image de reserve, passe apres (1).
+fn prioritaire(quoi: &str, rang: i32) { unsafe { let p = libc::sched_param { sched_priority: rang }; if libc::sched_setscheduler(0, libc::SCHED_FIFO, &p) != 0 { trace(&format!("{quoi} : priorite refusee")); } } }
 /// Dessine les zones dans l'image `base`. Ce qui est opaque est copie tel quel ; le reste est assemble par bandes
 /// qui tiennent dans le cache du processeur, puis ecrit une seule fois : l'image de l'ecran n'est jamais relue.
 unsafe fn rendre(base: *mut u32, pas: usize, echange: bool, zones: &[Rect], d: &[Dessin], bande: &mut Vec<u32>) -> u64 {
@@ -457,7 +457,7 @@ fn avec(d: u64, f: impl FnOnce(&mut Etat) -> i32) -> i32 { if d != 0 { return MA
 fn couche(d: u64, l: u64, f: impl FnOnce(&mut Couche)) -> i32 { avec(d, |e| { e.valide = false; match e.couches.get_mut(&l) { Some(c) => { f(c); BON } None => MAUVAISE_COUCHE } }) }
 
 fn metronome() {
-    prioritaire("battement");
+    prioritaire("battement", 3);
     let mut t = 0i64;
     loop {
         let (r, per) = { let mut s = SYNC.lock().unwrap_or_else(|e| e.into_inner()); while !s.actif || s.rappel.f == 0 { s = REVEIL.wait(s).unwrap_or_else(|e| e.into_inner()); t = 0; } (s.rappel, s.periode) };
