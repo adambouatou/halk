@@ -6,7 +6,7 @@ fn prend(e: &[u32], l: usize, p: &Panneau) -> Vec<u32> { let (a, b, z) = p.prise
 fn sur(e: &mut [u32], l: usize, p: &Panneau, s: &[u32]) { for y in 0..p.h { for x in 0..p.l { let d = &mut e[(y + p.ecran.1 as usize) * l + x + p.ecran.0 as usize]; let o = s[y * p.l + x]; let k = 255 - (o >> 24); *d = (0..3).fold(255 << 24, |r, c| r | ((o >> (8 * c) & 255) + (*d >> (8 * c) & 255) * k / 255).min(255) << (8 * c)) } } }
 #[test]
 fn comme_la_maquette() {
-    let d = "../android/assets/"; let fond = std::env::var("FOND").unwrap_or(format!("{d}fond.png")); let (l, h, mut e) = image(&fond); assert_eq!((l, h), (1024, 600));
+    let d = "tests/donnees/"; let fond = std::env::var("FOND").unwrap_or(format!("{d}fond.png")); let (l, h, mut e) = image(&fond); assert_eq!((l, h), (1024, 600));
     for n in ["menu", "barre"] { let mut p = Panneau::lit(&std::fs::read(format!("{d}{n}.halk")).unwrap()).unwrap(); let f = prend(&e, l, &p); let mut s = vec![0; p.l * p.h];
         let t = Instant::now(); for _ in 0..200 { p.peint(&f, p.prise().0, &mut s, p.l, &NUIT) } println!("{n} : {:.3} ms", t.elapsed().as_secs_f64() * 5.0);
         // tout l'interieur, hors coins, est opaque ; aucune couleur ne depasse son opacite
@@ -16,5 +16,5 @@ fn comme_la_maquette() {
     let mut w = png::Encoder::new(std::fs::File::create(std::env::temp_dir().join("verre.png")).unwrap(), l as u32, h as u32); w.set_color(png::ColorType::Rgba); w.write_header().unwrap().write_image_data(&e.iter().flat_map(|p| p.to_le_bytes()).collect::<Vec<_>>()).unwrap();
 }
 #[test]
-fn fichiers_abimes() { let o = std::fs::read("../android/assets/barre.halk").unwrap(); for n in [0, 3, 31, 32, 1000, o.len() - 1] { assert!(Panneau::lit(&o[..n]).is_none()) }
+fn fichiers_abimes() { let o = std::fs::read("tests/donnees/barre.halk").unwrap(); for n in [0, 3, 31, 32, 1000, o.len() - 1] { assert!(Panneau::lit(&o[..n]).is_none()) }
     for i in 0..8 { for v in [u32::MAX, 5000, 0] { let mut q = o.clone(); q[i * 4..i * 4 + 4].copy_from_slice(&v.to_le_bytes()); if let Some(mut p) = Panneau::lit(&q) { let (a, b, _) = p.prise(); let mut s = vec![0; p.l * p.h]; p.peint(&vec![!0; a * b], a, &mut s, p.l, &NUIT) } } } }
