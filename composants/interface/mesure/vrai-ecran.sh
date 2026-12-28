@@ -11,6 +11,8 @@ note "$($A 'uname -r; f=$(find /system/lib/modules -name "vkms.ko*" | head -1); 
 for i in $(seq 40); do sleep 4; $A logcat -d -s HALK:* | grep -q PRET && break; done; sleep 20; $A 'settings put system screen_off_timeout 1800000'; note "$($A logcat -d -s halk-affichage:* | grep 'ecran card' | tail -1)"
 j(){ $A dumpsys SurfaceFlinger | grep 'halk-hwc :' | head -1 | grep -o 'interface.*'; }
 python3 $M/mesure.py rapide-bureau 20; note "pleine vitesse : $(j)"
+# le pilote des netbooks (i915) change d'image dans une file prioritaire du noyau (nice -20) ; l'ecran factice, dans la file ordinaire : on lui donne la meme priorite
+( while kill -0 $P 2>/dev/null; do $A 'for p in $(pgrep "^kworker/u"); do renice -n -20 -p $p; done' >/dev/null 2>&1; sleep 20; done ) &
 sudo taskset -apc 0-1 $P > rapport/coeurs.txt; V=(); k=2; for t in $(grep -l "^CPU [0-9]" /proc/$P/task/*/comm); do t=${t%/comm}; t=${t##*/}; sudo taskset -pc $k $t >> rapport/coeurs.txt; V+=($k $t); k=$((k+1)); done
 un(){ $A 't(){ date +%s%N | cut -c6-13; }; f(){ x=0; while [ $x -lt '$1' ]; do x=$((x+1)); done; }; s=$(t); for k in '$2'; do f & done; wait; e=$(t); echo $(( (1$e-1$s) ))' | tr -d '\r'; }
 U1=$(un 60000 1); U2=$(un 60000 "1 2"); U1=$(un 60000 1); C1=3050; # un N450 n'a qu'une vitesse : meme duree sur tous les serveurs (la plus severe des valeurs relevees)
