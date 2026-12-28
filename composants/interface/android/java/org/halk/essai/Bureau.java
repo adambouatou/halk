@@ -5,7 +5,11 @@ import java.io.*; import java.lang.reflect.Method;
 public final class Bureau extends Activity {
     static final String T = "HALKV"; static final int TYPE = 2041; // fenetre du systeme, sous l'ecran verrouille
     static Coeur coeur;
-    @Override protected void onCreate(Bundle b) { super.onCreate(b); setContentView(new View(this)); if (coeur == null) coeur = new Coeur(getApplicationContext()); }
+    @Override protected void onCreate(Bundle b) { super.onCreate(b); setContentView(new Vide(this)); if (coeur == null) coeur = new Coeur(getApplicationContext()); }
+    /** Bureau vide : Android n'a pas a le melanger au fond d'ecran, ni a agrandir celui-ci de 10 % a chaque image. */
+    static final class Vide extends View { Vide(Context c) { super(c); setWillNotDraw(true); }
+        public boolean gatherTransparentRegion(Region r) { if (r != null) r.set(0, 0, 4096, 4096); return false; }
+        @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); getParent().requestTransparentRegion(this); try { WallpaperManager.class.getMethod("setWallpaperZoomOut", IBinder.class, float.class).invoke(getContext().getSystemService(WallpaperManager.class), getWindowToken(), 1f); } catch (Throwable e) { Log.e(T, "ECHEC fond", e); } } }
     static final class Couche { long p; SurfaceControl sc; Surface s; int x, y, l, h; }
     static final class Coeur implements Choreographer.FrameCallback {
         final Context c; final WindowManager wm; final Choreographer ch = Choreographer.getInstance(); FrameLayout support; Couche menu, barre; View dehors; WindowManager.LayoutParams dp; Handler fil;
