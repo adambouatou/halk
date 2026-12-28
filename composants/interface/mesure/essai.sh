@@ -12,12 +12,13 @@ D="adb -s 127.0.0.1:5555"; $D root; sleep 8; adb connect 127.0.0.1:5555; sleep 2
 $D push sortie-composants/lib64/hwcomposer.default.so /data/local/tmp/hwc.so; $A grep -nE "'^key +(125|126) '" /system/usr/keylayout/Generic.kl | tee -a rapport/resume.md
 $A 'cd /data/local/tmp; sed -E "s/^key +125 .*/key 125   META_LEFT/" /system/usr/keylayout/Generic.kl > g.kl; O=/vendor/lib64/hw/hwcomposer.default.so; K=/system/usr/keylayout/Generic.kl
   c(){ ls -Z $1 | cut -d" " -f1; }; chcon $(c $O) hwc.so; chcon $(c $K) g.kl; chmod 644 hwc.so g.kl; setprop persist.sys.locale fr-FR; stop; sleep 3
-  nsenter -t 1 -m -- mount --bind $PWD/hwc.so $(realpath $O); nsenter -t 1 -m -- mount --bind $PWD/g.kl $K; pkill -f graphics.composer@2.1; sleep 2; setprop sys.boot_completed 0; start'
+  nsenter -t 1 -m -- mount --bind $PWD/hwc.so $(realpath $O); nsenter -t 1 -m -- mount --bind $PWD/g.kl $K; pkill -f "graphics[.]composer@2";  sleep 2; setprop sys.boot_completed 0; start'
 for i in $(seq 40); do sleep 4; [ "$($A getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; done; sleep 25
-note "affichage allege en place : $($A 'cat /proc/$(pidof android.hardware.graphics.composer@2.1-service)/maps | grep -c "hwc.so\|hwcomposer"; sha256sum /vendor/lib64/hw/hwcomposer.default.so | cut -c1-12' | tr '\r\n' '  ') attendu $(sha256sum sortie-composants/lib64/hwcomposer.default.so | cut -c1-12), $($A getprop persist.sys.locale)"
+note "affichage allege en place : $($A 'cat /proc/$(pgrep -f "graphics[.]composer@2" | head -1)/maps | grep -c "hwc.so\|hwcomposer"; sha256sum /vendor/lib64/hw/hwcomposer.default.so | cut -c1-12' | tr '\r\n' '  ') attendu $(sha256sum sortie-composants/lib64/hwcomposer.default.so | cut -c1-12), $($A getprop persist.sys.locale)"
 adb -s 127.0.0.1:5555 install -g composants/interface/android/essai.apk 2>&1 | tail -3 | tee -a rapport/resume.md; $A cmd package compile -m speed -f org.halk.essai
 $A 'settings put system screen_off_timeout 1800000; settings put secure immersive_mode_confirmations confirmed; logcat -c; cmd package set-home-activity org.halk.essai/.Bureau; pm disable-user --user 0 com.android.launcher3; am force-stop com.android.launcher3; input keyevent HOME'
 for i in $(seq 12); do sleep 5; $A logcat -d -s HALKV:* | grep -q PRET && break; done; note "menu $($A logcat -d | grep -c 'HALKV.*PRET')"; $A 'logcat -d' > rapport/logcat-debut.txt; sleep 15
+grep -q 'HALKV.*PRET' rapport/logcat-debut.txt || { note 'ECHEC : le menu ne demarre pas'; $A 'ps -A' > rapport/ps.txt; $A 'logcat -d -b all' > rapport/logcat-tout.txt; kill $P; exit 1; }
 python3 $M/mesure.py rapide-bureau 20
 python3 $M/mesure.py rapide-super 3 super
 $A logcat -d > rapport/logcat-super.txt
