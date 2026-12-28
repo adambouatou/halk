@@ -49,8 +49,8 @@ impl Scene {
     pub fn nouvelle(w: i32, h: i32, periode: i64) -> Scene { Scene { w, h, periode, ..Default::default() } }
     pub fn journal(&self) -> String { format!("{} verres de {:.3} ms, pire {:.1} ms, {} deja prets", self.verres, self.ns as f64 / self.verres.max(1) as f64 / 1e6, self.pire as f64 / 1e6, self.prets) }
     pub fn anime(&self) -> bool { !self.anims.is_empty() }
-    /// Vrai si cet etat ouvre ou ferme un panneau : il faut alors aller vite.
-    pub fn pressant(&self, l: &[Element]) -> bool { self.anime() || l.iter().any(|x| x.special.is_some() && !self.spec.contains_key(&x.id)) || self.spec.keys().any(|id| !l.iter().any(|x| x.id == *id)) }
+    /// Vrai si cet etat ouvre, ferme ou change un panneau : il faut alors aller vite.
+    pub fn pressant(&self, l: &[Element]) -> bool { self.anime() || l.iter().any(|x| x.special.is_some() && (x.neuf || !self.spec.contains_key(&x.id))) || self.spec.keys().any(|id| !l.iter().any(|x| x.id == *id)) }
     /// Nouvel etat donne par Android. Les images des couches doivent rester lisibles jusqu'au prochain appel.
     /// `zones` : ce qui change, sauf l'arrivee, le depart et le contenu des panneaux qui glissent, suivis ici ligne par ligne.
     pub fn adopter(&mut self, l: Vec<Element>, zones: &[Rect]) {

@@ -231,8 +231,9 @@ impl Ecran {
     fn rythme(&mut self, zones: &[Rect], arrivee: i64, rang: u32, temps: &[i64; 5]) {
         let aire: i64 = zones.iter().map(|r| (r.droite - r.gauche) as i64 * (r.bas - r.haut) as i64).sum();
         let (m, per) = (maintenant(), self.periode);
-        if rang == 0 && aire < 40_000 && m >= self.dernier + per { return; }
+        if (rang == REPONSE || rang == 0 && aire < 40_000) && m >= self.dernier + per { return; }
         let tot = battement(m, per, self.phase);
+        let rang = if rang == REPONSE { 0 } else { rang };
         // mouvement de l'interface : les images suivantes sont dessinees d'avance, la premiere n'a pas a attendre
         let t = if rang > 0 { let t = if m < self.dernier + per { self.dernier + per } else { tot }; self.internes += 1; if rang > 1 && t != self.dernier + per { self.sautees += 1; let d = |i: usize| (m - temps[i]) / 1000; trace(&format!("image {rang} en retard de {} us ; avant : image libre {}, etat {}, dessin {} a {} (calcul {} us)", (m - self.dernier - per) / 1000, d(0), d(1), d(2), d(3), temps[4] / 1000)); } t }
             else { prochain(tot, m, self.dernier, per, arrivee - self.arrivee, self.reserve) };
@@ -276,7 +277,7 @@ impl Ecran {
         } else if self.flips {
             let mut f = Flip { crtc: self.crtc, fb: self.fbs[i], flags: 1, ..Default::default() };
             let r = ioc(self.fd.as_raw_fd(), 0xB0, &mut f);
-            if r == 0 { let avant = std::mem::take(&mut self.vue); self.en_attente = true; self.attendre(); /* la suite se regle sur l'heure ou l'ecran a vraiment change d'image */ if self.vue > 0 { self.phase = self.vue % self.periode; self.dernier = self.vue; } if rang > 1 && avant > 0 && self.vue > 0 { self.vues += 1; if self.vue - avant > self.periode * 3 / 2 { self.trous += 1; trace(&format!("ecran : image {rang} montree {:.1} ms apres la precedente", (self.vue - avant) as f64 / 1e6)); } } } else if r == -libc::EBUSY { self.montrer(i); } else { trace(&format!("PAGE_FLIP : erreur {}, passage a SETCRTC", -r)); self.flips = false; }
+            if r == 0 { let avant = std::mem::take(&mut self.vue); self.en_attente = true; self.attendre(); /* la suite se regle sur l'heure ou l'ecran a vraiment change d'image */ if self.vue > 0 { self.phase = self.vue % self.periode; self.dernier = self.vue; } if rang > 1 && rang != REPONSE && avant > 0 && self.vue > 0 { self.vues += 1; if self.vue - avant > self.periode * 3 / 2 { self.trous += 1; trace(&format!("ecran : image {rang} montree {:.1} ms apres la precedente", (self.vue - avant) as f64 / 1e6)); } } } else if r == -libc::EBUSY { self.montrer(i); } else { trace(&format!("PAGE_FLIP : erreur {}, passage a SETCRTC", -r)); self.flips = false; }
         }
         if !self.flips {
             self.montrer(i);
@@ -287,6 +288,8 @@ impl Ecran {
         if avant != i { verrou(&self.libre.0).libres.push(avant); self.libre.1.notify_all(); }
     }
 }
+/// Rang d'une image ou seul le contenu d'un panneau de HALK change (lettre tapee, survol) : une reponse a un geste, jamais retenue.
+pub const REPONSE: u32 = u32::MAX;
 /// Premier battement de l'ecran apres l'instant `m`.
 fn battement(m: i64, per: i64, phase: i64) -> i64 { m - (m - phase).rem_euclid(per) + per }
 /// Battement ou afficher une image prete a l'instant `m` (`tot` : premier battement possible, `ecart` : temps depuis la demande precedente).

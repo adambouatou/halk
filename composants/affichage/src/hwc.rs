@@ -325,7 +325,7 @@ impl Sortie {
                 let t = p.travail.take(); p.dessin = true; drop(p);
                 let r = if t.as_ref().map_or(sc.anime(), |t| sc.pressant(&t.l)) { 3 } else { 1 }; if r != rapide { rapide = r; prioritaire("dessin", r); }
                 let (debut, t1, c1) = (Instant::now(), maintenant(), calcul());
-                if let Some(t) = t { let avant = sc.anime(); arrivee = t.arrivee; sc.adopter(t.l, &t.zones); if sc.anime() && !avant { rang = 0; } }
+                let mut seul = false; if let Some(t) = t { seul = t.zones.iter().all(|z| z.vide()); let avant = sc.anime(); arrivee = t.arrivee; sc.adopter(t.l, &t.zones); if sc.anime() && !avant { rang = 0; } }
                 if sc.anime() { sc.avancer(); rang += 1; } else { rang = 0; }
                 let mut z = std::mem::take(&mut sc.sales);
                 for r in &mut z { *r = r.inter(&Rect { gauche: 0, haut: 0, droite: w, bas: h }); } reduire(&mut z);
@@ -339,7 +339,7 @@ impl Sortie {
                 if n % 50 == 0 && n > 0 { p.journal = format!("dessin {:.2} ms par image, {} pixels, pire {:.1} ms, {longues} au-dela de 12 ms, {}, {}", ns as f64 / n as f64 / 1e6, pixels / n, pire as f64 / 1e6, verrou(&cadence), sc.journal()); }
                 c.notify_all(); drop(p);
                 if toile.is_some() { repos = Some(maintenant() + 50_000_000); }
-                if let Some(o) = toile { let _ = tx.send(Envoi::Image(o, z, arrivee, rang, [t0, t1, t2, maintenant(), calcul() - c1])); }
+                if let Some(o) = toile { let _ = tx.send(Envoi::Image(o, z, arrivee, if seul && rang == 0 { super::kms::REPONSE } else { rang }, [t0, t1, t2, maintenant(), calcul() - c1])); }
             }
         });
         s
