@@ -82,7 +82,7 @@ def exigences():
     d.sort(); dit('IG-11 notification en 1 s',d[-1]<=1000,f'{d[len(d)//2]} ms en general, {d[-1]} ms au pire')
     
     x=sh('getprop vendor.halk.jeton').strip(); y=sh('getprop | grep -c halk.jeton').strip(); z=sh('getprop ro.build.version.sdk').strip(); dit('secret illisible pour les autres',not x and y=='0' and z=='32',f'lu : {x!r}, dans la liste : {y}, temoin : {z}')
-    clic(36,566); time.sleep(1.5); sh('uiautomator dump /data/local/tmp/u.xml'); u=sh('cat /data/local/tmp/u.xml'); n=re.findall(r'content-desc="([^"]+)"',u); dit('IG-12 elements nommes pour un lecteur d\'ecran',len(n)>15,f'{len(n)} noms : '+', '.join(n[:6])); tape('esc'); time.sleep(1); print('de nouveau',droits('root'))
+    clic(36,566); time.sleep(1.5); print('lecteur :',sh('uiautomator dump --windows /data/local/tmp/u.xml')[:200].strip()); u=sh('cat /data/local/tmp/u.xml'); open('rapport/lecteur.xml','w').write(u); n=re.findall(r'content-desc="([^"]+)"',u); dit('IG-12 elements nommes pour un lecteur d\'ecran',len(n)>15,f'{len(n)} noms : '+', '.join(n[:6])); tape('esc'); time.sleep(1); print('de nouveau',droits('root'))
     print('exigences tenues :',sum(r),'sur',len(r))
 def secours():
     for i in range(3): sh('kill -9 $(pidof org.halk.shell)'); time.sleep(9)

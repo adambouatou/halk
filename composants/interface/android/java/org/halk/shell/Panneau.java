@@ -7,7 +7,7 @@ abstract class Panneau {
     static final class Zone { final RectF r; final String nom; final Runnable clic, droit; Curseur curseur; float valeur = -1; Boolean coche; boolean cachee, vite; final int id;
         Zone(int id, float g, float h, float d, float b, String nom, Runnable clic, Runnable droit) { this.id = id; r = new RectF(g, h, d, b); this.nom = nom; this.clic = clic; this.droit = droit; } }
     interface Curseur { void regle(float v, boolean fini); }
-    final Coeur m; float x, y, l, h; final List<Zone> zones = new ArrayList<>(); int choix = -1, survol = -1; boolean clavier; Couche couche;
+    final Coeur m; float x, y, l, h; final List<Zone> zones = new ArrayList<>(); int choix = -1, survol = -1; boolean clavier; Couche couche; /** Deja dessine tel qu'il doit apparaitre a l'ouverture. */ boolean pret;
     Panneau(Coeur m, float l) { this.m = m; this.l = l; }
     /** Nom lu par un lecteur d'ecran. */
     abstract String nom();
