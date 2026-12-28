@@ -1,0 +1,39 @@
+#!/bin/bash
+# Interface HALK : construit l'application (cle d'essai publique d'AOSP, celle du systeme de l'image), ses reglages d'Android, et les pose dans l'image.
+# usage : interface.sh construire | interface.sh poser arbre
+set -euo pipefail; cd "$(dirname "$0")/.."; S=${ANDROID_HOME:-/usr/local/lib/android/sdk}; B=$(ls -d $S/build-tools/3*/ | sort -V | tail -1); O=$PWD/sortie-interface; I=composants/interface
+construire(){ mkdir -p $O; W=$(mktemp -d); J=$(ls -d $S/platforms/android-3[2-9]*/android.jar | sort -V | head -1)
+  # toutes les classes d'Android 12L, y compris celles que Google reserve au systeme : pour compiler seulement
+  [ -s $O/android-tout.jar ] || curl -fsSL --retry 5 -o $O/android-tout.jar https://repo1.maven.org/maven2/org/robolectric/android-all/12.1-robolectric-8229987/android-all-12.1-robolectric-8229987.jar
+  (cd $I/verre; cargo test --release); (cd $I/pont; cargo test --release)
+  N=$(ls -d ${ANDROID_NDK_LATEST_HOME:-$S/ndk/*}/toolchains/llvm/prebuilt/linux-x86_64/bin | tail -1); rustup target add x86_64-linux-android
+  (cd $I/pont; CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER=$N/x86_64-linux-android31-clang RUSTFLAGS="-C target-cpu=core2 -C target-feature=-sse4.1,-sse4.2,-popcnt" cargo build --release --target x86_64-linux-android)
+  mkdir -p $W/c $W/lib/x86_64; cp $I/pont/target/x86_64-linux-android/release/libhalkverre_pont.so $W/lib/x86_64/libhalkverre.so
+  javac -nowarn --release 11 -cp $O/android-tout.jar -d $W/c $I/android/java/org/halk/shell/*.java; "$B/d8" --release --min-api 32 --lib $O/android-tout.jar --output $W $(find $W/c -name '*.class')
+  "$B/aapt2" link --manifest $I/android/AndroidManifest.xml -I "$J" -A $I/android/assets -0 jpg -0 png -o $W/a.apk; cp $W/a.apk $O/ressources.apk; (cd $W; zip -q a.apk classes.dex; zip -q -0 a.apk lib/x86_64/libhalkverre.so); "$B/zipalign" -f -p 4 $W/a.apk $W/z.apk
+  for f in platform.pk8 platform.x509.pem; do curl -fsSL --retry 5 "https://android.googlesource.com/platform/build/+/refs/heads/android12L-release/target/product/security/$f?format=TEXT" | base64 -d > $W/$f; done
+  signe(){ "$B/apksigner" sign --key $W/platform.pk8 --cert $W/platform.x509.pem --min-sdk-version 32 --out $2 $1; "$B/apksigner" verify --min-sdk-version 32 $2; }
+  signe $W/z.apk $O/HalkShell.apk
+  # reglages d'Android : pas de barre d'etat, pas de barre de navigation d'origine, captures par HALK. Ils peuvent etre retires par le secours.
+  mkdir -p $W/r/values; cat > $W/r/values/v.xml <<'V'
+<resources><dimen name="status_bar_height">0px</dimen><dimen name="status_bar_height_default">0px</dimen><dimen name="status_bar_height_portrait">0px</dimen><dimen name="status_bar_height_landscape">0px</dimen><dimen name="quick_qs_offset_height">0px</dimen><bool name="config_showNavigationBar">false</bool><string name="config_screenshotServiceComponent" translatable="false">org.halk.shell/.Capture</string></resources>
+V
+  cat > $W/m.xml <<'V'
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.halk.cadre" android:versionCode="1" android:versionName="1"><uses-sdk android:minSdkVersion="32" android:targetSdkVersion="32"/><overlay android:targetPackage="android" android:priority="950" android:isStatic="false"/><application android:hasCode="false"/></manifest>
+V
+  "$B/aapt2" compile --dir $W/r -o $W/r.zip; "$B/aapt2" link -I "$J" --manifest $W/m.xml -o $W/o.apk $W/r.zip --no-resource-deduping 2>/dev/null || "$B/aapt2" link -I "$J" --manifest $W/m.xml -o $W/o.apk $W/r.zip; "$B/zipalign" -f 4 $W/o.apk $W/oz.apk; signe $W/oz.apk $O/HalkCadre.apk; ls -la $O; }
+poser(){ A=$1; D=$A/system/product/overlay; sudo mkdir -p $A/system/priv-app/HalkShell $D/config; sudo install -m 644 $O/HalkShell.apk $A/system/priv-app/HalkShell/HalkShell.apk; sudo install -m 644 $O/HalkCadre.apk $D/HalkCadre.apk
+  sudo test -s $D/config/config.xml && { sudo cat $D/config/config.xml; echo "config d'habillage deja presente"; } || echo '<config><overlay package="org.halk.cadre" mutable="true" enabled="true"/></config>' | sudo tee $D/config/config.xml >/dev/null
+  sudo install -o 0 -g 2000 -m 755 scripts/interface-secours.sh $A/system/bin/halk-interface
+  # touche Super : elle ouvre le menu
+  sudo sed -i -E 's/^key +125 .*/key 125   META_LEFT/; s/^key +126 .*/key 126   META_RIGHT/' $A/system/usr/keylayout/Generic.kl; sudo grep -nE '^key +(125|126) ' $A/system/usr/keylayout/Generic.kl
+  # deux icones possibles pour l'accueil : HALK est choisi d'office, Launcher3 reste pour le secours
+  P=$A/system/etc/preferred-apps; sudo mkdir -p $P; sudo tee $P/halk.xml >/dev/null <<'V'
+<preferred-activities><item name="org.halk.shell/.Bureau" match="100000" always="true" set="1"><set name="org.halk.shell/.Bureau"/><filter><action name="android.intent.action.MAIN"/><cat name="android.intent.category.HOME"/><cat name="android.intent.category.DEFAULT"/></filter></item></preferred-activities>
+V
+  sudo mkdir -p $A/system/etc/permissions; sudo tee $A/system/etc/permissions/privapp-permissions-halk.xml >/dev/null <<V
+<permissions><privapp-permissions package="org.halk.shell">$(sed -n 's/.*uses-permission android:name="\([^"]*\)".*/<permission name="\1"\/>/p' $I/android/AndroidManifest.xml | tr -d '\n')</privapp-permissions></permissions>
+V
+  echo "INTERFACE POSEE"; }
+dessiner(){ mkdir -p $I/dessin/src/test/resources/com/android/tools; printf 'android_resource_apk=%s\nandroid_merged_manifest=%s\nandroid_merged_assets=%s\nandroid_custom_package=org.halk.shell\n' $O/ressources.apk $PWD/$I/android/AndroidManifest.xml $PWD/$I/android/assets > $I/dessin/src/test/resources/com/android/tools/test_config.properties; (cd $I/dessin; gradle --no-daemon -q test); }
+"$@"

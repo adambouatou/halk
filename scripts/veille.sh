@@ -20,7 +20,9 @@ case $1 in
     for k in /sys/bus/serio/devices/serio0/power/wakeup; do [ -e $k ] && echo enabled > $k; done
     if [ -n "$c" ]; then setprop sleep.state none; elif grep -q -w nomodeset /proc/cmdline; then setprop sleep.state freeze; fi
     setprop halk.veille "${c:-active}"; log -t halk "veille : ${c:-active} ($(getprop sleep.state) $(cat /sys/power/mem_sleep))";;
-  eteint) if [ "$(getprop halk.veille)" = active ]; then horloge; touch $M; sync $M; log -t halk "marque posee"; fi;;
+  eteint) if [ "$(getprop halk.veille)" = active ]; then horloge; touch $M; sync $M; log -t halk "marque posee"; fi
+    # programmes installes par l'utilisateur : Android les optimise maintenant, si l'ordinateur est sur secteur et reste eveille une minute
+    [ "$(cat /sys/class/power_supply/A*/online 2>/dev/null | head -1)" = 0 ] || { sleep 60; [ "$(getprop debug.tracing.screen_state)" = 1 ] && nice -n 19 cmd package bg-dexopt-job; };;
   allume) if [ -e $M ]; then rm $M; log -t halk "marque retiree"; [ -e $N ] && rm $N; fi;;
   arret) [ -e $M ] && rm $M; sync;;
   alarmes) # utilisateur "system" : Android note le prochain reveil dans ce fichier de reglages

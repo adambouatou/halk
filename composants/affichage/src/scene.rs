@@ -2,23 +2,28 @@
 //! Android donne seulement l'etat final (« le menu est la » ou « le menu n'est plus la »). L'image de l'ecran ne sort jamais d'ici.
 use super::abi::RGBA_8888;
 use super::hwc::{composer, Dessin, Geo, Image, Rect};
-use halkverre::{Panneau, NUIT};
+use halkverre::{Aspect, Panneau, CLAIR, NUIT};
+fn aspect(e: &Entete) -> &'static Aspect { if e.clair { &CLAIR } else { &NUIT } }
 use std::collections::HashMap;
 
-/// Marque ecrite dans les 32 premiers points de l'image (noirs, opacite 1/255, dans la marge de l'ombre).
+/// Marque ecrite dans les 64 premiers points de l'image (noirs, opacite 1/255, dans la marge de l'ombre) :
+/// jeton secret sur 96 bits, genre, theme, numero de version, panneau, somme de controle.
+/// `repli` : panneau uni, seulement pour les captures faites par d'autres ; il n'est jamais dessine a l'ecran.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct Entete { pub glisse: bool, pub epoque: u8, pub x: u16, pub y: u16, pub pl: u16, pub ph: u16 }
-const MAGIE: u128 = 0xA17C;
-pub fn lire(p: &[u32], w: i32, h: i32) -> Option<Entete> {
-    let mut b = 0u128;
-    for (i, q) in p.get(..32)?.iter().enumerate() { if q & 0xFFFE_FEFE != 0x0100_0000 { return None; } b |= ((q & 1 | q >> 7 & 2 | q >> 14 & 4) as u128) << (3 * i); }
-    let c = |d: u32, n: u32| (b >> d & ((1 << n) - 1)) as u32;
-    if b & 0xFFFF != MAGIE || (0..9).fold(0, |s, i| s ^ c(i * 8, if i == 8 { 4 } else { 8 })) != c(68, 8) || b >> 76 != 0 { return None; }
-    let e = Entete { glisse: match c(16, 2) { 1 => true, 2 => false, _ => return None }, epoque: c(18, 6) as u8, x: c(24, 10) as u16, y: c(34, 10) as u16, pl: c(44, 12) as u16, ph: c(56, 12) as u16 };
+pub struct Entete { pub repli: bool, pub clair: bool, pub epoque: u8, pub x: u16, pub y: u16, pub pl: u16, pub ph: u16 }
+pub const POINTS: usize = 64;
+/// Secret tire a chaque demarrage. Seule l'interface HALK peut le lire (SELinux) : sans lui, une image n'est qu'une image.
+pub static JETON: std::sync::OnceLock<[u32; 3]> = std::sync::OnceLock::new();
+pub fn lire(p: &[u32], w: i32, h: i32, jeton: &[u32; 3]) -> Option<Entete> {
+    let mut b = [0u8; 24];
+    for (i, q) in p.get(..POINTS)?.iter().enumerate() { if q & 0xFFFE_FEFE != 0x0100_0000 { return None; } let v = q & 1 | q >> 7 & 2 | q >> 14 & 4; for k in 0..3 { let n = i * 3 + k; b[n / 8] |= ((v >> k & 1) as u8) << (n % 8); } }
+    if (0..12).fold(0, |d, i| d | b[i] ^ jeton[i / 4].to_le_bytes()[i % 4]) != 0 || b[..23].iter().fold(0, |a, x| a ^ x) != b[23] { return None; }
+    let m = |i: usize| u16::from_le_bytes([b[i], b[i + 1]]);
+    let e = Entete { repli: match b[12] { 1 => false, 2 => true, _ => return None }, clair: match b[13] { 0 => false, 1 => true, _ => return None }, epoque: b[14], x: m(15), y: m(17), pl: m(19), ph: m(21) };
     let (x, y, l, k) = (e.x as i32, e.y as i32, e.pl as i32, e.ph as i32);
-    (w >= 64 && y >= 1 && l >= 32 && k >= 32 && x + l <= w && y + k <= h && w <= 4096 && h <= 4096 && w as i64 * h as i64 <= 4 << 20).then_some(e)
+    (w >= POINTS as i32 && y >= 1 && l >= 32 && k >= 32 && x + l <= w && y + k <= h && w <= 4096 && h <= 4096 && w as i64 * h as i64 <= 4 << 20).then_some(e)
 }
-unsafe fn marque(i: &Image) -> Option<Entete> { if i.format != RGBA_8888 || i.w < 64 || i.h < 34 { return None; } lire(std::slice::from_raw_parts(i.base as *const u32, 32), i.w, i.h) }
+unsafe fn marque(i: &Image) -> Option<Entete> { if i.format != RGBA_8888 || i.w < POINTS as i32 || i.h < 34 { return None; } lire(std::slice::from_raw_parts(i.base as *const u32, POINTS), i.w, i.h, JETON.get()?) }
 pub fn special(i: &Option<Image>) -> Option<Entete> { i.as_ref().and_then(|i| unsafe { marque(i) }) }
 
 /// Ce qui est derriere un panneau : couches, places, images et numero de leur derniere modification. Si rien de cela n'a change, le verre non plus.
@@ -30,7 +35,7 @@ struct Prepa { e: Entete, fond: Dessous, s: Vec<[u32; 3]>, j: usize, pret: i64 }
 struct Anim { id: u64, ouvre: bool, k: i32, v: i32, g: Geo }
 pub struct Element { pub id: u64, pub d: Dessin, pub neuf: bool, pub special: Option<Entete> }
 #[derive(Default)]
-pub struct Scene { pub w: i32, pub h: i32, pub periode: i64, l: Vec<Element>, spec: HashMap<u64, Special>, anims: Vec<Anim>, pub sales: Vec<Rect>, fonds: HashMap<Entete, Vec<[u32; 3]>>, bande: Vec<u32>, versions: HashMap<u64, u64>, gardes: Vec<Special>, prepa: Option<Prepa>, prets: u64, verres: u64, ns: u64, pire: u64 }
+pub struct Scene { pub w: i32, pub h: i32, pub periode: i64, l: Vec<Element>, spec: HashMap<u64, Special>, anims: Vec<Anim>, pub sales: Vec<Rect>, bande: Vec<u32>, versions: HashMap<u64, u64>, gardes: Vec<Special>, prepa: Option<Prepa>, prets: u64, verres: u64, ns: u64, pire: u64 }
 
 /// Partie du menu cachee, de 0 a 1, a l'image `k` : courbes d'entree (0, 0, 0, 1) en 200 ms et de sortie (1, 0, 1, 1) en 100 ms.
 fn cache(ouvre: bool, k: i32, periode: i64) -> f64 {
@@ -45,7 +50,7 @@ impl Scene {
     pub fn journal(&self) -> String { format!("{} verres de {:.3} ms, pire {:.1} ms, {} deja prets", self.verres, self.ns as f64 / self.verres.max(1) as f64 / 1e6, self.pire as f64 / 1e6, self.prets) }
     pub fn anime(&self) -> bool { !self.anims.is_empty() }
     /// Vrai si cet etat ouvre ou ferme un panneau : il faut alors aller vite.
-    pub fn pressant(&self, l: &[Element]) -> bool { self.anime() || l.iter().any(|x| x.special.is_some() && !self.spec.contains_key(&x.id)) || self.spec.iter().any(|(id, s)| s.e.glisse && !l.iter().any(|x| x.id == *id)) }
+    pub fn pressant(&self, l: &[Element]) -> bool { self.anime() || l.iter().any(|x| x.special.is_some() && !self.spec.contains_key(&x.id)) || self.spec.keys().any(|id| !l.iter().any(|x| x.id == *id)) }
     /// Nouvel etat donne par Android. Les images des couches doivent rester lisibles jusqu'au prochain appel.
     /// `zones` : ce qui change, sauf l'arrivee, le depart et le contenu des panneaux qui glissent, suivis ici ligne par ligne.
     pub fn adopter(&mut self, l: Vec<Element>, zones: &[Rect]) {
@@ -57,7 +62,6 @@ impl Scene {
         for (i, a) in avant.iter().enumerate() {
             if self.l.iter().any(|n| n.id == a.id) { continue; }
             let Some(s) = self.spec.get_mut(&a.id) else { continue };
-            if !s.e.glisse { self.spec.remove(&a.id); continue; }
             s.g = a.d.0.clone(); s.dessus = avant[i + 1..].iter().map(|x| x.id).collect(); let h = s.h;
             let mut v = a.d.0.cadre.bas - a.d.0.cadre.haut;
             if let Some(p) = self.anims.iter().position(|x| x.id == a.id) { v = self.anims.remove(p).v; }
@@ -71,21 +75,20 @@ impl Scene {
             let connu = self.spec.get(&id).is_some_and(|s| s.e == e && s.l == im.w && s.h == im.h);
             let t0 = std::time::Instant::now();
             if !connu {
-                if self.spec.remove(&id).is_some() { self.anims.retain(|a| a.id != id); self.sales.push(g.cadre); }
+                // panneau ouvert dont la taille ou le theme change : il change sur place, sans mouvement
+                let mut ancien = self.spec.remove(&id); let place = ancien.is_some(); if place { self.anims.retain(|a| a.id != id); self.sales.push(g.cadre); }
                 // rouvert pendant qu'il se refermait : il repart d'ou il est
-                let mut v = 0; let mut ancien = None;
+                let mut v = 0;
                 if let Some(p) = self.anims.iter().position(|a| !a.ouvre && a.g.cadre == g.cadre) { let a = self.anims.remove(p); v = a.v; ancien = self.spec.remove(&a.id); }
                 if ancien.as_ref().is_none_or(|s| s.e != e || s.l != im.w || s.h != im.h) { ancien = self.gardes.iter().position(|s| s.e == e && s.l == im.w && s.h == im.h).map(|p| self.gardes.remove(p)); }
                 let Some(mut s) = ancien.or_else(|| Special::nouveau(e, &im, &g)) else { self.l[i].special = None; self.sales.push(g.cadre); continue };
-                // la barre garde le verre de son premier affichage ; un panneau prend ce qui est derriere lui a l'ouverture
                 let fond = self.dessous(i, &g, &e);
                 if s.fond.as_ref() != Some(&fond) {
-                    let q = if e.glisse { None } else { self.fonds.get(&e).cloned() }.unwrap_or_else(|| { let mut q = vec![]; let n = s.p.grille().1; self.derriere(i, &g, &e, s.p.grille(), 0..n, &mut q); q });
-                    s.p.fond(&q, &NUIT); s.sale.fill(true); s.fond = Some(fond);
-                    if !e.glisse { if self.fonds.len() > 8 { self.fonds.clear(); } self.fonds.insert(e, q); }
+                    let mut q = vec![]; let n = s.p.grille().1; self.derriere(i, &g, &e, s.p.grille(), 0..n, &mut q);
+                    s.p.fond(&q, aspect(&e)); s.sale.fill(true); s.fond = Some(fond);
                 } else { self.prets += 1; }
                 self.spec.insert(id, s); self.prepa = None;
-                if e.glisse { let k = (0..100).find(|k| visible(true, k + 1, self.periode, im.h) > v).unwrap_or(0); self.anims.push(Anim { id, ouvre: true, k, v, g: g.clone() }); }
+                if !place { let k = (0..100).find(|k| visible(true, k + 1, self.periode, im.h) > v).unwrap_or(0); self.anims.push(Anim { id, ouvre: true, k, v, g: g.clone() }); }
             }
             let bouge = self.anims.iter().any(|a| a.id == id);
             let s = self.spec.get_mut(&id).unwrap();
@@ -94,7 +97,7 @@ impl Scene {
                 let px = unsafe { std::slice::from_raw_parts(im.base as *const u32, pas * (im.h as usize - 1) + im.w as usize) };
                 let (sale, mut a, mut b) = (&mut s.sale, i32::MAX, 0);
                 s.p.change(px, pas, |y| { sale[y] = true; a = a.min(y as i32); b = y as i32 + 1; });
-                if e.glisse && !bouge && a < b { self.sales.push(if super::hwc::Etat::simple(&g) { let d = g.cadre.haut - g.crop.h.round() as i32; Rect { haut: a + d, bas: b + d, ..g.cadre }.inter(&g.cadre) } else { g.cadre }); }
+                if !bouge && a < b { self.sales.push(if super::hwc::Etat::simple(&g) { let d = g.cadre.haut - g.crop.h.round() as i32; Rect { haut: a + d, bas: b + d, ..g.cadre }.inter(&g.cadre) } else { g.cadre }); }
                 if !bouge { s.finit(0..s.h as usize); }
                 let d = t0.elapsed().as_nanos() as u64; self.verres += 1; self.ns += d; self.pire = self.pire.max(d);
             }
@@ -106,12 +109,12 @@ impl Scene {
     /// Ce qui est derriere le panneau numero `i`.
     fn dessous(&self, i: usize, g: &Geo, e: &Entete) -> Dessous {
         let z = Self::zone(g, e);
-        self.l[..i].iter().filter(|x| !x.special.is_some_and(|s| s.glisse) && !x.d.0.cadre.inter(&z).vide()).map(|x| (x.id, Geo { z: 0, ..x.d.0.clone() }, x.d.1.map_or(0, |i| i.base as usize), self.versions[&x.id])).collect()
+        self.l[..i].iter().filter(|x| x.special.is_none() && !x.d.0.cadre.inter(&z).vide()).map(|x| (x.id, Geo { z: 0, ..x.d.0.clone() }, x.d.1.map_or(0, |i| i.base as usize), self.versions[&x.id])).collect()
     }
     /// Somme des points de chaque case de 8 x 8 derriere le panneau numero `i`, pour les rangees `rangs`.
     fn derriere(&mut self, i: usize, g: &Geo, e: &Entete, (cl, ch): (usize, usize), rangs: std::ops::Range<usize>, s: &mut Vec<[u32; 3]>) {
         let q = Self::zone(g, e); let (x0, y0) = (q.gauche, q.haut);
-        let d: Vec<Dessin> = self.l[..i].iter().filter(|x| !x.special.is_some_and(|s| s.glisse) && !x.d.0.cadre.inter(&q).vide()).map(|x| self.dessin(x)).collect();
+        let d: Vec<Dessin> = self.l[..i].iter().filter(|x| x.special.is_none() && !x.d.0.cadre.inter(&q).vide()).map(|x| self.dessin(x)).collect();
         s.resize(cl * ch, [0; 3]);
         let r = Rect { gauche: x0.max(0), haut: y0.max(0), droite: (x0 + cl as i32 * 8).min(self.w), bas: (y0 + ch as i32 * 8).min(self.h) };
         if r.vide() { return; }
@@ -135,7 +138,8 @@ impl Scene {
     }
     /// Le dernier panneau ferme servira sans doute encore : son verre est refait des que ce qui est derriere ne bouge plus.
     fn prevoir(&mut self) {
-        let Some(s) = self.gardes.last() else { self.prepa = None; return };
+        let pret = |s: &Special| { let i = self.l.iter().position(|x| s.dessus.contains(&x.id)).unwrap_or(self.l.len()); s.fond.as_ref() == Some(&self.dessous(i, &s.g, &s.e)) && !s.sale.iter().any(|x| *x) };
+        let Some(s) = self.gardes.iter().rev().find(|s| !pret(s)) else { self.prepa = None; return };
         let i = self.l.iter().position(|x| s.dessus.contains(&x.id)).unwrap_or(self.l.len()); let fond = self.dessous(i, &s.g, &s.e);
         if s.fond.as_ref() == Some(&fond) { self.prepa = s.sale.iter().any(|x| *x).then(|| Prepa { e: s.e, fond, s: vec![], j: usize::MAX, pret: 0 }); return; }
         if self.prepa.as_ref().is_some_and(|p| p.fond == fond && p.e == s.e) { return; }
@@ -145,17 +149,17 @@ impl Scene {
     pub fn a_preparer(&self) -> Option<i64> { if self.anime() { None } else { self.prepa.as_ref().map(|p| p.pret) } }
     /// Un petit morceau de la preparation, pour ne jamais retenir Android.
     pub fn preparer(&mut self) {
-        let (Some(mut p), Some(mut s)) = (self.prepa.take(), self.gardes.pop()) else { return };
-        if p.e == s.e {
+        let Some(mut p) = self.prepa.take() else { return }; let Some(n) = self.gardes.iter().position(|s| s.e == p.e) else { return }; let mut s = self.gardes.remove(n); let mut suite = false;
+        {
             let (cl, ch) = s.p.grille(); let mut fini = false;
             if p.j < ch {
                 let i = self.l.iter().position(|x| s.dessus.contains(&x.id)).unwrap_or(self.l.len()); let n = (p.j + 4).min(ch);
                 self.derriere(i, &s.g, &s.e, (cl, ch), p.j..n, &mut p.s); p.j = n;
-            } else if p.j == ch { s.p.fond(&p.s, &NUIT); s.sale.fill(true); s.fond = Some(p.fond.clone()); p.j = usize::MAX; }
+            } else if p.j == ch { s.p.fond(&p.s, aspect(&s.e)); s.sale.fill(true); s.fond = Some(p.fond.clone()); p.j = usize::MAX; }
             else if let Some(y) = s.sale.iter().position(|x| *x) { s.finit(y..y + 32); } else { fini = true; }
-            if !fini { self.prepa = Some(p); }
+            if !fini { self.prepa = Some(p); } else { suite = true; }
         }
-        self.gardes.push(s);
+        self.gardes.insert(n, s); if suite { self.prevoir(); }
     }
     fn dessin(&self, x: &Element) -> Dessin { match self.spec.get(&x.id) { Some(s) => s.dessin(&x.d.0, None), None => x.d.clone() } }
     /// Passe a l'image suivante du mouvement.
@@ -169,7 +173,7 @@ impl Scene {
             let v = visible(a.ouvre, a.k, per, h).clamp(0, h);
             self.sales.push(Rect { haut: a.g.cadre.bas - v.max(a.v), ..a.g.cadre });
             a.v = v;
-            if a.k as i64 * per >= if a.ouvre { 200_000_000 } else { 100_000_000 } { let a = self.anims.remove(i); if let (false, Some(s)) = (a.ouvre, if a.ouvre { None } else { self.spec.remove(&a.id) }) { self.gardes.retain(|g| g.e != s.e); if self.gardes.len() > 1 { self.gardes.remove(0); } self.gardes.push(s); self.prevoir(); } else if let Some(s) = self.spec.get_mut(&a.id) { s.finit(0..s.h as usize); } } else { if let Some(s) = self.spec.get_mut(&a.id) { s.finit(0..v as usize + s.g.crop.h.max(0.0).ceil() as usize); } i += 1; }
+            if a.k as i64 * per >= if a.ouvre { 200_000_000 } else { 100_000_000 } { let a = self.anims.remove(i); if let (false, Some(s)) = (a.ouvre, if a.ouvre { None } else { self.spec.remove(&a.id) }) { self.gardes.retain(|g| g.e != s.e); if self.gardes.len() > 3 { self.gardes.remove(0); } self.gardes.push(s); self.prevoir(); } else if let Some(s) = self.spec.get_mut(&a.id) { s.finit(0..s.h as usize); } } else { if let Some(s) = self.spec.get_mut(&a.id) { s.finit(0..v as usize + s.g.crop.h.max(0.0).ceil() as usize); } i += 1; }
         }
     }
     /// Termine tout mouvement d'un coup (ecran eteint).
@@ -185,7 +189,7 @@ impl Scene {
 impl Special {
     fn nouveau(e: Entete, im: &Image, g: &Geo) -> Option<Special> { Some(Special { e, p: Panneau::nouveau(im.w as usize, im.h as usize, e.x as usize, e.y as usize, e.pl as usize, e.ph as usize)?, fini: vec![0; (im.w * im.h) as usize], l: im.w, h: im.h, sale: vec![true; im.h as usize], fond: None, g: g.clone(), dessus: vec![] }) }
     /// Compose les lignes demandees qui ne sont pas a jour.
-    fn finit(&mut self, r: std::ops::Range<usize>) { let sale = &mut self.sale; self.p.compose_lignes(&mut self.fini, self.l as usize, &NUIT, r, |y| std::mem::take(&mut sale[y])); }
+    fn finit(&mut self, r: std::ops::Range<usize>) { let sale = &mut self.sale; self.p.compose_lignes(&mut self.fini, self.l as usize, aspect(&self.e), r, |y| std::mem::take(&mut sale[y])); }
     /// `v` : hauteur visible pendant un mouvement ; le panneau sort du bas de son cadre.
     fn dessin(&self, g: &Geo, v: Option<i32>) -> Dessin {
         let mut g = g.clone();
@@ -202,29 +206,32 @@ impl Special {
 mod tests {
     use super::*;
     use super::super::hwc::{reduire, rendre, RectF};
-    pub fn ecrire(e: &Entete) -> [u32; 32] {
-        let mut b = MAGIE | (if e.glisse { 1 } else { 2 }) << 16 | (e.epoque as u128) << 18 | (e.x as u128) << 24 | (e.y as u128) << 34 | (e.pl as u128) << 44 | (e.ph as u128) << 56;
-        let s = (0..9).fold(0u128, |s, i| s ^ (b >> (i * 8) & if i == 8 { 15 } else { 255 })); b |= s << 68;
-        std::array::from_fn(|i| { let v = (b >> (3 * i)) as u32 & 7; 0x0100_0000 | v & 1 | (v & 2) << 7 | (v & 4) << 14 })
+    const J: [u32; 3] = [0x89AB_CDEF, 0x0123_4567, 0xDEAD_BEEF];
+    pub fn ecrire(e: &Entete) -> [u32; POINTS] {
+        let mut b = [0u8; 24]; for i in 0..3 { b[i * 4..i * 4 + 4].copy_from_slice(&J[i].to_le_bytes()); }
+        b[12] = 1 + e.repli as u8; b[13] = e.clair as u8; b[14] = e.epoque; for (i, v) in [e.x, e.y, e.pl, e.ph].into_iter().enumerate() { b[15 + i * 2..17 + i * 2].copy_from_slice(&v.to_le_bytes()); }
+        b[23] = b[..23].iter().fold(0, |a, x| a ^ x);
+        std::array::from_fn(|i| (0..3).fold(0x0100_0000, |v, k| { let n = i * 3 + k; v | ((b[n / 8] >> (n % 8) & 1) as u32) << (8 * k) }))
     }
     fn alea(g: &mut u64) -> i32 { *g ^= *g << 13; *g ^= *g >> 7; *g ^= *g << 17; (*g >> 20) as i32 & 0xFFFFF }
     fn geo(x: i32, y: i32, l: i32, h: i32, z: u32) -> Geo { Geo { cadre: Rect { gauche: x, haut: y, droite: x + l, bas: y + h }, crop: RectF { g: 0.0, h: 0.0, d: l as f32, b: h as f32 }, z, melange: 2, alpha: 1.0, transfo: 0, genre: 2, couleur: [0; 4] } }
     fn image(v: &[u32], l: i32, h: i32) -> Option<Image> { Some(Image { base: v.as_ptr() as _, pas: l as usize * 4, w: l, h, format: RGBA_8888 }) }
     #[test]
     fn marque_verifiee() {
-        let e = Entete { glisse: true, epoque: 5, x: 8, y: 32, pl: 560, ph: 310 }; let m = ecrire(&e);
-        assert_eq!(lire(&m, 616, 350), Some(e)); assert_eq!(lire(&m, 500, 350), None); assert_eq!(lire(&m[..31], 616, 350), None);
-        for i in 0..32 { for b in 0..32 { let mut f = m; f[i] ^= 1 << b; assert_eq!(lire(&f, 616, 350), None, "point {i}, bit {b}"); } }
+        let e = Entete { repli: false, clair: false, epoque: 5, x: 8, y: 32, pl: 560, ph: 310 }; let m = ecrire(&e); let lire = |p: &[u32], w, h| lire(p, w, h, &J);
+        assert_eq!(lire(&m, 616, 350), Some(e)); assert_eq!(lire(&m, 500, 350), None); assert_eq!(lire(&m[..63], 616, 350), None);
+        assert_eq!(super::lire(&m, 616, 350, &[1, 2, 3]), None); let c = Entete { clair: true, repli: true, epoque: 200, ..e }; assert_eq!(lire(&ecrire(&c), 616, 350), Some(c));
+        for i in 0..64 { for b in 0..32 { let mut f = m; f[i] ^= 1 << b; assert_eq!(lire(&f, 616, 350), None, "point {i}, bit {b}"); } }
     }
     /// Un petit bureau : fond, fenetre qui bouge, barre et menu en verre, ouverts et refermes au hasard, meme en plein mouvement.
     /// Trois images d'ecran prises tour a tour ne recoivent que les zones changees : elles doivent rester egales au dessin complet.
     #[test]
     fn mouvements_exacts() {
-        let (w, h, per) = (400i32, 260i32, 16_666_666i64); let mut g = 0x9E37_79B9_7F4A_7C15u64;
+        let _ = JETON.set(J); let (w, h, per) = (400i32, 260i32, 16_666_666i64); let mut g = 0x9E37_79B9_7F4A_7C15u64;
         let fond: Vec<u32> = (0..w * h).map(|i| 0xFF00_0000 | (i as u32).wrapping_mul(2654435761) >> 8).collect();
         let fen: Vec<u32> = (0..90 * 70).map(|i| 0xFF00_0000 | (i as u32).wrapping_mul(40503)).collect();
-        let panneau = |glisse, l: i32, k: i32| { let e = Entete { glisse, epoque: 0, x: 8, y: 16, pl: l as u16 - 24, ph: k as u16 - 16 }; let mut v: Vec<u32> = (0..l * k).map(|i| if i % 7 == 0 { 0x8040_2010 } else { 0x0300_0000 }).collect(); v[..32].copy_from_slice(&ecrire(&e)); v };
-        let (mut menu, barre) = (panneau(true, 240, 180), panneau(false, 400, 48));
+        let panneau = |l: i32, k: i32| { let e = Entete { repli: false, clair: false, epoque: 0, x: 8, y: 16, pl: l as u16 - 24, ph: k as u16 - 16 }; let mut v: Vec<u32> = (0..l * k).map(|i| if i % 7 == 0 { 0x8040_2010 } else { 0x0300_0000 }).collect(); v[..64].copy_from_slice(&ecrire(&e)); v };
+        let (mut menu, barre) = (panneau(240, 180), vec![0x8020_1008u32; 400 * 48]);
         let mut s = Scene::nouvelle(w, h, per); let mut ecrans = vec![vec![0u32; (w * h) as usize]; 3]; let tout = Rect { gauche: 0, haut: 0, droite: w, bas: h }; let mut retard = vec![vec![tout]; 3];
         let (mut ouvert, mut id, mut fx, mut fy, mut avant): (bool, u64, i32, i32, Vec<(u64, Rect)>) = (false, 10, 20, 20, vec![]); let (mut bande, mut n, mut coupes) = (vec![], 0, 0); let (mut fens, mut verifies) = ([fen.clone(), fen.iter().map(|p| !p | 0xFF00_0000).collect::<Vec<u32>>()], 0); let mut quel = 0; let mut neuve = false; let mut fige: Option<(u64, Vec<u32>)> = None;
         for tour in 0..3000 {
@@ -233,9 +240,9 @@ mod tests {
                 let neuf = alea(&mut g) % 4 == 0; let change = alea(&mut g) % 4 == 0; if change { quel = 1 - quel; let k = alea(&mut g) as usize % 6300; fens[quel][k] ^= 0xFF_FFFF; if neuf { menu[40 * 240 + k] ^= 0x10; } }
                 let mut l = vec![Element { id: 1, d: (geo(0, 0, w, h, 0), image(&fond, w, h), None), neuf: false, special: None }, Element { id: 2, d: (geo(fx, fy, 90, 70, 1), image(&fens[quel], 90, 70), None), neuf: change, special: None }];
                 if ouvert { let i = image(&menu, 240, 180); l.push(Element { id, d: (geo(4, 40, 240, 180, 2), i, None), neuf: neuf || neuve, special: special(&i) }); neuve = false; }
-                let i = image(&barre, w, 48); l.push(Element { id: 3, d: (geo(0, 212, w, 48, 3), i, None), neuf: tour == 0, special: special(&i) });
-                assert!(l.iter().skip(2).all(|x| x.special.is_some()));
-                let apres: Vec<(u64, Rect)> = l.iter().filter(|x| !x.special.is_some_and(|s| s.glisse)).map(|x| (x.id, x.d.0.cadre)).collect();
+                let i = image(&barre, w, 48); l.push(Element { id: 3, d: (geo(0, 212, w, 48, 3), i, None), neuf: tour == 0, special: None });
+                assert!(!ouvert || l[2].special.is_some());
+                let apres: Vec<(u64, Rect)> = l.iter().filter(|x| x.special.is_none()).map(|x| (x.id, x.d.0.cadre)).collect();
                 let mut z: Vec<Rect> = avant.iter().filter(|a| !apres.contains(a)).chain(apres.iter().filter(|a| !avant.contains(a))).map(|a| a.1).collect(); if tour == 0 { z = vec![tout]; } if change { z.push(Rect { gauche: fx, haut: fy, droite: fx + 90, bas: fy + 70 }); }
                 // le verre, prepare d'avance ou non, doit etre celui qu'une scene neuve calcule a l'ouverture
                 let copie = |l: &Vec<Element>| l.iter().map(|x| Element { id: x.id, d: x.d.clone(), neuf: true, special: x.special }).collect::<Vec<_>>();
@@ -261,7 +268,7 @@ mod tests {
     }
     #[test]
     fn vitesse_verre() {
-        let (w, h) = (1024, 600); let fond = vec![0xFF10_2030u32; (w * h) as usize]; let e = Entete { glisse: true, epoque: 0, x: 8, y: 32, pl: 560, ph: 310 }; let mut m = vec![0x0300_0000u32; 616 * 350]; m[..32].copy_from_slice(&ecrire(&e)); let i = image(&m, 616, 350);
+        let _ = JETON.set(J); let (w, h) = (1024, 600); let fond = vec![0xFF10_2030u32; (w * h) as usize]; let e = Entete { repli: false, clair: false, epoque: 0, x: 8, y: 32, pl: 560, ph: 310 }; let mut m = vec![0x0300_0000u32; 616 * 350]; m[..64].copy_from_slice(&ecrire(&e)); let i = image(&m, 616, 350);
         let mut s = Scene::nouvelle(w, h, 16_666_666); let base = || Element { id: 1, d: (Geo { melange: 1, ..geo(0, 0, w, h, 0) }, image(&fond, w, h), None), neuf: false, special: None };
         for k in 0..40 { s.adopter(vec![base(), Element { id: 9 + k, d: (geo(0, 190, 616, 350, 1), i, None), neuf: true, special: special(&i) }], &[]); s.finir(); s.adopter(vec![base()], &[]); s.finir(); } eprintln!("{}", s.journal());
     }

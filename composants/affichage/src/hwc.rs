@@ -140,7 +140,7 @@ impl Etat {
     fn zones(&mut self, l: &[u64]) -> Vec<Rect> {
         let ecran = Rect { gauche: 0, haut: 0, droite: self.w, bas: self.h };
         let apres: Vec<(u64, Geo)> = l.iter().map(|i| (*i, self.couches[i].geo.clone())).collect();
-        let glissent: Vec<u64> = if self.ecran.is_none() { vec![] } else { l.iter().filter(|i| { let c = &self.couches[i]; c.geo.genre == DEVICE && c.geo.melange == 2 && c.special.is_some_and(|s| s.glisse) }).copied().collect() };
+        let glissent: Vec<u64> = if self.ecran.is_none() { vec![] } else { l.iter().filter(|i| { let c = &self.couches[i]; c.geo.genre == DEVICE && c.geo.melange == 2 && c.special.is_some() }).copied().collect() };
         let mut z = vec![];
         let ordre = |v: &[(u64, Geo)], o: &[(u64, Geo)]| -> Vec<u64> { v.iter().filter(|x| o.iter().any(|y| y.0 == x.0)).map(|x| x.0).collect() };
         if self.tout || ordre(&self.avant, &apres) != ordre(&apres, &self.avant) { z.push(ecran); } else {
@@ -207,6 +207,7 @@ impl Etat {
         let l = self.ordre();
         for c in self.couches.values_mut().chain([&mut self.cible]) { attendre(&mut c.barriere); }
         for c in self.couches.values_mut() { if c.neuf { c.special = scene::special(&c.image); } }
+        let l: Vec<u64> = l.into_iter().filter(|i| !self.couches[i].special.is_some_and(|s| s.repli)).collect();
         let z = self.zones(&l);
         if !z.is_empty() { for c in self.couches.values_mut() {
             // une image qui change a chaque fois n'est pas examinee ; une image que l'on deplace l'est une fois
@@ -609,6 +610,13 @@ unsafe extern "C" fn fonction(_: D, i: i32) -> *const c_void {
         _ => ptr::null(),
     }
 }
+/// Tire le secret de ce demarrage et le donne a l'interface HALK par une propriete que SELinux reserve aux applications du systeme.
+unsafe fn secret() {
+    let mut j = [0u32; 3]; if libc::getrandom(j.as_mut_ptr() as *mut c_void, 12, 0) != 12 { trace("halk-hwc : pas de secret, verre desactive"); return; }
+    #[cfg(target_os = "android")]
+    { let t = std::ffi::CString::new(format!("{:08x}{:08x}{:08x}", j[0], j[1], j[2])).unwrap(); if libc::__system_property_set(c"vendor.halk.jeton".as_ptr(), t.as_ptr()) != 0 { trace("halk-hwc : secret refuse, verre desactive"); return; } }
+    let _ = scene::JETON.set(j);
+}
 unsafe extern "C" fn fermer(a: *mut Appareil) -> c_int { drop(Box::from_raw(a as D)); 0 }
 unsafe extern "C" fn ouvrir(m: *const Module, n: *const c_char, o: *mut *mut Appareil) -> c_int {
     if libc::strcmp(n, c"composer".as_ptr()) != 0 { return -libc::EINVAL; }
@@ -619,6 +627,7 @@ unsafe extern "C" fn ouvrir(m: *const Module, n: *const c_char, o: *mut *mut App
         let Some(e) = e else { trace("halk-hwc : aucun ecran utilisable"); return -libc::ENODEV };
         SYNC.lock().unwrap_or_else(|e| e.into_inner()).periode = e.periode;
         let (w, h) = (e.largeur, e.hauteur);
+        secret();
         *g = Some(Etat::nouveau(Some(Sortie::lancer(e)), w, h));
         std::thread::spawn(metronome);
     }

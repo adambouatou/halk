@@ -1,12 +1,44 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.halk.essai" android:versionCode="1" android:versionName="1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.halk.shell" android:versionCode="1" android:versionName="1">
   <uses-sdk android:minSdkVersion="32" android:targetSdkVersion="32"/>
+  <!-- fenetres, barre, clavier -->
   <uses-permission android:name="android.permission.INTERNAL_SYSTEM_WINDOW"/>
   <uses-permission android:name="android.permission.STATUS_BAR_SERVICE"/>
-  <uses-permission android:name="android.permission.SET_WALLPAPER"/>
+  <uses-permission android:name="android.permission.REGISTER_WINDOW_MANAGER_LISTENERS"/>
+  <!-- applications ouvertes -->
   <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
-  <application android:label="Essai HALK" android:hardwareAccelerated="false" android:extractNativeLibs="false" android:debuggable="false" android:allowBackup="false">
-    <activity android:name=".Bureau" android:exported="true" android:launchMode="singleTask" android:clearTaskOnLaunch="true" android:stateNotNeeded="true" android:excludeFromRecents="true" android:theme="@android:style/Theme.Wallpaper.NoTitleBar">
-      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+  <uses-permission android:name="android.permission.REAL_GET_TASKS"/>
+  <uses-permission android:name="android.permission.MANAGE_ACTIVITY_TASKS"/>
+  <uses-permission android:name="android.permission.REORDER_TASKS"/>
+  <uses-permission android:name="android.permission.REMOVE_TASKS"/>
+  <uses-permission android:name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+  <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+  <!-- reglages rapides -->
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+  <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+  <uses-permission android:name="android.permission.NETWORK_SETTINGS"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.NETWORK_AIRPLANE_MODE"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED"/>
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+  <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+  <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+  <uses-permission android:name="android.permission.DEVICE_POWER"/>
+  <uses-permission android:name="android.permission.POWER_SAVER"/>
+  <uses-permission android:name="android.permission.MODIFY_DAY_NIGHT_MODE"/>
+  <uses-permission android:name="android.permission.MANAGE_USERS"/>
+  <!-- notifications, fond d'ecran, captures -->
+  <uses-permission android:name="android.permission.MANAGE_NOTIFICATIONS"/>
+  <uses-permission android:name="android.permission.SET_WALLPAPER"/>
+  <uses-permission android:name="android.permission.READ_WALLPAPER_INTERNAL"/>
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+  <uses-permission android:name="android.permission.READ_FRAME_BUFFER"/>
+  <application android:name=".Depart" android:label="HALK" android:hardwareAccelerated="false" android:extractNativeLibs="false" android:debuggable="false" android:allowBackup="false" android:persistent="true" android:directBootAware="true" android:supportsRtl="true">
+    <activity android:name=".Bureau" android:exported="true" android:launchMode="singleTask" android:clearTaskOnLaunch="true" android:stateNotNeeded="true" android:excludeFromRecents="true" android:resizeableActivity="true" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density|keyboard|keyboardHidden|navigation|locale|layoutDirection|fontScale" android:theme="@android:style/Theme.Wallpaper.NoTitleBar">
+      <intent-filter android:priority="10"><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
     </activity>
+    <service android:name=".Ecoute" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"/>
+    <service android:name=".Capture" android:exported="true" android:permission="com.android.systemui.permission.SELF"/>
   </application>
 </manifest>

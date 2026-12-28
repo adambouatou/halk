@@ -44,3 +44,5 @@ ro.config.wallpaper=/system/etc/halk-fond.jpg
 ro.lmk.psi_complete_stall_ms=0
 # un service encore utile n est tue que si la memoire manque vraiment, pas pour de simples relectures du disque
 ro.lmk.thrashing_limit_critical=10000
+# la recompilation d'arriere-plan d'Android demarrait dix minutes apres l'allumage et retardait le clavier jusqu'a 0,9 s : elle se fait maintenant ecran eteint (halk-veille)
+pm.dexopt.disable_bg_dexopt=true

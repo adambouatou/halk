@@ -10,12 +10,16 @@ on post-fs-data
 on property:sys.boot_completed=1
     exec_background - root root -- /system/bin/halk-essai
     exec_background - root root -- /system/bin/halk-b43 installe
-    exec_background - root root -- /system/bin/halk-barre
+    exec_background - root root -- /system/bin/halk-interface materiel
     exec_background - system system readproc -- /system/bin/halk-veille alarmes
     stop statsd
     stop incidentd
     stop traced
     stop traced_probes
+
+# trois arrets de l'interface en cinq minutes : l'accueil d'origine d'Android reprend la main
+on property:sys.boot_completed=1 && property:halk.interface.secours=1
+    exec_background - root root -- /system/bin/halk-interface secours
 
 on post-fs
     exec - root root -- /system/bin/halk-vitesse

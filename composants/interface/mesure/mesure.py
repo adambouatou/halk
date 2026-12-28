@@ -20,7 +20,7 @@ def touche(k):
     return t[1]
 def photo(n): qmp('screendump',filename='p.ppm'); time.sleep(1); sp.run(['convert','p.ppm','rapport/'+n+'.png'])
 def serie(nom,n,quoi='clic',pause=1.5):
-    if re.findall(r': (OUVRE|FERME) ',sh('logcat -d -s HALKV:*'))[-1:]==['OUVRE']: clic(800,300); time.sleep(3) # part toujours du menu ferme
+    if re.findall(r': (OUVRE|FERME) ',sh('logcat -d -s HALK:*'))[-1:]==['OUVRE']: clic(800,300); time.sleep(3) # part toujours du menu ferme
     sh('logcat -c'); time.sleep(8); e=[] # la commande precedente ne doit pas peser sur la premiere ouverture
     for i in range(n):
         for s in ('OUVRE','FERME'):
@@ -29,12 +29,12 @@ def serie(nom,n,quoi='clic',pause=1.5):
                 time.sleep(.1)
             e.append([s,touche('meta_l') if quoi=='super' else clic(36,566)]); time.sleep(pause)
             if i==0 and s=='OUVRE': photo(nom)
-    json.dump({'nom':nom,'evenements':e,'application':[l for l in sh('logcat -d -s HALKV:*').splitlines() if 'HALKV' in l]},open(f'rapport/{nom}.json','w'),indent=0)
+    json.dump({'nom':nom,'evenements':e,'application':[l for l in sh('logcat -d -s HALK:*').splitlines() if ' HALK ' in l]},open(f'rapport/{nom}.json','w'),indent=0)
     print(nom,len(e),flush=True)
 def tape(k): t=time.time(); qmp('input-send-event',events=[{'type':'key','data':{'down':True,'key':{'type':'qcode','data':k}}}]); time.sleep(.03); qmp('input-send-event',events=[{'type':'key','data':{'down':False,'key':{'type':'qcode','data':k}}}]); return t
-def journal(): return [l for l in sh('logcat -d -s HALKV:*').splitlines() if 'HALKV' in l]
+def journal(): return [l for l in sh('logcat -d -s HALK:*').splitlines() if ' HALK ' in l]
 def ferme():
-    if re.findall(r': (OUVRE|FERME) ',sh('logcat -d -s HALKV:*'))[-1:]==['OUVRE']: clic(800,300); time.sleep(2)
+    if re.findall(r': (OUVRE|FERME) ',sh('logcat -d -s HALK:*'))[-1:]==['OUVRE']: clic(800,300); time.sleep(2)
 def frappe(nom):
     ferme(); sh('logcat -c'); e=[]
     for mot in ('par','horl','calc','mis','fich','gal','aur','doc','res','mag'):
@@ -60,7 +60,7 @@ def fonctions():
     clic(36,566); time.sleep(1); q=lambda x,y: qmp('input-send-event',events=abs_(x,y)); q(400,375); time.sleep(.5); photo('survol'); [tape('down') for _ in 'x']; time.sleep(.5); photo('fleche'); [ (tape(c),time.sleep(.1)) for c in 'zzz' ]; time.sleep(.5); photo('aucun'); tape('esc'); time.sleep(1)
     clic(36,566); time.sleep(1); o=sh('dumpsys SurfaceFlinger'); open('rapport/sf-ouvert.txt','w').write(o); print('couches, menu ouvert :',(re.search(r'\d+ couches',o) or ['?'])[0]); clic(800,300); time.sleep(1)
     # la touche Super ouvre le menu par-dessus l'application, sans la quitter
-    sh('am start -W -n com.android.calculator2/.Calculator'); time.sleep(3); touche('meta_l'); time.sleep(1.5); photo('super-sur-application'); s=devant()=='com.android.calculator2' and re.findall(r': (OUVRE|FERME) ',sh('logcat -d -s HALKV:*'))[-1:]==['OUVRE']; touche('meta_l'); time.sleep(1); print('touche Super par-dessus une application :','bon' if s else 'ECHEC')
+    sh('am start -W -n com.android.calculator2/.Calculator'); time.sleep(3); touche('meta_l'); time.sleep(1.5); photo('super-sur-application'); s=devant()=='com.android.calculator2' and re.findall(r': (OUVRE|FERME) ',sh('logcat -d -s HALK:*'))[-1:]==['OUVRE']; touche('meta_l'); time.sleep(1); print('touche Super par-dessus une application :','bon' if s else 'ECHEC')
     # menu ferme : le clavier revient a l'application, quelle que soit la facon de fermer
     fenetre=lambda: (re.search(r"FocusedWindows:\s+displayId=0, name='\S+ ([^']+)'",sh('dumpsys input')) or [0,'personne'])[1]; rendu=0
     for nom,geste in (('Super',lambda: touche('meta_l')),('bouton',lambda: clic(36,566)),('clic dehors',lambda: clic(800,300)),('Echap',lambda: tape('esc'))):

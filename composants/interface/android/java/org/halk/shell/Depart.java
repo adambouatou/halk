@@ -1,0 +1,8 @@
+package org.halk.shell;
+import android.app.Application; import android.content.*; import android.os.*; import android.util.Log;
+/** Debut de l'interface. Apres trois arrets en cinq minutes, l'ecran d'accueil d'origine d'Android reprend la main. */
+public final class Depart extends Application {
+    @Override public void onCreate() { super.onCreate(); SharedPreferences p = createDeviceProtectedStorageContext().getSharedPreferences("departs", 0); long n = SystemClock.elapsedRealtime(); String[] l = p.getString("heures", "").split(" "); StringBuilder s = new StringBuilder(); int k = 0; String b = SystemProperties.get("ro.boottime.init", "0"); if (b.equals(p.getString("demarrage", ""))) for (String t : l) if (!t.isEmpty() && n - Long.parseLong(t) < 300000) { s.append(t).append(' '); k++; }
+        s.append(n); p.edit().putString("heures", s.toString()).putString("demarrage", b).commit(); if (k >= 3) { Log.e(Coeur.T, "SECOURS : trois arrets en cinq minutes"); SystemProperties.set("halk.interface.secours", "1"); return; }
+        new Handler(Looper.getMainLooper()).post(() -> Coeur.demarre(this)); }
+}

@@ -8,11 +8,15 @@ static BRUIT: &[u8; 16384] = include_bytes!("bruit.bin");
 const CASE: usize = 8;
 
 /// Aspect du verre (theme nuit) : teinte, part de la teinte, saturation, luminosite, luminosite maximale du fond, grain.
-pub struct Aspect { pub teinte: [f32; 3], pub part: f32, pub saturation: f32, pub clarte: f32, pub plafond: f32, pub grain: f32, pub rayon: f32 }
-pub const NUIT: Aspect = Aspect { teinte: [26.0, 30.0, 44.0], part: 0.56, saturation: 1.7, clarte: 1.06, plafond: 130.0, grain: 0.0385, rayon: 12.0 };
+pub struct Aspect { pub teinte: [f32; 3], pub part: f32, pub saturation: f32, pub clarte: f32, pub plafond: f32, pub plancher: f32, pub grain: f32, pub rayon: f32 }
+pub const NUIT: Aspect = Aspect { teinte: [26.0, 30.0, 44.0], part: 0.56, saturation: 1.7, clarte: 1.06, plafond: 130.0, plancher: 0.0, grain: 0.0385, rayon: 12.0 };
+pub const CLAIR: Aspect = Aspect { teinte: [244.0, 248.0, 253.0], part: 0.60, saturation: 1.7, clarte: 1.06, plafond: 255.0, plancher: 110.0, grain: 0.0275, rayon: 12.0 };
+/// Grain du verre, commun a tous les panneaux d'un theme.
+fn grain(s: &Aspect) -> &'static [u16] { static G: [std::sync::OnceLock<Vec<u16>>; 2] = [const { std::sync::OnceLock::new() }; 2];
+    G[(s.plancher > 0.0) as usize].get_or_init(|| (0..128 * 128).flat_map(|i| [(BRUIT[i] as f32 * s.grain * 64.0) as u16 + (BRUIT[i] as u16 * 37 & 63); 4]).collect()) }
 
 /// `l` x `h` : surface avec son ombre. `x, y, pl, ph` : le panneau de verre dedans. `dessus` : contenu, arete et ombre, premultiplies.
-pub struct Panneau { pub l: usize, pub h: usize, pub x: usize, pub y: usize, pub pl: usize, pub ph: usize, pub ecran: (u32, u32), dessus: Vec<u32>, cases: Vec<__m128>, tmp: Vec<__m128>, lignes: [Vec<u16>; 2], pleins: Vec<Vec<(u16, u16)>>, grain: Vec<u16>, coin: Vec<u32> }
+pub struct Panneau { pub l: usize, pub h: usize, pub x: usize, pub y: usize, pub pl: usize, pub ph: usize, pub ecran: (u32, u32), dessus: Vec<u32>, cases: Vec<__m128>, tmp: Vec<__m128>, lignes: [Vec<u16>; 2], pleins: Vec<Vec<(u16, u16)>>, coin: Vec<u32> }
 impl Panneau {
     /// Fichier : 8 entiers (position a l'ecran, surface, panneau), puis les pixels.
     pub fn lit(o: &[u8]) -> Option<Panneau> {
@@ -25,7 +29,7 @@ impl Panneau {
         let n = pl.div_ceil(CASE) * ph.div_ceil(CASE); let r = NUIT.rayon as usize;
         // part du verre dans le coin arrondi, 0 a 256
         let coin = (0..r * r).map(|i| { let (dx, dy) = (NUIT.rayon - (i % r) as f32 - 0.5, NUIT.rayon - (i / r) as f32 - 0.5); ((NUIT.rayon + 0.5 - (dx * dx + dy * dy).sqrt()).clamp(0.0, 1.0) * 256.0) as u32 }).collect();
-        Some(Panneau { l, h, x, y, pl, ph, ecran: (ex as u32, ey as u32), dessus, cases: vec![unsafe { _mm_setzero_ps() }; n], tmp: vec![unsafe { _mm_setzero_ps() }; n], lignes: [vec![0; (pl + 8) * 4], vec![0; (pl + 8) * 4]], pleins, grain: (0..128 * 128).flat_map(|i| [(BRUIT[i] as f32 * NUIT.grain * 64.0) as u16 + (BRUIT[i] as u16 * 37 & 63); 4]).collect(), coin })
+        Some(Panneau { l, h, x, y, pl, ph, ecran: (ex as u32, ey as u32), dessus, cases: vec![unsafe { _mm_setzero_ps() }; n], tmp: vec![unsafe { _mm_setzero_ps() }; n], lignes: [vec![0; (pl + 8) * 4], vec![0; (pl + 8) * 4]], pleins, coin })
     }
     /// Panneau vide de contenu. `None` si les dimensions sont incoherentes.
     pub fn nouveau(l: usize, h: usize, x: usize, y: usize, pl: usize, ph: usize) -> Option<Panneau> {
@@ -73,7 +77,7 @@ impl Panneau {
             for c in &mut self.cases {
                 let v = _mm_mul_ps(*c, div); let l = lum(v); let l = _mm_shuffle_ps(l, l, 0);
                 let mut v = _mm_min_ps(_mm_max_ps(_mm_mul_ps(_mm_add_ps(l, _mm_mul_ps(_mm_sub_ps(v, l), sat)), clarte), _mm_setzero_ps()), max);
-                let l = _mm_cvtss_f32(lum(v)); if l > s.plafond { v = _mm_mul_ps(v, _mm_set1_ps(s.plafond / l)) }
+                let l = _mm_cvtss_f32(lum(v)); if l > s.plafond { v = _mm_mul_ps(v, _mm_set1_ps(s.plafond / l)) } else if l < s.plancher { v = _mm_min_ps(_mm_add_ps(v, _mm_set1_ps(s.plancher - l)), max) }
                 *c = _mm_mul_ps(v, haut);
             }
         }
@@ -86,7 +90,7 @@ impl Panneau {
         // sortie = fond * (1 - part) * (1 - grain) + teinte * part * (1 - grain) + bruit * grain
         let g = 1.0 - s.grain; let garde = ((1.0 - s.part) * g * 65536.0) as u16;
         let base: [u16; 4] = [s.teinte[0], s.teinte[1], s.teinte[2], 0.0].map(|t| (t * s.part * g * 64.0) as u16);
-        let r = s.rayon as usize; let mut prete = [usize::MAX; 2];
+        let bruit = grain(s); let r = s.rayon as usize; let mut prete = [usize::MAX; 2];
         for y in lignes.start..lignes.end.min(self.h) {
             if !veut(y) { continue }
             let (o, d) = (&self.dessus[y * self.l..][..self.l], &mut dst[y * pas_dst..][..self.l]);
@@ -95,7 +99,7 @@ impl Panneau {
             for (n, w) in [a, (a + 1).min(ch - 1)].into_iter().enumerate() { if prete[n] != w { if n == 0 && prete[1] == w { self.lignes.swap(0, 1); prete.swap(0, 1); } else { unsafe { etale(&self.cases[w * cl..][..cl], &mut self.lignes[n], self.pl) } prete[n] = w; } } }
             d[..self.x].copy_from_slice(&o[..self.x]); d[self.x + self.pl..].copy_from_slice(&o[self.x + self.pl..]);
             let w = &mut d[self.x..self.x + self.pl];
-            unsafe { ligne(&self.lignes[0], &self.lignes[1], f as i16, garde, base, &self.grain[(v & 127) * 512..][..512], w) }
+            unsafe { ligne(&self.lignes[0], &self.lignes[1], f as i16, garde, base, &bruit[(v & 127) * 512..][..512], w) }
             let k = if v < r { Some(v) } else if v >= self.ph - r { Some(self.ph - 1 - v) } else { None };
             if let Some(k) = k { for i in 0..r { let m = self.coin[k * r + i]; for j in [i, self.pl - 1 - i] { w[j] = attenue(w[j], m) } } }
             // le contenu n'occupe qu'une petite partie du verre : on ne touche que ces morceaux
@@ -108,6 +112,13 @@ fn morceaux(dessus: &[u32], l: usize, x: usize, y: usize, pl: usize, ph: usize) 
     (0..ph).map(|v| { let q = &dessus[(y + v) * l + x..][..pl]; let mut t: Vec<(u16, u16)> = vec![];
         for (i, b) in q.chunks(8).enumerate() { if b.iter().fold(0, |a, p| a | p) != 0 { let (a, f) = ((i * 8) as u16, (i * 8 + b.len()) as u16); match t.last_mut() { Some(d) if d.1 == a => d.1 = f, _ => t.push((a, f)) } } } t }).collect()
 }
+/// Somme des points de chaque case de 8 x 8 a partir de x, y ; hors de l'image, le bord est repete.
+pub fn sommes(im: &[u32], l: usize, h: usize, pas: usize, x: i32, y: i32, (cl, ch): (usize, usize)) -> Vec<[u32; 3]> {
+    let mut s = vec![[0u32; 3]; cl * ch]; let borne = |v: i32, n: usize| v.clamp(0, n as i32 - 1) as usize;
+    for j in 0..ch * CASE { let q = &im[borne(y + j as i32, h) * pas..][..l]; for i in 0..cl * CASE { let p = q[borne(x + i as i32, l)]; let o = &mut s[j / CASE * cl + i / CASE]; for (c, o) in o.iter_mut().enumerate() { *o += p >> (8 * c) & 255 } } } s
+}
+/// Pose une ligne premultipliee par-dessus une autre.
+pub fn superpose(d: &mut [u32], o: &[u32]) { unsafe { pose(d, o) } }
 fn attenue(p: u32, k: u32) -> u32 { ((p & 0xFF00FF) * k >> 8 & 0xFF00FF) | ((p >> 8 & 0xFF00FF) * k & 0xFF00FF00) }
 /// Somme glissante sur 9 cases dans un sens, et ecrit l'image tournee : deux passes la remettent droite.
 unsafe fn boite(s: &[__m128], d: &mut [__m128], l: usize, h: usize) {

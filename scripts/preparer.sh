@@ -3,7 +3,7 @@
 set -euo pipefail; cd "$(dirname "$0")/.."; R=$PWD/rapport
 mkdir -p hote; cat > hote/essai.sh <<'S'
 sleep 25
-for p in com.android.systemui com.android.launcher3 com.android.settings com.android.inputmethod.latin com.android.phone com.android.providers.media.module com.android.permissioncontroller com.android.networkstack.inprocess com.android.bluetooth android.ext.services com.android.documentsui org.eu.droid_ng.jellyfish com.android.server.telecom com.android.providers.contacts com.android.providers.calendar com.android.se com.android.shell; do
+for p in org.halk.shell com.android.systemui com.android.launcher3 com.android.settings com.android.inputmethod.latin com.android.phone com.android.providers.media.module com.android.permissioncontroller com.android.networkstack.inprocess com.android.bluetooth android.ext.services com.android.documentsui org.eu.droid_ng.jellyfish com.android.server.telecom com.android.providers.contacts com.android.providers.calendar com.android.se com.android.shell; do
   echo "$p $(cmd package compile -m speed -f $p)"; done
 sync; cd /data/dalvik-cache && ls -laR . && tar -cf /mnt/halktest/cache.tar x86_64 x86; cd /data; tar -cf /mnt/halktest/donnees.tar system/package_cache dalvik-cache/x86_64/apex@*
 sync; echo PRET
