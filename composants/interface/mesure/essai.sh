@@ -23,7 +23,8 @@ $A 'settings put system screen_off_timeout 1800000; settings put secure immersiv
 for i in $(seq 12); do sleep 5; $A logcat -d -s HALKV:* | grep -q PRET && break; done; note "menu $($A logcat -d | grep -c 'HALKV.*PRET')"; $A 'logcat -d' > rapport/logcat-debut.txt; sleep 15
 grep -q 'HALKV.*PRET' rapport/logcat-debut.txt || { note 'ECHEC : le menu ne demarre pas'; $A 'ps -A' > rapport/ps.txt; $A 'logcat -d -b all' > rapport/logcat-tout.txt; kill $P; exit 1; }
 python3 $M/mesure.py fonctions 0 fonctions | tee -a rapport/resume.md; { grep -q 'clic : 11/11, au clavier : 3/3' rapport/resume.md && grep -q 'clavier rendu : 5/5' rapport/resume.md; } || { note 'ECHEC : le menu ne repond pas'; $A 'logcat -d' > rapport/logcat-fin.txt; $A 'dumpsys input' > rapport/entrees.txt; $A 'dumpsys SurfaceFlinger' > rapport/sf.txt; note "$(grep -h 'halk-hwc :' rapport/sf.txt | head -1)"; kill $P; exit 1; }
-$A input keyevent HOME; sleep 5; python3 $M/mesure.py rapide-bureau 20
+[ -f $M/diagnostic ] && touch diag
+[ -f diag ] || { $A input keyevent HOME; sleep 5; python3 $M/mesure.py rapide-bureau 20; }
 python3 $M/mesure.py rapide-super 3 super
 $A logcat -d > rapport/logcat-super.txt
 $A am start -W -a android.settings.SETTINGS >/dev/null; sleep 6; python3 $M/mesure.py rapide-parametres 10; $A input keyevent HOME; sleep 3
@@ -35,6 +36,9 @@ U1=$(un 60000 1); U2=$(un 60000 "1 2"); U1=$(un 60000 1); C1=3050; # un N450 n'a
  C2=$((C1*100/63)); note "calcul d'essai a pleine vitesse : $U1 ms, a deux $U2 ms ; voulu pour un N450 : $C1 ms, a deux $C2 ms"
 S=$((N450/5)); D=$((S*63/100)); for tour in 1 2 3 4 5 6; do sudo ./frein ${V[@]} $S $D & sleep 4; M1=$(un 60000 1); M2=$(un 60000 "1 2"); note "reglage $tour : $S et $D us sur 2 ms -> $M1 ms, a deux $M2 ms"
   [ $((M1*100/C1)) -ge 95 -a $((M1*100/C1)) -le 105 -a $((M2*100/C2)) -ge 95 -a $((M2*100/C2)) -le 106 ] && break; [ $tour = 6 ] && break; sudo pkill frein; sleep 1; S=$((S*M1/C1)); D=$((D*M2/C2)); done; sleep 30
+if [ -f diag ]; then $A 'logcat -G 16M; setprop dalvik.vm.lockprof.threshold 60; getprop | grep -i lockprof'
+  (timeout 1500 adb -s 127.0.0.1:5555 shell 'cat /proc/bus/input/devices | grep -B5 -A5 kbd | grep Handlers; getevent -lt' > rapport/evenements.txt) &
+  python3 $M/mesure.py n450-super 250 super; $A 'logcat -d -v threadtime -b all' | gzip -9 > rapport/logcat-tout.gz; gzip -9 < images.txt > rapport/images.txt.gz; sudo pkill frein; kill $P; exit 0; fi
 T='for f in /proc/[0-9]*/task/[0-9]*/stat; do cat $f; done 2>/dev/null'; $A "$T" > rapport/fils1.txt
 python3 $M/mesure.py n450-bureau 50
 $A "$T" > rapport/fils2.txt; python3 $M/fils.py rapport/fils1.txt rapport/fils2.txt | tee -a rapport/resume.md
