@@ -44,10 +44,12 @@ impl Panneau {
     /// `fond` : octets R V B x, `pas` pixels par ligne, aux dimensions de `prise`.
     pub fn peint(&mut self, fond: &[u32], pas: usize, dst: &mut [u32], pas_dst: usize, s: &Aspect) { self.floute(fond, pas, s); self.compose(dst, pas_dst, s) }
     /// Nouveau contenu, aux dimensions de la surface.
-    pub fn contenu(&mut self, px: &[u32], pas: usize) {
+    pub fn contenu(&mut self, px: &[u32], pas: usize) { self.change(px, pas, |_| ()) }
+    /// Nouveau contenu ; signale chaque ligne qui differe de l'ancien.
+    pub fn change(&mut self, px: &[u32], pas: usize, mut dire: impl FnMut(usize)) {
         assert!(pas >= self.l && px.len() >= pas * (self.h - 1) + self.l);
-        for (d, s) in self.dessus.chunks_exact_mut(self.l).zip(px.chunks(pas)) { d.copy_from_slice(&s[..self.l]) }
-        self.pleins = morceaux(&self.dessus, self.l, self.x, self.y, self.pl, self.ph);
+        for (y, (d, s)) in self.dessus.chunks_exact_mut(self.l).zip(px.chunks(pas)).enumerate() { if *d != s[..self.l] { d.copy_from_slice(&s[..self.l]); dire(y);
+            if y >= self.y && y < self.y + self.ph { self.pleins[y - self.y] = morceaux(d, self.l, self.x, 0, self.pl, 1).swap_remove(0) } } }
     }
     pub fn floute(&mut self, fond: &[u32], pas: usize, s: &Aspect) {
         let (cl, ch) = (self.pl.div_ceil(CASE), self.ph.div_ceil(CASE));
@@ -77,13 +79,16 @@ impl Panneau {
         }
     }
     /// Verre et contenu dans `dst`, a partir du flou deja calcule.
-    pub fn compose(&mut self, dst: &mut [u32], pas_dst: usize, s: &Aspect) {
+    pub fn compose(&mut self, dst: &mut [u32], pas_dst: usize, s: &Aspect) { self.compose_lignes(dst, pas_dst, s, 0..self.h, |_| true) }
+    /// Seulement les lignes voulues.
+    pub fn compose_lignes(&mut self, dst: &mut [u32], pas_dst: usize, s: &Aspect, lignes: core::ops::Range<usize>, mut veut: impl FnMut(usize) -> bool) {
         let (cl, ch) = (self.pl.div_ceil(CASE), self.ph.div_ceil(CASE)); assert!(pas_dst >= self.l && dst.len() >= pas_dst * (self.h - 1) + self.l);
         // sortie = fond * (1 - part) * (1 - grain) + teinte * part * (1 - grain) + bruit * grain
         let g = 1.0 - s.grain; let garde = ((1.0 - s.part) * g * 65536.0) as u16;
         let base: [u16; 4] = [s.teinte[0], s.teinte[1], s.teinte[2], 0.0].map(|t| (t * s.part * g * 64.0) as u16);
         let r = s.rayon as usize; let mut prete = [usize::MAX; 2];
-        for y in 0..self.h {
+        for y in lignes.start..lignes.end.min(self.h) {
+            if !veut(y) { continue }
             let (o, d) = (&self.dessus[y * self.l..][..self.l], &mut dst[y * pas_dst..][..self.l]);
             if y < self.y || y >= self.y + self.ph { d.copy_from_slice(o); continue }
             let v = y - self.y; let q = (v + CASE / 2).max(CASE) - CASE; let (a, f) = ((q / CASE).min(ch - 1), if v < CASE / 2 { 0 } else { q % CASE });

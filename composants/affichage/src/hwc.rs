@@ -69,6 +69,8 @@ pub struct Etat {
     suivant: u64,
     cible: Couche,
     avant: Vec<(u64, Geo)>,
+    /// Panneaux qui glissent : la scene suit elle-meme leur arrivee, leur contenu et leur depart.
+    glissent: Vec<u64>,
     tout: bool,
     matrice: bool,
     valide: bool,
@@ -85,7 +87,7 @@ fn proche(a: f32) -> bool { (a - a.round()).abs() < 0.01 }
 impl Etat {
     fn nouveau(ecran: Option<Sortie>, w: i32, h: i32) -> Etat {
         let image = if ecran.is_none() { vec![0xFF00_0000; (w * h) as usize] } else { vec![] };
-        Etat { ecran, w, h, image, couches: HashMap::new(), suivant: 1, cible: Couche::default(), avant: vec![], tout: true, matrice: false, valide: false, cartes: HashMap::new(), tour: 0, mesures: Mesures::default(), bande: vec![], #[cfg(test)] vues: vec![] }
+        Etat { ecran, w, h, image, couches: HashMap::new(), suivant: 1, cible: Couche::default(), avant: vec![], glissent: vec![], tout: true, matrice: false, valide: false, cartes: HashMap::new(), tour: 0, mesures: Mesures::default(), bande: vec![], #[cfg(test)] vues: vec![] }
     }
     unsafe fn image(&mut self, h: *const Poignee) -> Option<Image> {
         let p = Poignee::lire(h)?;
@@ -138,19 +140,20 @@ impl Etat {
     fn zones(&mut self, l: &[u64]) -> Vec<Rect> {
         let ecran = Rect { gauche: 0, haut: 0, droite: self.w, bas: self.h };
         let apres: Vec<(u64, Geo)> = l.iter().map(|i| (*i, self.couches[i].geo.clone())).collect();
+        let glissent: Vec<u64> = if self.ecran.is_none() { vec![] } else { l.iter().filter(|i| { let c = &self.couches[i]; c.geo.genre == DEVICE && c.geo.melange == 2 && c.special.is_some_and(|s| s.glisse) }).copied().collect() };
         let mut z = vec![];
         let ordre = |v: &[(u64, Geo)], o: &[(u64, Geo)]| -> Vec<u64> { v.iter().filter(|x| o.iter().any(|y| y.0 == x.0)).map(|x| x.0).collect() };
         if self.tout || ordre(&self.avant, &apres) != ordre(&apres, &self.avant) { z.push(ecran); } else {
-            for (i, g) in &self.avant { if !apres.iter().any(|a| a.0 == *i) { z.push(g.cadre); } }
+            for (i, g) in &self.avant { if !apres.iter().any(|a| a.0 == *i) && !self.glissent.contains(i) { z.push(g.cadre); } }
             for (i, g) in &apres {
                 match self.avant.iter().find(|a| a.0 == *i) {
-                    None => z.push(g.cadre),
+                    None => if !glissent.contains(i) { z.push(g.cadre) },
                     Some((_, v)) => {
                         let mut v = v.clone();
                         v.z = g.z;
                         if v != *g { z.push(v.cadre); z.push(g.cadre); continue; }
                         let c = &self.couches[i];
-                        if g.genre == CLIENT || !c.neuf { continue; }
+                        if g.genre == CLIENT || !c.neuf || glissent.contains(i) && self.glissent.contains(i) { continue; }
                         let echelle = !Self::simple(g);
                         if c.degats_complets || echelle { z.push(g.cadre); } else {
                             let (dx, dy) = (g.cadre.gauche - g.crop.g.round() as i32, g.cadre.haut - g.crop.h.round() as i32);
@@ -166,6 +169,7 @@ impl Etat {
         for r in &mut z { *r = r.inter(&ecran); }
         reduire(&mut z);
         self.avant = apres;
+        self.glissent = glissent;
         self.tout = false;
         z
     }
@@ -202,12 +206,12 @@ impl Etat {
         let t = Instant::now();
         let l = self.ordre();
         for c in self.couches.values_mut().chain([&mut self.cible]) { attendre(&mut c.barriere); }
+        for c in self.couches.values_mut() { if c.neuf { c.special = scene::special(&c.image); } }
         let z = self.zones(&l);
         if !z.is_empty() { for c in self.couches.values_mut() {
             // une image qui change a chaque fois n'est pas examinee ; une image que l'on deplace l'est une fois
             if c.neuf { c.plein = None; c.a_chercher = true; } else if c.a_chercher { c.a_chercher = false; c.plein = c.image.filter(|i| c.geo.genre == DEVICE && c.geo.melange == 2 && i.format == RGBA_8888 && i.w as i64 * i.h as i64 >= ASSEZ_GRAND).and_then(|i| unsafe { partie_opaque(&i) }); }
         } }
-        for c in self.couches.values_mut() { if c.neuf { c.special = scene::special(&c.image); } }
         #[cfg(test)]
         { self.vues = z.clone(); }
         let (d, client) = self.elements(&l);
@@ -287,17 +291,21 @@ impl Sortie {
         let (tx, rx) = std::sync::mpsc::sync_channel::<Envoi>(3);
         let cadence = Arc::new(Mutex::new(String::new())); let cadence2 = cadence.clone();
         // fil qui affiche, au rythme de l'ecran
-        std::thread::spawn(move || { prioritaire("ecran", 3); let mut n = 0u64; for m in rx { match m { Envoi::Image(t, z, a, k) => { e.envoyer(&t, &z, a, k); n += 1; if n % 50 == 0 { *verrou(&cadence2) = e.cadence(); } } Envoi::Marche(v, r) => { e.alimenter(v); let _ = r.send(()); } } } });
+        std::thread::spawn(move || { prioritaire("ecran", 4); let mut n = 0u64; for m in rx { match m { Envoi::Image(t, z, a, k) => { e.envoyer(&t, &z, a, k); n += 1; if n % 50 == 0 { *verrou(&cadence2) = e.cadence(); } } Envoi::Marche(v, r) => { e.alimenter(v); let _ = r.send(()); } } } });
         // fil qui dessine
         std::thread::spawn(move || {
             prioritaire("dessin", 1);
             let (m, c) = &*q;
             let (mut bande, mut n, mut ns, mut pire, mut longues, mut pixels) = (vec![], 0u64, 0u64, 0u64, 0u64, 0u64);
-            let (mut sc, mut rang, mut arrivee, mut suite) = (Scene::nouvelle(w, h, per), 0u32, 0i64, 0i64);
+            let mut rapide = 1; let (mut sc, mut rang, mut arrivee, mut suite) = (Scene::nouvelle(w, h, per), 0u32, 0i64, 0i64);
             loop {
                 let mut p = verrou(m);
                 p.occupe = false; c.notify_all();
-                while p.travail.is_none() && p.marche.is_none() && !sc.anime() { p = c.wait(p).unwrap_or_else(|e| e.into_inner()); }
+                while p.travail.is_none() && p.marche.is_none() && !sc.anime() {
+                    // au repos : le verre du prochain menu est prepare par petits morceaux
+                    match sc.a_preparer() { None => p = c.wait(p).unwrap_or_else(|e| e.into_inner()), Some(t) => { let d = t - maintenant();
+                        if d > 0 { p = c.wait_timeout(p, std::time::Duration::from_nanos(d as u64)).unwrap_or_else(|e| e.into_inner()).0; } else { p.dessin = true; drop(p); sc.preparer(); p = verrou(m); p.dessin = false; c.notify_all(); } } }
+                }
                 p.occupe = true;
                 if let (None, Some(v)) = (&p.travail, p.marche) { drop(p); sc.finir(); let (a, b) = std::sync::mpsc::sync_channel(1); let _ = tx.send(Envoi::Marche(v, a)); let _ = b.recv(); verrou(m).marche = None; continue; }
                 drop(p);
@@ -306,6 +314,7 @@ impl Sortie {
                 if peintre.direct() && sc.anime() { suite = suite.max(maintenant()); dormir(suite); suite += per; }
                 let mut p = verrou(m);
                 let t = p.travail.take(); p.dessin = true; drop(p);
+                let r = if t.as_ref().map_or(sc.anime(), |t| sc.pressant(&t.l)) { 3 } else { 1 }; if r != rapide { rapide = r; prioritaire("dessin", r); }
                 let debut = Instant::now();
                 if let Some(t) = t { let avant = sc.anime(); arrivee = t.arrivee; sc.adopter(t.l, &t.zones); if sc.anime() && !avant { rang = 0; } }
                 if sc.anime() { sc.avancer(); rang += 1; } else { rang = 0; }
@@ -341,7 +350,7 @@ impl Sortie {
 pub fn maintenant() -> i64 { let mut n = libc::timespec { tv_sec: 0, tv_nsec: 0 }; unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut n) }; n.tv_sec as i64 * 1_000_000_000 + n.tv_nsec as i64 }
 pub fn dormir(t: i64) { let a = libc::timespec { tv_sec: (t / 1_000_000_000) as _, tv_nsec: (t % 1_000_000_000) as _ }; while unsafe { libc::clock_nanosleep(libc::CLOCK_MONOTONIC, libc::TIMER_ABSTIME, &a, ptr::null_mut()) } == libc::EINTR {} }
 pub fn verrou<T>(m: &Mutex<T>) -> MutexGuard<'_, T> { m.lock().unwrap_or_else(|e| e.into_inner()) }
-/// Jamais retarde par un calcul ordinaire. Android assemble au rang 2 : le battement et l'envoi, tres courts, passent avant (3) ; le dessin, qui a une image de reserve, passe apres (1).
+/// Jamais retarde par un calcul ordinaire. Android assemble au rang 2 : le battement et l'envoi, tres courts, passent avant (4) ; le dessin passe apres (1), sauf pendant un mouvement de l'interface (3).
 fn prioritaire(quoi: &str, rang: i32) { unsafe { let p = libc::sched_param { sched_priority: rang }; if libc::sched_setscheduler(0, libc::SCHED_FIFO, &p) != 0 { trace(&format!("{quoi} : priorite refusee")); } } }
 /// Dessine les zones dans l'image `base`. Ce qui est opaque est copie tel quel ; le reste est assemble par bandes
 /// qui tiennent dans le cache du processeur, puis ecrit une seule fois : l'image de l'ecran n'est jamais relue.
@@ -478,7 +487,7 @@ fn avec(d: u64, f: impl FnOnce(&mut Etat) -> i32) -> i32 { if d != 0 { return MA
 fn couche(d: u64, l: u64, f: impl FnOnce(&mut Couche)) -> i32 { avec(d, |e| { e.valide = false; match e.couches.get_mut(&l) { Some(c) => { f(c); BON } None => MAUVAISE_COUCHE } }) }
 
 fn metronome() {
-    prioritaire("battement", 3);
+    prioritaire("battement", 4);
     let mut t = 0i64;
     loop {
         let (r, per) = { let mut s = SYNC.lock().unwrap_or_else(|e| e.into_inner()); while !s.actif || s.rappel.f == 0 { s = REVEIL.wait(s).unwrap_or_else(|e| e.into_inner()); t = 0; } (s.rappel, s.periode) };
