@@ -19,7 +19,8 @@ final class Coeur {
         try { ActivityTaskManager.getService().registerTaskStackListener(new TaskStackListener() { @Override public void onTaskStackChanged() { fil.removeCallbacks(suivi); fil.postDelayed(suivi, 60); } }); } catch (RemoteException e) { Log.e(T, "ECHEC taches", e); } raccourcis();
         // les notifications recues sont montrees par HALK, pas une deuxieme fois par Android
         try { Settings.Global.putInt(c.getContentResolver(), "heads_up_notifications_enabled", 0); Settings.Secure.putString(c.getContentResolver(), "immersive_mode_confirmations", "confirmed"); } catch (RuntimeException e) { Log.e(T, "ECHEC reglages", e); } }
-    private final Runnable suivi = this::taches, relit = () -> { applis.lit(); menu.recherche = " "; taches(); if (ouvert == menu) { menu.ouvre(); redessine(menu); } };
+    private final Runnable suivi = this::taches, relit = this::relit, etat = this::etat;
+    private void relit() { applis.lit(); menu.recherche = " "; taches(); if (ouvert == menu) { menu.ouvre(); redessine(menu); } }
     int px(float v) { return Math.round(v * style.e); }
     private void mesure() { Point p = new Point(); wm.getDefaultDisplay().getRealSize(p); largeur = p.x; hauteur = p.y; float e = c.getResources().getDisplayMetrics().density; L = largeur / e; H = hauteur / e; }
     static void vide(View v) { v.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { public void onViewAttachedToWindow(View w) { w.getParent().requestTransparentRegion(w); } public void onViewDetachedFromWindow(View w) {} }); }
@@ -41,7 +42,7 @@ final class Coeur {
     void ferme() { if (ouvert == null) return; Panneau p = ouvert; ouvert = null; cache(p); entrees.recoit(false); barre.envoie(); if (p == menu && !menu.recherche.isEmpty()) fil.postDelayed(() -> { if (ouvert != menu) { menu.ouvre(); prepare(menu); } }, 400); }
     private void barreVisible(boolean v) { barre.visible(v); if (!v) ferme(); }
     void etatChange() { fil.removeCallbacks(etat); fil.postDelayed(etat, 50); }
-    private final Runnable etat = () -> { machine.lit(); barre.envoie(); redessine(rapide); redessine(notifs); };
+    private void etat() { machine.lit(); barre.envoie(); redessine(rapide); redessine(notifs); }
     // --- applications
     void lance(Appli a) { ferme(); if (a.c == null) return; Log.i(T, "LANCE " + a.paquet); demarre(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(a.c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)); }
     void reglages(String a) { ferme(); demarre(new Intent(a).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
