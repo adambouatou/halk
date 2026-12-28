@@ -76,8 +76,14 @@ public final class Bureau extends Activity {
             // la premiere image part tout de suite ; les suivantes au rythme de l'ecran
             debut = System.nanoTime() - 16666667L; dernier = -1; anime = true; avance(System.nanoTime(), true); if (anime) ch.postFrameCallback(this); recoit(ouvert); }
         static IBinder jetonDe(View v) throws Exception { Object r = View.class.getMethod("getViewRootImpl").invoke(v); return (IBinder) r.getClass().getMethod("getInputToken").invoke(r); }
+        IBinder clavier;
+        IBinder jetonClavier() throws Exception { if (clavier != null) return clavier;
+            try { clavier = (IBinder) SurfaceControlViewHost.class.getMethod("getFocusGrantToken").invoke(hote); } catch (NoSuchMethodException e) {
+                Object w = null; for (java.lang.reflect.Field f : SurfaceControlViewHost.class.getDeclaredFields()) if (f.getType().getSimpleName().equals("WindowlessWindowManager")) { f.setAccessible(true); w = f.get(hote); }
+                for (java.lang.reflect.Field f : w.getClass().getDeclaredFields()) if (f.getType() == IBinder.class && f.getName().toLowerCase().contains("focus")) { f.setAccessible(true); clavier = (IBinder) f.get(w); } }
+            if (clavier == null) clavier = jetonDe(dehors); Log.i(T, "jeton du clavier trouve"); return clavier; }
         /** Clavier pour le menu, ou rendu a l'application. Les clics suivent l'affichage de la couche : Android n'a rien a reorganiser. */
-        void recoit(boolean o) { if (entrees != null) fil.post(() -> { try { cible.invoke(session, null, jetonDe(dehors), o); } catch (Throwable e) { Log.e(T, "ECHEC clavier", e); } }); }
+        void recoit(boolean o) { if (entrees != null) fil.post(() -> { try { cible.invoke(session, null, jetonClavier(), o); } catch (Throwable e) { Log.e(T, "ECHEC clavier", e); } }); }
         /** Efface la recherche une fois le menu ferme. */
         void propre() { if (!contenu.recherche.isEmpty() || contenu.choix >= 0 || contenu.premier > 0) { contenu.filtre(""); Verre.contenu(menu.p, contenu.contenu); if (fondBureau) Verre.recomposer(menu.p, menu.s); } }
         /** Le contenu a change : le verre deja calcule est garde. */
