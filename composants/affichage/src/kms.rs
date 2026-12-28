@@ -3,7 +3,7 @@
 use crate::abi::trace;
 use libc::{c_int, c_void};
 use std::{fs, os::fd::{AsRawFd, OwnedFd}, ptr, sync::{Arc, Condvar, Mutex}};
-use super::hwc::{reduire, verrou, Rect};
+use super::hwc::{dormir, maintenant, reduire, verrou, Rect};
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -82,6 +82,8 @@ pub struct Ecran {
     manquees: u64,
     reserve: i64,
     calme: u32,
+    /// Images des mouvements de l'interface, et celles qui ne suivent pas la precedente d'un battement.
+    internes: u64, sautees: u64,
     arrivee: i64,
 }
 unsafe impl Send for Ecran {}
@@ -93,19 +95,23 @@ pub struct Peintre { tampons: Vec<Tampon>, echange: bool, tout: Rect, libre: Arc
 unsafe impl Send for Peintre {}
 pub struct Toile { pub i: usize, pub base: *mut u32, pub pas: usize, pub echange: bool, pub zones: Vec<Rect> }
 impl Peintre {
-    /// Prend une image libre et donne les zones a y refaire. `None` : ecran eteint.
-    pub fn preparer(&mut self, zones: &[Rect]) -> Option<Toile> {
+    /// Attend une image libre. `None` : ecran eteint.
+    pub fn prendre(&mut self) -> Option<usize> {
         let (m, c) = &*self.libre; let mut l = verrou(m);
-        let i = loop {
+        loop {
             if !l.allume { return None; }
             if l.refaire { l.refaire = false; for t in &mut self.tampons { t.retard = vec![self.tout]; } }
-            if let Some(i) = l.direct { break i; }
-            if !l.libres.is_empty() { break l.libres.remove(0); }
+            if let Some(i) = l.direct { return Some(i); }
+            if !l.libres.is_empty() { return Some(l.libres.remove(0)); }
             l = c.wait(l).unwrap_or_else(|e| e.into_inner());
-        };
-        drop(l);
-        Some(rattraper(&mut self.tampons, i, zones, self.echange))
+        }
     }
+    /// L'image prise, avec les zones a y refaire.
+    pub fn toile(&mut self, i: usize, zones: &[Rect]) -> Toile { rattraper(&mut self.tampons, i, zones, self.echange) }
+    /// Rend une image prise pour rien.
+    pub fn rendre(&mut self, i: usize) { let mut l = verrou(&self.libre.0); if l.direct.is_none() { l.libres.insert(0, i); } }
+    /// Vrai si l'on dessine dans l'image affichee : personne d'autre ne donne alors le rythme.
+    pub fn direct(&self) -> bool { verrou(&self.libre.0).direct.is_some() }
 }
 fn rattraper(t: &mut [Tampon], i: usize, zones: &[Rect], echange: bool) -> Toile {
     for (j, x) in t.iter_mut().enumerate() { x.retard.extend_from_slice(zones); reduire(&mut x.retard); if j == i { continue; } }
@@ -148,7 +154,7 @@ impl Ecran {
             let hz = if mode.clock > 0 && total > 0 { mode.clock as f64 * 1000.0 / total as f64 } else { mode.vrefresh as f64 };
             let hz = if (20.0..=240.0).contains(&hz) { hz } else { 60.0 };
             let pilote = fs::read_link(format!("/sys/class/drm/{c}/device/driver")).ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default();
-            let mut s = Ecran { fd: f.into(), crtc, conn: id, mode, largeur: w, hauteur: h, mm: (q.mmw as i32, q.mmh as i32), periode: (1e9 / hz) as i64, echange: false, pilote, tampons: vec![], fbs: vec![], affiche: 0, libre: Arc::default(), allume: false, en_attente: false, flips: true, direct: false, virtuel: false, dernier: 0, suivies: 0, manquees: 0, reserve: 0, calme: 0, arrivee: 0 };
+            let mut s = Ecran { fd: f.into(), crtc, conn: id, mode, largeur: w, hauteur: h, mm: (q.mmw as i32, q.mmh as i32), periode: (1e9 / hz) as i64, echange: false, pilote, tampons: vec![], fbs: vec![], affiche: 0, libre: Arc::default(), allume: false, en_attente: false, flips: true, direct: false, virtuel: false, dernier: 0, suivies: 0, manquees: 0, reserve: 0, calme: 0, internes: 0, sautees: 0, arrivee: 0 };
             s.virtuel = ["virtio", "vmwgfx", "bochs", "vbox", "qxl", "cirrus", "hyperv"].iter().any(|v| s.pilote.contains(v));
             // XBGR evite une permutation par pixel ; sinon XRGB, accepte partout
             if !s.creer(XBGR) || !s.montrer(0) { s.tampons.clear(); s.echange = true; if !s.creer(XRGB) || !s.montrer(0) { trace(&format!("{c} : affichage refuse")); return None; } }
@@ -206,18 +212,19 @@ impl Ecran {
         self.libre.1.notify_all();
     }
     pub fn peintre(&mut self) -> Peintre { Peintre { tampons: std::mem::take(&mut self.tampons), echange: self.echange, tout: Rect { gauche: 0, haut: 0, droite: self.largeur, bas: self.hauteur }, libre: self.libre.clone() } }
-    pub fn cadence(&self) -> String { format!("{} images de mouvement, {} manquees, reserve {}", self.suivies, self.manquees, self.reserve) }
+    pub fn cadence(&self) -> String { format!("{} images de mouvement, {} manquees, reserve {}, interface {} images dont {} en retard", self.suivies, self.manquees, self.reserve, self.internes, self.sautees) }
     /// Choisit l'instant d'affichage. Pendant un mouvement, chaque image suit la precedente d'exactement un battement.
     /// Si la machine a manque une image, on garde ensuite une image de reserve : un retard passager ne se voit plus.
     /// Une petite zone (souris) hors mouvement part tout de suite.
-    fn rythme(&mut self, zones: &[Rect], arrivee: i64) {
-        let heure = || { let mut n = libc::timespec { tv_sec: 0, tv_nsec: 0 }; unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut n) }; n.tv_sec as i64 * 1_000_000_000 + n.tv_nsec as i64 };
+    fn rythme(&mut self, zones: &[Rect], arrivee: i64, rang: u32) {
         let aire: i64 = zones.iter().map(|r| (r.droite - r.gauche) as i64 * (r.bas - r.haut) as i64).sum();
-        let (m, per) = (heure(), self.periode);
-        if aire < 40_000 && m >= self.dernier + per { return; }
+        let (m, per) = (maintenant(), self.periode);
+        if rang == 0 && aire < 40_000 && m >= self.dernier + per { return; }
         let tot = m - m % per + per;
-        let t = prochain(tot, m, self.dernier, per, arrivee - self.arrivee, self.reserve);
-        if t == self.dernier + per {
+        // mouvement de l'interface : les images suivantes sont dessinees d'avance, la premiere n'a pas a attendre
+        let t = if rang > 0 { let t = if m < self.dernier + per { self.dernier + per } else { tot }; self.internes += 1; self.sautees += (rang > 1 && t != self.dernier + per) as u64; t }
+            else { prochain(tot, m, self.dernier, per, arrivee - self.arrivee, self.reserve) };
+        if rang > 0 {} else if t == self.dernier + per {
             self.suivies += 1;
             // la reserve n'est rendue qu'apres une longue periode ou elle n'aurait servi a rien
             if self.reserve == 1 { if t - m > per + per / 5 { self.calme += 1; if self.calme > 1000 { self.reserve = 0; } } else { self.calme = 0; } }
@@ -227,11 +234,10 @@ impl Ecran {
         // vrai ecran : l'image demandee apparait au battement suivant, on la demande donc un battement plus tot
         let a = if self.virtuel { t } else { t - per + per / 16 };
         if a <= m { return; }
-        let a = libc::timespec { tv_sec: (a / 1_000_000_000) as _, tv_nsec: (a % 1_000_000_000) as _ };
-        while unsafe { libc::clock_nanosleep(libc::CLOCK_MONOTONIC, libc::TIMER_ABSTIME, &a, ptr::null_mut()) } == libc::EINTR {}
+        dormir(a);
     }
     /// Affiche l'image dessinee, puis libere celle qu'elle remplace.
-    pub fn envoyer(&mut self, t: &Toile, zones: &[Rect], arrivee: i64) {
+    pub fn envoyer(&mut self, t: &Toile, zones: &[Rect], arrivee: i64, rang: u32) {
         let i = t.i;
         if self.direct {
             // le noyau reprend l'ecran de force quand une console repasse en mode texte : dans ce cas on le reprend
@@ -251,7 +257,7 @@ impl Ecran {
             self.montrer(i);
             return;
         }
-        self.rythme(zones, arrivee);
+        self.rythme(zones, arrivee, rang);
         if self.flips && self.virtuel {
             // ecran virtuel : affichage fait ici meme, sans passer par une tache peu prioritaire du noyau
             if !self.montrer(i) { self.virtuel = false; }

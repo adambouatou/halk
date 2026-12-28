@@ -27,6 +27,7 @@ $A input keyevent HOME; sleep 5; python3 $M/mesure.py rapide-bureau 20
 python3 $M/mesure.py rapide-super 3 super
 $A logcat -d > rapport/logcat-super.txt
 $A am start -W -a android.settings.SETTINGS >/dev/null; sleep 6; python3 $M/mesure.py rapide-parametres 10; $A input keyevent HOME; sleep 3
+$A 'dumpsys SurfaceFlinger' > rapport/sf-rapide.txt; note "$(grep -h 'halk-hwc :' rapport/sf-rapide.txt | head -1)"
 sudo taskset -apc 0-1 $P > rapport/coeurs.txt; V=(); k=2; for t in $(grep -l "^CPU [0-9]" /proc/$P/task/*/comm); do t=${t%/comm}; t=${t##*/}; sudo taskset -pc $k $t >> rapport/coeurs.txt; V+=($k $t); k=$((k+1)); done
 # calcul identique avec un fil, puis avec deux : le ralentisseur est regle jusqu'a obtenir les durees d'un N450
 un(){ $A 't(){ date +%s%N | cut -c6-13; }; f(){ x=0; while [ $x -lt '$1' ]; do x=$((x+1)); done; }; s=$(t); for k in '$2'; do f & done; wait; e=$(t); echo $(( (1$e-1$s) ))' | tr -d '\r'; }
@@ -43,5 +44,5 @@ timeout 90 adb -s 127.0.0.1:5555 shell am start -W -a android.settings.SETTINGS 
 python3 $M/mesure.py n450-souris 30 souris
 python3 $M/mesure.py n450-repos 10 clic 8
 sudo pkill frein; sleep 3; $A 'dumpsys SurfaceFlinger' > rapport/sf.txt; $A 'input keyevent HOME; sleep 3; dumpsys SurfaceFlinger' > rapport/sf-bureau.txt; $A 'dumpsys meminfo org.halk.essai' > rapport/memoire.txt; $A 'logcat -d' > rapport/logcat-fin.txt; $A 'dumpsys window windows' | grep -A12 HALK > rapport/fenetres.txt
-gzip -9 < images.txt > rapport/images.txt.gz; note "plantages $(grep -c 'FATAL EXC\|Fatal signal' rapport/logcat-*.txt | tr '\n' ' ')"; kill $P; for x in bureau parametres; do for z in 560x310+8+222 1008x52+8+540; do note "aspect, $x, zone $z : $(convert rapport/rapide-$x.png -crop $z +repage r1.png; convert rapport/n450-$x.png -crop $z +repage r2.png; compare -metric AE r1.png r2.png null: 2>&1) pixel(s) differents"; done; done
+note "$(grep -h 'halk-hwc :' rapport/sf.txt | head -1)"; gzip -9 < images.txt > rapport/images.txt.gz; note "plantages $(grep -c 'FATAL EXC\|Fatal signal' rapport/logcat-*.txt | tr '\n' ' ')"; kill $P; for x in bureau parametres; do for z in 560x310+8+222 1008x52+8+540; do note "aspect, $x, zone $z : $(convert rapport/rapide-$x.png -crop $z +repage r1.png; convert rapport/n450-$x.png -crop $z +repage r2.png; compare -metric AE r1.png r2.png null: 2>&1) pixel(s) differents"; done; done
 python3 $M/analyse.py rapport | tee -a rapport/resume.md; EX=12 python3 $M/bilan.py rapport | tee -a rapport/resume.md

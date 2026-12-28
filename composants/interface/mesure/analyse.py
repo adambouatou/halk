@@ -20,6 +20,5 @@ for f in sorted(glob.glob(R+'/*.json')):
 
 v=sorted(min([(x[0]-t)*1000 for x in F if x[0]>t] or [9999]) for _,t in T['evenements']); print(f"\nRecherche : {len(v)} touches, image a jour en {v[len(v)//2]:.0f} ms (mediane), {v[-1]:.0f} ms au pire, {sum(x>100 for x in v)} au-dela de 100 ms ; contenus refaits {sum('REFAIT touche' in l for l in T['application'])}")
 
-import statistics as S
-m=open(R+'/resume.md').read(); q=lambda n:S.median(int(x) for l in json.load(open(f'{R}/{n}.json'))['application'] if 'OUVRE' in l for x in re.findall(r'verre=(\d+)',l))
-a=int(re.search(r'pleine vitesse : (\d+)',m)[1]); b=int(re.findall(r'us sur 2 ms -> (\d+) ms',m)[-1]); v=q('n450-parametres')/q('rapide-parametres'); print(f"\nFidelite : calcul simple ralenti {b/a:.1f} fois, verre ralenti {v:.1f} fois, deformation {v*a/b:.2f} (1 = simulation juste)")
+m=open(R+'/resume.md').read(); q=lambda n:[float(x) for x in re.search(r'(\d+) verres de ([\d.]+) ms, pire ([\d.]+)',open(f'{R}/{n}.txt').read()).groups()]
+a=int(re.search(r'pleine vitesse : (\d+)',m)[1]); b=int(re.findall(r'us sur 2 ms -> (\d+) ms',m)[-1]); x,y=q('sf-rapide'),q('sf'); lent=(y[0]*y[1]-x[0]*x[1])/(y[0]-x[0]); v=lent/x[1]; print(f"\nVerre : {x[1]:.1f} ms a pleine vitesse, {lent:.1f} ms ralenti, pire {y[2]:.1f}. Fidelite : calcul simple ralenti {b/a:.1f} fois, verre ralenti {v:.1f} fois, deformation {v*a/b:.2f} (1 = simulation juste)")

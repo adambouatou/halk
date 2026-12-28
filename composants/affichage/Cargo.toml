@@ -11,6 +11,7 @@ hwc = []
 gralloc = []
 [dependencies]
 libc = "0.2"
+halk-verre = { path = "../interface/verre" }
 [profile.release]
 opt-level = 3
 lto = true

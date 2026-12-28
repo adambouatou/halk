@@ -1,7 +1,7 @@
 //! hwcomposer.halk.so : assemble les fenetres avec le processeur (interface HWC2).
 //! Ne recalcule que les zones modifiees. Ce qui n'est pas gere (rotation, coins arrondis)
 //! est rendu a SurfaceFlinger, qui le dessine dans la « cible client ».
-use crate::{abi::*, kms::{Ecran, Toile}, pixels};
+use crate::{abi::*, kms::{Ecran, Toile}, pixels, scene::{self, Element, Entete, Scene}};
 use libc::{c_char, c_int, c_void};
 use std::{collections::HashMap, ptr, sync::{mpsc::SyncSender, Arc, Condvar, Mutex, MutexGuard}, time::Instant};
 
@@ -47,13 +47,15 @@ struct Carte { base: *const u8, taille: usize, vu: u64 }
 pub struct Image { pub base: *const u8, pub pas: usize, pub w: i32, pub h: i32, pub format: i32 }
 
 #[derive(Clone, PartialEq, Debug)]
-struct Geo { cadre: Rect, crop: RectF, z: u32, melange: i32, alpha: f32, transfo: i32, genre: i32, couleur: [u8; 4] }
+pub struct Geo { pub cadre: Rect, pub crop: RectF, pub z: u32, pub melange: i32, pub alpha: f32, pub transfo: i32, pub genre: i32, pub couleur: [u8; 4] }
 #[derive(Clone)]
 struct Couche { geo: Geo, image: Option<Image>, barriere: i32, neuf: bool, degats: Vec<Rect>, degats_complets: bool, demande: i32,
     /// Partie entierement opaque de l'image (dans ses propres coordonnees), cherchee une seule fois par image.
-    plein: Option<Rect>, a_chercher: bool }
+    plein: Option<Rect>, a_chercher: bool,
+    /// Panneau en verre de l'interface HALK, reconnu a sa marque.
+    special: Option<Entete> }
 impl Default for Couche {
-    fn default() -> Self { Couche { geo: Geo { cadre: Rect::default(), crop: RectF::default(), z: 0, melange: 1, alpha: 1.0, transfo: 0, genre: CLIENT, couleur: [0; 4] }, image: None, barriere: -1, neuf: false, degats: vec![], degats_complets: true, demande: CLIENT, plein: None, a_chercher: true } }
+    fn default() -> Self { Couche { geo: Geo { cadre: Rect::default(), crop: RectF::default(), z: 0, melange: 1, alpha: 1.0, transfo: 0, genre: CLIENT, couleur: [0; 4] }, image: None, barriere: -1, neuf: false, degats: vec![], degats_complets: true, demande: CLIENT, plein: None, a_chercher: true, special: None } }
 }
 #[derive(Default)]
 struct Mesures { images: u64, client: u64, ns: u64, pixels: u64, vides: u64, pire: u64, longues: u64 }
@@ -167,11 +169,13 @@ impl Etat {
         self.tout = false;
         z
     }
-    fn simple(g: &Geo) -> bool {
+    pub fn simple(g: &Geo) -> bool {
         proche(g.crop.g) && proche(g.crop.h) && (g.crop.d - g.crop.g - (g.cadre.droite - g.cadre.gauche) as f32).abs() < 0.01 && (g.crop.b - g.crop.h - (g.cadre.bas - g.cadre.haut) as f32).abs() < 0.01
     }
     /// Ce qu'il faut dessiner, du fond vers le dessus, avec la partie opaque a l'ecran ; la cible client prend la place de ses couches.
-    fn liste(&self, l: &[u64]) -> (Vec<Dessin>, bool) {
+    #[cfg(test)]
+    fn liste(&self, l: &[u64]) -> (Vec<Dessin>, bool) { let (e, c) = self.elements(l); (e.into_iter().map(|x| x.d).collect(), c) }
+    fn elements(&self, l: &[u64]) -> (Vec<Element>, bool) {
         let (mut d, mut client) = (vec![], false);
         for i in l {
             let c = &self.couches[i];
@@ -180,7 +184,7 @@ impl Etat {
                     client = true;
                     if let Some(im) = self.cible.image {
                         let r = Rect { gauche: 0, haut: 0, droite: self.w, bas: self.h };
-                        d.push((Geo { cadre: r, crop: RectF { g: 0.0, h: 0.0, d: self.w as f32, b: self.h as f32 }, z: 0, melange: 2, alpha: 1.0, transfo: 0, genre: DEVICE, couleur: [0; 4] }, Some(im), None));
+                        d.push(Element { id: 0, d: (Geo { cadre: r, crop: RectF { g: 0.0, h: 0.0, d: self.w as f32, b: self.h as f32 }, z: 0, melange: 2, alpha: 1.0, transfo: 0, genre: DEVICE, couleur: [0; 4] }, Some(im), None), neuf: self.cible.neuf, special: None });
                     }
                 }
             } else {
@@ -189,13 +193,12 @@ impl Etat {
                     let (dx, dy) = (g.cadre.gauche - g.crop.g.round() as i32, g.cadre.haut - g.crop.h.round() as i32);
                     Rect { gauche: p.gauche + dx, haut: p.haut + dy, droite: p.droite + dx, bas: p.bas + dy }.inter(&g.cadre)
                 }).filter(|p| !p.vide());
-                d.push((g.clone(), c.image, p));
+                d.push(Element { id: *i, d: (g.clone(), c.image, p), neuf: c.neuf, special: c.special.filter(|_| g.genre == DEVICE && g.melange == 2) });
             }
         }
         (d, client)
     }
     fn presenter(&mut self) {
-        if let Some(e) = &self.ecran { e.dessine(); }
         let t = Instant::now();
         let l = self.ordre();
         for c in self.couches.values_mut().chain([&mut self.cible]) { attendre(&mut c.barriere); }
@@ -204,14 +207,15 @@ impl Etat {
             // une image qui change a chaque fois n'est pas examinee ; une image que l'on deplace l'est une fois
             if c.neuf { c.plein = None; c.a_chercher = true; } else if c.a_chercher { c.a_chercher = false; c.plein = c.image.filter(|i| c.geo.genre == DEVICE && c.geo.melange == 2 && i.format == RGBA_8888 && i.w as i64 * i.h as i64 >= ASSEZ_GRAND).and_then(|i| unsafe { partie_opaque(&i) }); }
         } }
+        for c in self.couches.values_mut() { if c.neuf { c.special = scene::special(&c.image); } }
         #[cfg(test)]
         { self.vues = z.clone(); }
-        let (d, client) = self.liste(&l);
+        let (d, client) = self.elements(&l);
         for c in self.couches.values_mut().chain([&mut self.cible]) { c.neuf = false; }
         match &self.ecran {
             // le dessin se fait sur un autre fil, pendant qu'Android prepare l'image suivante
-            Some(e) => if !z.is_empty() { e.confier(z.clone(), d); },
-            None => { self.mesures.pixels += unsafe { rendre(self.image.as_mut_ptr(), self.w as usize, false, &z, &d, &mut self.bande) }; }
+            Some(e) => e.confier(&z, d),
+            None => { let d: Vec<Dessin> = d.into_iter().map(|x| x.d).collect(); self.mesures.pixels += unsafe { rendre(self.image.as_mut_ptr(), self.w as usize, false, &z, &d, &mut self.bande) }; }
         }
         let duree = t.elapsed().as_nanos() as u64;
         self.menage();
@@ -236,7 +240,7 @@ fn attendre(f: &mut i32) {
     }
 }
 
-type Dessin = (Geo, Option<Image>, Option<Rect>);
+pub type Dessin = (Geo, Option<Image>, Option<Rect>);
 const ASSEZ_GRAND: i64 = if cfg!(test) { 1000 } else { 40_000 };
 /// Plus grand rectangle opaque autour du centre de l'image. Une image transparente au centre est ecartee aussitot.
 unsafe fn partie_opaque(i: &Image) -> Option<Rect> {
@@ -264,11 +268,11 @@ fn decouper(r: Rect, pleins: &[Rect], s: &mut Vec<Rect>) {
     decouper(Rect { haut: p.haut, bas: p.bas, droite: p.gauche, ..r }, pleins, s);
     decouper(Rect { haut: p.haut, bas: p.bas, gauche: p.droite, ..r }, pleins, s);
 }
-/// Une image a dessiner. Les adresses restent valables : Android ne reprend une image qu'apres l'affichage suivant,
-/// et celui-ci attend que ce dessin soit fini.
-struct Travail { zones: Vec<Rect>, d: Vec<Dessin>, arrivee: i64 }
-/// Image dessinee, a afficher ; ou allumage de l'ecran, avec sa reponse.
-enum Envoi { Image(Toile, Vec<Rect>, i64), Marche(bool, SyncSender<()>) }
+/// Etat a dessiner. Les adresses restent valables : Android ne reprend une image qu'apres l'affichage suivant,
+/// et celui-ci attend la fin du dessin en cours ; le dessin d'apres part toujours du dernier etat confie.
+struct Travail { zones: Vec<Rect>, l: Vec<Element>, arrivee: i64 }
+/// Image dessinee, a afficher, avec son rang dans un mouvement de l'interface ; ou allumage de l'ecran, avec sa reponse.
+enum Envoi { Image(Toile, Vec<Rect>, i64, u32), Marche(bool, SyncSender<()>) }
 unsafe impl Send for Envoi {}
 unsafe impl Send for Travail {}
 #[derive(Default)]
@@ -279,52 +283,69 @@ impl Sortie {
     fn lancer(mut e: Ecran) -> Sortie {
         let s = Sortie { poste: Arc::default(), periode: e.periode, mm: e.mm };
         let q = s.poste.clone();
-        let mut peintre = e.peintre();
+        let mut peintre = e.peintre(); let (w, h, per) = (e.largeur, e.hauteur, e.periode);
         let (tx, rx) = std::sync::mpsc::sync_channel::<Envoi>(3);
         let cadence = Arc::new(Mutex::new(String::new())); let cadence2 = cadence.clone();
         // fil qui affiche, au rythme de l'ecran
-        std::thread::spawn(move || { prioritaire("ecran", 3); let mut n = 0u64; for m in rx { match m { Envoi::Image(t, z, a) => { e.envoyer(&t, &z, a); n += 1; if n % 50 == 0 { *verrou(&cadence2) = e.cadence(); } } Envoi::Marche(v, r) => { e.alimenter(v); let _ = r.send(()); } } } });
+        std::thread::spawn(move || { prioritaire("ecran", 3); let mut n = 0u64; for m in rx { match m { Envoi::Image(t, z, a, k) => { e.envoyer(&t, &z, a, k); n += 1; if n % 50 == 0 { *verrou(&cadence2) = e.cadence(); } } Envoi::Marche(v, r) => { e.alimenter(v); let _ = r.send(()); } } } });
         // fil qui dessine
         std::thread::spawn(move || {
             prioritaire("dessin", 1);
             let (m, c) = &*q;
             let (mut bande, mut n, mut ns, mut pire, mut longues, mut pixels) = (vec![], 0u64, 0u64, 0u64, 0u64, 0u64);
+            let (mut sc, mut rang, mut arrivee, mut suite) = (Scene::nouvelle(w, h, per), 0u32, 0i64, 0i64);
             loop {
                 let mut p = verrou(m);
                 p.occupe = false; c.notify_all();
-                while p.travail.is_none() && p.marche.is_none() { p = c.wait(p).unwrap_or_else(|e| e.into_inner()); }
+                while p.travail.is_none() && p.marche.is_none() && !sc.anime() { p = c.wait(p).unwrap_or_else(|e| e.into_inner()); }
                 p.occupe = true;
-                if let Some(t) = p.travail.take() {
-                    p.dessin = true; drop(p);
-                    let toile = peintre.preparer(&t.zones);
-                    let debut = Instant::now();
-                    if let Some(o) = &toile { pixels += unsafe { rendre(o.base, o.pas, o.echange, &o.zones, &t.d, &mut bande) }; }
-                    let d = debut.elapsed().as_nanos() as u64;
-                    n += 1; ns += d; pire = pire.max(d); longues += (d > 12_000_000) as u64;
-                    let mut p = verrou(m);
-                    p.dessin = false;
-                    if n % 50 == 0 { p.journal = format!("dessin {:.2} ms par image, {} pixels, pire {:.1} ms, {longues} au-dela de 12 ms, {}", ns as f64 / n as f64 / 1e6, pixels / n, pire as f64 / 1e6, verrou(&cadence)); }
-                    c.notify_all(); drop(p);
-                    if let Some(o) = toile { let _ = tx.send(Envoi::Image(o, t.zones, t.arrivee)); }
-                } else if let Some(v) = p.marche { drop(p); let (a, b) = std::sync::mpsc::sync_channel(1); let _ = tx.send(Envoi::Marche(v, a)); let _ = b.recv(); verrou(m).marche = None; }
+                if let (None, Some(v)) = (&p.travail, p.marche) { drop(p); sc.finir(); let (a, b) = std::sync::mpsc::sync_channel(1); let _ = tx.send(Envoi::Marche(v, a)); let _ = b.recv(); verrou(m).marche = None; continue; }
+                drop(p);
+                // d'abord une image libre, ensuite l'etat le plus recent : rien n'est lu pendant l'attente
+                let libre = peintre.prendre();
+                if peintre.direct() && sc.anime() { suite = suite.max(maintenant()); dormir(suite); suite += per; }
+                let mut p = verrou(m);
+                let t = p.travail.take(); p.dessin = true; drop(p);
+                let debut = Instant::now();
+                if let Some(t) = t { let avant = sc.anime(); arrivee = t.arrivee; sc.adopter(t.l, &t.zones); if sc.anime() && !avant { rang = 0; } }
+                if sc.anime() { sc.avancer(); rang += 1; } else { rang = 0; }
+                let mut z = std::mem::take(&mut sc.sales);
+                for r in &mut z { *r = r.inter(&Rect { gauche: 0, haut: 0, droite: w, bas: h }); } reduire(&mut z);
+                let toile = match libre { Some(i) if !z.is_empty() => Some(peintre.toile(i, &z)), Some(i) => { peintre.rendre(i); None } None => { sc.finir(); sc.sales.clear(); None } };
+                if let Some(o) = &toile { pixels += unsafe { rendre(o.base, o.pas, o.echange, &o.zones, &sc.liste(), &mut bande) }; }
+                let d = debut.elapsed().as_nanos() as u64;
+                if toile.is_some() { n += 1; ns += d; pire = pire.max(d); longues += (d > 12_000_000) as u64; }
+                let mut p = verrou(m);
+                p.dessin = false;
+                if n % 50 == 0 && n > 0 { p.journal = format!("dessin {:.2} ms par image, {} pixels, pire {:.1} ms, {longues} au-dela de 12 ms, {}, {}", ns as f64 / n as f64 / 1e6, pixels / n, pire as f64 / 1e6, verrou(&cadence), sc.journal()); }
+                c.notify_all(); drop(p);
+                if let Some(o) = toile { let _ = tx.send(Envoi::Image(o, z, arrivee, rang)); }
             }
         });
         s
     }
-    /// Attend que l'image precedente soit dessinee (pas forcement affichee).
+    /// Attend que tout ce qui est confie soit dessine (pas forcement affiche).
     fn dessine(&self) { let (m, c) = &*self.poste; let mut p = verrou(m); while p.travail.is_some() || p.dessin { p = c.wait(p).unwrap_or_else(|e| e.into_inner()); } }
-    fn confier(&self, zones: Vec<Rect>, d: Vec<Dessin>) { let (m, c) = &*self.poste; verrou(m).travail = Some(Travail { zones, d, arrivee: maintenant() }); c.notify_all(); }
+    /// Au retour, plus aucun dessin ne lit les images de l'etat precedent.
+    fn confier(&self, zones: &[Rect], mut l: Vec<Element>) {
+        let (m, c) = &*self.poste; let mut p = verrou(m);
+        while p.dessin { p = c.wait(p).unwrap_or_else(|e| e.into_inner()); }
+        let mut z = zones.to_vec();
+        if let Some(t) = p.travail.take() { z.extend(t.zones); reduire(&mut z); for x in &mut l { x.neuf |= t.l.iter().any(|y| y.id == x.id && y.neuf); } }
+        p.travail = Some(Travail { zones: z, l, arrivee: maintenant() }); c.notify_all();
+    }
     /// Allume ou eteint l'ecran, une fois tout le reste fini.
     fn alimenter(&self, marche: bool) { self.dessine(); let (m, c) = &*self.poste; let mut p = verrou(m); p.marche = Some(marche); c.notify_all(); while p.marche.is_some() || p.occupe { p = c.wait(p).unwrap_or_else(|e| e.into_inner()); } }
     fn journal(&self) -> String { verrou(&self.poste.0).journal.clone() }
 }
-fn maintenant() -> i64 { let mut n = libc::timespec { tv_sec: 0, tv_nsec: 0 }; unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut n) }; n.tv_sec as i64 * 1_000_000_000 + n.tv_nsec as i64 }
+pub fn maintenant() -> i64 { let mut n = libc::timespec { tv_sec: 0, tv_nsec: 0 }; unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut n) }; n.tv_sec as i64 * 1_000_000_000 + n.tv_nsec as i64 }
+pub fn dormir(t: i64) { let a = libc::timespec { tv_sec: (t / 1_000_000_000) as _, tv_nsec: (t % 1_000_000_000) as _ }; while unsafe { libc::clock_nanosleep(libc::CLOCK_MONOTONIC, libc::TIMER_ABSTIME, &a, ptr::null_mut()) } == libc::EINTR {} }
 pub fn verrou<T>(m: &Mutex<T>) -> MutexGuard<'_, T> { m.lock().unwrap_or_else(|e| e.into_inner()) }
 /// Jamais retarde par un calcul ordinaire. Android assemble au rang 2 : le battement et l'envoi, tres courts, passent avant (3) ; le dessin, qui a une image de reserve, passe apres (1).
 fn prioritaire(quoi: &str, rang: i32) { unsafe { let p = libc::sched_param { sched_priority: rang }; if libc::sched_setscheduler(0, libc::SCHED_FIFO, &p) != 0 { trace(&format!("{quoi} : priorite refusee")); } } }
 /// Dessine les zones dans l'image `base`. Ce qui est opaque est copie tel quel ; le reste est assemble par bandes
 /// qui tiennent dans le cache du processeur, puis ecrit une seule fois : l'image de l'ecran n'est jamais relue.
-unsafe fn rendre(base: *mut u32, pas: usize, echange: bool, zones: &[Rect], d: &[Dessin], bande: &mut Vec<u32>) -> u64 {
+pub unsafe fn rendre(base: *mut u32, pas: usize, echange: bool, zones: &[Rect], d: &[Dessin], bande: &mut Vec<u32>) -> u64 {
     let pleins: Vec<Rect> = d.iter().filter_map(|x| x.2).collect();
     let (mut m, mut n) = (vec![], 0);
     for r in zones { decouper(*r, &pleins, &mut m); }
@@ -353,7 +374,7 @@ unsafe fn rendre(base: *mut u32, pas: usize, echange: bool, zones: &[Rect], d: &
     n
 }
 /// Dessine les couches `d` (du fond vers le dessus) dans la zone `z`.
-fn composer(dst: &mut [u32], w: i32, (ox, oy): (i32, i32), z: &Rect, d: &[Dessin]) {
+pub fn composer(dst: &mut [u32], w: i32, (ox, oy): (i32, i32), z: &Rect, d: &[Dessin]) {
     let opaque = |g: &Geo, i: &Option<Image>| g.alpha >= 0.999 && (g.genre != UNI || g.couleur[3] == 255) && (g.genre == UNI || g.melange == 1 || i.is_some_and(|i| matches!(i.format, RGBX_8888 | RGB_565 | RGB_888)));
     let couvre = |p: &Option<Rect>| p.is_some_and(|p| p.contient(z));
     let fond = d.iter().rposition(|(g, i, p)| couvre(p) || g.cadre.contient(z) && opaque(g, i));

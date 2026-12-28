@@ -11,8 +11,13 @@ final class Menu {
     List<Appli> toutes = new ArrayList<>(), vues = new ArrayList<>(); String recherche = ""; int choix = -1, premier; int mort;
     Menu(Context c) throws IOException { this.c = c; base = image("menu", 32, L, H); icones = image("icones", 8, 60, 660); choixFond = image("choix", 8, 108, 116); copie.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
         nomP = texte(12, 400, 0xFFFFFFFF); grasP = texte(14, 600, 0xFFFFFFFF); indP = texte(14, 400, 0xB8FFFFFF); liste(); }
-    byte[] lit(String n) throws IOException { ByteArrayOutputStream o = new ByteArrayOutputStream(); try (InputStream i = c.getAssets().open(n)) { byte[] t = new byte[65536]; int q; while ((q = i.read(t)) > 0) o.write(t, 0, q); } return o.toByteArray(); }
-    Bitmap image(String n, int tete, int l, int h) throws IOException { byte[] o = lit(n + ".halk"); Bitmap b = Bitmap.createBitmap(l, h, Bitmap.Config.ARGB_8888); b.copyPixelsFromBuffer(ByteBuffer.wrap(o, tete, l * h * 4)); return b; }
+    byte[] lit(String n) throws IOException { return lit(c, n); }
+    static byte[] lit(Context c, String n) throws IOException { ByteArrayOutputStream o = new ByteArrayOutputStream(); try (InputStream i = c.getAssets().open(n)) { byte[] t = new byte[65536]; int q; while ((q = i.read(t)) > 0) o.write(t, 0, q); } return o.toByteArray(); }
+    Bitmap image(String n, int tete, int l, int h) throws IOException { byte[] o = lit(n + ".halk"); if (tete == 32) marque(o, true); Bitmap b = Bitmap.createBitmap(l, h, Bitmap.Config.ARGB_8888); b.copyPixelsFromBuffer(ByteBuffer.wrap(o, tete, l * h * 4)); return b; }
+    /** Ecrit la marque lue par halk-hwc dans les 32 premiers points de l'image (voir scene.rs) : noirs, presque transparents, dans la marge de l'ombre. */
+    static void marque(byte[] o, boolean glisse) { ByteBuffer t = ByteBuffer.wrap(o).order(ByteOrder.LITTLE_ENDIAN); boolean[] b = new boolean[96]; int[][] v = {{0, 16, 0xA17C}, {16, 2, glisse ? 1 : 2}, {18, 6, 0}, {24, 10, t.getInt(16)}, {34, 10, t.getInt(20)}, {44, 12, t.getInt(24)}, {56, 12, t.getInt(28)}};
+        for (int[] c : v) for (int i = 0; i < c[1]; i++) b[c[0] + i] = (c[2] >> i & 1) == 1; for (int i = 0; i < 68; i++) if (b[i]) b[68 + i % 8] ^= true;
+        for (int i = 0; i < 32; i++) t.putInt(32 + i * 4, 1 << 24 | (b[i * 3] ? 1 : 0) | (b[i * 3 + 1] ? 1 << 8 : 0) | (b[i * 3 + 2] ? 1 << 16 : 0)); }
     Paint texte(int taille, int gras, int couleur) throws IOException { Typeface.CustomFallbackBuilder b = null;
         for (String f : new String[]{"inter-latin.ttf", "inter-latin-ext.ttf"}) { FontFamily k = new FontFamily.Builder(new Font.Builder(c.getAssets(), f).setFontVariationSettings("'wght' " + gras).setWeight(gras).build()).build(); if (b == null) b = new Typeface.CustomFallbackBuilder(k); else b.addCustomFallback(k); }
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG); p.setTypeface(b.setStyle(new FontStyle(gras, FontStyle.FONT_SLANT_UPRIGHT)).setSystemFallback("sans-serif").build()); p.setTextSize(taille); p.setLetterSpacing(-.006f); p.setColor(couleur); p.setHinting(Paint.HINTING_OFF); return p; }

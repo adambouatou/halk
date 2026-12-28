@@ -7,3 +7,4 @@ pub mod gralloc;
 pub mod hwc;
 pub mod kms;
 pub mod pixels;
+pub mod scene;

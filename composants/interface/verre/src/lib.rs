@@ -1,8 +1,9 @@
 //! Verre depoli : l'image de derriere (reduite 4 fois) est floutee, ravivee, teintee, puis recouverte du contenu deja dessine.
 //! Le resultat est une image finie : le mouvement ne fait ensuite que la deplacer.
-#[cfg(target_os = "android")]
-mod jni_android;
-use core::arch::x86_64::*; // SSE2 : present sur tous les processeurs 64 bits
+#[cfg(target_arch = "x86")]
+use core::arch::x86::*;
+#[cfg(target_arch = "x86_64")]
+use core::arch::x86_64::*; // SSE2 : present sur tous les processeurs vises
 static BRUIT: &[u8; 16384] = include_bytes!("bruit.bin");
 const CASE: usize = 8;
 
@@ -26,6 +27,18 @@ impl Panneau {
         let coin = (0..r * r).map(|i| { let (dx, dy) = (NUIT.rayon - (i % r) as f32 - 0.5, NUIT.rayon - (i / r) as f32 - 0.5); ((NUIT.rayon + 0.5 - (dx * dx + dy * dy).sqrt()).clamp(0.0, 1.0) * 256.0) as u32 }).collect();
         Some(Panneau { l, h, x, y, pl, ph, ecran: (ex as u32, ey as u32), dessus, cases: vec![unsafe { _mm_setzero_ps() }; n], tmp: vec![unsafe { _mm_setzero_ps() }; n], lignes: [vec![0; (pl + 8) * 4], vec![0; (pl + 8) * 4]], pleins, grain: (0..128 * 128).flat_map(|i| [(BRUIT[i] as f32 * NUIT.grain * 64.0) as u16 + (BRUIT[i] as u16 * 37 & 63); 4]).collect(), coin })
     }
+    /// Panneau vide de contenu. `None` si les dimensions sont incoherentes.
+    pub fn nouveau(l: usize, h: usize, x: usize, y: usize, pl: usize, ph: usize) -> Option<Panneau> {
+        if l > 4096 || h > 4096 || l * h > 4 << 20 { return None }
+        let mut o = vec![0u8; 32 + l * h * 4]; for (d, v) in o.chunks_exact_mut(4).zip([0, 0, l, h, x, y, pl, ph]) { d.copy_from_slice(&(v as u32).to_le_bytes()) } Panneau::lit(&o)
+    }
+    /// Nombre de cases de 8 x 8 points, en largeur et en hauteur.
+    pub fn grille(&self) -> (usize, usize) { (self.pl.div_ceil(CASE), self.ph.div_ceil(CASE)) }
+    /// Fond du verre a partir de la somme des points de chaque case (64 points, R V B).
+    pub fn fond(&mut self, sommes: &[[u32; 3]], s: &Aspect) {
+        for (c, q) in self.cases.iter_mut().zip(sommes) { *c = unsafe { _mm_set_ps(0.0, q[2] as f32 / 16.0, q[1] as f32 / 16.0, q[0] as f32 / 16.0) } }
+        self.adoucit(s)
+    }
     /// Taille de l'image de derriere attendue, et zone de l'ecran qu'elle couvre (gauche, haut, largeur, hauteur).
     pub fn prise(&self) -> (usize, usize, [usize; 4]) { let (a, b) = (self.pl.div_ceil(CASE), self.ph.div_ceil(CASE)); (a * 2, b * 2, [self.ecran.0 as usize + self.x, self.ecran.1 as usize + self.y, a * CASE, b * CASE]) }
     /// `fond` : octets R V B x, `pas` pixels par ligne, aux dimensions de `prise`.
@@ -45,6 +58,12 @@ impl Panneau {
                 for ((d, a), b) in self.cases[y * cl..][..cl].iter_mut().zip(p.chunks_exact(2)).zip(q.chunks_exact(2)) {
                     let t = _mm_add_epi16(_mm_unpacklo_epi8(_mm_loadl_epi64(a.as_ptr() as _), z), _mm_unpacklo_epi8(_mm_loadl_epi64(b.as_ptr() as _), z));
                     *d = _mm_cvtepi32_ps(_mm_unpacklo_epi16(_mm_add_epi16(t, _mm_srli_si128(t, 8)), z)); } }
+            }
+        self.adoucit(s)
+    }
+    fn adoucit(&mut self, s: &Aspect) {
+        let (cl, ch) = self.grille();
+        unsafe {
             for _ in 0..3 { boite(&self.cases, &mut self.tmp, cl, ch); boite(&self.tmp, &mut self.cases, ch, cl); }
             // les six passes de 9 cases et les 4 points ajoutes sont divises en une fois
             let (div, sat, max, haut) = (_mm_set1_ps(1.0 / (4.0 * 531441.0)), _mm_set1_ps(s.saturation), _mm_set1_ps(255.0), _mm_set1_ps(64.0)); let poids = _mm_set_ps(0.0, 0.072, 0.715, 0.213); let clarte = _mm_set1_ps(s.clarte);
