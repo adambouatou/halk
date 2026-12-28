@@ -83,7 +83,7 @@ public final class Bureau extends Activity {
                 for (java.lang.reflect.Field f : w.getClass().getDeclaredFields()) if (f.getType() == IBinder.class && f.getName().toLowerCase().contains("focus")) { f.setAccessible(true); clavier = (IBinder) f.get(w); } }
             if (clavier == null) clavier = jetonDe(dehors); Log.i(T, "jeton du clavier trouve"); return clavier; }
         /** Clavier pour le menu, ou rendu a l'application. Les clics suivent l'affichage de la couche : Android n'a rien a reorganiser. */
-        void recoit(boolean o) { if (entrees != null) fil.post(() -> { try { if (o) new SurfaceControl.Transaction().setVisibility(entrees, true).apply(); cible.invoke(session, null, jetonClavier(), o); if (!o) new SurfaceControl.Transaction().setVisibility(entrees, false).apply(); // le clavier est rendu avant de cacher la fenetre, sinon personne ne le recoit } catch (Throwable e) { Log.e(T, "ECHEC clavier", e); } }); }
+        void recoit(boolean o) { if (entrees != null) fil.post(() -> { try { if (o) new SurfaceControl.Transaction().setVisibility(entrees, true).apply(); cible.invoke(session, null, jetonClavier(), o); if (!o) new SurfaceControl.Transaction().setVisibility(entrees, false).apply(); /* le clavier est rendu avant de cacher la fenetre, sinon personne ne le recoit */ } catch (Throwable e) { Log.e(T, "ECHEC clavier", e); } }); }
         /** Efface la recherche une fois le menu ferme. */
         void propre() { if (!contenu.recherche.isEmpty() || contenu.choix >= 0 || contenu.premier > 0) { contenu.filtre(""); Verre.contenu(menu.p, contenu.contenu); if (fondBureau) Verre.recomposer(menu.p, menu.s); } }
         /** Le contenu a change : le verre deja calcule est garde. */
