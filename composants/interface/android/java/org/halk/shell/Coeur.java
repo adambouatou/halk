@@ -43,7 +43,7 @@ final class Coeur {
     private void cache(Panneau p) { p.couche.visible(false); p.ferme(); Log.i(T, "FERME " + p.couche.nom); }
     void ferme() { if (ouvert == null) return; Panneau p = ouvert; ouvert = null; cache(p); entrees.recoit(false); barre.envoie(); avance(); }
     /** Au repos, chaque panneau ferme est redessine tel qu'il s'ouvrira : l'ouverture n'a plus rien a dessiner. */
-    private final Runnable avance = () -> { for (Panneau p : new Panneau[]{menu, rapide, notifs}) if (!p.pret && p != ouvert && p.couche != null) { p.ouvre(); prepare(p); p.pret = true; } };
+    private final Runnable avance = this::prets; private void prets() { for (Panneau p : new Panneau[]{menu, rapide, notifs}) if (!p.pret && p != ouvert && p.couche != null) { p.ouvre(); prepare(p); p.pret = true; } };
     private void avance() { fil.removeCallbacks(avance); fil.postDelayed(avance, 400); }
     private void perime() { menu.pret = rapide.pret = notifs.pret = false; avance(); }
     void etatChange() { fil.removeCallbacks(etat); fil.postDelayed(etat, 50); }
