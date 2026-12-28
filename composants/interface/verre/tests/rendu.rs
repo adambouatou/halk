@@ -18,3 +18,8 @@ fn comme_la_maquette() {
 #[test]
 fn fichiers_abimes() { let o = std::fs::read("tests/donnees/barre.halk").unwrap(); for n in [0, 3, 31, 32, 1000, o.len() - 1] { assert!(Panneau::lit(&o[..n]).is_none()) }
     for i in 0..8 { for v in [u32::MAX, 5000, 0] { let mut q = o.clone(); q[i * 4..i * 4 + 4].copy_from_slice(&v.to_le_bytes()); if let Some(mut p) = Panneau::lit(&q) { let (a, b, _) = p.prise(); let mut s = vec![0; p.l * p.h]; p.peint(&vec![!0; a * b], a, &mut s, p.l, &NUIT) } } } }
+
+/// Un fond presque noir ou presque blanc ne donne jamais un point d'une autre couleur : la teinte et le grain bornent le resultat.
+#[test]
+fn pas_de_point_isole() { for (a, max) in [(&NUIT, 90), (&CLAIR, 255)] { let mut g = 7u32; for n in 0..200u32 { let mut p = Panneau::nouveau(200, 160, 8, 8, 184, 144).unwrap(); let (l, h) = p.grille(); let s: Vec<[u32; 3]> = (0..l * h).map(|_| { g ^= g << 13; g ^= g >> 17; g ^= g << 5; let v = if n % 2 == 0 { g % 200 } else if g % 3 == 0 { 64 * 255 } else { g >> 8 & 63 }; [v, g >> 5 & 31, v] }).collect(); p.fond(&s, a); let mut d = vec![0; 200 * 160]; p.compose(&mut d, 200, a);
+    if n % 2 == 0 { for y in 20..140 { for x in 20..180 { for c in 0..3 { let v = d[y * 200 + x] >> (8 * c) & 255; assert!(v <= max, "theme {max}, point {x}, {y} : {v}") } } } } } } }

@@ -139,7 +139,8 @@ unsafe fn ligne(a: &[u16], b: &[u16], f: i16, garde: u16, base: [u16; 4], grain:
     let t = _mm_set_epi16(base[3] as i16, base[2] as i16, base[1] as i16, base[0] as i16, base[3] as i16, base[2] as i16, base[1] as i16, base[0] as i16);
     assert!(a.len() >= (d.len() + 3) / 4 * 16 && b.len() >= (d.len() + 3) / 4 * 16 && grain.len() == 512);
     let un = |i: usize, x: usize| { let (p, q) = (_mm_loadu_si128(a.as_ptr().add(i) as _), _mm_loadu_si128(b.as_ptr().add(i) as _));
-        let p = _mm_add_epi16(p, _mm_slli_epi16(_mm_mulhi_epi16(_mm_sub_epi16(q, p), f1), 1));
+        // l'arrondi vers le bas peut passer sous zero sur un fond tres sombre
+        let p = _mm_max_epi16(_mm_add_epi16(p, _mm_slli_epi16(_mm_mulhi_epi16(_mm_sub_epi16(q, p), f1), 1)), _mm_setzero_si128());
         let g = _mm_loadu_si128(grain.as_ptr().add((x & 127) * 4) as _);
         _mm_srli_epi16(_mm_add_epi16(_mm_add_epi16(_mm_mulhi_epu16(p, k), t), g), 6) };
     let mut x = 0; let n = d.len();

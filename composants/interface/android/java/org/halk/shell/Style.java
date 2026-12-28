@@ -10,7 +10,7 @@ final class Style {
     private final Bitmap applis, pictos; private final int f; private static final int[] TA = {44, 28, 20, 16}, TP = {16, 18, 20, 22, 36}; private final Map<String, Integer> rang = new HashMap<>(); private final Bitmap cadre;
     static final int MARGE = 48, HAUT = 32, COIN = 12; // place de l'ombre autour d'un panneau
     Style(Context c, boolean clair, float e) throws IOException { this.clair = clair; this.e = e; AssetManager a = c.getAssets();
-        texte = clair ? 0xFF14202B : 0xFFFFFFFF; second = clair ? 0xBD14202B : 0xB8FFFFFF; accent = clair ? 0xFF0A6C9C : 0xFF6FD0F2; accentBas = clair ? 0xFF075A85 : 0xFF3AA5D4; surAccent = clair ? 0xFFFFFFFF : 0xFF04222F;
+        texte = clair ? 0xFF14202B : 0xFFFFFFFF; second = clair ? 0xD014202B : 0xB8FFFFFF; accent = clair ? 0xFF0A6C9C : 0xFF6FD0F2; accentBas = clair ? 0xFF075A85 : 0xFF3AA5D4; surAccent = clair ? 0xFFFFFFFF : 0xFF04222F;
         calque = clair ? 0x8CFFFFFF : 0x0BFFFFFF; ctl = clair ? 0x8CFFFFFF : 0x13FFFFFF; ctl2 = clair ? 0xD9FFFFFF : 0x21FFFFFF; bord = clair ? 0x291E3C5A : 0x21FFFFFF; haut = clair ? 0xF2FFFFFF : 0x42FFFFFF; sep = clair ? 0x1A14283C : 0x17FFFFFF; ombre = clair ? 0x4D1E3250 : 0x80000000; pied = 0x1A000000;
         lum1 = clair ? 0xFFFFFFFF : 0x42FFFFFF; lum2 = clair ? 0xBFBEDEF5 : 0x12FFFFFF; repli = clair ? 0xF0E6EEF6 : 0xF01E2434;
         p12 = police(a, 12, 400, texte); p12g = police(a, 12, 600, texte); p10g = police(a, 10, 600, surAccent); p13 = police(a, 13, 400, texte); p14 = police(a, 14, 400, texte); p14g = police(a, 14, 600, texte); p18 = police(a, 18, 500, texte); p84 = police(a, 84, 600, texte); p84.setLetterSpacing(-.045f);
