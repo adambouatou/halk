@@ -21,7 +21,7 @@ def touche(k):
 def photo(n): qmp('screendump',filename='p.ppm'); time.sleep(1); sp.run(['convert','p.ppm','rapport/'+n+'.png'])
 def serie(nom,n,quoi='clic',pause=1.5):
     if re.findall(r': (OUVRE|FERME) ',sh('logcat -d -s HALKV:*'))[-1:]==['OUVRE']: clic(800,300); time.sleep(3) # part toujours du menu ferme
-    sh('logcat -c'); e=[]
+    sh('logcat -c'); time.sleep(8); e=[] # la commande precedente ne doit pas peser sur la premiere ouverture
     for i in range(n):
         for s in ('OUVRE','FERME'):
             e.append([s,clic(36,566) if quoi=='clic' else touche('meta_l')]); time.sleep(pause)
