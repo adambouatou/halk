@@ -83,7 +83,7 @@ public final class Bureau extends Activity {
                 for (java.lang.reflect.Field f : w.getClass().getDeclaredFields()) if (f.getType() == IBinder.class && f.getName().toLowerCase().contains("focus")) { f.setAccessible(true); clavier = (IBinder) f.get(w); } }
             if (clavier == null) clavier = jetonDe(dehors); Log.i(T, "jeton du clavier trouve"); return clavier; }
         /** Clavier pour le menu, ou rendu a l'application. Les clics suivent l'affichage de la couche : Android n'a rien a reorganiser. */
-        void recoit(boolean o) { if (entrees != null) fil.post(() -> { try { cible.invoke(session, null, jetonClavier(), o); } catch (Throwable e) { Log.e(T, "ECHEC clavier", e); } }); }
+        void recoit(boolean o) { if (entrees != null) fil.post(() -> { try { if (o) new SurfaceControl.Transaction().setVisibility(entrees, true).apply(); cible.invoke(session, null, jetonClavier(), o); if (!o) new SurfaceControl.Transaction().setVisibility(entrees, false).apply(); // le clavier est rendu avant de cacher la fenetre, sinon personne ne le recoit } catch (Throwable e) { Log.e(T, "ECHEC clavier", e); } }); }
         /** Efface la recherche une fois le menu ferme. */
         void propre() { if (!contenu.recherche.isEmpty() || contenu.choix >= 0 || contenu.premier > 0) { contenu.filtre(""); Verre.contenu(menu.p, contenu.contenu); if (fondBureau) Verre.recomposer(menu.p, menu.s); } }
         /** Le contenu a change : le verre deja calcule est garde. */
@@ -96,7 +96,7 @@ public final class Bureau extends Activity {
         void lance(int n, long t) { ComponentName q = contenu.vues.get(n).c; bascule(t, "lance"); Log.i(T, "LANCE " + q.getPackageName()); try { c.startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(q).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)); } catch (RuntimeException e) { Log.e(T, "ECHEC lancement", e); } }
         static final int MONTEE = 350;
         /** Descend le menu de `d` pixels ; il est coupe au bord haut de la barre. */
-        void pose(int d, boolean premiere) { SurfaceControl.Transaction t = new SurfaceControl.Transaction(); int v = Math.max(1, menu.h - d); t.setGeometry(menu.sc, new Rect(0, 0, menu.l, v), new Rect(menu.x, HAUT_BARRE - v, menu.x + menu.l, HAUT_BARRE), 0); if (premiere) { if (ouvert) t.setVisibility(menu.sc, true); if (entrees != null) t.setVisibility(entrees, ouvert); } t.apply(); }
+        void pose(int d, boolean premiere) { SurfaceControl.Transaction t = new SurfaceControl.Transaction(); int v = Math.max(1, menu.h - d); t.setGeometry(menu.sc, new Rect(0, 0, menu.l, v), new Rect(menu.x, HAUT_BARRE - v, menu.x + menu.l, HAUT_BARRE), 0); if (premiere) { if (ouvert) t.setVisibility(menu.sc, true); } t.apply(); }
         public void doFrame(long n) { if (!anime) return; avance(n, false); if (anime) ch.postFrameCallback(this); }
         void avance(long n, boolean premiere) { float f = Math.max(0f, Math.min(1f, (n - debut) / 1e6f / (ouvert ? ENTREE : SORTIE))); boolean fin = f >= 1f;
             int d = ouvert ? Math.round((1 - entre.getInterpolation(f)) * (MONTEE - 1)) : Math.round(sort.getInterpolation(f) * (MONTEE - 1));

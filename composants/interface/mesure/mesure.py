@@ -60,6 +60,12 @@ def fonctions():
     clic(36,566); time.sleep(1); q=lambda x,y: qmp('input-send-event',events=abs_(x,y)); q(400,375); time.sleep(.5); photo('survol'); [tape('down') for _ in 'x']; time.sleep(.5); photo('fleche'); [ (tape(c),time.sleep(.1)) for c in 'zzz' ]; time.sleep(.5); photo('aucun'); tape('esc'); time.sleep(1)
     # la touche Super ouvre le menu par-dessus l'application, sans la quitter
     sh('am start -W -n com.android.calculator2/.Calculator'); time.sleep(3); touche('meta_l'); time.sleep(1.5); photo('super-sur-application'); s=devant()=='com.android.calculator2' and re.findall(r': (OUVRE|FERME) ',sh('logcat -d -s HALKV:*'))[-1:]==['OUVRE']; touche('meta_l'); time.sleep(1); print('touche Super par-dessus une application :','bon' if s else 'ECHEC')
+    # menu ferme : le clavier revient a l'application, quelle que soit la facon de fermer
+    fenetre=lambda: (re.search(r"FocusedWindows:\s+displayId=0, name='\S+ ([^']+)'",sh('dumpsys input')) or [0,'personne'])[1]; rendu=0
+    for nom,geste in (('Super',lambda: touche('meta_l')),('bouton',lambda: clic(36,566)),('clic dehors',lambda: clic(800,300)),('Echap',lambda: tape('esc'))):
+        clic(36,566); time.sleep(1.2); pendant=fenetre(); geste(); time.sleep(1.2); apres=fenetre(); b='Calculator' in apres and 'Calculator' not in pendant; rendu+=b; print('clavier rendu apres',nom,':','bon' if b else f'ECHEC ({pendant} puis {apres})')
+    for c in '789': tape(c); time.sleep(.2)
+    photo('clavier-rendu'); sh('input keyevent HOME'); time.sleep(2); clic(36,566); time.sleep(1); clic(800,300); time.sleep(1.5); b='Bureau' in fenetre(); rendu+=b; print('clavier rendu au bureau :','bon' if b else 'ECHEC '+fenetre()); print(f'clavier rendu : {rendu}/5')
     print(f'applications ouvertes au clic : {bon}/11, au clavier : {cl}/3'); open('rapport/fonctions.txt','w').write('\n'.join(journal()))
 if __name__=='__main__' and sys.argv[3:4]==['frappe']: frappe(sys.argv[1])
 elif __name__=='__main__' and sys.argv[3:4]==['fonctions']: fonctions()
