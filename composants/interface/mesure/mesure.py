@@ -1,5 +1,6 @@
 # Ouvre et ferme le menu avec de vrais clics et releve, hors de la machine, l'heure de chaque image envoyee a l'ecran
-import subprocess as sp, socket, json, time, sys, re
+import subprocess as sp, socket, json, time, sys, re, os
+HAUT=int(os.environ.get('HAUT','600')); BARRE=HAUT-34
 q=socket.socket(socket.AF_UNIX); q.connect('qmp'); f=q.makefile('rw'); f.readline()
 def qmp(c,**a):
     f.write(json.dumps({'execute':c,'arguments':a} if a else {'execute':c})+'\n'); f.flush()
@@ -10,7 +11,7 @@ qmp('qmp_capabilities')
 def sh(c,t=60):
     try: return sp.run(['adb','-s','127.0.0.1:5555','shell',c],capture_output=True,text=True,timeout=t,errors='replace').stdout.replace('\r','')
     except sp.TimeoutExpired: return 'DELAI'
-def abs_(x,y): return [{'type':'abs','data':{'axis':'x','value':int(x*32767/1023)}},{'type':'abs','data':{'axis':'y','value':int(y*32767/599)}}]
+def abs_(x,y): return [{'type':'abs','data':{'axis':'x','value':int(x*32767/1023)}},{'type':'abs','data':{'axis':'y','value':int(y*32767/(HAUT-1))}}]
 def bouton(b): return [{'type':'btn','data':{'button':'left','down':b}}]
 def clic(x,y):
     t=time.time(); qmp('input-send-event',events=abs_(x,y)+bouton(True)); time.sleep(.04); qmp('input-send-event',events=bouton(False)); return t
@@ -28,7 +29,7 @@ def serie(nom,n,quoi='clic',pause=1.5):
             if quoi=='souris' and s=='OUVRE': # la main amene la souris sur le bouton, puis clique 0,12 s apres
                 for x,y in ((420,250),(300,360),(200,450),(110,520),(60,555),(36,566)): qmp('input-send-event',events=abs_(x,y)); time.sleep(.025)
                 time.sleep(.1)
-            e.append([s,touche('meta_l') if quoi=='super' else clic(X,566)]); time.sleep(pause)
+            e.append([s,touche('meta_l') if quoi=='super' else clic(X,BARRE)]); time.sleep(pause)
             if i==0 and s=='OUVRE': photo(nom)
     json.dump({'nom':nom,'evenements':e,'application':[l for l in sh('logcat -d -s HALK:*').splitlines() if ' HALK ' in l]},open(f'rapport/{nom}.json','w'),indent=0)
     print(nom,len(e),flush=True)

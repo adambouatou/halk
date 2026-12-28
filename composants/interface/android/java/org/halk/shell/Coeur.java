@@ -22,7 +22,7 @@ final class Coeur {
     private final Runnable suivi = this::taches, relit = this::relit, etat = this::etat;
     private void relit() { applis.lit(); menu.recherche = " "; taches(); if (ouvert == menu) { menu.ouvre(); redessine(menu); } }
     int px(float v) { return Math.round(v * style.e); }
-    private void mesure() { Point p = new Point(); wm.getDefaultDisplay().getRealSize(p); largeur = p.x; hauteur = p.y; float e = c.getResources().getDisplayMetrics().density; L = largeur / e; H = hauteur / e; }
+    private void mesure() { Point p = new Point(); wm.getDefaultDisplay().getRealSize(p); largeur = p.x; hauteur = p.y; /* jamais plus petit que les maquettes : sur un netbook, Android reduit tout de 19 % et le texte devient penible a lire */ float e = Math.max(1, c.getResources().getDisplayMetrics().density); L = largeur / e; H = hauteur / e; }
     static void vide(View v) { v.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { public void onViewAttachedToWindow(View w) { w.getParent().requestTransparentRegion(w); } public void onViewDetachedFromWindow(View w) {} }); }
     WindowManager.LayoutParams fenetre(String n, int x, int y, int l, int h, int d) { WindowManager.LayoutParams p = new WindowManager.LayoutParams(l, h, x, y, TYPE, d | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT); p.gravity = Gravity.TOP | Gravity.LEFT; p.setTitle(n); p.setFitInsetsTypes(0); p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS; return p; }
     // --- preparation
