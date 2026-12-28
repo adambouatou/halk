@@ -20,6 +20,7 @@ def touche(k):
     return t[1]
 def photo(n): qmp('screendump',filename='p.ppm'); time.sleep(1); sp.run(['convert','p.ppm','rapport/'+n+'.png'])
 def serie(nom,n,quoi='clic',pause=1.5):
+    X={'rapide':870,'notifs':960}.get(quoi,36)
     if re.findall(r': (OUVRE|FERME) ',sh('logcat -d -s HALK:*'))[-1:]==['OUVRE']: clic(800,300); time.sleep(3) # part toujours du menu ferme
     sh('logcat -c'); time.sleep(8); e=[] # la commande precedente ne doit pas peser sur la premiere ouverture
     for i in range(n):
@@ -27,7 +28,7 @@ def serie(nom,n,quoi='clic',pause=1.5):
             if quoi=='souris' and s=='OUVRE': # la main amene la souris sur le bouton, puis clique 0,12 s apres
                 for x,y in ((420,250),(300,360),(200,450),(110,520),(60,555),(36,566)): qmp('input-send-event',events=abs_(x,y)); time.sleep(.025)
                 time.sleep(.1)
-            e.append([s,touche('meta_l') if quoi=='super' else clic(36,566)]); time.sleep(pause)
+            e.append([s,touche('meta_l') if quoi=='super' else clic(X,566)]); time.sleep(pause)
             if i==0 and s=='OUVRE': photo(nom)
     json.dump({'nom':nom,'evenements':e,'application':[l for l in sh('logcat -d -s HALK:*').splitlines() if ' HALK ' in l]},open(f'rapport/{nom}.json','w'),indent=0)
     print(nom,len(e),flush=True)
@@ -68,6 +69,23 @@ def fonctions():
     for c in '789': tape(c); time.sleep(.2)
     photo('clavier-rendu'); sh('input keyevent HOME'); time.sleep(2); clic(36,566); time.sleep(1); clic(800,300); time.sleep(1.5); b='Bureau' in fenetre(); rendu+=b; print('clavier rendu au bureau :','bon' if b else 'ECHEC '+fenetre()); print(f'clavier rendu : {rendu}/5')
     print(f'applications ouvertes au clic : {bon}/11, au clavier : {cl}/3'); open('rapport/fonctions.txt','w').write('\n'.join(journal()))
-if __name__=='__main__' and sys.argv[3:4]==['frappe']: frappe(sys.argv[1])
+def exigences():
+    r=[]; dit=lambda n,b,t: (r.append(b),print(('BON   ' if b else 'ECHEC ')+n+' : '+t,flush=True)); pid=sh('pidof org.halk.shell').strip()
+    m=int(re.search(r'TOTAL PSS:\s+(\d+)',sh('dumpsys meminfo org.halk.shell'))[1])/1024; dit('IG-01 memoire',m<=45,f'{m:.1f} Mo')
+    g=sh(f"cat /proc/{pid}/maps | grep -iE 'libGLES|swiftshader|mesa|gallium|libvulkan_|dri\\.so' | sed 's/.* //' | sort -u").split(); g=[x for x in g if not re.search(r'/system/lib64/lib(GLES|EGL|vulkan)[^/]*\.so$',x)]; dit('IG-05 pas de moteur OpenGL charge',not g,str(g))
+    t=lambda: sum(map(int,sh(f'cat /proc/{pid}/stat').rsplit(')',1)[1].split()[11:13])); sh('input keyevent HOME'); time.sleep(5); a,h=t(),time.time(); time.sleep(300); c=(t()-a)/100/(time.time()-h)*100; dit('IG-04 processeur au repos',c<=.5,f'{c:.2f} % sur 5 min')
+    d=[]
+    for i in range(20): sh('logcat -c'); h=int(sh("date +%s%N | cut -c1-13")); sh(f"su 2000 cmd notification post -t 'Essai {i}' essai{i} 'texte'"); time.sleep(1.2); q=re.findall(r'(\d+)\.(\d+) .*CARTE',sh('logcat -d -v epoch -s HALK:*')); d.append(int(q[0][0])*1000+int(q[0][1])-h if q else 9999)
+    d.sort(); dit('IG-11 notification en 1 s',d[-1]<=1000,f'{d[len(d)//2]} ms en general, {d[-1]} ms au pire')
+    
+    x=sh("su 2000 getprop vendor.halk.jeton; echo; su 10123 getprop vendor.halk.jeton").strip(); dit('secret illisible pour les autres',not re.search(r'[0-9a-f]{24}',x),'vide' if not x else x[:40])
+    clic(36,566); time.sleep(1.5); sh('uiautomator dump /data/local/tmp/u.xml'); u=sh('cat /data/local/tmp/u.xml'); n=re.findall(r'content-desc="([^"]+)"',u); dit('IG-12 elements nommes pour un lecteur d\'ecran',len(n)>15,f'{len(n)} noms : '+', '.join(n[:6])); tape('esc'); time.sleep(1)
+    print('exigences tenues :',sum(r),'sur',len(r))
+def secours():
+    for i in range(3): sh('kill -9 $(pidof org.halk.shell)'); time.sleep(9)
+    time.sleep(20); d=devant(); s=sh('getprop halk.interface.secours; cmd overlay list | grep cadre'); print('IG-14 accueil de secours apres trois arrets :','BON' if 'launcher3' in d else 'ECHEC',d,s.split()); photo('secours'); sh('halk-interface normal'); time.sleep(3); sh('input keyevent HOME'); time.sleep(12); print('retour a HALK :','BON' if devant()=='org.halk.shell' and sh('pidof org.halk.shell').strip() else 'ECHEC '+devant()); photo('retour')
+if __name__=='__main__' and sys.argv[3:4]==['exigences']: exigences()
+elif __name__=='__main__' and sys.argv[3:4]==['secours']: secours()
+elif __name__=='__main__' and sys.argv[3:4]==['frappe']: frappe(sys.argv[1])
 elif __name__=='__main__' and sys.argv[3:4]==['fonctions']: fonctions()
 elif __name__=='__main__': serie(sys.argv[1],int(sys.argv[2]),(sys.argv[3:4] or ['clic'])[0],float((sys.argv[4:5] or ['1.5'])[0]))

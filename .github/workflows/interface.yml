@@ -4,9 +4,9 @@ permissions: { contents: write, actions: read }
 concurrency: { group: interface, cancel-in-progress: true }
 jobs:
   fluidite:
-    strategy: { fail-fast: false, matrix: { n: [1] } }
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5, 6] } }
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
