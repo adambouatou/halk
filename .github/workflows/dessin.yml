@@ -10,6 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
+      - uses: actions/cache@v4
+        with: { path: "~/.gradle\n~/.m2\nsortie-interface/android-tout.jar", key: dessin-1 }
       - run: mkdir -p composants/interface/dessin/sortie; bash scripts/interface.sh construire > composants/interface/dessin/sortie/construction.txt 2>&1 || { tail -60 composants/interface/dessin/sortie/construction.txt; exit 1; }
       - run: bash scripts/interface.sh dessiner 2>&1 | tail -150 | tee composants/interface/dessin/sortie/dessin.txt
       - if: always()

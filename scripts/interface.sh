@@ -9,7 +9,7 @@ construire(){ mkdir -p $O; W=$(mktemp -d); J=$(ls -d $S/platforms/android-3[2-9]
   N=$(ls -d ${ANDROID_NDK_LATEST_HOME:-$S/ndk/*}/toolchains/llvm/prebuilt/linux-x86_64/bin | tail -1); rustup target add x86_64-linux-android
   (cd $I/pont; CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER=$N/x86_64-linux-android31-clang RUSTFLAGS="-C target-cpu=core2 -C target-feature=-sse4.1,-sse4.2,-popcnt" cargo build --release --target x86_64-linux-android)
   mkdir -p $W/c $W/lib/x86_64; cp $I/pont/target/x86_64-linux-android/release/libhalkverre_pont.so $W/lib/x86_64/libhalkverre.so
-  javac -nowarn --release 11 -cp $O/android-tout.jar -d $W/c $I/android/java/org/halk/shell/*.java; "$B/d8" --release --min-api 32 --lib $O/android-tout.jar --output $W $(find $W/c -name '*.class')
+  javac -nowarn --release 11 -cp $O/android-tout.jar:"$J" -d $W/c $I/android/java/org/halk/shell/*.java; "$B/d8" --release --min-api 32 --lib $O/android-tout.jar --lib "$J" --output $W $(find $W/c -name '*.class')
   "$B/aapt2" link --manifest $I/android/AndroidManifest.xml -I "$J" -A $I/android/assets -0 jpg -0 png -o $W/a.apk; cp $W/a.apk $O/ressources.apk; (cd $W; zip -q a.apk classes.dex; zip -q -0 a.apk lib/x86_64/libhalkverre.so); "$B/zipalign" -f -p 4 $W/a.apk $W/z.apk
   for f in platform.pk8 platform.x509.pem; do curl -fsSL --retry 5 "https://android.googlesource.com/platform/build/+/refs/heads/android12L-release/target/product/security/$f?format=TEXT" | base64 -d > $W/$f; done
   signe(){ "$B/apksigner" sign --key $W/platform.pk8 --cert $W/platform.x509.pem --min-sdk-version 32 --out $2 $1; "$B/apksigner" verify --min-sdk-version 32 $2; }
