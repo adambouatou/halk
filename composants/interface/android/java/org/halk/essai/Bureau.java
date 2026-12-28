@@ -16,7 +16,7 @@ public final class Bureau extends Activity {
     static final class Couche { SurfaceControl sc; Surface s; Bitmap image; int x, y, l, h; }
     static final class Coeur {
         final Context c; final WindowManager wm; FrameLayout support; Couche menu, barre; Menu contenu; View dehors; SurfaceControlViewHost hote; /* garde : sans reference, Android la detruit */ SurfaceControl entrees; Object session; Method cible; Handler fil;
-        boolean ouvert; static final int HAUT_BARRE = 540; final Paint copie = new Paint();
+        boolean ouvert; int annonces; static final int HAUT_BARRE = 540; final Paint copie = new Paint();
         Coeur(Context c) {
             this.c = c; wm = c.getSystemService(WindowManager.class);
             copie.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
@@ -35,10 +35,10 @@ public final class Bureau extends Activity {
                 Object paquet = hote.getSurfacePackage(); entrees = (SurfaceControl) paquet.getClass().getMethod("getSurfaceControl").invoke(paquet);
                 session = Class.forName("android.view.WindowManagerGlobal").getMethod("getWindowSession").invoke(null); cible = Class.forName("android.view.IWindowSession").getMethod("grantEmbeddedWindowFocus", Class.forName("android.view.IWindow"), IBinder.class, boolean.class);
                 SurfaceControl.Transaction t = support.getRootSurfaceControl().buildReparentTransaction(entrees); t.setLayer(entrees, 3).setVisibility(entrees, false); /* fenetre vide : rien a melanger a l'ecran */ SurfaceControl.Transaction.class.getMethod("setTransparentRegionHint", SurfaceControl.class, Region.class).invoke(t, entrees, new Region(0, 0, 1024, HAUT_BARRE)); t.apply(); Log.i(T, "ENTREES pretes"); } catch (Throwable e) { Log.e(T, "ECHEC entrees", e); } }), 3000);
-            FrameLayout b = new FrameLayout(c); b.setWillNotDraw(true); b.setOnTouchListener((v, e) -> { if (e.getAction() == MotionEvent.ACTION_DOWN) bascule(e.getEventTime(), "clic"); return true; });
+            FrameLayout b = new FrameLayout(c) { /* Android previent chaque fenetre directement, sans la file d'attente des annonces */ public void onCloseSystemDialogs(String r) { if ("assist".equals(r)) { annonces++; bascule(SystemClock.uptimeMillis(), "super"); } } }; b.setWillNotDraw(true); b.setOnTouchListener((v, e) -> { if (e.getAction() == MotionEvent.ACTION_DOWN) bascule(e.getEventTime(), "clic"); return true; });
             b.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { public void onViewAttachedToWindow(View v) { v.getParent().requestTransparentRegion(v); } public void onViewDetachedFromWindow(View v) {} });
             wm.addView(b, place("bouton HALK", 8, HAUT_BARRE, 56, 52, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE));
-            c.registerReceiver(new BroadcastReceiver() { public void onReceive(Context x, Intent i) { Log.i(T, "fermeture demandee : " + i.getStringExtra("reason")); if ("assist".equals(i.getStringExtra("reason"))) bascule(SystemClock.uptimeMillis(), "super"); } }, new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS));
+            c.registerReceiver(new BroadcastReceiver() { public void onReceive(Context x, Intent i) { Log.i(T, "fermeture demandee : " + i.getStringExtra("reason")); if ("assist".equals(i.getStringExtra("reason")) && --annonces < 0) { annonces = 0; Log.i(T, "SUPER par annonce"); bascule(SystemClock.uptimeMillis(), "super"); } } }, new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS));
         }
         WindowManager.LayoutParams place(String n, int x, int y, int l, int h, int d) { WindowManager.LayoutParams p = new WindowManager.LayoutParams(l, h, x, y, TYPE, d | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT); p.gravity = Gravity.TOP | Gravity.LEFT; p.setTitle(n); p.setFitInsetsTypes(0); p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS; return p; }
         /** Couche en verre : la marque du fichier dit a halk-hwc ou est le panneau ; `glisse` : il entre et sort par le bas. */

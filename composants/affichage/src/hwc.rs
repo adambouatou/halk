@@ -276,7 +276,7 @@ fn decouper(r: Rect, pleins: &[Rect], s: &mut Vec<Rect>) {
 /// et celui-ci attend la fin du dessin en cours ; le dessin d'apres part toujours du dernier etat confie.
 struct Travail { zones: Vec<Rect>, l: Vec<Element>, arrivee: i64 }
 /// Image dessinee, a afficher, avec son rang dans un mouvement de l'interface ; ou allumage de l'ecran, avec sa reponse.
-enum Envoi { Image(Toile, Vec<Rect>, i64, u32), Marche(bool, SyncSender<()>) }
+enum Envoi { Image(Toile, Vec<Rect>, i64, u32, [i64; 5]), Marche(bool, SyncSender<()>) }
 unsafe impl Send for Envoi {}
 unsafe impl Send for Travail {}
 #[derive(Default)]
@@ -288,10 +288,10 @@ impl Sortie {
         let s = Sortie { poste: Arc::default(), periode: e.periode, mm: e.mm };
         let q = s.poste.clone();
         let mut peintre = e.peintre(); let (w, h, per) = (e.largeur, e.hauteur, e.periode);
-        let (tx, rx) = std::sync::mpsc::sync_channel::<Envoi>(3);
+        let (tx, rx) = std::sync::mpsc::sync_channel::<Envoi>(4);
         let cadence = Arc::new(Mutex::new(String::new())); let cadence2 = cadence.clone();
         // fil qui affiche, au rythme de l'ecran
-        std::thread::spawn(move || { prioritaire("ecran", 4); let mut n = 0u64; for m in rx { match m { Envoi::Image(t, z, a, k) => { e.envoyer(&t, &z, a, k); n += 1; if n % 50 == 0 { *verrou(&cadence2) = e.cadence(); } } Envoi::Marche(v, r) => { e.alimenter(v); let _ = r.send(()); } } } });
+        std::thread::spawn(move || { prioritaire("ecran", 4); let mut n = 0u64; for m in rx { match m { Envoi::Image(t, z, a, k, q) => { e.envoyer(&t, &z, a, k, &q); n += 1; if n % 50 == 0 { *verrou(&cadence2) = e.cadence(); } } Envoi::Marche(v, r) => { e.alimenter(v); let _ = r.send(()); } } } });
         // fil qui dessine
         std::thread::spawn(move || {
             prioritaire("dessin", 1);
@@ -315,16 +315,17 @@ impl Sortie {
                 if let (None, Some(v)) = (&p.travail, p.marche) { drop(p); sc.finir(); let (a, b) = std::sync::mpsc::sync_channel(1); let _ = tx.send(Envoi::Marche(v, a)); let _ = b.recv(); verrou(m).marche = None; continue; }
                 drop(p);
                 // d'abord une image libre, ensuite l'etat le plus recent : rien n'est lu pendant l'attente
-                let libre = peintre.prendre();
+                let t0 = maintenant(); let libre = peintre.prendre();
                 if peintre.direct() && sc.anime() { suite = suite.max(maintenant()); dormir(suite); suite += per; }
                 let mut p = verrou(m);
                 let t = p.travail.take(); p.dessin = true; drop(p);
                 let r = if t.as_ref().map_or(sc.anime(), |t| sc.pressant(&t.l)) { 3 } else { 1 }; if r != rapide { rapide = r; prioritaire("dessin", r); }
-                let debut = Instant::now();
+                let (debut, t1, c1) = (Instant::now(), maintenant(), calcul());
                 if let Some(t) = t { let avant = sc.anime(); arrivee = t.arrivee; sc.adopter(t.l, &t.zones); if sc.anime() && !avant { rang = 0; } }
                 if sc.anime() { sc.avancer(); rang += 1; } else { rang = 0; }
                 let mut z = std::mem::take(&mut sc.sales);
                 for r in &mut z { *r = r.inter(&Rect { gauche: 0, haut: 0, droite: w, bas: h }); } reduire(&mut z);
+                let t2 = maintenant();
                 let toile = match libre { Some(i) if !z.is_empty() => Some(peintre.toile(i, &z)), Some(i) => { peintre.rendre(i); None } None => { sc.finir(); sc.sales.clear(); None } };
                 if let Some(o) = &toile { pixels += unsafe { rendre(o.base, o.pas, o.echange, &o.zones, &sc.liste(), &mut bande) }; }
                 let d = debut.elapsed().as_nanos() as u64;
@@ -334,7 +335,7 @@ impl Sortie {
                 if n % 50 == 0 && n > 0 { p.journal = format!("dessin {:.2} ms par image, {} pixels, pire {:.1} ms, {longues} au-dela de 12 ms, {}, {}", ns as f64 / n as f64 / 1e6, pixels / n, pire as f64 / 1e6, verrou(&cadence), sc.journal()); }
                 c.notify_all(); drop(p);
                 if toile.is_some() { repos = Some(maintenant() + 50_000_000); }
-                if let Some(o) = toile { let _ = tx.send(Envoi::Image(o, z, arrivee, rang)); }
+                if let Some(o) = toile { let _ = tx.send(Envoi::Image(o, z, arrivee, rang, [t0, t1, t2, maintenant(), calcul() - c1])); }
             }
         });
         s
@@ -353,6 +354,8 @@ impl Sortie {
     fn alimenter(&self, marche: bool) { self.dessine(); let (m, c) = &*self.poste; let mut p = verrou(m); p.marche = Some(marche); c.notify_all(); while p.marche.is_some() || p.occupe { p = c.wait(p).unwrap_or_else(|e| e.into_inner()); } }
     fn journal(&self) -> String { verrou(&self.poste.0).journal.clone() }
 }
+/// Temps de calcul de ce fil.
+fn calcul() -> i64 { let mut n = libc::timespec { tv_sec: 0, tv_nsec: 0 }; unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut n) }; n.tv_sec as i64 * 1_000_000_000 + n.tv_nsec as i64 }
 pub fn maintenant() -> i64 { let mut n = libc::timespec { tv_sec: 0, tv_nsec: 0 }; unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut n) }; n.tv_sec as i64 * 1_000_000_000 + n.tv_nsec as i64 }
 pub fn dormir(t: i64) { let a = libc::timespec { tv_sec: (t / 1_000_000_000) as _, tv_nsec: (t % 1_000_000_000) as _ }; while unsafe { libc::clock_nanosleep(libc::CLOCK_MONOTONIC, libc::TIMER_ABSTIME, &a, ptr::null_mut()) } == libc::EINTR {} }
 pub fn verrou<T>(m: &Mutex<T>) -> MutexGuard<'_, T> { m.lock().unwrap_or_else(|e| e.into_inner()) }

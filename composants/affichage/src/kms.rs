@@ -94,6 +94,8 @@ struct Libre { libres: Vec<usize>, direct: Option<usize>, allume: bool, refaire:
 pub struct Peintre { tampons: Vec<Tampon>, echange: bool, tout: Rect, libre: Arc<(Mutex<Libre>, Condvar)> }
 unsafe impl Send for Peintre {}
 pub struct Toile { pub i: usize, pub base: *mut u32, pub pas: usize, pub echange: bool, pub zones: Vec<Rect> }
+/// Une affichee, deux en attente, une au dessin : un arret de deux battements ne se voit pas pendant un mouvement.
+const IMAGES: usize = 4;
 impl Peintre {
     /// Attend une image libre. `None` : ecran eteint.
     pub fn prendre(&mut self) -> Option<usize> {
@@ -163,7 +165,7 @@ impl Ecran {
             s.allume = true;
             // simpledrm recopie tout l'ecran a chaque PAGE_FLIP : on dessine dans l'image affichee et on ne signale que les zones changees
             s.direct = s.pilote.contains("simple");
-            { let mut l = verrou(&s.libre.0); *l = Libre { libres: vec![1, 2], direct: s.direct.then_some(0), allume: true, refaire: false }; }
+            { let mut l = verrou(&s.libre.0); *l = Libre { libres: (1..IMAGES).collect(), direct: s.direct.then_some(0), allume: true, refaire: false }; }
             s.fbs = s.tampons.iter().map(|t| t.fb).collect();
             trace(&format!("ecran {c} ({}) {w}x{h} a {hz:.1} Hz, permutation {}", s.pilote, s.echange));
             return Some(s);
@@ -172,7 +174,7 @@ impl Ecran {
     }
     fn creer(&mut self, format: u32) -> bool {
         let fd = self.fd.as_raw_fd();
-        for _ in 0..3 {
+        for _ in 0..IMAGES {
             let mut c = Creer { w: self.largeur as u32, h: self.hauteur as u32, bpp: 32, ..Default::default() };
             if ioc(fd, 0xB2, &mut c) != 0 { return false; }
             let mut f = Fb2 { w: c.w, h: c.h, format, handles: [c.handle, 0, 0, 0], pitches: [c.pitch, 0, 0, 0], ..Default::default() };
@@ -218,13 +220,13 @@ impl Ecran {
     /// Choisit l'instant d'affichage. Pendant un mouvement, chaque image suit la precedente d'exactement un battement.
     /// Si la machine a manque une image, on garde ensuite une image de reserve : un retard passager ne se voit plus.
     /// Une petite zone (souris) hors mouvement part tout de suite.
-    fn rythme(&mut self, zones: &[Rect], arrivee: i64, rang: u32) {
+    fn rythme(&mut self, zones: &[Rect], arrivee: i64, rang: u32, temps: &[i64; 5]) {
         let aire: i64 = zones.iter().map(|r| (r.droite - r.gauche) as i64 * (r.bas - r.haut) as i64).sum();
         let (m, per) = (maintenant(), self.periode);
         if rang == 0 && aire < 40_000 && m >= self.dernier + per { return; }
         let tot = m - m % per + per;
         // mouvement de l'interface : les images suivantes sont dessinees d'avance, la premiere n'a pas a attendre
-        let t = if rang > 0 { let t = if m < self.dernier + per { self.dernier + per } else { tot }; self.internes += 1; self.sautees += (rang > 1 && t != self.dernier + per) as u64; t }
+        let t = if rang > 0 { let t = if m < self.dernier + per { self.dernier + per } else { tot }; self.internes += 1; if rang > 1 && t != self.dernier + per { self.sautees += 1; let d = |i: usize| (m - temps[i]) / 1000; trace(&format!("image {rang} en retard de {} us ; avant : image libre {}, etat {}, dessin {} a {} (calcul {} us)", (m - self.dernier - per) / 1000, d(0), d(1), d(2), d(3), temps[4] / 1000)); } t }
             else { prochain(tot, m, self.dernier, per, arrivee - self.arrivee, self.reserve) };
         if rang > 0 {} else if t == self.dernier + per {
             self.suivies += 1;
@@ -239,7 +241,7 @@ impl Ecran {
         dormir(a);
     }
     /// Affiche l'image dessinee, puis libere celle qu'elle remplace.
-    pub fn envoyer(&mut self, t: &Toile, zones: &[Rect], arrivee: i64, rang: u32) {
+    pub fn envoyer(&mut self, t: &Toile, zones: &[Rect], arrivee: i64, rang: u32, temps: &[i64; 5]) {
         let i = t.i;
         if self.direct {
             // le noyau reprend l'ecran de force quand une console repasse en mode texte : dans ce cas on le reprend
@@ -259,7 +261,7 @@ impl Ecran {
             self.montrer(i);
             return;
         }
-        self.rythme(zones, arrivee, rang);
+        self.rythme(zones, arrivee, rang, temps);
         if self.flips && self.virtuel {
             // ecran virtuel : affichage fait ici meme, sans passer par une tache peu prioritaire du noyau
             if !self.montrer(i) { self.virtuel = false; }

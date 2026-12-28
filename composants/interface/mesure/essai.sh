@@ -1,7 +1,7 @@
 #!/bin/bash
 # Etape 0 : le menu en verre dans l'image livree le 27 decembre, a pleine vitesse puis a la vitesse d'un N450. Rien n'est livre.
 set -uo pipefail; cd "$(dirname "$0")/../../.."; mkdir -p rapport; M=composants/interface/mesure; note(){ echo "$*" | tee -a rapport/resume.md; }
-sudo chmod 666 /dev/kvm; bash scripts/composants.sh > rapport/composants.txt 2>&1 || { note 'ECHEC composants'; exit 1; }; gcc -O2 -o frein $M/frein.c -lpthread
+sudo chmod 666 /dev/kvm; bash scripts/composants.sh > rapport/composants.txt 2>&1 || { note 'ECHEC composants'; exit 1; }; gcc -O2 -o frein $M/frein.c -lpthread; gcc -O2 -o garde $M/garde.c -lpthread; sudo ./garde > rapport/arrets.txt &
 case "$(lscpu)" in *7763*) N450=1400;; *9V74*) N450=1200;; *9V45*) N450=900;; *6975P*) N450=1000;; *8573C*) N450=1350;; *) N450=1200;; esac; note "$(lscpu | sed -n 's/^Model name: *//p'), part laissee $N450/10000"
 A="timeout 60 adb -s 127.0.0.1:5555 shell"
 qemu-system-x86_64 -name halk,debug-threads=on -accel kvm -cpu n270,+lm,+syscall,+lahf_lm,+cx16 -smp 2 -m 1024 -display none -vga none -device virtio-vga,xres=1024,yres=600,edid=off -serial file:rapport/serie.txt -qmp unix:qmp,server,nowait -nic user,model=e1000,hostfwd=tcp::5555-:5555 -device virtio-tablet-pci -audiodev none,id=a -device intel-hda -device hda-duplex,audiodev=a \
