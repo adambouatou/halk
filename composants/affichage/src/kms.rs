@@ -131,7 +131,7 @@ impl Ecran {
         // essai du chemin des vrais ecrans : un ecran factice du noyau, avec un vrai rythme, absent de l'image livree
         let essai = crate::abi::propriete(c"hwc.essai.vkms") == "1";
         let mut l: Vec<(bool, String)> = (0..8).map(|i| format!("card{i}")).filter(|c| fs::metadata(format!("/dev/dri/{c}")).is_ok())
-            .map(|c| { let p = fs::read_link(format!("/sys/class/drm/{c}/device/driver")).ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default(); (p.contains("simple") || p.is_empty() || p.contains("vkms") != essai, c) }).collect();
+            .map(|c| { let p = fs::read_link(format!("/sys/class/drm/{c}/device/driver")).ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default(); { let factice = fs::canonicalize(format!("/sys/class/drm/{c}")).map(|q| q.to_string_lossy().contains("vkms")).unwrap_or(false); factice != essai || (!factice && (p.contains("simple") || p.is_empty())) }, c) }).collect();
         l.sort();
         l.into_iter().find_map(|(_, c)| Self::carte(&c))
     }
