@@ -1,5 +1,5 @@
 name: Interface sur Android
-on: { push: { branches: [essai] } }
+on: { push: { branches: [essai], paths-ignore: ['composants/interface/dessin/**', '.github/workflows/dessin.yml'] } }
 permissions: { contents: write, actions: read }
 concurrency: { group: interface, cancel-in-progress: true }
 jobs:

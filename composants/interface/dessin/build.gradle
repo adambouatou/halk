@@ -3,5 +3,6 @@ plugins { id 'java' }
 repositories { mavenCentral(); google() }
 sourceSets { main { java { srcDirs = ['../android/java'] } } }
 java { toolchain { languageVersion = JavaLanguageVersion.of(17) } }
-dependencies { compileOnly 'org.robolectric:android-all:12.1-robolectric-8229987'; testImplementation 'org.robolectric:android-all:12.1-robolectric-8229987'; testImplementation 'org.robolectric:robolectric:4.14.1'; testImplementation 'junit:junit:4.13.2' }
+configurations { aar }
+dependencies { aar 'androidx.test:monitor:1.7.2@aar'; testImplementation files({ configurations.aar.collect { f -> zipTree(f).matching { include 'classes.jar' } } }); compileOnly 'org.robolectric:android-all:12.1-robolectric-8229987'; testImplementation 'org.robolectric:android-all:12.1-robolectric-8229987'; testImplementation 'org.robolectric:robolectric:4.14.1'; testImplementation 'junit:junit:4.13.2' }
 test { systemProperty 'halk.assets', file('../android/assets').absolutePath; systemProperty 'halk.sortie', file('sortie').absolutePath; testLogging { showStandardStreams = true; exceptionFormat = 'full' }; jvmArgs '--add-opens=java.base/java.lang=ALL-UNNAMED', '--add-opens=java.base/java.lang.reflect=ALL-UNNAMED', '-Xmx3g' }
