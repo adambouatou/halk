@@ -292,7 +292,10 @@ impl Sortie {
         let (tx, rx) = std::sync::mpsc::sync_channel::<Envoi>(4);
         let cadence = Arc::new(Mutex::new(String::new())); let cadence2 = cadence.clone();
         // fil qui affiche, au rythme de l'ecran
-        std::thread::spawn(move || { prioritaire("ecran", 4); let mut n = 0u64; for m in rx { match m { Envoi::Image(t, z, a, k, q) => { e.envoyer(&t, &z, a, k, &q); n += 1; if n % 50 == 0 { *verrou(&cadence2) = e.cadence(); } } Envoi::Marche(v, r) => { e.alimenter(v); let _ = r.send(()); } } } });
+        std::thread::spawn(move || { prioritaire("ecran", 4); let mut n = 0u64; let mut apres: Option<Envoi> = None; while let Some(m) = apres.take().or_else(|| rx.recv().ok()) { match m { Envoi::Image(t, z, a, k, q) => {
+            // un mouvement ne part que lorsque sa deuxieme image est prete : la suite garde alors une image d'avance. Une machine rapide n'attend rien.
+            if k == 1 { apres = rx.recv_timeout(std::time::Duration::from_nanos(per as u64 * 3 / 2)).ok(); }
+            e.envoyer(&t, &z, a, k, &q); n += 1; if n % 50 == 0 { *verrou(&cadence2) = e.cadence(); } } Envoi::Marche(v, r) => { e.alimenter(v); let _ = r.send(()); } } } });
         // fil qui dessine
         std::thread::spawn(move || {
             prioritaire("dessin", 1);
