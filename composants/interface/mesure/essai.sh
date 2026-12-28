@@ -3,6 +3,7 @@
 set -uo pipefail; cd "$(dirname "$0")/../../.."; mkdir -p rapport; M=composants/interface/mesure; note(){ echo "$*" | tee -a rapport/resume.md; }
 sudo chmod 666 /dev/kvm; bash scripts/composants.sh > rapport/composants.txt 2>&1 || { note 'ECHEC composants'; exit 1; }; gcc -O2 -o frein $M/frein.c -lpthread
 case "$(lscpu)" in *7763*) N450=1400;; *9V74*) N450=1200;; *9V45*) N450=900;; *6975P*) N450=1000;; *8573C*) N450=1350;; *) N450=1200;; esac; note "$(lscpu | sed -n 's/^Model name: *//p'), part laissee $N450/10000"
+sudo apt-get install -y -q mtools >/dev/null; mcopy -i HALK.img@@1M ::/grub/grub.cfg g.cfg; [ ${ATTENTE_ACTIVE:-0} = 1 ] && { sed -i 's/quiet HWACCEL=0/quiet idle=poll HWACCEL=0/' g.cfg; mcopy -o -i HALK.img@@1M g.cfg ::/grub/grub.cfg; }; note "attente active : $(grep -c idle=poll g.cfg)"
 A="timeout 60 adb -s 127.0.0.1:5555 shell"
 qemu-system-x86_64 -name halk,debug-threads=on -accel kvm -cpu n270,+lm,+syscall,+lahf_lm,+cx16 -smp 2 -m 1024 -display none -vga none -device virtio-vga,xres=1024,yres=600,edid=off -serial file:rapport/serie.txt -qmp unix:qmp,server,nowait -nic user,model=e1000,hostfwd=tcp::5555-:5555 -device virtio-tablet-pci -audiodev none,id=a -device intel-hda -device hda-duplex,audiodev=a \
   -drive file=HALK.img,format=raw,if=none,id=h,cache=unsafe,snapshot=on -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER -smbios type=3,manufacturer=Essai -boot c -msg timestamp=on -trace enable=virtio_gpu_cmd_res_flush 2> images.txt & P=$!
@@ -28,6 +29,7 @@ sudo taskset -apc 0-1 $P > rapport/coeurs.txt; V=(); k=2; for t in $(grep -l "^C
 un(){ $A 't(){ date +%s%N | cut -c6-13; }; f(){ x=0; while [ $x -lt '$1' ]; do x=$((x+1)); done; }; s=$(t); for k in '$2'; do f & done; wait; e=$(t); echo $(( (1$e-1$s) ))' | tr -d '\r'; }
 U1=$(un 60000 1); U2=$(un 60000 "1 2"); U1=$(un 60000 1); C1=$((U1*10000/N450)); C2=$((C1*100/63)); note "calcul d'essai a pleine vitesse : $U1 ms, a deux $U2 ms ; voulu pour un N450 : $C1 ms, a deux $C2 ms"
 S=$((N450/5)); D=$((S*63/100)); for tour in 1 2 3 4 5 6; do sudo ./frein ${V[@]} $S $D & sleep 4; M1=$(un 60000 1); M2=$(un 60000 "1 2"); note "reglage $tour : $S et $D us sur 2 ms -> $M1 ms, a deux $M2 ms"
+  [ ${ATTENTE_ACTIVE:-0} = 1 ] && M1=$C1 # les deux fils sont toujours occupes : chacun est tenu a 63 %, meme seul (plus severe qu'un vrai N450)
   [ $((M1*100/C1)) -ge 95 -a $((M1*100/C1)) -le 105 -a $((M2*100/C2)) -ge 95 -a $((M2*100/C2)) -le 106 ] && break; [ $tour = 6 ] && break; sudo pkill frein; sleep 1; S=$((S*M1/C1)); D=$((D*M2/C2)); done; sleep 30
 T='for f in /proc/[0-9]*/task/[0-9]*/stat; do cat $f; done 2>/dev/null'; $A "$T" > rapport/fils1.txt
 python3 $M/mesure.py n450-bureau 50

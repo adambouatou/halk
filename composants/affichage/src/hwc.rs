@@ -375,7 +375,11 @@ fn metronome() {
         }
     }
 }
-unsafe extern "C" fn capacites(_: D, n: *mut u32, _l: *mut i32) { *n = 0; }
+unsafe extern "C" fn capacites(_: D, n: *mut u32, l: *mut i32) {
+    // SKIP_VALIDATE : Android peut demander l'affichage directement ; un seul aller-retour par image au lieu de deux
+    if !l.is_null() && *n >= 1 { *l = 4; }
+    *n = 1;
+}
 
 unsafe extern "C" fn accepter(_: D, d: u64) -> i32 { avec(d, |e| if e.valide { for c in e.couches.values_mut() { c.demande = c.geo.genre; } BON } else { 7 }) }
 unsafe extern "C" fn creer_couche(_: D, d: u64, o: *mut u64) -> i32 { avec(d, |e| { let i = e.suivant; e.suivant += 1; e.couches.insert(i, Couche::default()); e.valide = false; *o = i; BON }) }
@@ -417,7 +421,7 @@ unsafe extern "C" fn somnolence(_: D, d: u64, o: *mut i32) -> i32 { avec(d, |_| 
 unsafe extern "C" fn hdr(_: D, d: u64, n: *mut u32, _t: *mut i32, a: *mut f32, b: *mut f32, c: *mut f32) -> i32 { avec(d, |_| { *n = 0; for p in [a, b, c] { if !p.is_null() { *p = 0.0; } } BON }) }
 unsafe extern "C" fn max_virtuels(_: D) -> u32 { 0 }
 unsafe extern "C" fn liberations(_: D, d: u64, n: *mut u32, _l: *mut u64, _f: *mut i32) -> i32 { avec(d, |_| { *n = 0; BON }) }
-unsafe extern "C" fn presenter(_: D, d: u64, f: *mut i32) -> i32 { avec(d, |e| { *f = -1; if !e.valide { return 7; } e.presenter(); BON }) }
+unsafe extern "C" fn presenter(_: D, d: u64, f: *mut i32) -> i32 { avec(d, |e| { *f = -1; if !e.valide && !e.valider().is_empty() { e.valide = false; return 7; } e.presenter(); BON }) }
 unsafe extern "C" fn rappels(_: D, q: i32, donnee: *mut c_void, f: *const c_void) -> i32 {
     match q {
         1 => if !f.is_null() && etat().is_some() { let g: unsafe extern "C" fn(*mut c_void, u64, i32) = std::mem::transmute(f); g(donnee, 0, 1); },
