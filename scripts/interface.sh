@@ -35,5 +35,5 @@ V
 <permissions><privapp-permissions package="org.halk.shell">$(sed -n 's/.*uses-permission android:name="\([^"]*\)".*/<permission name="\1"\/>/p' $I/android/AndroidManifest.xml | tr -d '\n')</privapp-permissions></permissions>
 V
   echo "INTERFACE POSEE"; }
-dessiner(){ mkdir -p $I/dessin/src/test/resources/com/android/tools; printf 'android_resource_apk=%s\nandroid_merged_manifest=%s\nandroid_merged_assets=%s\nandroid_custom_package=org.halk.shell\n' $O/ressources.apk $PWD/$I/android/AndroidManifest.xml $PWD/$I/android/assets > $I/dessin/src/test/resources/com/android/tools/test_config.properties; (cd $I/dessin; gradle --no-daemon -q test); }
+dessiner(){ mkdir -p $I/dessin/src/test/resources/com/android/tools; printf 'android_resource_apk=%s\nandroid_merged_manifest=%s\nandroid_merged_assets=%s\nandroid_custom_package=org.halk.shell\n' $O/ressources.apk $PWD/$I/android/AndroidManifest.xml $PWD/$I/android/assets > $I/dessin/src/test/resources/com/android/tools/test_config.properties; (cd $I/dessin; gradle --no-daemon -q test || { grep -hE -A14 "<failure|^Caused" build/test-results/test/*.xml | head -60; exit 1; }); }
 "$@"
