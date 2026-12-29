@@ -23,6 +23,206 @@ if nom == 'services.jar':
     # application ouverte pendant que l'image de depart d'une autre est deja retiree : Android refusait le lancement et l'application s'arretait
     a = '    iget-object v5, p1, Lcom/android/server/wm/ActivityRecord;->mStartingSurface:Lcom/android/server/policy/WindowManagerPolicy$StartingSurface;\n\n    if-eqz v5, :cond_9\n'
     corrige('com/android/server/wm/ActivityRecord', '.method private transferStartingWindow(', lambda m: un(m, a, a + '\n    invoke-virtual {v0}, Lcom/android/server/wm/WindowState;->getParent()Lcom/android/server/wm/WindowContainer;\n\n    move-result-object v5\n\n    if-nez v5, :halk\n\n    return v3\n\n    :halk\n'), lambda m: '->getParent()' in m)
+    # fin du demarrage : l'ecran s'allume des que le bureau est pret ; les taches de fond (dizaines de programmes prevenus que le demarrage est fini) attendent que la barre soit visible, 45 s au plus
+    W = 'Lcom/android/server/wm/WindowManagerService;'; w = 'com/android/server/wm/WindowManagerService'; appel = '    invoke-virtual {p0}, ' + W + '->halkFin()V\n'
+    corrige(w, '.method private performEnableScreen()V', lambda m: un(m, '    iget-object v0, p0, ' + W + '->mActivityManager:Landroid/app/IActivityManager;\n\n    invoke-interface {v0}, Landroid/app/IActivityManager;->bootAnimationComplete()V\n', appel), lambda m: 'halkFin' in m)
+    corrige(w, '.method public performBootTimeout()V', lambda m: un(m.replace('    return-void\n', appel + '\n    return-void\n', 1), '    .locals 6\n', '    .locals 6\n\n    invoke-virtual {p0}, ' + W + '->halkProtege()Z\n\n    move-result v0\n\n    if-eqz v0, :halk\n\n    iget-object v0, p0, ' + W + '->mH:Lcom/android/server/wm/WindowManagerService$H;\n\n    const/16 v1, 0x17\n\n    const-wide/16 v2, 0x3e8\n\n    invoke-virtual {v0, v1, v2, v3}, Lcom/android/server/wm/WindowManagerService$H;->sendEmptyMessageDelayed(IJ)Z\n\n    return-void\n\n    :halk\n'), lambda m: 'halkFin' in m)
+    # ordinateur protege par un code : le bureau n'est jamais montre avant l'ecran de verrouillage
+    corrige(w, '.method public enableScreenAfterBoot()V', lambda m: m.replace('    .line ', '    invoke-virtual {p0}, ' + W + '->halkSecurise()V\n\n    .line ', 1), lambda m: 'halkSecurise' in m)
+    corrige('com/android/server/wm/DisplayContent', '.method shouldWaitForSystemDecorWindowsOnBoot()Z', lambda m: un(m, '    :cond_7\n    return v1\n', '    :cond_7\n    iget-object v0, p0, Lcom/android/server/wm/DisplayContent;->mWmService:' + W + '\n\n    invoke-virtual {v0}, ' + W + '->halkProtege()Z\n\n    move-result v0\n\n    return v0\n'), lambda m: 'halkProtege' in m)
+    f = glob.glob(f'{D}/smali*/{w}.smali')[0]; t = open(f).read()
+    if '.method public halkFin()V' not in t:
+        i = t.index('.field '); t = t[:i] + '.field private mHalkDebut:J\n\n.field private mHalkVu:J\n\n.field private mHalkSecurise:Z\n\n' + t[i:] + """
+.method public halkSecurise()V
+    .locals 2
+
+    const/4 v0, 0x1
+
+    :try_a
+    iget-object v1, p0, @W@->mContext:Landroid/content/Context;
+
+    const-class v0, Landroid/app/KeyguardManager;
+
+    invoke-virtual {v1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/app/KeyguardManager;
+
+    invoke-virtual {v1}, Landroid/app/KeyguardManager;->isDeviceSecure()Z
+
+    move-result v0
+    :try_b
+    .catch Ljava/lang/RuntimeException; {:try_a .. :try_b} :erreur
+
+    :suite
+    iput-boolean v0, p0, @W@->mHalkSecurise:Z
+
+    return-void
+
+    :erreur
+    move-exception v1
+
+    const/4 v0, 0x1
+
+    goto :suite
+.end method
+
+.method public halkProtege()Z
+    .locals 6
+
+    const/4 v5, 0x0
+
+    iget-boolean v0, p0, @W@->mHalkSecurise:Z
+
+    if-eqz v0, :non
+
+    invoke-virtual {p0}, @W@->getDefaultDisplayContentLocked()Lcom/android/server/wm/DisplayContent;
+
+    move-result-object v0
+
+    if-eqz v0, :oui
+
+    invoke-virtual {v0}, Lcom/android/server/wm/DisplayContent;->getDisplayPolicy()Lcom/android/server/wm/DisplayPolicy;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/android/server/wm/DisplayPolicy;->getNotificationShade()Lcom/android/server/wm/WindowState;
+
+    move-result-object v0
+
+    if-eqz v0, :oui
+
+    invoke-virtual {v0}, Lcom/android/server/wm/WindowState;->isDrawn()Z
+
+    move-result v0
+
+    if-nez v0, :non
+
+    :oui
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v0
+
+    const-wide/32 v2, 0x3a980
+
+    cmp-long v4, v0, v2
+
+    if-gtz v4, :non
+
+    const/4 v5, 0x1
+
+    :non
+    return v5
+.end method
+
+.method public halkFin()V
+    .locals 8
+
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v0
+
+    iget-wide v2, p0, @W@->mHalkDebut:J
+
+    const-wide/16 v4, 0x0
+
+    cmp-long v6, v2, v4
+
+    if-ltz v6, :fini
+
+    if-nez v6, :suite
+
+    iput-wide v0, p0, @W@->mHalkDebut:J
+
+    move-wide v2, v0
+
+    :suite
+    sub-long v2, v0, v2
+
+    const-wide/32 v4, 0xafc8
+
+    cmp-long v6, v2, v4
+
+    if-gtz v6, :pret
+
+    invoke-virtual {p0}, @W@->getDefaultDisplayContentLocked()Lcom/android/server/wm/DisplayContent;
+
+    move-result-object v6
+
+    if-eqz v6, :attend
+
+    invoke-virtual {v6}, Lcom/android/server/wm/DisplayContent;->getDisplayPolicy()Lcom/android/server/wm/DisplayPolicy;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Lcom/android/server/wm/DisplayPolicy;->getStatusBar()Lcom/android/server/wm/WindowState;
+
+    move-result-object v6
+
+    if-eqz v6, :attend
+
+    iget-object v6, p0, @W@->mPolicy:Lcom/android/server/policy/WindowManagerPolicy;
+
+    invoke-interface {v6}, Lcom/android/server/policy/WindowManagerPolicy;->isKeyguardShowingAndNotOccluded()Z
+
+    move-result v6
+
+    if-eqz v6, :pret
+
+    iget-wide v2, p0, @W@->mHalkVu:J
+
+    const-wide/16 v4, 0x0
+
+    cmp-long v6, v2, v4
+
+    if-nez v6, :vu
+
+    iput-wide v0, p0, @W@->mHalkVu:J
+
+    goto :attend
+
+    :vu
+    sub-long v2, v0, v2
+
+    const-wide/16 v4, 0x1f40
+
+    cmp-long v6, v2, v4
+
+    if-gtz v6, :pret
+
+    :attend
+    iget-object v6, p0, @W@->mH:Lcom/android/server/wm/WindowManagerService$H;
+
+    const/16 v7, 0x17
+
+    const-wide/16 v4, 0x3e8
+
+    invoke-virtual {v6, v7, v4, v5}, Lcom/android/server/wm/WindowManagerService$H;->sendEmptyMessageDelayed(IJ)Z
+
+    return-void
+
+    :pret
+    const-wide/16 v2, -0x1
+
+    iput-wide v2, p0, @W@->mHalkDebut:J
+
+    :try_a
+    iget-object v6, p0, @W@->mActivityManager:Landroid/app/IActivityManager;
+
+    invoke-interface {v6}, Landroid/app/IActivityManager;->bootAnimationComplete()V
+    :try_b
+    .catch Landroid/os/RemoteException; {:try_a .. :try_b} :erreur
+
+    :fini
+    return-void
+
+    :erreur
+    move-exception v6
+
+    return-void
+.end method
+""".replace('@W@', W); open(f, 'w').write(t); faits.add(f[len(D) + 1:].split('/')[0]); print('corrige :', w, 'fin du demarrage', file=sys.stderr)
 elif nom == 'DocumentsUI.apk':
     # selection a la souris commencee dans un dossier vide
     b = '    iget-object v0, p0, Landroidx/recyclerview/selection/GridModel;->mRelPointer:Landroidx/recyclerview/selection/GridModel$RelativePoint;\n'
