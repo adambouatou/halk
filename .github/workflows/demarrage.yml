@@ -4,7 +4,7 @@ permissions: { contents: write, actions: read }
 concurrency: { group: demarrage, cancel-in-progress: true }
 jobs:
   demarrage:
-    strategy: { fail-fast: false, matrix: { n: [1, 2, 3] } }
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4] } }
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -13,7 +13,7 @@ jobs:
         with: { path: sortie-interface/android-tout.jar, key: android-tout-1 }
       - uses: actions/download-artifact@v4
         with: { name: HALK-cle-USB, run-id: 52556754173, github-token: "${{ github.token }}", path: . }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb >/dev/null; df -h .; COMPARE=1 SANS_PROFIL=1 bash composants/interface/mesure/demarrage.sh
+      - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb >/dev/null; df -h .; [ ${{ matrix.n }} = 4 ] && export SANS_VITESSE=1 || export COMPARE=1 SANS_PROFIL=1; bash composants/interface/mesure/demarrage.sh
       - if: always()
         run: |
           cd rapport; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm "demarrage ${{ github.run_id }} ${{ github.sha }}"
