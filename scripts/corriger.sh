@@ -18,6 +18,6 @@ assert not dex, dex
 P
   [ $n = services.jar ] && cp "$X/$n" services-origine.jar; "$B/zipalign" -f -p 4 "$X/r" "$X/z"
   sudo install -o 0 -g 0 -m 644 "$X/z" "$f"; d=$(dirname "$f")/oat; if sudo test -d "$d"; then if [ $n = services.jar ]; then sudo find "$d" -name 'services.*' -type f -print -delete; else sudo find "$d" -type f -delete; fi; fi; [ $n = services.jar ] || echo "$f $c" >> corriges.txt; echo "$n : corrige"; done
-# videos : le decodeur trouvait d'abord la version ARM d'une bibliotheque (celle des applications de telephone) et s'arretait ; la bonne version est mise devant
-v=android.hardware.graphics.mapper@2.0.so; sudo install -o 0 -g 0 -m 644 "$A/system/lib64/$v" "$A/system/vendor/lib64/$v"
+# videos : le decodeur trouvait d'abord la version ARM de ces bibliotheques (celle des applications de telephone) et s'arretait ; la bonne version est mise devant
+for v in android.hardware.graphics.{common@1.0,common@1.1,mapper@2.0,mapper@2.1} libbase libc++ libcgrouprc libcutils libhardware libhidlbase liblog libprocessgroup libsync libutils libvndksupport; do sudo test -e "$A/system/vendor/lib64/$v.so" || sudo install -o 0 -g 0 -m 644 "$A/system/lib64/$v.so" "$A/system/vendor/lib64/$v.so"; done
 echo "ANDROID CORRIGE"
