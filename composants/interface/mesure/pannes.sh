@@ -64,3 +64,4 @@ K
 # base 2
 # fenetre vide
 # numero d'urgence
+# applications
