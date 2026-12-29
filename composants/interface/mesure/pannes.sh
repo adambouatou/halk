@@ -48,7 +48,7 @@ def retouche(): u=re.findall(r'_id=(\d+)',sh('content query --uri content://medi
 essai('retouche d une photo',retouche); note(devant()=='com.android.gallery3d','retouche : la page reste ouverte',devant())
 # signatures : une application signee avec la cle d'essai publique ne doit rien obtenir
 note('com.android.shell' in sh('pm list packages com.android.shell'),'gestionnaire de paquets actif'); c=sh('dumpsys package org.halk.shell | grep -m1 -A2 signatures; dumpsys package android | grep -m1 signatures'); print(c)
-open('rapport/logcat.txt','w').write(sh('logcat -d')); open('rapport/seinfo.txt','w').write(sh('ps -AZ | grep -E "platform_app|system_app|mediaprovider|network_stack|halk"'))
+open('rapport/logcat.txt','w').write(sh('logcat -d')); open('rapport/seinfo.txt','w').write(sh('logcat -d -b crash')+sh('ps -AZ | grep -E "platform_app|system_app|mediaprovider|network_stack|halk"'))
 P
 cat > essai-cle.sh <<'K'
 # une petite application signee avec la cle publique d'AOSP demande un droit reserve au systeme
