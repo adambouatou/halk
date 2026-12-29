@@ -4,7 +4,7 @@ permissions: { contents: write, actions: read }
 concurrency: { group: demarrage, cancel-in-progress: true }
 jobs:
   demarrage:
-    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4] } }
+    strategy: { fail-fast: false, matrix: { n: [4] } }
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
