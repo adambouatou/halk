@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verifie sans_sse4.py : chaque instruction est executee pour de vrai puis dans sa forme remplacee, sur des milliers de valeurs au hasard ; registres, drapeaux, memoire et pile doivent etre identiques."""
 import os, random, subprocess, sys
-random.seed(7); D = os.path.dirname(os.path.abspath(__file__)); W = sys.argv[1]; os.makedirs(W, exist_ok=True)
+random.seed(26); D = os.path.dirname(os.path.abspath(__file__)); W = sys.argv[1]; os.makedirs(W, exist_ok=True)
 G = 'rax rcx rdx rbx rbp rsi rdi r8 r9 r10 r11 r12 r13 r14 r15'.split(); d32 = lambda r: 'e' + r[1:] if r[1] in 'abcds' and r[-1] in 'xpi' and not r[1].isdigit() else r + 'd'
 b8 = lambda r: {'rax': 'al', 'rcx': 'cl', 'rdx': 'dl', 'rbx': 'bl', 'rbp': 'bpl', 'rsi': 'sil', 'rdi': 'dil'}.get(r, r + 'b')
 X = [f'%xmm{i}' for i in range(16)]
@@ -23,6 +23,8 @@ for op in xx:
 for op, n in (('blendps', 16), ('blendpd', 4), ('pblendw', 256), ('insertps', 256)):
     for i in range(n if n < 32 else 60):
         i = i if n < 32 else random.randrange(n); a, b = random.choice(X), random.choice(X); cas(f'{op} ${i},', a, b); p, m, _r = mem(); cas(f'{op} ${i},', m, b, p)
+for op in ('roundss', 'roundsd', 'roundps', 'roundpd'):
+    for v in (1, 2, 3, 4, 9, 10, 11, 12) * 4: a, b = random.choice(X), random.choice(X); cas(f'{op} ${v},', a, b); p, m, _r = mem(); cas(f'{op} ${v},', m, b, p)
 for op, n, f in (('pextrb', 16, d32), ('pextrd', 4, d32), ('pextrq', 2, str), ('extractps', 4, d32), ('pextrw', 8, None)):
     for i in list(range(n)) * 3:
         if f: cas(f'{op} ${i},', random.choice(X), '%' + f(random.choice(G)))
@@ -38,6 +40,7 @@ def corps(k):
     if k % 3 == 0 and not p: l += [T[random.randrange(len(T))] for _ in range(0)]
     if k % 4 == 1 and not p: l += ['popcntq %rdi,%rdi', 'pmulld %xmm5,%xmm6', 'ptest %xmm6,%xmm7']
     if k % 4 == 2: l += ['movaps %xmm1,%xmm15', 'xorps %xmm14,%xmm14', 'mov %rsi,%r11'] # rend des registres libres
+    if k % 8 == 4 and not p: l += ['popcntl %esi,%eax', 'jz 1f', '1: nop'] # rien ne peut suivre : l'instruction d'avant doit partir avec
     if k % 4 == 3: l += ['lea Z(%rip),%r8']
     return p + '\n '.join(l)
 S = ['.text']

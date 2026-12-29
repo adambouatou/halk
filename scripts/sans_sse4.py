@@ -254,7 +254,36 @@ def popcnt(c, i):
     else: c.rri(C.IMUL_R32_RM32_IMM32, d, d, 0x01010101); c.ri(sh, d, 24)
     c.rr(C.TEST_RM32_R32, g32(D), g32(D))
 
-FAIT = {'PTEST_XMM_XMMM128': ptest, 'PBLENDVB_XMM_XMMM128': selon_xmm0('b'), 'BLENDVPS_XMM_XMMM128': selon_xmm0('ps'), 'BLENDVPD_XMM_XMMM128': selon_xmm0('pd'),
+def arrondi(genre):
+    simple = genre[1] == 's'; seul = genre[0] == 's'; n = 4 if simple else 8; f = '<4I' if simple else '<2Q'; q = lambda v: struct.pack(f, *[v] * (16 // n))
+    signe = q(1 << (8 * n - 1)); un = q(0x3F800000 if simple else 0x3FF0000000000000); grand = q(0x4B000000 if simple else 0x4330000000000000)
+    K = {k: getattr(C, f'{k}P{genre[1].upper()}_XMM_XMMM128') for k in ('ADD', 'SUB')}; CMP = getattr(C, f'CMPP{genre[1].upper()}_XMM_XMMM128_IMM8')
+    def f(c, i):
+        d = i.op0_register; v = i.immediate8 & 7; mode = 4 if v & 4 else v
+        if mode == 0: raise Rien # au plus proche quel que soit le reglage : rare, laisse au noyau
+        x = c.x()
+        if i.op1_kind != OpKind.MEMORY: c.mov(x, i.op1_register)
+        elif seul: c.rm(C.MOVSS_XMM_XMMM32 if simple else C.MOVSD_XMM_XMMM64, x, Mem(i))
+        else: c.rm(C.MOVDQA_XMM_XMMM128, x, Mem(i))
+        if seul: c.xx('pand', x, masque(lambda j: j < n)) # la voisine ne doit rien declencher
+        k = c.x(); r = c.x(); m = c.x()
+        c.mov(k, x); c.xx('pand', k, signe); c.xx('por', k, grand); c.mov(r, x); c.rr(K['ADD'], r, k); c.rr(K['SUB'], r, k) # entier le plus proche
+        if mode in (1, 2): # vers le bas : r > x, enlever 1 ; vers le haut : r < x, ajouter 1
+            if mode == 1: c.mov(m, x); c.rri(CMP, m, r, 1)
+            else: c.mov(m, r); c.rri(CMP, m, x, 1)
+            c.xx('pand', m, un); c.rr(K['SUB' if mode == 1 else 'ADD'], r, m)
+        elif mode == 3: # vers zero : compare sans les signes
+            a = c.x(); c.mov(a, x); c.xx('por', a, signe); c.mov(m, r); c.xx('por', m, signe); c.rri(CMP, m, a, 1); c.xx('pand', m, un); c.mov(a, x); c.xx('pand', a, signe); c.xx('por', m, a)
+            # la ou rien n'est a enlever, m ne vaut que le signe : -0 ou 0, sans effet
+            c.rr(K['SUB'], r, m)
+        c.mov(k, x); c.xx('pand', k, signe); c.xx('por', r, k) # le signe d'un zero est garde
+        c.mov(k, x); c.xx('pand', k, bytes(a ^ b for a, b in zip(signe, b'\xff' * 16))); c.rr(C.MOVDQA_XMM_XMMM128, m, k); c.k(C.MOVDQU_XMM_XMMM128, k, grand); c.rri(CMP, m, k, 1) # m : assez petit pour avoir une partie decimale
+        c.rr(C.PXOR_XMM_XMMM128, k, k); c.rr(K['ADD'], x, k); c.xx('pand', r, m); c.xx('pandn', m, x); c.xx('por', r, m)
+        if seul: c.rr(C.MOVSS_XMM_XMMM32 if simple else C.MOVSD_XMM_XMMM64, d, r)
+        else: c.mov(d, r)
+    return f
+
+FAIT = {'ROUNDSS_XMM_XMMM32_IMM8': arrondi('ss'), 'ROUNDSD_XMM_XMMM64_IMM8': arrondi('sd'), 'ROUNDPS_XMM_XMMM128_IMM8': arrondi('ps'), 'ROUNDPD_XMM_XMMM128_IMM8': arrondi('pd'), 'PTEST_XMM_XMMM128': ptest, 'PBLENDVB_XMM_XMMM128': selon_xmm0('b'), 'BLENDVPS_XMM_XMMM128': selon_xmm0('ps'), 'BLENDVPD_XMM_XMMM128': selon_xmm0('pd'),
     'PCMPEQQ_XMM_XMMM128': pcmpeqq, 'PCMPGTQ_XMM_XMMM128': pcmpgtq, 'PACKUSDW_XMM_XMMM128': packusdw, 'PMULDQ_XMM_XMMM128': pmuldq, 'PMULLD_XMM_XMMM128': pmulld, 'MOVNTDQA_XMM_M128': alignee,
     'BLENDPS_XMM_XMMM128_IMM8': fixe(4), 'BLENDPD_XMM_XMMM128_IMM8': fixe(8), 'PBLENDW_XMM_XMMM128_IMM8': fixe(2),
     'PEXTRB_R32M8_XMM_IMM8': pextr(1), 'PEXTRB_R64M8_XMM_IMM8': pextr(1), 'PEXTRW_R32M16_XMM_IMM8': pextr(2), 'PEXTRW_R64M16_XMM_IMM8': pextr(2), 'PEXTRD_RM32_XMM_IMM8': pextr(4), 'PEXTRQ_RM64_XMM_IMM8': pextr(8), 'EXTRACTPS_RM32_XMM_IMM8': pextr(4), 'EXTRACTPS_R64M32_XMM_IMM8': pextr(4),
@@ -318,22 +347,24 @@ def traite(chemin, bilan):
             # instructions SSE4 qui se suivent : un seul saut. Les suivantes restent en place, au cas ou un saut calcule y mene.
             j = k + 1
             while j < len(L) and j < k + 24 and est_sse4(L[j]) and L[j].code in FAIT and L[j].ip not in cibles: j += 1
-            suite = []; place = i.len
+            suite = []; avant = []; place = i.len
             if place < 5: # il manque un octet pour le saut : l'instruction suivante part avec
                 if j == k + 1:
                     if j < len(L) and L[j].ip not in cibles and not table and L[j].flow_control == FlowControl.NEXT and not est_sse4(L[j]): suite = [L[j]]; place += L[j].len
                 elif not table: place += L[k + 1].len
+                if place < 5 and k and not table and i.ip not in cibles and i.ip != a and L[k - 1].flow_control == FlowControl.NEXT and L[k - 1].ip not in vus and not est_sse4(L[k - 1]) and L[k - 1].next_ip == i.ip: avant = [L[k - 1]]; place += L[k - 1].len; suite = []
                 if place < 5: reste += j - k; k = j; continue
-            sites.append((i.ip, place, L[k:j], suite, L[j + len(suite):])); vus.update(x.ip for x in L[k:j + len(suite)]); k = j + len(suite)
+            sites.append(((avant or L[k:])[0].ip, place, L[k:j], avant, suite, L[j + len(suite):])); vus.update(x.ip for x in L[k - len(avant):j + len(suite)]); k = j + len(suite)
     if not sites: return (0, reste, 0)
     pool = {}; POOL = 4096
     def const(v):
         if v not in pool: pool[v] = base + 16 * len(pool); assert len(pool) * 16 <= POOL
         return pool[v]
     E = Encoder(64); corps = bytearray(); n = 0
-    for ip, place, groupe, suite, apres in sites:
+    for ip, place, groupe, avant, suite, apres in sites:
         depart = base + POOL + len(corps); pc = depart; morceau = bytearray(); fait = 0
         try:
+            for x in avant: pc += E.encode(x, pc); morceau += E.take_buffer()
             for z, i in enumerate(groupe):
                 c = Code_(ip, const, vivants(groupe[z + 1:] + suite + apres))
                 for q in range(i.op_count):

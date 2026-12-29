@@ -4,7 +4,7 @@
 #include <string.h>
 #include <stdint.h>
 static uint64_t g=88172645463325252ull; static uint64_t al(void){ g^=g<<13; g^=g>>7; g^=g<<17; return g; }
-static uint64_t val(void){ static const uint64_t S[]={0,~0ull,0x8000000080000000ull,0x7fffffff7fffffffull,0x00ff00ff00ff00ffull,0x8000000000000000ull,1,0x0000ffff00010000ull,0x3f8000004b000000ull}; uint64_t a=al(); return a%5<2?S[(a>>8)%9]:a%5==2?al()&al()&al():al(); }
+static uint64_t val(void){ static const uint64_t S[]={0,~0ull,0x8000000080000000ull,0x7fffffff7fffffffull,0x00ff00ff00ff00ffull,0x8000000000000000ull,1,0x0000ffff00010000ull,0x3f8000004b000000ull,0xbf000000be99999aull,0x4afffffdcafffffdull,0x3fe0000000000000ull,0xbfe0000000000000ull,0xc33000000000000full,0x7fa000017fc00001ull,0x7ff0000000000001ull,0x4012000040200000ull,0xc0091eb851eb851full}; uint64_t a=al(); return a%5<2?S[(a>>8)%18]:a%5==2?al()&al()&al():al(); }
 int main(int c,char**v){ void*a=dlopen(v[1],RTLD_NOW|RTLD_LOCAL),*b=dlopen(v[2],RTLD_NOW|RTLD_LOCAL); if(!a||!b){puts(dlerror());return 2;} int n=*(int*)dlsym(a,"nb"),N=atoi(v[4]),bad=0; uint8_t*A=((uint8_t*(*)(void))dlsym(a,"adr"))(),*B=((uint8_t*(*)(void))dlsym(b,"adr"))();
  char*noms[20000]; FILE*f=fopen(v[3],"r"); static char l[20000][120]; for(int i=0;i<n;i++) if(fgets(l[i],120,f)) noms[i]=l[i];
  for(int k=0;k<n;k++){ char s[16]; sprintf(s,"t%d",k); void(*p)(void)=dlsym(a,s),(*q)(void)=dlsym(b,s); int raison=0; for(int t=0;t<N&&!raison;t++){ uint64_t*E=(uint64_t*)A; for(int i=0;i<128;i++) E[i]=val(); uint64_t*Z=(uint64_t*)(A+2048); for(int i=0;i<32;i++) Z[i]=val(); if(t%7==0) memcpy(E+34,E+32,16); if(t%11==0) memset(E+32,0,256);
