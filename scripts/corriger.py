@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Corrections du code d'Android : chaque correction remplace un passage precis, trouve une seule fois ; sinon la fabrication s'arrete.
+usage : corriger.py <nom> <dossier apktool>        affiche les dossiers smali modifies (rien si deja corrige)"""
+import glob, sys
+nom, D = sys.argv[1:]
+faits = set()
+def corrige(classe, debut, change):
+    f = glob.glob(f'{D}/smali*/{glob.escape(classe)}.smali'); assert len(f) == 1, (classe, f); f = f[0]; s = open(f).read(); assert s.count(debut) == 1, debut; i = s.index(debut); j = s.index('.end method', i); m = s[i:j]
+    if 'halk' in m or '0xb07' in m: return
+    n = change(m); assert n != m; open(f, 'w').write(s[:i] + n + s[j:]); faits.add(f[len(D) + 1:].split('/')[0]); print('corrige :', classe, file=sys.stderr)
+def un(m, a, b): assert m.count(a) == 1, a; return m.replace(a, b)
+if nom == 'services.jar':
+    # reseau filaire : si l'application prevenue est arretee ou se trompe, son erreur ne doit pas arreter tout Android
+    def filaire(m):
+        m = un(m, '.catch Landroid/os/RemoteException;', '.catch Ljava/lang/Exception;'); k = m.index('    move-exception p1'); l = m.index('\n', k)
+        return m[:l] + '\n\n    const-string p2, "halk : application prevenue du reseau filaire absente"\n\n    const-string v0, "BlissEthernetService"\n\n    invoke-static {v0, p2, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I\n\n    return-void\n'
+    corrige('org/blissos/server/ethernet/BlissEthernetService$1$1', '.method public onAvailabilityChanged(Ljava/lang/String;Z)V', filaire)
+    # partage de connexion par USB : un ordinateur n'a pas ce port ; la demande est ignoree au lieu d'arreter Android
+    def usb(m):
+        i = m.index('    if-eqz v0, :cond_0\n'); fin = 'Preconditions;->checkState(Z)V\n'; j = m.index(fin, i) + len(fin)
+        return m[:i] + '    if-eqz v0, :halk\n' + m[j:] + '\n    :halk\n    return-void\n'
+    corrige('com/android/server/usb/UsbService', '.method public setCurrentFunctions(J)V', usb)
+elif nom == 'DocumentsUI.apk':
+    # clic droit dans le vide de la colonne de gauche
+    a = '    iget-object p2, p0, Lcom/android/documentsui/sidebar/RootsFragment;->mAdapter:Lcom/android/documentsui/sidebar/RootsAdapter;\n'
+    corrige('com/android/documentsui/sidebar/RootsFragment', '.method private onRightClick(', lambda m: un(m, a, '    if-gez p1, :halk\n\n    const/4 p0, 0x0\n\n    return p0\n\n    :halk\n' + a))
+elif nom == 'Settings.apk':
+    # pages Batterie et Urgence : elles demandent des applications absentes de HALK
+    a = '    invoke-virtual {v1, v0, v2, p0}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V\n'
+    corrige('com/android/settings/fuelgauge/PowerUsageAdvanced', '.method public onResume()V', lambda m: un(m, a, '    :halk_a\n' + a + '    :halk_b\n    .catch Ljava/lang/SecurityException; {:halk_a .. :halk_b} :halk_c\n\n    goto :cond_0\n\n    :halk_c\n    move-exception v0\n'))
+    def urgence(m):
+        k = m.index('Landroid/content/ContentResolver;->call('); i = m.rindex('\n', 0, k) + 1; r = m.index('\n', m.index('    move-result-object p0', k)) + 1
+        return m[:i] + '    :halk_a\n' + m[i:r] + '    :halk_b\n    .catch Ljava/lang/IllegalArgumentException; {:halk_a .. :halk_b} :halk_c\n' + m[r:] + '\n    :halk_c\n    move-exception v0\n\n    const/4 v0, 0x0\n\n    return v0\n'
+    for t in ('Gesture', 'GestureSound'): corrige('com/android/settingslib/emergencynumber/EmergencyNumberUtils', f'.method public getEmergency{t}Enabled()Z', urgence)
+elif nom == 'Gallery2.apk':
+    # photo regardee : plein ecran entier, barre des taches comprise ; un clic la fait revenir
+    corrige('com/android/gallery3d/ui/GLRootView', '.method public setLightsOutMode(Z)V', lambda m: un(m, '    const/16 v0, 0x105\n', '    const/16 v0, 0xb07\n'))
+else: sys.exit('inconnu : ' + nom)
+if faits: print('\n'.join(sorted(faits)))

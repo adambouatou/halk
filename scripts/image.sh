@@ -46,6 +46,7 @@ W=$(mktemp -d); curl -fsSL --retry 5 -o $W/f.tar.bz2 http://archive.ubuntu.com/u
 sudo install -o 0 -g 2000 -m 755 $W/fwcutter arbre/system/bin/halk-fwcutter; sudo install -o 0 -g 2000 -m 755 scripts/b43.sh arbre/system/bin/halk-b43; sudo install -o 0 -g 2000 -m 755 scripts/barre.sh arbre/system/bin/halk-barre; sudo install -o 0 -g 2000 -m 755 scripts/veille.sh arbre/system/bin/halk-veille
 bash scripts/capot.sh
 bash scripts/interface.sh construire > $R/interface.txt 2>&1; bash scripts/interface.sh poser arbre
+bash scripts/corriger.sh arbre
 convert -size 1024x640 gradient:'#17465a'-'#0a1a24' -quality 88 fond.jpg; sudo install -m 644 fond.jpg arbre/system/etc/halk-fond.jpg; sudo install -m 644 scripts/halk-composants.xml arbre/system/etc/sysconfig/halk-composants.xml
 sudo install -o 0 -g 2000 -m 755 scripts/temps.sh arbre/system/bin/halk-temps
 sudo tee -a arbre/system/build.prop < scripts/halk.prop >/dev/null
@@ -55,6 +56,7 @@ sudo sed -i -E 's#exec u:r:init:s0 -- /system/bin/logwrapper /system/bin/sh /sys
 # alsa_ctl : verrou deplace dans le dossier de HALK (meme longueur ; pas a cote de ses reglages, ou il se bloquerait lui-meme), le dossier d'essai d'adb lui est interdit
 for f in $(sudo find arbre/system -name alsa_ctl -type f); do sudo grep -c -a '/data/local/tmp' $f; sudo sed -i 's#/data/local/tmp#/data/halk/////#g' $f; echo "verrou deplace : $f"; done
 sudo sed -i '/^service btattach /,/^$/{/seclabel/d}' arbre/init.*.rc; sudo grep -A5 '^service btattach' arbre/init.*.rc
+bash scripts/signature.sh arbre
 bash scripts/regles.sh arbre
 rm -f img/system.img; sudo mkfs.erofs -zlz4hc,9 -C16384 --file-contexts=etiquettes.fc img/system.img arbre >/dev/null; ls -la img | tee -a "$R/taille_avant.txt"
 # disque amorcable : MBR, FAT32 (GRUB pour BIOS, UEFI 64 et UEFI 32, noyau), ext4 (Android et donnees)
@@ -72,6 +74,6 @@ configfile /grub/grub.cfg' > g.cfg
 for x in x86_64-efi:BOOTX64 i386-efi:BOOTIA32; do grub-mkstandalone -O ${x%:*} --install-modules="part_msdos part_gpt fat search search_fs_file configfile linux normal all_video gfxterm font echo test sleep reboot halt smbios video video_bochs video_cirrus" --modules="part_msdos fat" -o ${x#*:}.EFI "boot/grub/grub.cfg=g.cfg"; sudo cp ${x#*:}.EFI b/EFI/BOOT/; done
 df -h b d; sudo umount b d; sudo losetup -d "$L"; ls -la img
 
-[ -f scripts/sans-preparation ] || bash scripts/preparer.sh || echo "PREPARATION EN ECHEC : image non preparee"
+[ -f scripts/sans-preparation ] || bash scripts/preparer.sh || { echo "PREPARATION EN ECHEC"; exit 1; }
 [ -f scripts/sans-preparation ] || bash scripts/premier.sh || echo "PREMIER DEMARRAGE NON FAIT : image livree telle quelle"
 sudo rm -rf arbre
