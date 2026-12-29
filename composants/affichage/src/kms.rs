@@ -228,6 +228,8 @@ impl Ecran {
     /// Choisit l'instant d'affichage. Pendant un mouvement, chaque image suit la precedente d'exactement un battement.
     /// Si la machine a manque une image, on garde ensuite une image de reserve : un retard passager ne se voit plus.
     /// Une petite zone (souris) hors mouvement part tout de suite.
+    /// Premier instant, apres `m`, ou l'ecran peut changer d'image.
+    pub fn prochain_battement(&self, m: i64) -> i64 { if m < self.dernier + self.periode { self.dernier + self.periode } else { battement(m, self.periode, self.phase) } }
     fn rythme(&mut self, zones: &[Rect], arrivee: i64, rang: u32, temps: &[i64; 5]) {
         let aire: i64 = zones.iter().map(|r| (r.droite - r.gauche) as i64 * (r.bas - r.haut) as i64).sum();
         let (m, per) = (maintenant(), self.periode);

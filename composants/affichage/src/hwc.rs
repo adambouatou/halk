@@ -293,8 +293,10 @@ impl Sortie {
         let cadence = Arc::new(Mutex::new(String::new())); let cadence2 = cadence.clone();
         // fil qui affiche, au rythme de l'ecran
         std::thread::spawn(move || { prioritaire("ecran", 4); let mut n = 0u64; let mut apres: Option<Envoi> = None; while let Some(m) = apres.take().or_else(|| rx.recv().ok()) { match m { Envoi::Image(t, z, a, k, q) => {
-            // un mouvement ne part que lorsque sa deuxieme image est prete : la suite garde alors une image d'avance. Une machine rapide n'attend rien.
-            if k == 1 { apres = rx.recv_timeout(std::time::Duration::from_nanos(per as u64 * 3 / 2)).ok(); }
+            // un mouvement ne part que si sa deuxieme image est prete, ou si elle le sera a coup sur au battement suivant (elle demande au plus deux fois et demie le temps de la premiere) : aucune image n'est perdue, et une machine assez rapide n'attend rien.
+            if k == 1 { let (m, dessin) = (maintenant(), q[3] - q[1]); let v = e.prochain_battement(m); let recoit = |d: i64| rx.recv_timeout(std::time::Duration::from_nanos(d.max(0) as u64)).ok();
+                apres = recoit(v - per / 16 - m); if apres.is_none() && dessin * 5 / 2 > v - m + per * 4 / 5 { apres = recoit(per); }
+                let f = maintenant(); let deux = match &apres { Some(Envoi::Image(_, _, _, 2, r)) => (r[3] - r[1]) / 1000, _ => -1 }; trace(&format!("depart : etat {} us, attente {} us, dessins {} et {deux} us, image 2 attendue {} us", (q[1] - a) / 1000, (m - q[3]) / 1000, dessin / 1000, (f - m) / 1000)); }
             e.envoyer(&t, &z, a, k, &q); n += 1; if n % 50 == 0 { *verrou(&cadence2) = e.cadence(); } } Envoi::Marche(v, r) => { e.alimenter(v); let _ = r.send(()); } } } });
         // fil qui dessine
         std::thread::spawn(move || {

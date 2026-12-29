@@ -29,3 +29,4 @@ for n,c in (('logcat','logcat -d'),('sf','dumpsys SurfaceFlinger'),('fenetres','
 sh('uiautomator dump /data/local/tmp/u.xml'); open('rapport/accessibilite.xml','w').write(sh('cat /data/local/tmp/u.xml'))
 P
 kill $P; grep -hE " HALK +:|AndroidRuntime|avc:  denied" rapport/logcat.txt rapport/logcat-1.txt | sort -u | cut -c1-260 | tail -120 > rapport/essentiel.txt; note "plantages $(grep -c 'FATAL EXC' rapport/logcat.txt)"
+# signature
