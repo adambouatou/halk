@@ -1,0 +1,29 @@
+--------- beginning of crash
+12-29 19:44:27.801  3253  3253 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 19:44:27.801  3253  3253 E AndroidRuntime: PID: 3253
+12-29 19:44:27.801  3253  3253 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.registerUiTestAutomationService(android.os.IBinder, android.accessibilityservice.IAccessibilityServiceClient, android.accessibilityservice.AccessibilityServiceInfo, int)' on a null object reference
+12-29 19:44:27.801  3253  3253 E AndroidRuntime: 	at android.app.UiAutomationConnection.registerUiTestAutomationServiceLocked(UiAutomationConnection.java:532)
+12-29 19:44:27.801  3253  3253 E AndroidRuntime: 	at android.app.UiAutomationConnection.connect(UiAutomationConnection.java:109)
+12-29 19:44:27.801  3253  3253 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:324)
+12-29 19:44:27.801  3253  3253 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:276)
+12-29 19:44:27.801  3253  3253 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:31)
+12-29 19:44:27.801  3253  3253 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+12-29 19:44:27.801  3253  3253 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-29 19:44:27.801  3253  3253 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-29 19:44:27.801  3253  3253 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:355)
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: Error reporting crash
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:571)
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService(IServiceManager.java:416)
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:63)
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:335)
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:134)
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4440)
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4437)
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:43)
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:4428)
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:156)
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+12-29 19:44:27.803  3253  3253 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2200)
