@@ -20,7 +20,13 @@ if nom == 'services.jar':
         i = m.index('    if-eqz v0, :cond_0\n'); fin = 'Preconditions;->checkState(Z)V\n'; j = m.index(fin, i) + len(fin)
         return m[:i] + '    if-eqz v0, :halk\n' + m[j:] + '\n    :halk\n    return-void\n'
     corrige('com/android/server/usb/UsbService', '.method public setCurrentFunctions(J)V', usb, lambda m: 'checkState' not in m)
+    # application ouverte pendant que l'image de depart d'une autre est deja retiree : Android refusait le lancement et l'application s'arretait
+    a = '    iget-object v5, p1, Lcom/android/server/wm/ActivityRecord;->mStartingSurface:Lcom/android/server/policy/WindowManagerPolicy$StartingSurface;\n\n    if-eqz v5, :cond_9\n'
+    corrige('com/android/server/wm/ActivityRecord', '.method private transferStartingWindow(', lambda m: un(m, a, a + '\n    invoke-virtual {v0}, Lcom/android/server/wm/WindowState;->getParent()Lcom/android/server/wm/WindowContainer;\n\n    move-result-object v5\n\n    if-nez v5, :halk\n\n    return v3\n\n    :halk\n'), lambda m: '->getParent()' in m)
 elif nom == 'DocumentsUI.apk':
+    # selection a la souris commencee dans un dossier vide
+    b = '    iget-object v0, p0, Landroidx/recyclerview/selection/GridModel;->mRelPointer:Landroidx/recyclerview/selection/GridModel$RelativePoint;\n'
+    corrige('androidx/recyclerview/selection/GridModel', '.method private updateModel()V', lambda m: un(m, b, '    iget-object v0, p0, Landroidx/recyclerview/selection/GridModel;->mRelOrigin:Landroidx/recyclerview/selection/GridModel$RelativePoint;\n\n    if-eqz v0, :halk_fin\n\n    invoke-direct {p0}, Landroidx/recyclerview/selection/GridModel;->isEmpty()Z\n\n    move-result v0\n\n    if-eqz v0, :halk\n\n    :halk_fin\n    return-void\n\n    :halk\n' + b), lambda m: 'isEmpty' in m)
     # clic droit dans le vide de la colonne de gauche
     a = '    iget-object p2, p0, Lcom/android/documentsui/sidebar/RootsFragment;->mAdapter:Lcom/android/documentsui/sidebar/RootsAdapter;\n'
     corrige('com/android/documentsui/sidebar/RootsFragment', '.method private onRightClick(', lambda m: un(m, a, '    if-gez p1, :halk\n\n    const/4 p0, 0x0\n\n    return p0\n\n    :halk\n' + a), lambda m: 'if-gez p1' in m)
@@ -28,6 +34,9 @@ elif nom == 'Settings.apk':
     # pages Batterie et Urgence : elles demandent des applications absentes de HALK
     a = '    invoke-virtual {v1, v0, v2, p0}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V\n'
     corrige('com/android/settings/fuelgauge/PowerUsageAdvanced', '.method public onResume()V', lambda m: un(m, a, '    :halk_a\n' + a + '    :halk_b\n    .catch Ljava/lang/SecurityException; {:halk_a .. :halk_b} :halk_c\n\n    goto :cond_0\n\n    :halk_c\n    move-exception v0\n'), lambda m: 'SecurityException' in m)
+    # page d'une application : sa ligne Batterie demande une application de Google absente
+    c = '    invoke-interface {v2, p0}, Lcom/android/settings/fuelgauge/PowerUsageFeatureProvider;->getBatteryHistory(Landroid/content/Context;)Ljava/util/Map;\n\n    move-result-object v2\n'
+    corrige('com/android/settings/fuelgauge/BatteryChartPreferenceController', '.method public static getBatteryLast24HrUsageData(', lambda m: un(m, c, '    :halk_a\n' + c + '    :halk_b\n    .catch Ljava/lang/RuntimeException; {:halk_a .. :halk_b} :halk_c\n\n    :halk_d\n') + '\n    :halk_c\n    move-exception v2\n\n    const/4 v2, 0x0\n\n    goto :halk_d\n', lambda m: '.catch Ljava/lang/RuntimeException;' in m)
     def urgence(m):
         k = m.index('Landroid/content/ContentResolver;->call('); i = m.rindex('\n', 0, k) + 1; r = m.index('\n', m.index('    move-result-object p0', k)) + 1
         return m[:i] + '    :halk_a\n' + m[i:r] + '    :halk_b\n    .catch Ljava/lang/IllegalArgumentException; {:halk_a .. :halk_b} :halk_c\n' + m[r:] + '\n    :halk_c\n    move-exception v0\n\n    const/4 v0, 0x0\n\n    return v0\n'

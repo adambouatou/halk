@@ -37,6 +37,14 @@ ouvre('images','image/png','.app.GalleryActivity'); time.sleep(12); note(not bar
 def video():
     sh('logcat -c'); ouvre('video','video/mp4','.app.MovieActivity'); time.sleep(8); photo('video-1'); time.sleep(1.5); photo('video-2'); d=sp.run('compare -metric AE rapport/video-1.png rapport/video-2.png null: 2>&1',shell=True,capture_output=True,text=True).stdout; l=sh('logcat -d'); note('gralloc-mapper' not in l and 'MediaPlayer: Error' not in l and float((re.findall(r'[\d.e+]+',d) or ['0'])[0])>5000,'video : elle se lit et bouge',d[:30])
 video(); time.sleep(3); note(not barre(),'video : barre effacee'); photo('video-plein-ecran'); clic(500,300); time.sleep(1.2); note(barre(),'video : un clic ramene la barre'); photo('video-clic'); time.sleep(7); note(not barre(),'video : la barre repart seule'); sh('input keyevent HOME'); time.sleep(3); note(barre(),'retour au bureau apres la video'); photo('fin')
+# page d'une application dans Parametres, selection a la souris dans un dossier vide, retouche d'une photo
+essai('page d une application, ligne Batterie',lambda: sh('am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:com.android.deskclock'))
+def vide():
+    sh('mkdir -p /sdcard/Vide'); sh('am start -W -a android.intent.action.VIEW -d content://com.android.externalstorage.documents/document/primary%3AVide -t vnd.android.document/directory -n com.android.documentsui/.files.FilesActivity'); time.sleep(5); b=lambda d:[{'type':'btn','data':{'button':'left','down':d}}]
+    qmp('input-send-event',events=abs_(500,300)+b(True)); [ (time.sleep(.05), qmp('input-send-event',events=abs_(500+20*k,300+10*k))) for k in range(12) ]; photo('selection'); qmp('input-send-event',events=b(False)); time.sleep(1)
+essai('selection a la souris dans un dossier vide',vide)
+def retouche(): u=re.findall(r'_id=(\d+)',sh('content query --uri content://media/external/images/media --projection _id')); sh(f'am start -W -a android.intent.action.EDIT -d content://media/external/images/media/{u[-1]} -t image/png -n com.android.gallery3d/.filtershow.FilterShowActivity --grant-read-uri-permission'); time.sleep(8)
+essai('retouche d une photo',retouche); note(devant()=='com.android.gallery3d','retouche : la page reste ouverte',devant())
 # signatures : une application signee avec la cle d'essai publique ne doit rien obtenir
 note('com.android.shell' in sh('pm list packages com.android.shell'),'gestionnaire de paquets actif'); c=sh('dumpsys package org.halk.shell | grep -m1 -A2 signatures; dumpsys package android | grep -m1 signatures'); print(c)
 open('rapport/logcat.txt','w').write(sh('logcat -d')); open('rapport/seinfo.txt','w').write(sh('ps -AZ | grep -E "platform_app|system_app|mediaprovider|network_stack|halk"'))
