@@ -39,9 +39,11 @@ final class Coeur {
     void redessine(Panneau p) { if (p == barre) { barre.envoie(); return; } if (p == null || p != ouvert && !(p == carte && carteVisible) || p.couche == null) return; float max = H - Barre.HAUTEUR - 8 - Style.HAUT; p.h = p.mesure(max); dessine(p); if (entrees != null) entrees.change(); }
     // --- ouvrir, fermer : un seul panneau a la fois
     void bascule(Panneau p) { if (groupe == null) return; if (ouvert == p) { ferme(); return; } ouvre(p); }
-    void ouvre(Panneau p) { long a = SystemClock.uptimeMillis(); if (ouvert != null) cache(ouvert); if (carteVisible && p != contexte) cacheCarte(); if (!p.pret) { p.ouvre(); prepare(p); } else if (p == rapide) { /* verifie apres le mouvement que rien n'a change entre-temps */ fil.removeCallbacks(etat); fil.postDelayed(etat, 260); } p.pret = false; ouvert = p; p.couche.visible(true); entrees.recoit(true); Log.i(T, "OUVRE " + p.couche.nom + " en " + (SystemClock.uptimeMillis() - a)); barre.envoie(); }
+    void ouvre(Panneau p) { long a = SystemClock.uptimeMillis(); if (ouvert != null) cache(ouvert); if (carteVisible && p != contexte) cacheCarte(); if (!p.pret) { p.ouvre(); prepare(p); } else if (p == rapide) { /* verifie apres le mouvement que rien n'a change entre-temps */ fil.removeCallbacks(etat); fil.postDelayed(etat, 260); } p.pret = false; ouvert = p; p.couche.visible(true); entrees.recoit(true); Log.i(T, "OUVRE " + p.couche.nom + " en " + (SystemClock.uptimeMillis() - a)); eclaire(); }
+    /** Le bouton de la barre s'eclaire deux images apres le depart du panneau : les premieres images du mouvement passent d'abord. */
+    private void eclaire() { fil.removeCallbacks(barreApres); fil.postDelayed(barreApres, 34); } private final Runnable barreApres = this::barreApres; private void barreApres() { barre.envoie(); }
     private void cache(Panneau p) { p.couche.visible(false); p.ferme(); Log.i(T, "FERME " + p.couche.nom); }
-    void ferme() { if (ouvert == null) return; Panneau p = ouvert; ouvert = null; cache(p); entrees.recoit(false); barre.envoie(); avance(); }
+    void ferme() { if (ouvert == null) return; Panneau p = ouvert; ouvert = null; cache(p); entrees.recoit(false); eclaire(); avance(); }
     /** Au repos, chaque panneau ferme est redessine tel qu'il s'ouvrira : l'ouverture n'a plus rien a dessiner. */
     private final Runnable avance = this::prets; private void prets() { for (Panneau p : new Panneau[]{menu, rapide, notifs}) if (!p.pret && p != ouvert && p.couche != null) { p.ouvre(); prepare(p); p.pret = true; } };
     private void avance() { fil.removeCallbacks(avance); fil.postDelayed(avance, 400); }
