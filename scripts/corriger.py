@@ -41,6 +41,14 @@ elif nom == 'Settings.apk':
         k = m.index('Landroid/content/ContentResolver;->call('); i = m.rindex('\n', 0, k) + 1; r = m.index('\n', m.index('    move-result-object p0', k)) + 1
         return m[:i] + '    :halk_a\n' + m[i:r] + '    :halk_b\n    .catch Ljava/lang/IllegalArgumentException; {:halk_a .. :halk_b} :halk_c\n' + m[r:] + '\n    :halk_c\n    move-exception v0\n\n    const/4 v0, 0x0\n\n    return v0\n'
     for t in ('Gesture', 'GestureSound'): corrige('com/android/settingslib/emergencynumber/EmergencyNumberUtils', f'.method public getEmergency{t}Enabled()Z', urgence, lambda m: 'IllegalArgumentException' in m)
+    def numero(m):
+        k = m.index('Landroid/content/ContentResolver;->call('); i = m.rindex('\n', 0, k) + 1; r = m.index('\n', m.index('    move-result-object p0', k)) + 1
+        return m[:i] + '    :halk_a\n' + m[i:r] + '    :halk_b\n    .catch Ljava/lang/IllegalArgumentException; {:halk_a .. :halk_b} :halk_c\n' + m[r:] + '\n    :halk_c\n    move-exception v0\n\n    const/4 v0, 0x0\n\n    return-object v0\n'
+    corrige('com/android/settingslib/emergencynumber/EmergencyNumberUtils', '.method private getEmergencyNumberOverride()', numero, lambda m: 'IllegalArgumentException' in m)
+    def reglage(m):
+        k = m.index('Landroid/content/ContentResolver;->call('); i = m.rindex('\n', 0, k) + 1; r = m.index('\n', k) + 1
+        return m[:i] + '    :halk_a\n' + m[i:r] + '    :halk_b\n    .catch Ljava/lang/IllegalArgumentException; {:halk_a .. :halk_b} :halk_c\n' + m[r:] + '\n    :halk_c\n    move-exception v0\n\n    return-void\n'
+    for t in ('EmergencyGestureEnabled(Z)V', 'EmergencyNumberOverride(', 'EmergencySoundEnabled(Z)V'): corrige('com/android/settingslib/emergencynumber/EmergencyNumberUtils', '.method public set' + t, reglage, lambda m: 'IllegalArgumentException' in m)
     # page du geste d'urgence : elle surveillait une application absente ; rien a surveiller, la demande est retiree
     corrige('com/android/settings/emergency/EmergencyGestureNumberOverridePreferenceController', '.method public onStart()V', lambda m: ''.join(l for l in m.splitlines(True) if 'ContentResolver;->registerContentObserver(' not in l), lambda m: 'registerContentObserver' not in m)
 elif nom == 'Gallery2.apk':
