@@ -6,7 +6,7 @@ nom, D = sys.argv[1:]
 faits = set()
 def corrige(classe, debut, change):
     f = glob.glob(f'{D}/smali*/{glob.escape(classe)}.smali'); assert len(f) == 1, (classe, f); f = f[0]; s = open(f).read(); assert s.count(debut) == 1, debut; i = s.index(debut); j = s.index('.end method', i); m = s[i:j]
-    if 'halk' in m or '0x307' in m: return
+    if 'halk' in m or '0xb07' in m: return
     n = change(m); assert n != m; open(f, 'w').write(s[:i] + n + s[j:]); faits.add(f[len(D) + 1:].split('/')[0]); print('corrige :', classe, file=sys.stderr)
 def un(m, a, b): assert m.count(a) == 1, a; return m.replace(a, b)
 if nom == 'services.jar':
@@ -34,6 +34,9 @@ elif nom == 'Settings.apk':
     for t in ('Gesture', 'GestureSound'): corrige('com/android/settingslib/emergencynumber/EmergencyNumberUtils', f'.method public getEmergency{t}Enabled()Z', urgence)
 elif nom == 'Gallery2.apk':
     # photo regardee : plein ecran entier, barre des taches comprise ; un clic la fait revenir
-    corrige('com/android/gallery3d/ui/GLRootView', '.method public setLightsOutMode(Z)V', lambda m: un(m, '    const/16 v0, 0x105\n', '    const/16 v0, 0x307\n'))
+    corrige('com/android/gallery3d/ui/GLRootView', '.method public setLightsOutMode(Z)V', lambda m: un(m, '    const/16 v0, 0x105\n', '    const/16 v0, 0xb07\n'))
+    # la barre d'outils des photos (partager, supprimer...) n'apparaissait jamais sur un ordinateur sans ecran tactile
+    def outils(m): i = m.index('    iget-object p0, p0, Lcom/android/gallery3d/app/ActivityState;->mActivity:'); return m[:i] + '    const/4 p0, 0x1\n\n    return p0\n    # halk\n'
+    corrige('com/android/gallery3d/app/PhotoPage', '.method private canShowBars()Z', outils)
 else: sys.exit('inconnu : ' + nom)
 if faits: print('\n'.join(sorted(faits)))

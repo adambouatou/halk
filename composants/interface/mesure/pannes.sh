@@ -48,3 +48,4 @@ export S; r=$(m essai.cle ''); d=$($A 'dumpsys package essai.cle' | grep 'INTERN
 r=$(m essai.partage 'android:sharedUserId="android.uid.system"'); echo "$r" | grep -q Success && note "ECHEC cle publique d'essai : entree dans le systeme" || note "BON   cle publique d'essai : entree dans le systeme refusee ($(echo "$r" | cut -c1-120))"
 K
 . ./essai-cle.sh; cat rapport/resume.md; kill $P
+# galerie
