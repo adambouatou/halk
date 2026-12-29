@@ -24,3 +24,4 @@ def heure(minutes,graine):
     return n
 if __name__=='__main__': print(heure(float(os.environ['MINUTES']),int(os.environ['GRAINE'])))
 # corrections retouche
+# code final etape 1
