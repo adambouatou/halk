@@ -1,0 +1,25 @@
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+121:key 99    TV_TIMER_PROGRAMMING
+147:key 125   META_LEFT
+148:key 126   META_RIGHT
+INTERFACE POSEE
+/tmp/tmp.ecpcRRurps/apktool.jar: OK
+Traceback (most recent call last):
+  File "/home/runner/work/halk/halk/scripts/corriger.py", line 22, in <module>
+    corrige('com/android/server/usb/UsbService', '.method public setCurrentFunctions(J)V', usb)
+  File "/home/runner/work/halk/halk/scripts/corriger.py", line 10, in corrige
+    n = change(m); assert n != m; open(f, 'w').write(s[:i] + n + s[j:]); faits.add(f[len(D) + 1:].split('/')[0]); print('corrige :', classe, file=sys.stderr)
+        ^^^^^^^^^
+  File "/home/runner/work/halk/halk/scripts/corriger.py", line 20, in usb
+    i = m.index('    if-eqz v0, :cond_0\n'); fin = 'Preconditions;->checkState(Z)V\n'; j = m.index(fin, i) + len(fin)
+                                                                                           ^^^^^^^^^^^^^^^
+ValueError: substring not found

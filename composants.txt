@@ -1,0 +1,68 @@
+info: downloading 2 components
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded libc v0.2.192
+   Compiling libc v0.2.192
+   Compiling halk-verre v0.1.0 (/home/runner/work/halk/halk/composants/interface/verre)
+   Compiling halk-affichage v0.1.0 (/home/runner/work/halk/halk/composants/affichage)
+    Finished `release` profile [optimized] target(s) in 14.94s
+     Running unittests src/lib.rs (target/release/build/halk-affichage/eb88e71add634163/out/halk_affichage-eb88e71add634163)
+
+running 16 tests
+test hwc::tests::couches_client_contigues ... ok
+test gralloc::tests::cycle_complet ... ok
+test kms::tests::battement_du_vrai_ecran ... ok
+test kms::tests::cadence_sans_trou ... ok
+test kms::tests::trois_images_a_jour ... ok
+test pixels::tests::lignes_identiques_a_la_reference ... ok
+test pixels::tests::melange_identique_a_la_reference ... ok
+test pixels::tests::permutation_et_formats ... ok
+test scene::tests::courbe_complete ... ok
+test scene::tests::marque_verifiee ... ok
+test hwc::tests::vitesse_menu ... ok
+test scene::tests::panneau_court_complet ... ok
+test scene::tests::vitesse_verre ... ok
+test hwc::tests::partiel_egal_complet ... ok
+test hwc::tests::vitesse ... ok
+test scene::tests::mouvements_exacts ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+
+   Doc-tests halk_affichage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Compiling libc v0.2.192
+   Compiling halk-verre v0.1.0 (/home/runner/work/halk/halk/composants/interface/verre)
+   Compiling halk-affichage v0.1.0 (/home/runner/work/halk/halk/composants/affichage)
+    Finished `release` profile [optimized] target(s) in 10.72s
+  0x0000000000000001 (NEEDED)          Shared library: [libdl.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libc.so]
+    63: 00000000000a36b0   248 OBJECT  GLOBAL DEFAULT    22 HMI
+   Compiling halk-affichage v0.1.0 (/home/runner/work/halk/halk/composants/affichage)
+    Finished `release` profile [optimized] target(s) in 4.23s
+  0x0000000000000001 (NEEDED)          Shared library: [libdl.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libc.so]
+    48: 000000000005b3e0   344 OBJECT  GLOBAL DEFAULT    22 HMI
+   Compiling libc v0.2.192
+   Compiling halk-verre v0.1.0 (/home/runner/work/halk/halk/composants/interface/verre)
+   Compiling halk-affichage v0.1.0 (/home/runner/work/halk/halk/composants/affichage)
+    Finished `release` profile [optimized] target(s) in 5.14s
+  0x00000001 (NEEDED)          Shared library: [libdl.so]
+  0x00000001 (NEEDED)          Shared library: [libc.so]
+    48: 00053d7c   176 OBJECT  GLOBAL DEFAULT    22 HMI
+instructions SSE4 restantes : 125
+/home/runner/work/halk/halk/composants/affichage/../../sortie-composants/lib:
+total 336
+drwxr-xr-x 2 runner runner   4096 Dec 29 10:40 .
+drwxr-xr-x 4 runner runner   4096 Dec 29 10:39 ..
+-rwxr-xr-x 1 runner runner 334640 Dec 29 10:40 gralloc.default.so
+
+/home/runner/work/halk/halk/composants/affichage/../../sortie-composants/lib64:
+total 944
+drwxr-xr-x 2 runner runner   4096 Dec 29 10:40 .
+drwxr-xr-x 4 runner runner   4096 Dec 29 10:39 ..
+-rwxr-xr-x 1 runner runner 330024 Dec 29 10:40 gralloc.default.so
+-rwxr-xr-x 1 runner runner 626248 Dec 29 10:39 hwcomposer.default.so
