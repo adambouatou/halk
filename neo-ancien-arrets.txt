@@ -1,0 +1,15 @@
+--------- beginning of crash
+12-29 18:50:18.867  2715  2715 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 18:50:18.867  2715  2715 E AndroidRuntime: Process: com.machiav3lli.fdroid, PID: 2715
+12-29 18:50:18.867  2715  2715 E AndroidRuntime: android.database.sqlite.SQLiteException: unknown error (code 0 SQLITE_OK): Native could not create new byte[]
+12-29 18:50:18.867  2715  2715 E AndroidRuntime: 	at android.database.CursorWindow.nativeGetBlob(Native Method)
+12-29 18:50:18.867  2715  2715 E AndroidRuntime: 	at android.database.CursorWindow.getBlob(CursorWindow.java:427)
+12-29 18:50:18.867  2715  2715 E AndroidRuntime: 	at android.database.AbstractWindowedCursor.getBlob(AbstractWindowedCursor.java:48)
+12-29 18:50:18.867  2715  2715 E AndroidRuntime: 	at com.machiav3lli.fdroid.database.dao.ProductDao_Impl$getFlow$1.call(SourceFile:65)
+12-29 18:50:18.867  2715  2715 E AndroidRuntime: 	at androidx.room.CoroutinesRoom$Companion$createFlow$1$1$1.invokeSuspend(SourceFile:81)
+12-29 18:50:18.867  2715  2715 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Unknown Source:8)
+12-29 18:50:18.867  2715  2715 E AndroidRuntime: 	at kotlinx.coroutines.DispatchedTask.run(Unknown Source:94)
+12-29 18:50:18.867  2715  2715 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-29 18:50:18.867  2715  2715 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-29 18:50:18.867  2715  2715 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:920)
+12-29 18:50:18.867  2715  2715 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [androidx.compose.ui.platform.MotionDurationScaleImpl@d5c1d5e, androidx.compose.runtime.BroadcastFrameClock@5df553f, StandaloneCoroutine{Cancelling}@9caae0c, AndroidUiDispatcher@59bf355]
