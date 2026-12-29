@@ -30,6 +30,13 @@ elif nom == 'DocumentsUI.apk':
     # clic droit dans le vide de la colonne de gauche
     a = '    iget-object p2, p0, Lcom/android/documentsui/sidebar/RootsFragment;->mAdapter:Lcom/android/documentsui/sidebar/RootsAdapter;\n'
     corrige('com/android/documentsui/sidebar/RootsFragment', '.method private onRightClick(', lambda m: un(m, a, '    if-gez p1, :halk\n\n    const/4 p0, 0x0\n\n    return p0\n\n    :halk\n' + a), lambda m: 'if-gez p1' in m)
+    # clic droit dans un dossier pas encore ouvert
+    d = '    move-result-object p0\n\n    invoke-virtual {p0}, Lcom/android/documentsui/base/DocumentInfo;->isCreateSupported()Z\n'
+    corrige('com/android/documentsui/MenuManager$DirectoryDetails', '.method public canCreateDoc()Z', lambda m: un(m, d, d.replace('    invoke', '    if-nez p0, :halk\n\n    const/4 p0, 0x0\n\n    return p0\n\n    :halk\n    invoke')), lambda m: 'if-nez p0' in m)
+elif nom == 'Jellyfish.apk':
+    # page qui se recharge pendant un clic : le navigateur designait un element deja retire et s'arretait
+    e = '    :cond_0\n    add-int/lit8 p1, p1, -0x1\n'
+    corrige('androidx/swiperefreshlayout/widget/SwipeRefreshLayout', '.method public final getChildDrawingOrder(II)I', lambda m: un(m, e, '    :cond_0\n    if-lt v0, p1, :halk\n\n    return p2\n\n    :halk\n    add-int/lit8 p1, p1, -0x1\n'), lambda m: 'if-lt v0, p1' in m)
 elif nom == 'Settings.apk':
     # pages Batterie et Urgence : elles demandent des applications absentes de HALK
     a = '    invoke-virtual {v1, v0, v2, p0}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V\n'
