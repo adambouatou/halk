@@ -12,7 +12,7 @@ jobs:
       - uses: actions/cache@v4
         with: { path: sortie-interface/android-tout.jar, key: android-tout-1 }
       - uses: actions/download-artifact@v4
-        with: { name: HALK-cle-USB, run-id: 52146276150, github-token: "${{ github.token }}", path: . }
+        with: { name: HALK-cle-USB, run-id: 52485141402, github-token: "${{ github.token }}", path: . }
       - uses: actions/download-artifact@v4
         with: { name: noyau, run-id: 52378546626, github-token: "${{ github.token }}", path: sortie }
       - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb imagemagick >/dev/null; bash composants/interface/mesure/vrai-ecran.sh

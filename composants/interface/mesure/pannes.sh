@@ -49,3 +49,4 @@ r=$(m essai.partage 'android:sharedUserId="android.uid.system"'); echo "$r" | gr
 K
 . ./essai-cle.sh; cat rapport/resume.md; kill $P
 # galerie
+# base 29 dec
