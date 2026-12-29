@@ -24,6 +24,7 @@ essai('partage de connexion par USB',lambda: sh('svc usb setFunctions rndis; svc
 essai('page Partage de connexion',lambda: sh('am start -W -n com.android.settings/.TetherSettings'))
 essai('page Utilisation de la batterie',lambda: sh('am start -W -n com.android.settings/.Settings\\$PowerUsageSummaryActivity; am start -W -a android.intent.action.POWER_USAGE_SUMMARY; am start -W -n "com.android.settings/.SubSettings" -e ":settings:show_fragment" com.android.settings.fuelgauge.PowerUsageAdvanced'))
 essai('page Urgence',lambda: sh('am start -W -n "com.android.settings/.SubSettings" -e ":settings:show_fragment" com.android.settings.emergency.EmergencyDashboardFragment'))
+essai('page Geste d urgence',lambda: sh('am start -W -n "com.android.settings/.SubSettings" -e ":settings:show_fragment" com.android.settings.emergency.EmergencyGestureSettings'))
 def droit(x,y): b=lambda d:[{'type':'btn','data':{'button':'right','down':d}}]; qmp('input-send-event',events=abs_(x,y)+b(True)); time.sleep(.05); qmp('input-send-event',events=b(False)); time.sleep(1)
 def docs(): sh('monkey -p com.android.documentsui -c android.intent.category.LAUNCHER 1'); time.sleep(5); clic(28,28); time.sleep(2); photo('documents'); [droit(x,y) for x,y in ((120,400),(120,480),(120,530),(60,300))]
 essai('clic droit dans la colonne de Documents',docs)

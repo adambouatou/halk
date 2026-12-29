@@ -41,6 +41,8 @@ elif nom == 'Settings.apk':
         k = m.index('Landroid/content/ContentResolver;->call('); i = m.rindex('\n', 0, k) + 1; r = m.index('\n', m.index('    move-result-object p0', k)) + 1
         return m[:i] + '    :halk_a\n' + m[i:r] + '    :halk_b\n    .catch Ljava/lang/IllegalArgumentException; {:halk_a .. :halk_b} :halk_c\n' + m[r:] + '\n    :halk_c\n    move-exception v0\n\n    const/4 v0, 0x0\n\n    return v0\n'
     for t in ('Gesture', 'GestureSound'): corrige('com/android/settingslib/emergencynumber/EmergencyNumberUtils', f'.method public getEmergency{t}Enabled()Z', urgence, lambda m: 'IllegalArgumentException' in m)
+    # page du geste d'urgence : elle surveillait une application absente ; rien a surveiller, la demande est retiree
+    corrige('com/android/settings/emergency/EmergencyGestureNumberOverridePreferenceController', '.method public onStart()V', lambda m: ''.join(l for l in m.splitlines(True) if 'ContentResolver;->registerContentObserver(' not in l), lambda m: 'registerContentObserver' not in m)
 elif nom == 'Gallery2.apk':
     # photo regardee : plein ecran entier, barre des taches comprise ; un clic la fait revenir
     corrige('com/android/gallery3d/ui/GLRootView', '.method public setLightsOutMode(Z)V', lambda m: un(m, '    const/16 v0, 0x105\n', '    const/16 v0, 0xb07\n'), lambda m: '0xb07' in m)
