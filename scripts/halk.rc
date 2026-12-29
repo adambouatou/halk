@@ -44,3 +44,7 @@ on property:halk.alarme=*
 
 on shutdown
     exec - root root -- /system/bin/halk-veille arret
+
+# l'interface d'Android passe en premier pendant le demarrage
+on property:init.svc.zygote=running
+    exec_background - root root log -- /system/bin/halk-elan
