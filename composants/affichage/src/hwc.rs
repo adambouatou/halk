@@ -296,14 +296,14 @@ impl Sortie {
             // un mouvement ne part que si sa deuxieme image est prete, ou si elle le sera a coup sur au battement suivant (elle demande au plus deux fois et demie le temps de la premiere) : aucune image n'est perdue, et une machine assez rapide n'attend rien.
             if k == 1 { let (m, dessin) = (maintenant(), q[3] - q[1]); let v = e.prochain_battement(m); let recoit = |d: i64| rx.recv_timeout(std::time::Duration::from_nanos(d.max(0) as u64)).ok();
                 apres = recoit(v - per / 16 - m); if apres.is_none() && dessin * 5 / 2 > v - m + per * 4 / 5 { apres = recoit(per); }
-                let f = maintenant(); let deux = match &apres { Some(Envoi::Image(_, _, _, 2, r)) => (r[3] - r[1]) / 1000, _ => -1 }; trace(&format!("depart : etat {} us, attente {} us, dessins {} et {deux} us, image 2 attendue {} us", (q[1] - a) / 1000, (m - q[3]) / 1000, dessin / 1000, (f - m) / 1000)); }
+                let f = maintenant(); let deux = match &apres { Some(Envoi::Image(_, _, _, 2, r)) => (r[3] - r[1]) / 1000, _ => -1 }; trace(&format!("depart : etat {} us, attente {} us, dessins {} (preparation {}, calcul {}, {} k points) et {deux} us, image 2 attendue {} us", (q[1] - a) / 1000, (m - q[3]) / 1000, dessin / 1000, (q[2] - q[1]) / 1000, q[4] / 1000, z.iter().map(|r| r.aire()).sum::<i64>() / 1000, (f - m) / 1000)); }
             e.envoyer(&t, &z, a, k, &q); n += 1; if n % 50 == 0 { *verrou(&cadence2) = e.cadence(); } } Envoi::Marche(v, r) => { e.alimenter(v); let _ = r.send(()); } } } });
         // fil qui dessine
         std::thread::spawn(move || {
             prioritaire("dessin", 1);
             let (m, c) = &*q;
             let (mut bande, mut n, mut ns, mut pire, mut longues, mut pixels) = (vec![], 0u64, 0u64, 0u64, 0u64, 0u64);
-            let mut rapide = 1; let mut repos: Option<i64> = None; let (mut sc, mut rang, mut arrivee, mut suite) = (Scene::nouvelle(w, h, per), 0u32, 0i64, 0i64);
+            let essai = propriete(c"hwc.essai.depart") == "1"; let mut rapide = 1; let mut repos: Option<i64> = None; let (mut sc, mut rang, mut arrivee, mut suite) = (Scene::nouvelle(w, h, per), 0u32, 0i64, 0i64);
             loop {
                 let mut p = verrou(m);
                 p.occupe = false; c.notify_all();
@@ -327,7 +327,7 @@ impl Sortie {
                 let t = p.travail.take(); p.dessin = true; drop(p);
                 let r = if t.as_ref().map_or(sc.anime(), |t| sc.pressant(&t.l)) { 3 } else { 1 }; if r != rapide { rapide = r; prioritaire("dessin", r); }
                 let (debut, t1, c1) = (Instant::now(), maintenant(), calcul());
-                let mut seul = false; if let Some(t) = t { seul = t.zones.iter().all(|z| z.vide()); let avant = sc.anime(); arrivee = t.arrivee; sc.adopter(t.l, &t.zones); if sc.anime() && !avant { rang = 0; } }
+                let mut seul = false; if let Some(t) = t { seul = t.zones.iter().all(|z| z.vide()); let avant = sc.anime(); arrivee = t.arrivee; sc.adopter(t.l, &t.zones); if sc.anime() && !avant { rang = 0; if essai { trace(&format!("depart : {} lignes changees dans les panneaux", sc.refaites)); } } }
                 if sc.anime() { sc.avancer(); rang += 1; } else { rang = 0; }
                 let mut z = std::mem::take(&mut sc.sales);
                 for r in &mut z { *r = r.inter(&Rect { gauche: 0, haut: 0, droite: w, bas: h }); } reduire(&mut z);

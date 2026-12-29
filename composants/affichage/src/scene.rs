@@ -35,7 +35,7 @@ struct Prepa { e: Entete, fond: Dessous, s: Vec<[u32; 3]>, j: usize, pret: i64 }
 struct Anim { id: u64, ouvre: bool, k: i32, v: i32, g: Geo }
 pub struct Element { pub id: u64, pub d: Dessin, pub neuf: bool, pub special: Option<Entete> }
 #[derive(Default)]
-pub struct Scene { pub w: i32, pub h: i32, pub periode: i64, l: Vec<Element>, spec: HashMap<u64, Special>, anims: Vec<Anim>, pub sales: Vec<Rect>, bande: Vec<u32>, versions: HashMap<u64, u64>, gardes: Vec<Special>, prepa: Option<Prepa>, prets: u64, verres: u64, ns: u64, pire: u64 }
+pub struct Scene { pub w: i32, pub h: i32, pub periode: i64, l: Vec<Element>, spec: HashMap<u64, Special>, anims: Vec<Anim>, pub sales: Vec<Rect>, bande: Vec<u32>, versions: HashMap<u64, u64>, gardes: Vec<Special>, prepa: Option<Prepa>, prets: u64, pub refaites: u32, verres: u64, ns: u64, pire: u64 }
 
 /// Partie du menu cachee, de 0 a 1, a l'image `k` : courbes d'entree (0, 0, 0, 1) en 200 ms et de sortie (1, 0, 1, 1) en 100 ms.
 fn cache(ouvre: bool, k: i32, periode: i64) -> f64 {
@@ -95,7 +95,7 @@ impl Scene {
                 let pas = im.pas / 4;
                 let px = unsafe { std::slice::from_raw_parts(im.base as *const u32, pas * (im.h as usize - 1) + im.w as usize) };
                 let (sale, mut a, mut b) = (&mut s.sale, i32::MAX, 0);
-                s.p.change(px, pas, |y| { sale[y] = true; a = a.min(y as i32); b = y as i32 + 1; });
+                let refaites = &mut self.refaites; *refaites = 0; s.p.change(px, pas, |y| { *refaites += 1; sale[y] = true; a = a.min(y as i32); b = y as i32 + 1; });
                 if !bouge && a < b { self.sales.push(if super::hwc::Etat::simple(&g) { let d = g.cadre.haut - g.crop.h.round() as i32; Rect { haut: a + d, bas: b + d, ..g.cadre }.inter(&g.cadre) } else { g.cadre }); }
                 if !bouge { s.finit(0..s.h as usize); }
                 let d = t0.elapsed().as_nanos() as u64; self.verres += 1; self.ns += d; self.pire = self.pire.max(d);
@@ -278,5 +278,17 @@ mod tests {
         let _ = JETON.set(J); let (w, h) = (1024, 600); let fond = vec![0xFF10_2030u32; (w * h) as usize]; let e = Entete { repli: false, clair: false, epoque: 0, x: 8, y: 32, pl: 560, ph: 310 }; let mut m = vec![0x0300_0000u32; 616 * 350]; m[..64].copy_from_slice(&ecrire(&e)); let i = image(&m, 616, 350);
         let mut s = Scene::nouvelle(w, h, 16_666_666); let base = || Element { id: 1, d: (Geo { melange: 1, ..geo(0, 0, w, h, 0) }, image(&fond, w, h), None), neuf: false, special: None };
         for k in 0..40 { s.adopter(vec![base(), Element { id: 9 + k, d: (geo(0, 190, 616, 350, 1), i, None), neuf: true, special: special(&i) }], &[]); s.finir(); s.adopter(vec![base()], &[]); s.finir(); } eprintln!("{}", s.journal());
+    }
+    /// Banc : cout de chaque image d'une ouverture puis d'une fermeture (cargo test --release banc -- --ignored --nocapture).
+    #[test]
+    #[ignore]
+    fn banc_mouvement() {
+        let _ = JETON.set(J); let (w, h) = (1024, 600); let fond = vec![0xFF10_2030u32; (w * h) as usize]; let e = Entete { repli: false, clair: false, epoque: 0, x: 48, y: 32, pl: 560, ph: 487 }; let (l, k) = (656, 567); let mut m = vec![0x0300_0000u32; l * k]; m[..64].copy_from_slice(&ecrire(&e)); let i = image(&m, l as i32, k as i32);
+        let mut sortie = vec![0u32; (w * h) as usize]; let mut bande = vec![]; let mut froid = vec![0u8; 64 << 20]; let base = || Element { id: 1, d: (Geo { melange: 1, ..geo(0, 0, w, h, 0) }, image(&fond, w, h), None), neuf: false, special: None };
+        let mut s = Scene::nouvelle(w, h, 16_666_666); let mut dit = String::new();
+        for tour in 0..6u64 { for ouvre in [true, false] {
+            for x in froid.iter_mut().step_by(64) { *x = x.wrapping_add(1); }
+            let t = std::time::Instant::now(); let mut v = vec![base()]; if ouvre { v.push(Element { id: 9 + tour, d: (geo(0, 13, l as i32, 527, 1), i, None), neuf: true, special: special(&i) }); } s.adopter(v, &[]); let a = t.elapsed().as_micros(); dit += &format!("{} adopte {a} us :", if ouvre { "ouvre" } else { "ferme" });
+            while s.anime() { let t = std::time::Instant::now(); s.avancer(); let b = t.elapsed().as_micros(); let mut z = std::mem::take(&mut s.sales); for r in &mut z { *r = r.inter(&Rect { gauche: 0, haut: 0, droite: w, bas: h }); } super::super::hwc::reduire(&mut z); let n = unsafe { super::super::hwc::rendre(sortie.as_mut_ptr(), w as usize, false, &z, &s.liste(), &mut bande) }; dit += &format!(" {b}+{}us/{}k", t.elapsed().as_micros() - b, n / 1000); } dit += "\n"; } } println!("{dit}");
     }
 }
