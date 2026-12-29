@@ -23,7 +23,8 @@ V
 V
   "$B/aapt2" compile --dir $W/r -o $W/r.zip; "$B/aapt2" link -I "$J" --manifest $W/m.xml -o $W/o.apk $W/r.zip --no-resource-deduping 2>/dev/null || "$B/aapt2" link -I "$J" --manifest $W/m.xml -o $W/o.apk $W/r.zip; "$B/zipalign" -f 4 $W/o.apk $W/oz.apk; signe $W/oz.apk $O/HalkCadre.apk
   # Super et une lettre : Android en reserve plusieurs (Super+A, Super+E...). Elles reviennent a HALK ; Super+B ouvre toujours le navigateur. Regle fixe : lue des le debut du demarrage
-  rm -rf $W/r; mkdir -p $W/r/xml; echo '<bookmarks><bookmark category="android.intent.category.APP_BROWSER" shortcut="b"/></bookmarks>' > $W/r/xml/bookmarks.xml; sed 's/org.halk.cadre/org.halk.touches/; s/isStatic="false"/isStatic="true"/' $W/m.xml > $W/m2.xml
+  rm -rf $W/r; mkdir -p $W/r/xml $W/r/values; # le demarrage attendait 30 s le fond d'ecran d'Android ; le bureau HALK le dessine lui-meme en attendant
+  echo '<resources><bool name="config_checkWallpaperAtBoot">false</bool></resources>' > $W/r/values/v.xml; echo '<bookmarks><bookmark category="android.intent.category.APP_BROWSER" shortcut="b"/></bookmarks>' > $W/r/xml/bookmarks.xml; sed 's/org.halk.cadre/org.halk.touches/; s/isStatic="false"/isStatic="true"/' $W/m.xml > $W/m2.xml
   "$B/aapt2" compile --dir $W/r -o $W/r2.zip; "$B/aapt2" link -I "$J" --manifest $W/m2.xml -o $W/t.apk $W/r2.zip; "$B/zipalign" -f 4 $W/t.apk $W/tz.apk; signe $W/tz.apk $O/HalkTouches.apk; ls -la $O; }
 poser(){ A=$1; D=$A/system/product/overlay; sudo mkdir -p $A/system/priv-app/HalkShell $D/config; sudo install -m 644 $O/HalkShell.apk $A/system/priv-app/HalkShell/HalkShell.apk; sudo install -m 644 $O/HalkCadre.apk $D/HalkCadre.apk; sudo install -m 644 $O/HalkTouches.apk $D/HalkTouches.apk
   # des que ce fichier existe, Android ne lit plus que lui : les autres reglages de HALK y sont donc aussi
