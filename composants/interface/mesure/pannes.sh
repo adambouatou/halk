@@ -27,6 +27,8 @@ essai('page Urgence',lambda: sh('am start -W -n "com.android.settings/.SubSettin
 def droit(x,y): b=lambda d:[{'type':'btn','data':{'button':'right','down':d}}]; qmp('input-send-event',events=abs_(x,y)+b(True)); time.sleep(.05); qmp('input-send-event',events=b(False)); time.sleep(1)
 def docs(): sh('monkey -p com.android.documentsui -c android.intent.category.LAUNCHER 1'); time.sleep(5); clic(28,28); time.sleep(2); photo('documents'); [droit(x,y) for x,y in ((120,400),(120,480),(120,530),(60,300))]
 essai('clic droit dans la colonne de Documents',docs)
+# le calendrier ouvre la page des alarmes
+sh('input keyevent HOME'); time.sleep(3); clic(917,566); time.sleep(1.5); clic(800,497); time.sleep(5); note(devant()=='com.android.deskclock','calendrier : le bouton Alarmes ouvre l\'horloge',devant()); photo('alarmes')
 # plein ecran
 barre=lambda: 'isVisible=true' in ''.join(re.findall(r'Window #\d+ Window\{\w+ u0 Barre HALK\}.*?(isVisible=\w+)',sh('dumpsys window windows'),re.S)[:1])
 sh('input keyevent HOME'); time.sleep(3); note(barre(),'barre visible sur le bureau'); tape('print'); time.sleep(6); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(4)

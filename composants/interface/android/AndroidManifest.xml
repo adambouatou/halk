@@ -35,6 +35,8 @@
   <uses-permission android:name="android.permission.READ_WALLPAPER_INTERNAL"/>
   <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
   <uses-permission android:name="android.permission.READ_FRAME_BUFFER"/>
+  <!-- ouvrir la page des alarmes -->
+  <uses-permission android:name="com.android.alarm.permission.SET_ALARM"/>
   <application android:name=".Depart" android:label="HALK" android:hardwareAccelerated="false" android:extractNativeLibs="false" android:debuggable="false" android:allowBackup="false" android:persistent="true" android:directBootAware="true" android:supportsRtl="true">
     <activity android:name=".Bureau" android:exported="true" android:launchMode="singleTask" android:clearTaskOnLaunch="true" android:stateNotNeeded="true" android:excludeFromRecents="true" android:resizeableActivity="true" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density|keyboard|keyboardHidden|navigation|locale|layoutDirection|fontScale" android:theme="@android:style/Theme.Wallpaper.NoTitleBar">
       <intent-filter android:priority="10"><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
