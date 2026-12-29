@@ -11,7 +11,9 @@ import sys; sys.path.insert(0,'composants/interface/mesure'); from mesure import
 P=[0]; sp.run('adb -s 127.0.0.1:5555 root; sleep 6; adb connect 127.0.0.1:5555; sleep 2',shell=True)
 def vue(n): P[0]+=1; photo('%02d-%s'%(P[0],n))
 time.sleep(10); sh('setprop persist.sys.locale fr-FR; settings put system time_12_24 24; stop; start'); time.sleep(20)
-while sh('getprop init.svc.bootanim').strip()!='stopped' or 'PRET' not in sh('logcat -d -s HALK:*'): time.sleep(3)
+for _ in range(60):
+    if sh('getprop init.svc.bootanim').strip()=='stopped' and 'PRET' in sh('logcat -d -s HALK:*'): break
+    time.sleep(3)
 sp.run('adb -s 127.0.0.1:5555 unroot; sleep 6; adb connect 127.0.0.1:5555; sleep 2',shell=True); time.sleep(12); vue('depart'); sh('settings put system screen_off_timeout 1800000; settings put system time_12_24 24'); open('rapport/logcat-1.txt','w').write(sh('logcat -d'))
 sh('input keyevent HOME'); time.sleep(4); vue('bureau'); clic(36,566); time.sleep(1.5); vue('menu'); q=lambda x,y: qmp('input-send-event',events=abs_(x,y)); q(170,375); time.sleep(.6); vue('survol'); [ (tape(c),time.sleep(.15)) for c in 'par' ]; time.sleep(.6); vue('recherche'); tape('esc'); time.sleep(1)
 clic(830,566); time.sleep(1.5); vue('rapide'); tape('tab'); tape('tab'); time.sleep(.6); vue('rapide-clavier'); tape('esc'); time.sleep(1)
