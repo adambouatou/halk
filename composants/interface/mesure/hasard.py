@@ -23,3 +23,4 @@ def heure(minutes,graine):
         time.sleep(random.choice([.02,.05,.1,.3]))
     return n
 if __name__=='__main__': print(heure(float(os.environ['MINUTES']),int(os.environ['GRAINE'])))
+# corrections retouche
