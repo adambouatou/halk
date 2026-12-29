@@ -22,12 +22,12 @@ cat > "$W/un.sh" <<'U'
 #!/bin/bash
 # signe une application ; ecrit « role chemin »
 set -uo pipefail; a=$1; D=$(mktemp -d "$W/a.XXXXXX"); lit(){ "$B/apksigner" verify --print-certs --min-sdk-version 32 "$1" 2>/dev/null | grep -oE 'certificate SHA-256 digest: [0-9a-f]+' | head -1 | awk '{print $NF}'; }
-sudo cat "$a" > "$D/o"; h=$(lit "$D/o"); r=$(awk -v h="$h" 'h!="" && $1==h{print $2; exit}' "$T"); [ -n "$r" ] || { : > "$D/o"; echo "garde $a ${h:-ancienne-signature}"; exit 0; }
+sudo cat "$a" > "$D/o"; h=$(lit "$D/o"); [ -n "$h" ] || h=$(awk -v a="$a" '$1==a{print $2}' corriges.txt); r=$(awk -v h="$h" 'h!="" && $1==h{print $2; exit}' "$T"); [ -n "$r" ] || { : > "$D/o"; echo "garde $a ${h:-ancienne-signature}"; exit 0; }
 "$B/zipalign" -f -p 4 "$D/o" "$D/z" && "$B/apksigner" sign --key "$K/$r.pk8" --cert "$K/$r.crt" --min-sdk-version 32 --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --out "$D/s" "$D/z" && [ "$(lit "$D/s")" = "$(awk -v r="$r" '$2==r{print $1}' "$W/nouvelles")" ] && sudo install -o 0 -g 0 -m 644 "$D/s" "$a" && echo "$r $a" || echo "ECHEC $a"
 : > "$D/o"; : > "$D/z"; : > "$D/s"
 U
 export A B K W T; xargs -P 4 -I{} bash "$W/un.sh" {} < "$W/liste" | sort > "$W/fait"
-cut -d' ' -f1 "$W/fait" | sort | uniq -c; if grep '^ECHEC' "$W/fait"; then exit 1; fi; grep '^garde' "$W/fait"; [ "$(wc -l < "$W/fait")" = "$(wc -l < "$W/liste")" ]; grep -q '^platform .*framework-res.apk' "$W/fait"; grep -q '^platform .*HalkShell.apk' "$W/fait"
+cut -d' ' -f1 "$W/fait" | sort | uniq -c; if grep '^ECHEC' "$W/fait"; then exit 1; fi; grep '^garde' "$W/fait"; [ "$(wc -l < "$W/fait")" = "$(wc -l < "$W/liste")" ]; grep -q '^platform .*framework-res.apk' "$W/fait"; grep -q '^platform .*HalkShell.apk' "$W/fait"; for n in Settings DocumentsUI Gallery2 Launcher3QuickStep; do grep -qE "^(platform|testkey) .*/$n.apk" "$W/fait" || { echo "non signe : $n"; exit 1; }; done
 # les domaines SELinux des applications du systeme dependent de leur signature
 for f in $(sudo find "$A/system" -name '*mac_permissions.xml'); do sudo python3 - "$f" "$K" <<'P'
 import re, subprocess, sys

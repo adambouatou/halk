@@ -1,8 +1,9 @@
 #!/bin/bash
 # Corrige des defauts d'Android et de ses applications qui arretent le systeme ou une application (voir corriger.py). Seuls les fichiers de code touches sont remplaces, le reste est garde a l'octet pres. La signature est refaite ensuite par signature.sh.
-set -euo pipefail; cd "$(dirname "$0")/.."; A=${1:-arbre}; S=${ANDROID_HOME:-/usr/local/lib/android/sdk}; B=$(ls -d "$S"/build-tools/3*/ | sort -V | tail -1); W=$(mktemp -d)
+set -euo pipefail; cd "$(dirname "$0")/.."; A=${1:-arbre}; S=${ANDROID_HOME:-/usr/local/lib/android/sdk}; B=$(ls -d "$S"/build-tools/3*/ | sort -V | tail -1); W=$(mktemp -d); : > corriges.txt
 curl -fsSL --retry 5 -o "$W/apktool.jar" https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar; echo "7956eb04194300ce0d0a84ad18771eebc94b89fb8d1ddcce8ea4c056818646f4  $W/apktool.jar" | sha256sum -c -
 for n in services.jar DocumentsUI.apk Settings.apk Gallery2.apk; do f=$(sudo find "$A/system" -name $n -type f); [ "$(echo "$f" | wc -w)" = 1 ]; X="$W/$n.d"; mkdir "$X"; sudo cp "$f" "$X/$n"; sudo chown "$USER" "$X/$n"; chmod u+rw "$X/$n"
+  [ $n = services.jar ] || c="$("$B/apksigner" verify --print-certs --min-sdk-version 32 "$X/$n" | grep -oE 'certificate SHA-256 digest: [0-9a-f]+' | head -1 | awk '{print $NF}')"
   java -Xmx4g -jar "$W/apktool.jar" d -r -q -api 32 "$X/$n" -o "$X/d"; python3 scripts/corriger.py $n "$X/d" > "$X/faits"; [ -s "$X/faits" ] || { echo "$n : deja corrige"; continue; }
   java -Xmx4g -jar "$W/apktool.jar" b -q -api 32 "$X/d" -o "$X/n"; python3 - "$X/$n" "$X/n" "$X/faits" "$X/r" <<'P'
 import sys, zipfile
@@ -16,5 +17,5 @@ with zipfile.ZipFile(r, 'w') as R:
 assert not dex, dex
 P
   if [ $n = services.jar ]; then cp "$X/$n" services-origine.jar; cp "$X/r" "$X/z"; else "$B/zipalign" -f -p 4 "$X/r" "$X/z"; fi
-  sudo install -o 0 -g 0 -m 644 "$X/z" "$f"; d=$(dirname "$f")/oat; if sudo test -d "$d"; then if [ $n = services.jar ]; then sudo find "$d" -name 'services.*' -type f -print -delete; else sudo find "$d" -type f -delete; fi; fi; echo "$n : corrige"; done
+  sudo install -o 0 -g 0 -m 644 "$X/z" "$f"; d=$(dirname "$f")/oat; if sudo test -d "$d"; then if [ $n = services.jar ]; then sudo find "$d" -name 'services.*' -type f -print -delete; else sudo find "$d" -type f -delete; fi; fi; [ $n = services.jar ] || echo "$f $c" >> corriges.txt; echo "$n : corrige"; done
 echo "ANDROID CORRIGE"
