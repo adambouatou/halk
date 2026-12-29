@@ -16,6 +16,6 @@ with zipfile.ZipFile(r, 'w') as R:
         R.writestr(j, d)
 assert not dex, dex
 P
-  if [ $n = services.jar ]; then cp "$X/$n" services-origine.jar; cp "$X/r" "$X/z"; else "$B/zipalign" -f -p 4 "$X/r" "$X/z"; fi
+  [ $n = services.jar ] && cp "$X/$n" services-origine.jar; "$B/zipalign" -f -p 4 "$X/r" "$X/z"
   sudo install -o 0 -g 0 -m 644 "$X/z" "$f"; d=$(dirname "$f")/oat; if sudo test -d "$d"; then if [ $n = services.jar ]; then sudo find "$d" -name 'services.*' -type f -print -delete; else sudo find "$d" -type f -delete; fi; fi; [ $n = services.jar ] || echo "$f $c" >> corriges.txt; echo "$n : corrige"; done
 echo "ANDROID CORRIGE"
