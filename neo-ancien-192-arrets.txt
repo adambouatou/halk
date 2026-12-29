@@ -1,0 +1,118 @@
+--------- beginning of crash
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: Process: com.machiav3lli.fdroid, PID: 1603
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: java.lang.OutOfMemoryError: Failed to allocate a 8904 byte allocation with 573312 free bytes and 559KB until OOM, target footprint 201326592, growth limit 201326592; giving up on allocation because <1% of heap free after GC.
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 	at java.lang.StringFactory.newStringFromUtf8Bytes(Native Method)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 	at java.lang.StringFactory.newStringFromBytes(StringFactory.java:80)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 	at java.lang.StringFactory.newStringFromBytes(StringFactory.java:101)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 	at androidx.core.os.HandlerCompat.toReleases(SourceFile:10)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 	at com.machiav3lli.fdroid.database.dao.ProductDao_Impl.__entityCursorConverter_comMachiav3lliFdroidDatabaseEntityProduct(SourceFile:280)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 	at com.machiav3lli.fdroid.database.dao.ProductDao_Impl.queryObject(SourceFile:1)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 	at com.machiav3lli.fdroid.database.dao.ProductDao_Impl.queryObject(SourceFile:4)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 	at com.machiav3lli.fdroid.viewmodels.SingleListVM$products$1$1.invokeSuspend(SourceFile:14)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Unknown Source:8)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 	at kotlinx.coroutines.DispatchedTask.run(Unknown Source:94)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 	at androidx.work.Worker$2.run(SourceFile:27)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.TaskImpl.run(Unknown Source:2)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(SourceFile:96)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 	Suppressed: java.lang.OutOfMemoryError: Failed to allocate a 48 byte allocation with 869360 free bytes and 848KB until OOM, target footprint 201326592, growth limit 201326592; giving up on allocation because <1% of heap free after GC.
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 		at java.lang.AbstractStringBuilder.<init>(AbstractStringBuilder.java:68)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 		at java.lang.StringBuilder.<init>(StringBuilder.java:90)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 		at androidx.room.RoomOpenHelper.<init>(SourceFile:6)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 		at kotlinx.serialization.json.internal.WriteModeKt.StringJsonLexer(SourceFile:19)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 		at kotlinx.serialization.json.Json.decodeFromString(SourceFile:11)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 		at androidx.core.os.HandlerCompat.toScreenshots(SourceFile:85)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 		at com.machiav3lli.fdroid.database.dao.ProductDao_Impl.__entityCursorConverter_comMachiav3lliFdroidDatabaseEntityProduct(SourceFile:344)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 		at androidx.work.impl.model.WorkSpecDao_Impl$21.call(SourceFile:186)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 		at androidx.room.CoroutinesRoom$Companion$createFlow$1$1$1.invokeSuspend(SourceFile:81)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 		at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Unknown Source:8)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 		at kotlinx.coroutines.DispatchedTask.run(Unknown Source:94)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 		at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 		at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 		at java.lang.Thread.run(Thread.java:920)
+12-29 19:36:57.818  1603  1603 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@92f953e, Dispatchers.Main.immediate]
+12-29 19:41:21.628  2476  2476 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 19:41:21.628  2476  2476 E AndroidRuntime: PID: 2476
+12-29 19:41:21.628  2476  2476 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.registerUiTestAutomationService(android.os.IBinder, android.accessibilityservice.IAccessibilityServiceClient, android.accessibilityservice.AccessibilityServiceInfo, int)' on a null object reference
+12-29 19:41:21.628  2476  2476 E AndroidRuntime: 	at android.app.UiAutomationConnection.registerUiTestAutomationServiceLocked(UiAutomationConnection.java:532)
+12-29 19:41:21.628  2476  2476 E AndroidRuntime: 	at android.app.UiAutomationConnection.connect(UiAutomationConnection.java:109)
+12-29 19:41:21.628  2476  2476 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:324)
+12-29 19:41:21.628  2476  2476 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:276)
+12-29 19:41:21.628  2476  2476 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:31)
+12-29 19:41:21.628  2476  2476 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+12-29 19:41:21.628  2476  2476 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-29 19:41:21.628  2476  2476 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-29 19:41:21.628  2476  2476 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:355)
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: Error reporting crash
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:571)
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService(IServiceManager.java:416)
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:63)
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:335)
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:134)
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4440)
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4437)
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:43)
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:4428)
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:156)
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+12-29 19:41:21.629  2476  2476 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2200)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: PID: 2558
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.registerUiTestAutomationService(android.os.IBinder, android.accessibilityservice.IAccessibilityServiceClient, android.accessibilityservice.AccessibilityServiceInfo, int)' on a null object reference
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at android.app.UiAutomationConnection.registerUiTestAutomationServiceLocked(UiAutomationConnection.java:532)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at android.app.UiAutomationConnection.connect(UiAutomationConnection.java:109)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:324)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:276)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:31)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:355)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: Error reporting crash
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:571)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService(IServiceManager.java:416)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:63)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:335)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:134)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4440)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4437)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:43)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:4428)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:156)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+12-29 19:42:38.072  2558  2558 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2200)
+12-29 19:51:02.271  3441  3441 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 19:51:02.271  3441  3441 E AndroidRuntime: PID: 3441
+12-29 19:51:02.271  3441  3441 E AndroidRuntime: java.lang.RuntimeException: java.util.concurrent.TimeoutException: Timeout while connecting UiAutomation@f225ace[id=-1, flags=0]
+12-29 19:51:02.271  3441  3441 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:278)
+12-29 19:51:02.271  3441  3441 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:31)
+12-29 19:51:02.271  3441  3441 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+12-29 19:51:02.271  3441  3441 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-29 19:51:02.271  3441  3441 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-29 19:51:02.271  3441  3441 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:355)
+12-29 19:51:02.271  3441  3441 E AndroidRuntime: Caused by: java.util.concurrent.TimeoutException: Timeout while connecting UiAutomation@f225ace[id=-1, flags=0]
+12-29 19:51:02.271  3441  3441 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:346)
+12-29 19:51:02.271  3441  3441 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:276)
+12-29 19:51:02.271  3441  3441 E AndroidRuntime: 	... 5 more
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: Error reporting crash
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:571)
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService(IServiceManager.java:416)
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:63)
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:335)
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:134)
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4440)
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4437)
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:43)
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:4428)
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:156)
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+12-29 19:51:02.281  3441  3441 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2200)
