@@ -28,3 +28,4 @@ sudo pkill frein; $A 'logcat -d' > rapport/logcat-fin.txt; $A dumpsys SurfaceFli
 # 4
 # 5
 # base 29 dec
+# base 2
