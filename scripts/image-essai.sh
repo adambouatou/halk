@@ -1,6 +1,6 @@
 #!/bin/bash
 # Mise au point rapide : remplace l'affichage, l'interface, les regles SELinux et les reglages dans une image deja construite (HALK.img), sans refaire tout Android.
-set -euo pipefail; cd "$(dirname "$0")/.."; R=$PWD/rapport; mkdir -p $R; sudo apt-get install -y -q erofs-utils rsync secilc >/dev/null
+set -euo pipefail; cd "$(dirname "$0")/.."; R=$PWD/rapport; mkdir -p $R; sudo apt-get install -y -q erofs-utils rsync secilc aapt >/dev/null
 bash scripts/composants.sh > $R/composants.txt 2>&1; [ -s sortie-interface/HalkShell.apk ] || bash scripts/interface.sh construire > $R/interface.txt 2>&1
 L=$(bash scripts/boucle.sh HALK.img); mkdir -p sys; sudo mount -t erofs -o ro ${L}p3 sys 2>/dev/null || { mkdir -p extrait; sudo fsck.erofs --extract=extrait --preserve ${L}p3; sudo mount --bind extrait sys; }
 sudo rsync -aHAX sys/ arbre/; sudo umount sys; E=arbre/system/system_ext/etc/selinux
@@ -10,4 +10,4 @@ sudo install -m 644 scripts/halk.rc arbre/system/etc/init/halk.rc; sudo install 
 # noyau d'essai, avec l'ecran factice
 if [ -s sortie/bzImage ]; then sudo rm -rf arbre/system/lib/modules; sudo mkdir -p arbre/system/lib/modules; sudo tar -C arbre/system/lib/modules --zstd -xf sortie/modules.tar.zst; sudo find arbre/system/lib/modules -name build -delete; mkdir -p am; sudo mount ${L}p1 am; sudo cp sortie/bzImage am/halk/kernel; sudo umount am; fi
 bash scripts/alleger.sh arbre; bash scripts/sans_sse4.sh arbre; bash scripts/interface.sh poser arbre; bash scripts/corriger.sh arbre; bash scripts/signature.sh arbre; bash scripts/regles.sh arbre
-sudo mkfs.erofs -zlz4 -C16384 --file-contexts=etiquettes.fc system.img arbre >/dev/null; ls -la system.img; sudo blockdev --getsize64 ${L}p3; sudo dd if=system.img of=${L}p3 bs=4M status=none; sync; sudo losetup -d $L; sudo rm -rf arbre system.img extrait; echo "IMAGE D'ESSAI PRETE"
+sudo mkfs.erofs -zlz4 -C16384 --file-contexts=etiquettes.fc system.img arbre >/dev/null; ls -la system.img; sudo blockdev --getsize64 ${L}p3; sudo dd if=system.img of=${L}p3 bs=4M status=none; sync; sudo losetup -d $L; [ -n "${GARDE_ARBRE:-}" ] || sudo rm -rf arbre; sudo rm -rf system.img extrait; echo "IMAGE D'ESSAI PRETE"
