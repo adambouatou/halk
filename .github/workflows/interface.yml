@@ -1,5 +1,5 @@
 name: Interface sur Android
-on: { push: { branches: [essai], paths-ignore: ['composants/interface/dessin/**', '.github/workflows/dessin.yml', '.github/workflows/visite.yml', '.github/workflows/coeur.yml', 'composants/interface/mesure/coeur.sh', 'composants/interface/mesure/pannes.sh', '.github/workflows/pannes.yml', 'scripts/coeur-invite.sh', 'scripts/enquete.sh', '.github/workflows/enquete.yml', 'composants/interface/mesure/visite.sh', 'composants/interface/mesure/hasard*', '.github/workflows/hasard.yml', 'composants/interface/mesure/vrai-ecran*', '.github/workflows/vrai-ecran.yml'] } }
+on: { push: { branches: [essai], paths-ignore: ['composants/interface/dessin/**', '.github/workflows/dessin.yml', '.github/workflows/visite.yml', '.github/workflows/coeur.yml', 'composants/interface/mesure/coeur.sh', 'composants/interface/mesure/video.sh', '.github/workflows/video.yml', 'composants/interface/mesure/pannes.sh', '.github/workflows/pannes.yml', 'scripts/coeur-invite.sh', 'scripts/enquete.sh', '.github/workflows/enquete.yml', 'composants/interface/mesure/visite.sh', 'composants/interface/mesure/hasard*', '.github/workflows/hasard.yml', 'composants/interface/mesure/vrai-ecran*', '.github/workflows/vrai-ecran.yml'] } }
 permissions: { contents: write, actions: read }
 concurrency: { group: interface, cancel-in-progress: true }
 jobs:
