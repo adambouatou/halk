@@ -12,6 +12,9 @@ while read -r p; do [ -n "$p" ] || continue; case $p in \#*) continue;; esac
   awk -v p="$p" '$1==p{print $3}' "$R/applications.txt" | while read -r a; do d=$(dirname "$a"); case $d in */app/*|*/priv-app/*) sudo rm -rf "$d"; echo "retire $p";; esac; done; done < scripts/retirer.txt | tee "$R/retires.txt"
 # applications installees au premier demarrage : on garde seulement le gestionnaire de fichiers
 sudo find arbre/system/etc/user_app -name '*.apk' ! -name 'amaze*' -print -delete | tee -a "$R/retires.txt"
+# gestionnaire de fichiers : version officielle qui ne s'arrete plus quand on la quitte aussitot ouverte ; meme signataire que celle de l'image, donc ses mises a jour marchent toujours
+curl -fsSL --retry 5 -o amaze.apk https://github.com/TeamAmaze/AmazeFileManager/releases/download/v3.11.5/app-fdroid-release.apk; echo "5c533403116d46c413a591e7ebfdabab5f9c1f889f2b644c2c475b6f8c64ebc1  amaze.apk" | sha256sum -c -
+for f in amaze.apk arbre/system/etc/user_app/amaze.apk; do sudo "$(ls -d "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/3*/ | sort -V | tail -1)/apksigner" verify --print-certs "$f" | grep -q aff656d7ca84d71254d272c55fb420edf172b2549de14f5ccefd5a82528df554; done; sudo install -o 0 -g 0 -m 644 amaze.apk arbre/system/etc/user_app/amaze.apk
 # sonneries : Android les analyse toutes au demarrage ; on garde celles par defaut, trois de chaque et les sons de l'interface
 G=$(sudo grep -rhoE '^ro.config.(ringtone|notification_sound|alarm_alert)=.*' --include='*.prop' arbre | cut -d= -f2 | sort -u | paste -sd'|' || true); echo "sons par defaut : $G"
 for d in ringtones notifications alarms; do i=0; sudo find arbre -path "*/media/audio/$d/*" -type f | sort > sons.txt; while read -r f; do b=$(basename "$f"); if echo "$b" | grep -qxE "${G:-aucun}"; then continue; fi; i=$((i+1)); [ $i -le 3 ] || sudo rm "$f"; done < sons.txt; echo "$d : $(wc -l < sons.txt) puis $(sudo find arbre -path "*/media/audio/$d/*" -type f | wc -l)"; done

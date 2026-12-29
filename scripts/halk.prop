@@ -50,3 +50,5 @@ pm.dexopt.disable_bg_dexopt=true
 dalvik.vm.foreground-heap-growth-multiplier=4.0
 # cinq bibliotheques etaient recompilees a chaque demarrage, sans resultat garde
 dalvik.vm.systemservercompilerfilter=verify
+# F-Droid depassait la limite de memoire (192 Mo) en rangeant son catalogue et s'arretait. Ce n'est qu'un plafond : aucune memoire n'est reservee
+dalvik.vm.heapgrowthlimit=320m
