@@ -6,14 +6,14 @@ final class Style {
     final boolean clair; final float e; final int texte, second, accent, accentBas, surAccent, calque, ctl, ctl2, bord, haut, sep, ombre, pied, lum1, lum2;
     /** Verre sans son image de derriere : seulement pour les captures faites par d'autres applications. */
     final int repli;
-    final Paint p12, p12g, p10g, p13, p14, p14g, p18, p84; final Paint forme = new Paint(Paint.ANTI_ALIAS_FLAG), trait = new Paint(Paint.ANTI_ALIAS_FLAG), image = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG), copie = new Paint();
+    final Paint p12, p12g, p10g, p13, p14, p14g, p18, p32, p84; final Paint forme = new Paint(Paint.ANTI_ALIAS_FLAG), trait = new Paint(Paint.ANTI_ALIAS_FLAG), image = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG), copie = new Paint();
     private final Bitmap applis, pictos; private final int f; private static final int[] TA = {44, 28, 20, 16}, TP = {16, 18, 20, 22, 36}; private final Map<String, Integer> rang = new HashMap<>(); private final Bitmap cadre;
     static final int MARGE = 48, HAUT = 32, COIN = 12; // place de l'ombre autour d'un panneau
     Style(Context c, boolean clair, float e) throws IOException { this.clair = clair; this.e = e; AssetManager a = c.getAssets();
         texte = clair ? 0xFF14202B : 0xFFFFFFFF; second = clair ? 0xD014202B : 0xB8FFFFFF; accent = clair ? 0xFF0A6C9C : 0xFF6FD0F2; accentBas = clair ? 0xFF075A85 : 0xFF3AA5D4; surAccent = clair ? 0xFFFFFFFF : 0xFF04222F;
         calque = clair ? 0x8CFFFFFF : 0x0BFFFFFF; ctl = clair ? 0x8CFFFFFF : 0x13FFFFFF; ctl2 = clair ? 0xD9FFFFFF : 0x21FFFFFF; bord = clair ? 0x291E3C5A : 0x21FFFFFF; haut = clair ? 0xF2FFFFFF : 0x42FFFFFF; sep = clair ? 0x1A14283C : 0x17FFFFFF; ombre = clair ? 0x4D1E3250 : 0x80000000; pied = 0x1A000000;
         lum1 = clair ? 0xFFFFFFFF : 0x42FFFFFF; lum2 = clair ? 0xBFBEDEF5 : 0x12FFFFFF; repli = clair ? 0xF0E6EEF6 : 0xF01E2434;
-        p12 = police(a, 12, 400, texte); p12g = police(a, 12, 600, texte); p10g = police(a, 10, 600, surAccent); p13 = police(a, 13, 400, texte); p14 = police(a, 14, 400, texte); p14g = police(a, 14, 600, texte); p18 = police(a, 18, 500, texte); p84 = police(a, 84, 600, texte); p84.setLetterSpacing(-.045f);
+        p12 = police(a, 12, 400, texte); p12g = police(a, 12, 600, texte); p10g = police(a, 10, 600, surAccent); p13 = police(a, 13, 400, texte); p14 = police(a, 14, 400, texte); p14g = police(a, 14, 600, texte); p18 = police(a, 18, 500, texte); p32 = police(a, 32, 600, texte); p32.setLetterSpacing(-.03f); p84 = police(a, 84, 600, texte); p84.setLetterSpacing(-.045f);
         f = e > 1.01f ? 2 : 1; applis = planche(a, "applications-" + f, false); pictos = planche(a, "pictogrammes-" + f, true);
         try (BufferedReader r = new BufferedReader(new InputStreamReader(a.open("pictogrammes.txt")))) { String l; while ((l = r.readLine()) != null) rang.put(l, rang.size()); }
         copie.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC)); trait.setStyle(Paint.Style.STROKE); trait.setStrokeWidth(1); cadre = dessineCadre(); }

@@ -15,7 +15,7 @@ grep -q 'HALK .*PRET' rapport/logcat-debut.txt || { note 'ECHEC : le menu ne dem
 python3 $M/mesure.py fonctions 0 fonctions | tee -a rapport/resume.md; { grep -q 'clic : 11/11, au clavier : 3/3' rapport/resume.md && grep -q 'clavier rendu : 5/5' rapport/resume.md; } || { note 'ECHEC : le menu ne repond pas'; $A 'logcat -d' > rapport/logcat-fin.txt; $A 'dumpsys input' > rapport/entrees.txt; $A 'dumpsys SurfaceFlinger' > rapport/sf.txt; note "$(grep -h 'halk-hwc :' rapport/sf.txt | head -1)"; kill $P; exit 1; }
 [ -f $M/diagnostic ] && touch diag
 [ -f diag ] || { $A input keyevent HOME; sleep 5; python3 $M/mesure.py rapide-bureau 20; }
-python3 $M/mesure.py rapide-super 3 super; python3 $M/mesure.py rapide-acces 5 rapide; python3 $M/mesure.py rapide-notifs 5 notifs
+python3 $M/mesure.py rapide-super 3 super; python3 $M/mesure.py rapide-acces 5 rapide; python3 $M/mesure.py rapide-notifs 5 notifs; python3 $M/mesure.py rapide-heure 5 heure
 $A logcat -d > rapport/logcat-super.txt
 $A am start -W -a android.settings.SETTINGS >/dev/null; sleep 6; python3 $M/mesure.py rapide-parametres 10; $A input keyevent HOME; sleep 3
 $A 'dumpsys SurfaceFlinger' > rapport/sf-rapide.txt; note "$(grep -h 'halk-hwc :' rapport/sf-rapide.txt | head -1)"
@@ -32,7 +32,7 @@ if [ -f diag ]; then $A 'logcat -G 16M; setprop dalvik.vm.lockprof.threshold 60;
 T='for f in /proc/[0-9]*/task/[0-9]*/stat; do cat $f; done 2>/dev/null'; $A "$T" > rapport/fils1.txt
 python3 $M/mesure.py n450-bureau 50
 $A "$T" > rapport/fils2.txt; python3 $M/fils.py rapport/fils1.txt rapport/fils2.txt | tee -a rapport/resume.md
-python3 $M/mesure.py n450-super 40 super; python3 $M/mesure.py n450-acces 40 rapide; python3 $M/mesure.py n450-notifs 40 notifs
+python3 $M/mesure.py n450-super 40 super; python3 $M/mesure.py n450-acces 40 rapide; python3 $M/mesure.py n450-notifs 40 notifs; python3 $M/mesure.py n450-heure 40 heure
 python3 $M/mesure.py n450-recherche 0 frappe
 timeout 90 adb -s 127.0.0.1:5555 shell am start -W -a android.settings.SETTINGS >/dev/null; sleep 25; python3 $M/mesure.py n450-parametres 50
 python3 $M/mesure.py n450-souris 30 souris

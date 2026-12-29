@@ -3,7 +3,7 @@ import json,gzip,re,sys,collections
 B=[0,0]; PP=[]; Per=0; Im=0; ex=[]
 for i in sys.argv[1:]:
     F=[float(m[1]) for l in gzip.open(i+'/images.txt.gz','rt') for m in [re.search(r'@(\d+\.\d+):virtio_gpu_cmd_res_flush',l)] if m]; out=[]; G=[tuple(map(float,l.split())) for l in open(i+'/arrets.txt')] if __import__('os').path.exists(i+'/arrets.txt') else []
-    for n in ('n450-bureau','n450-parametres','n450-super','n450-souris','n450-repos','n450-acces','n450-notifs'):
+    for n in ('n450-bureau','n450-parametres','n450-super','n450-souris','n450-repos','n450-acces','n450-notifs','n450-heure'):
         d=json.load(open(f'{i}/{n}.json')); L=[l for l in d['application'] if re.search(r': (OUVRE|FERME) ',l)]; assert len(L)==len(d['evenements']); ok=0
         for j,((_,t),l) in enumerate(zip(d['evenements'],L)):
             s=re.search('OUVRE|FERME',l)[0]; N=12 if s=='OUVRE' else 6
