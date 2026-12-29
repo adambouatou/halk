@@ -1,0 +1,216 @@
+--------- beginning of system
+12-29 10:40:47.855   554   689 I ActivityManager: Force stopping com.android.gallery3d appid=10201 user=0: from pid 1475
+--------- beginning of main
+12-29 10:40:47.866   810   810 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-29 10:40:47.885   554   591 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=org.halk.shell/.Bureau (has extras)} from uid 0
+12-29 10:40:48.653   529   529 I netd    : trafficSwapActiveStatsMap() <15.56ms>
+12-29 10:40:48.654   529   529 I netd    : tetherGetStats() -> {[]} <0.62ms>
+12-29 10:40:48.658   529   529 I netd    : bandwidthSetGlobalAlert(2097152) <0.13ms>
+12-29 10:40:49.951  1484  1484 I AndroidRuntime: Using default boot image
+12-29 10:40:49.951  1484  1484 I AndroidRuntime: Leaving lock profiling enabled
+12-29 10:40:49.952  1484  1484 W app_process: ART APEX data files are untrusted.
+12-29 10:40:49.952  1484  1484 I app_process: Core platform API reporting enabled, enforcing=false
+12-29 10:40:50.047  1189  1215 I MediaProvider: Scanned internal due to REASON_DEMAND, found 2 items in 1ms, 0 inserts 0 updates 0 deletes
+12-29 10:40:50.047  1189  1215 W ModernMediaScanner: Failed to visit /oem/media: java.nio.file.NoSuchFileException: /oem/media
+12-29 10:40:50.047  1189  1215 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 0ms, 0 inserts 0 updates 0 deletes
+12-29 10:40:50.050  1189  1215 I MediaProvider: Scanned internal due to REASON_DEMAND, found 35 items in 3ms, 0 inserts 0 updates 0 deletes
+12-29 10:40:50.055  1189  1215 W MediaProvider: Didn't find any volume for getVolume(/system/product/media/audio/ringtones/Orion.ogg)
+12-29 10:40:50.055  1189  1215 I MediaProvider: Open with lower FS for /system/product/media/audio/ringtones/Orion.ogg. Uid: 10218
+12-29 10:40:50.055   554   790 E SettingsProvider: mutateSystemSetting for setting: ringtone_set URI: 1 ignored: failure to find mimeType (no access from this context?)
+12-29 10:40:50.058   455   455 I FFmpegExtractor: android-source:0x74c89d0271a0
+12-29 10:40:50.065   455   455 I FFmpegExtractor: android-source:0x74c89d0271a0
+12-29 10:40:50.070  1189  1215 W MediaProvider: isAppCloneUserPair failed. Users: 0 and 0
+12-29 10:40:50.070  1189  1215 W MediaProvider: isAppCloneUserPair for user 0: false
+12-29 10:40:50.073  1189  1215 I MediaProvider: Scanned external_primary due to REASON_DEMAND, found 16 items in 16ms, 1 inserts 0 updates 0 deletes
+12-29 10:40:50.926  1497  1497 I AndroidRuntime: Using default boot image
+12-29 10:40:50.926  1497  1497 I AndroidRuntime: Leaving lock profiling enabled
+12-29 10:40:50.927  1497  1497 W app_process: ART APEX data files are untrusted.
+12-29 10:40:50.927  1497  1497 I app_process: Core platform API reporting enabled, enforcing=false
+12-29 10:40:51.814   554   790 W UriGrantsManagerService: For security reasons, the system cannot issue a Uri permission grant to content://media/external/video/media/18 [user 0]; use startActivityAsCaller() instead
+12-29 10:40:51.814   554   790 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://media/external/video/media/18 typ=video/mp4 flg=0x10000001 cmp=com.android.gallery3d/.app.MovieActivity} from uid 0
+12-29 10:40:51.845   554   601 I ActivityManager: Start proc 1513:com.android.gallery3d/u0a201 for pre-top-activity {com.android.gallery3d/com.android.gallery3d.app.MovieActivity}
+12-29 10:40:51.853  1513  1513 E droid.gallery3: Not starting debugger since process cannot load the jdwp agent.
+12-29 10:40:51.863  1513  1523 E ashmem  : memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+12-29 10:40:51.929  1513  1513 W BlobCache: cannot read header
+12-29 10:40:51.930  1513  1513 W AudioManager: Use of stream types is deprecated for operations other than volume control
+12-29 10:40:51.930  1513  1513 W AudioManager: See the documentation of requestAudioFocus() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-29 10:40:51.933   554   689 I MediaFocusControl: requestAudioFocus() from uid/pid 10201/1513 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@43277ca callingPack=com.android.gallery3d req=2 flags=0x0 sdk=29
+12-29 10:40:51.933   554   689 I AudioService.FadeOutManager: unfadeOutUid() uid:10201
+12-29 10:40:51.939   554   689 W WindowManager: Failed looking up window session=Session{fe8dddf 1513:u0a10201} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5781 com.android.server.wm.Session.updateRequestedVisibilities:640 android.view.IWindowSession$Stub.onTransact:1175 
+12-29 10:40:51.951   409   614 W ServiceManager: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10201 pid=1513
+12-29 10:40:51.951   409   614 W ServiceManager: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10201 pid=1513
+12-29 10:40:51.960   554   787 I MediaFocusControl: requestAudioFocus() from uid/pid 10201/1513 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@43277ca callingPack=com.android.gallery3d req=1 flags=0x0 sdk=29
+12-29 10:40:51.960   554   787 I AudioService.FadeOutManager: unfadeOutUid() uid:10201
+12-29 10:40:51.970  1513  1529 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-29 10:40:51.975   409   614 E HWComposer: getSupportedContentTypes: getSupportedContentTypes failed for display 0: Unsupported (8)
+12-29 10:40:51.976  1189  1495 I MediaProvider: Open with lower FS for /storage/emulated/0/Movies/video.mp4. Uid: 10201
+12-29 10:40:51.982  1189  1495 W MediaProvider: Failed to fetch original file descriptor
+12-29 10:40:51.982  1189  1495 W MediaProvider: java.io.FileNotFoundException: Input file descriptor is already original
+12-29 10:40:51.982  1189  1495 W MediaProvider: 	at com.android.providers.media.MediaProvider.getOriginalMediaFormatFileDescriptor(MediaProvider.java:5757)
+12-29 10:40:51.982  1189  1495 W MediaProvider: 	at com.android.providers.media.MediaProvider.openTypedAssetFileCommon(MediaProvider.java:7173)
+12-29 10:40:51.982  1189  1495 W MediaProvider: 	at com.android.providers.media.MediaProvider.openTypedAssetFile(MediaProvider.java:7154)
+12-29 10:40:51.982  1189  1495 W MediaProvider: 	at android.content.ContentProvider$Transport.openTypedAssetFile(ContentProvider.java:548)
+12-29 10:40:51.982  1189  1495 W MediaProvider: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:327)
+12-29 10:40:51.982  1189  1495 W MediaProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1184)
+12-29 10:40:51.982  1189  1495 W MediaProvider: 	at android.os.Binder.execTransact(Binder.java:1143)
+12-29 10:40:51.984   195   195 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-29 10:40:52.008   455   907 E ashmem  : memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+12-29 10:40:52.011   455   907 I FFmpegExtractor: android-source:0x74c89d0271d0
+12-29 10:40:52.015  1513  1529 I Gralloc2: Adding additional valid usage bits: 0x0
+12-29 10:40:52.041  1513  1529 E HidlServiceManagement: Could not find instance 'default' in library android.hardware.graphics.mapper@4.0-impl.minigbm.so. Keeping library open.
+12-29 10:40:52.043  1513  1529 E HidlServiceManagement: Could not find instance 'default' in library android.hardware.graphics.mapper@4.0-impl.minigbm_arcvm.so. Keeping library open.
+12-29 10:40:52.044  1513  1529 E HidlServiceManagement: Could not find instance 'default' in library android.hardware.graphics.mapper@4.0-impl.minigbm_gbm_mesa.so. Keeping library open.
+12-29 10:40:52.044   195   195 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-29 10:40:52.077   512  1536 I GenericSource: start
+12-29 10:40:52.087   554   590 I ActivityTaskManager: Displayed com.android.gallery3d/.app.MovieActivity: +252ms
+12-29 10:40:52.102   512  1547 I CCodec  : Created component [c2.android.avc.decoder]
+12-29 10:40:52.115   512  1547 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-29 10:40:52.116   512  1547 W ColorUtils: expected specified color aspects (2:0:0:0)
+12-29 10:40:52.118   512  1546 I MediaCodec: [c2.android.avc.decoder] setting surface generation to 524289
+12-29 10:40:52.119   456   456 E statsd_codec: Failed to write codec metrics to statsd (-2)
+12-29 10:40:52.120   512  1547 W Codec2Client: query -- param skipped: index = 1107298332.
+12-29 10:40:52.120   512  1547 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-29 10:40:52.120   512  1547 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-29 10:40:52.121   512  1546 I MediaCodec: MediaCodec will operate in async mode
+12-29 10:40:52.126   512  1547 W Codec2Client: query -- param skipped: index = 1342179345.
+12-29 10:40:52.126   512  1547 W Codec2Client: query -- param skipped: index = 2415921170.
+12-29 10:40:52.126   512  1547 W Codec2Client: query -- param skipped: index = 1610614798.
+12-29 10:40:52.127   512  1547 I CCodecBufferChannel: [c2.android.avc.decoder#540] Created output block pool with allocatorID 18 => poolID 26 - OK
+12-29 10:40:52.128   512  1546 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-29 10:40:52.129   512  1546 W MediaCodec: mapFormat: no mediaType information
+12-29 10:40:52.129   512  1547 I DMABUFHEAPS: Using DMA-BUF heap named: system
+12-29 10:40:52.147   461  1553 E vndksupport: Could not load /vendor/lib64/hw/android.hardware.graphics.mapper@2.0-impl-2.1.so from sphal namespace: dlopen failed: "/system/vendor/lib64/arm64/android.hardware.graphics.mapper@2.0.so" is for EM_AARCH64 (183) instead of EM_X86_64 (62).
+12-29 10:40:52.147   461  1553 E HidlServiceManagement: Failed to dlopen android.hardware.graphics.mapper@2.0-impl-2.1.so: unknown error
+12-29 10:40:52.147   461  1553 W Gralloc2: mapper 2.x is not supported
+12-29 10:40:52.147   461  1553 F GraphicBufferMapper: gralloc-mapper is missing
+12-29 10:40:52.148   314   314 I tombstoned: received crash request for pid 461
+12-29 10:40:52.150   461  1553 E DEBUG   : failed to read /proc/uptime: Permission denied
+--------- beginning of crash
+12-29 10:40:52.174   461  1553 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-29 10:40:52.174   461  1553 F DEBUG   : Build fingerprint: 'Android-x86/bliss_x86_64/x86_64:12/SQ3A.220705.004/65:userdebug/test-keys'
+12-29 10:40:52.174   461  1553 F DEBUG   : Revision: '0'
+12-29 10:40:52.174   461  1553 F DEBUG   : ABI: 'x86_64'
+12-29 10:40:52.174   461  1553 F DEBUG   : Timestamp: 2026-12-29 10:40:52.150015002+0000
+12-29 10:40:52.174   461  1553 F DEBUG   : Process uptime: 0s
+12-29 10:40:52.174   461  1553 F DEBUG   : Cmdline: media.swcodec oid.media.swcodec/bin/mediaswcodec
+12-29 10:40:52.174   461  1553 F DEBUG   : pid: 461, tid: 1553, name: oid.avc.decoder  >>> media.swcodec <<<
+12-29 10:40:52.174   461  1553 F DEBUG   : uid: 1046
+12-29 10:40:52.174   461  1553 F DEBUG   : signal 0 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-29 10:40:52.174   461  1553 F DEBUG   : Abort message: 'gralloc-mapper is missing'
+12-29 10:40:52.174   461  1553 F DEBUG   :     rax 0000000000000000  rbx 00000000000001cd  rcx 00007a68c6aa146f  rdx 0000000000000006
+12-29 10:40:52.174   461  1553 F DEBUG   :     r8  f05b2dd8dbdb001e  r9  f05b2dd8dbdb001e  r10 00007a68386f3be0  r11 0000000000000203
+12-29 10:40:52.174   461  1553 F DEBUG   :     r12 0000000000000000  r13 00007a68c4d20700  r14 00007a68386f3bd8  r15 0000000000000611
+12-29 10:40:52.174   461  1553 F DEBUG   :     rdi 00000000000001cd  rsi 0000000000000611
+12-29 10:40:52.174   461  1553 F DEBUG   :     rbp 00007a68386f4350  rsp 00007a68386f3bd0  rip 00007a68c6aa146f
+12-29 10:40:52.174   461  1553 F DEBUG   : backtrace:
+12-29 10:40:52.174   461  1553 F DEBUG   :       #00 pc 000000000009e46f  /apex/com.android.runtime/lib64/bionic/libc.so (abort+191) (BuildId: cf6b3413334d177825eb2aa54b886978)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #01 pc 000000000000696a  /system/lib64/liblog.so (__android_log_default_aborter+10) (BuildId: 309efe26ab0105d80a122cf8eaddc503)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #02 pc 00000000000075a2  /system/lib64/liblog.so (__android_log_assert+370) (BuildId: 309efe26ab0105d80a122cf8eaddc503)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #03 pc 000000000003bd94  /system/lib64/libui.so (android::GraphicBufferMapper::GraphicBufferMapper()+388) (BuildId: 0b0673da2bbc2e8cccffccb0dc5fc81c)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #04 pc 00000000000388e8  /system/lib64/libui.so (android::GraphicBuffer::GraphicBuffer()+136) (BuildId: 0b0673da2bbc2e8cccffccb0dc5fc81c)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #05 pc 00000000000713fe  /system/lib64/libcodec2_vndk.so (C2BufferQueueBlockPool::Impl::fetchFromIgbp_l(unsigned int, unsigned int, unsigned int, C2MemoryUsage, std::__1::shared_ptr<C2GraphicBlock>*, C2Fence*)+1406) (BuildId: e8e4e87f52ef6770b6cb89d7208723de)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #06 pc 000000000006fed5  /system/lib64/libcodec2_vndk.so (C2BufferQueueBlockPool::Impl::fetchGraphicBlock(unsigned int, unsigned int, unsigned int, C2MemoryUsage, std::__1::shared_ptr<C2GraphicBlock>*, C2Fence*)+437) (BuildId: e8e4e87f52ef6770b6cb89d7208723de)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #07 pc 000000000006fd16  /system/lib64/libcodec2_vndk.so (C2BufferQueueBlockPool::fetchGraphicBlock(unsigned int, unsigned int, unsigned int, C2MemoryUsage, std::__1::shared_ptr<C2GraphicBlock>*)+22) (BuildId: e8e4e87f52ef6770b6cb89d7208723de)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #08 pc 000000000000edf7  /system/lib64/libcodec2_soft_common.so (android::SimpleC2Component::BlockingBlockPool::fetchGraphicBlock(unsigned int, unsigned int, unsigned int, C2MemoryUsage, std::__1::shared_ptr<C2GraphicBlock>*)+55) (BuildId: 67b9d4832b85749c1e3e5ca633d9305d)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #09 pc 00000000000290ff  /system/lib64/libcodec2_soft_avcdec.so (android::C2SoftAvcDec::ensureDecoderState(std::__1::shared_ptr<C2BlockPool> const&)+191) (BuildId: 2af8c4b06b87edbe0f717ee63b77b544)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #10 pc 0000000000029520  /system/lib64/libcodec2_soft_avcdec.so (android::C2SoftAvcDec::process(std::__1::unique_ptr<C2Work, std::__1::default_delete<C2Work> > const&, std::__1::shared_ptr<C2BlockPool> const&)+960) (BuildId: 2af8c4b06b87edbe0f717ee63b77b544)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #11 pc 000000000000bfae  /system/lib64/libcodec2_soft_common.so (android::SimpleC2Component::processQueue()+2846) (BuildId: 67b9d4832b85749c1e3e5ca633d9305d)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #12 pc 000000000000b1c6  /system/lib64/libcodec2_soft_common.so (android::SimpleC2Component::WorkHandler::onMessageReceived(android::sp<android::AMessage> const&)+134) (BuildId: 67b9d4832b85749c1e3e5ca633d9305d)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #13 pc 0000000000017901  /apex/com.android.media.swcodec/lib64/libstagefright_foundation.so (android::AHandler::deliverMessage(android::sp<android::AMessage> const&)+33) (BuildId: 04dc25a6f2076205f1f53fb67f1894ca)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #14 pc 000000000001b5ba  /apex/com.android.media.swcodec/lib64/libstagefright_foundation.so (android::AMessage::deliver()+122) (BuildId: 04dc25a6f2076205f1f53fb67f1894ca)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #15 pc 000000000001839c  /apex/com.android.media.swcodec/lib64/libstagefright_foundation.so (android::ALooper::loop()+556) (BuildId: 04dc25a6f2076205f1f53fb67f1894ca)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #16 pc 0000000000013b10  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+224) (BuildId: 87b04bae6b1ab0a21e5461cebf0afd51)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #17 pc 00000000000133d9  /system/lib64/libutils.so (thread_data_t::trampoline(thread_data_t const*)+425) (BuildId: 87b04bae6b1ab0a21e5461cebf0afd51)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #18 pc 00000000001074da  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+58) (BuildId: cf6b3413334d177825eb2aa54b886978)
+12-29 10:40:52.174   461  1553 F DEBUG   :       #19 pc 000000000009fc27  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+55) (BuildId: cf6b3413334d177825eb2aa54b886978)
+12-29 10:40:52.176   314   314 E tombstoned: Tombstone written to: tombstone_00
+12-29 10:40:52.180   512  1538 I MediaPlayerService: Codec2 service "software" died. Sending death notification.
+12-29 10:40:52.180   512  1557 E CCodec  : Codec2 component "c2.android.avc.decoder" died.
+12-29 10:40:52.180  1513  1525 E MediaPlayerNative: error (100, 2)
+12-29 10:40:52.180   512  1546 E MediaCodec: Codec reported err 0xffffffe0, actionCode 0, while in state 6/STARTED
+12-29 10:40:52.180  1513  1513 E MediaPlayer: Error (100,2)
+12-29 10:40:52.180   512  1545 E NuPlayerDecoder: Decoder (video) reported error : 0xffffffe0
+12-29 10:40:52.180   512  1536 E NuPlayer: received error(0xffffffe0) from video decoder, flushing(0), now shutting down
+12-29 10:40:52.180  1513  1525 E MediaPlayerNative: error (1, -32)
+12-29 10:40:52.180   456   456 E statsd_codec: Failed to write codec metrics to statsd (-2)
+12-29 10:40:52.181   512  1545 E NuPlayerDecoder: failed to flush [c2.android.avc.decoder] (err=-38)
+12-29 10:40:52.181   512  1536 E NuPlayer: received error(0xffffffda) from video decoder, flushing(2), now shutting down
+12-29 10:40:52.181  1513  1533 E MediaPlayerNative: error (1, -38)
+12-29 10:40:52.187   456   456 E statsd_codec: Failed to write codec metrics to statsd (-2)
+12-29 10:40:52.194   554   635 I BootReceiver: Copying /data/tombstones/tombstone_00 to DropBox (SYSTEM_TOMBSTONE)
+12-29 10:40:52.213   554   635 E NativeTombstoneManager: Tombstone's UID (1046) not an app, ignoring
+12-29 10:40:52.229  1556  1556 I mediaswcodec: media swcodec service starting
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: failed to get path of fd 4: No such file or directory
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: allowing syscall: socket
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: allowing syscall: connect
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: allowing syscall: fcntl
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: allowing syscall: writev
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(20): nonexistent syscall 'getuid32'
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(26): nonexistent syscall 'mmap2'
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(28): nonexistent syscall 'fstat64'
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(31): nonexistent syscall 'stat64'
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(32): nonexistent syscall 'statfs64'
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(34): nonexistent syscall 'fstatat64'
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(39): nonexistent syscall '_llseek'
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(48): nonexistent syscall 'ugetrlimit'
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(51): nonexistent syscall '_llseek'
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(52): nonexistent syscall 'fstatfs64'
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(64): nonexistent syscall 'ftruncate64'
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(70): syscall gettid redefined here
+12-29 10:40:52.230  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(67): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(1): syscall read redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(15): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(2): syscall write redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(58): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(3): syscall exit redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(45): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(4): syscall rt_sigreturn redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(47): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(5): syscall exit_group redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(46): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(8): syscall futex redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(36): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(10): syscall getpid redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(69): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(11): syscall gettid redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(67): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(14): syscall openat redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(18): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(15): syscall dup redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(56): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(16): syscall close redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(25): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(17): syscall lseek redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(40): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(19): syscall faccessat redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(38): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(27): syscall prctl redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(17): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(28): syscall madvise redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(33): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(29): syscall mprotect redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(16): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(30): syscall munmap redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(37): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(31): syscall getuid redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(21): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(32): syscall fstat redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(29): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(33): syscall mmap redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(27): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(81): syscall sched_getaffinity redefined here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: compile_file: <fd>(74): previous definition here
+12-29 10:40:52.231  1556  1556 W mediaswcodec: libminijail[1556]: logging seccomp filter failures
+12-29 10:40:52.231  1556  1556 I CodecServiceRegistrant: Creating software Codec2 service...
+12-29 10:40:52.232  1556  1556 I HidlServiceManagement: Registered android.hardware.media.c2@1.2::IComponentStore/software
+12-29 10:40:52.232   195   195 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.c2@1.0::IComponentStore/default in either framework or device VINTF manifest.
+12-29 10:40:52.233  1556  1556 I CodecServiceRegistrant: Preferred Codec2 store is defaulted to "software".
+12-29 10:40:52.233  1556  1556 I CodecServiceRegistrant: Software Codec2 service created and registered.
+12-29 10:40:52.243   554   565 W System  : A resource failed to call release. 
+12-29 10:40:52.250  1513  1513 E MediaPlayer: Error (1,-32)
+12-29 10:40:52.412   554  1033 W InputManager-JNI: Input channel object 'dc4ebce Splash Screen com.android.gallery3d (client)' was disposed without first being removed with the input manager!
+12-29 10:40:52.511  1513  1513 E MediaPlayer: Error (1,-38)
+12-29 10:40:54.831   554  1221 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-29 10:40:57.613   529   529 I netd    : trafficSwapActiveStatsMap() <16.34ms>
+12-29 10:40:57.614   529   529 I netd    : tetherGetStats() -> {[]} <0.37ms>
+12-29 10:40:57.615   529   529 I netd    : bandwidthSetGlobalAlert(2097152) <0.09ms>

@@ -1,0 +1,327 @@
+--------- beginning of system
+12-29 10:43:00.737   554  1140 I ActivityManager: Force stopping com.android.gallery3d appid=10201 user=0: from pid 2298
+12-29 10:43:00.738   554  1140 I ActivityManager: Killing 2239:com.android.gallery3d/u0a201 (adj 0): stop com.android.gallery3d due to from pid 2298
+12-29 10:43:00.742   554  1140 W ActivityTaskManager: Force removing ActivityRecord{dda51eb u0 com.android.gallery3d/.app.MovieActivity t10 f}}: app died, no saved state
+--------- beginning of main
+12-29 10:43:00.746   554  1140 W InputManager-JNI: Input channel object 'dd12b5a com.android.gallery3d/com.android.gallery3d.app.MovieActivity (client)' was disposed without first being removed with the input manager!
+12-29 10:43:00.748   554  1140 W InputManager-JNI: Input channel object 'f919749 com.android.gallery3d/com.android.gallery3d.app.MovieActivity (client)' was disposed without first being removed with the input manager!
+12-29 10:43:00.749   554  1140 W InputManager-JNI: Input channel object '64c03a1 com.android.gallery3d/com.android.gallery3d.app.MovieActivity (client)' was disposed without first being removed with the input manager!
+12-29 10:43:00.749   554  1140 W InputManager-JNI: Input channel object 'ecf21cb com.android.gallery3d/com.android.gallery3d.app.MovieActivity (client)' was disposed without first being removed with the input manager!
+12-29 10:43:00.757   554   794 I MediaFocusControl: AudioFocus  removeFocusStackEntryOnDeath(): removing entry for android.os.BinderProxy@8d94a3f
+12-29 10:43:00.758   527   527 I Zygote  : Process 2239 exited due to signal 9 (Killed)
+12-29 10:43:00.758   554   593 W ActivityManager: setHasOverlayUi called on unknown pid: 2239
+12-29 10:43:00.759   554   602 I libprocessgroup: Successfully killed process cgroup uid 10201 pid 2239 in 17ms
+12-29 10:43:00.760   512   884 E SurfaceUtils: Failed to disconnect from surface 0xe8cd2008, err -32
+12-29 10:43:00.760   512   884 W MediaPlayerService: nativeWindowDisconnect returned an error: Broken pipe (-32)
+12-29 10:43:00.760   810   810 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-29 10:43:00.765   554   602 I libprocessgroup: Successfully killed process cgroup uid 10201 pid 2239 in 0ms
+12-29 10:43:00.766   409   409 E BpTransactionCompletedListener: Failed to transact (-32)
+12-29 10:43:00.766   409   409 E BpTransactionCompletedListener: Failed to transact (-32)
+12-29 10:43:00.766   409   409 E BpTransactionCompletedListener: Failed to transact (-32)
+12-29 10:43:00.766   409   409 E BpTransactionCompletedListener: Failed to transact (-32)
+12-29 10:43:00.775   554   591 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=org.halk.shell/.Bureau (has extras)} from uid 0
+12-29 10:43:01.537   194   194 E SELinux : avc:  denied  { find } for pid=2404 uid=0 name=SurfaceFlinger scontext=u:r:halk:s0 tcontext=u:object_r:surfaceflinger_service:s0 tclass=service_manager permissive=0
+12-29 10:43:01.558   194   194 E SELinux : avc:  denied  { find } for pid=2410 uid=0 name=meminfo scontext=u:r:halk:s0 tcontext=u:object_r:meminfo_service:s0 tclass=service_manager permissive=0
+12-29 10:43:02.833  2423  2423 I AndroidRuntime: Using default boot image
+12-29 10:43:02.833  2423  2423 I AndroidRuntime: Leaving lock profiling enabled
+12-29 10:43:02.834  2423  2423 W app_process: ART APEX data files are untrusted.
+12-29 10:43:02.834  2423  2423 I app_process: Core platform API reporting enabled, enforcing=false
+12-29 10:43:12.898   554  1221 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-29 10:43:12.994  1189  1215 I MediaProvider: Scanned internal due to REASON_DEMAND, found 2 items in 6ms, 0 inserts 0 updates 0 deletes
+12-29 10:43:12.995  1189  1215 W ModernMediaScanner: Failed to visit /oem/media: java.nio.file.NoSuchFileException: /oem/media
+12-29 10:43:12.995  1189  1215 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-29 10:43:12.999  1189  1215 I MediaProvider: Scanned internal due to REASON_DEMAND, found 35 items in 3ms, 0 inserts 0 updates 0 deletes
+12-29 10:43:13.002  1189  1215 W MediaProvider: Didn't find any volume for getVolume(/system/product/media/audio/ringtones/Orion.ogg)
+12-29 10:43:13.003  1189  1215 I MediaProvider: Open with lower FS for /system/product/media/audio/ringtones/Orion.ogg. Uid: 10218
+12-29 10:43:13.004   554   793 E SettingsProvider: mutateSystemSetting for setting: ringtone_set URI: 1 ignored: failure to find mimeType (no access from this context?)
+12-29 10:43:13.017  1189  1215 I MediaProvider: Scanned external_primary due to REASON_DEMAND, found 16 items in 9ms, 0 inserts 0 updates 0 deletes
+12-29 10:43:13.950  2436  2436 I AndroidRuntime: Using default boot image
+12-29 10:43:13.950  2436  2436 I AndroidRuntime: Leaving lock profiling enabled
+12-29 10:43:13.951  2436  2436 W app_process: ART APEX data files are untrusted.
+12-29 10:43:13.951  2436  2436 I app_process: Core platform API reporting enabled, enforcing=false
+12-29 10:43:43.949   554   554 W Looper  : Slow delivery took 309ms main h=android.os.Handler c=com.android.internal.os.BinderCallsStats$1@6e15728 m=0
+12-29 10:43:54.327   554  1033 W UriGrantsManagerService: For security reasons, the system cannot issue a Uri permission grant to content://media/external/video/media/18 [user 0]; use startActivityAsCaller() instead
+12-29 10:43:54.328   554  1033 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://media/external/video/media/18 typ=video/mp4 flg=0x10000001 cmp=com.android.gallery3d/.app.MovieActivity} from uid 0
+12-29 10:43:54.508   554   554 W Looper  : Drained
+12-29 10:43:54.590   554   593 W system_server: Long monitor contention with owner Binder:554_D (1033) at android.window.TaskSnapshot com.android.server.wm.TaskSnapshotCache.getSnapshot(int, int, boolean, boolean)(TaskSnapshotCache.java:68) waiters=0 in void com.android.server.wm.TaskChangeNotificationController.forAllRemoteListeners(com.android.server.wm.TaskChangeNotificationController$TaskStackConsumer, android.os.Message) for 198ms
+12-29 10:43:54.600   554   594 W system_server: Long monitor contention with owner Binder:554_D (1033) at android.window.TaskSnapshot com.android.server.wm.TaskSnapshotCache.getSnapshot(int, int, boolean, boolean)(TaskSnapshotCache.java:68) waiters=1 in void com.android.server.wm.WindowAnimator.lambda$new$1$WindowAnimator(long) for 189ms
+12-29 10:43:54.705   554   593 W ActivityManager: Slow operation: 102ms so far, now at startProcess: done starting proc!
+12-29 10:43:54.705   554   601 W ActivityManager: Slow operation: 71ms so far, now at startProcess: asking zygote to start proc
+12-29 10:43:54.750   554   601 W ActivityManager: Slow operation: 120ms so far, now at startProcess: returned from zygote!
+12-29 10:43:54.765   554   601 W ActivityManager: Slow operation: 135ms so far, now at startProcess: done updating battery stats
+12-29 10:43:54.768   554   601 W ActivityManager: Slow operation: 137ms so far, now at startProcess: building log message
+12-29 10:43:54.768   554   601 I ActivityManager: Start proc 2453:com.android.gallery3d/u0a201 for pre-top-activity {com.android.gallery3d/com.android.gallery3d.app.MovieActivity}
+12-29 10:43:54.768   554   601 W ActivityManager: Slow operation: 138ms so far, now at startProcess: starting to update pids map
+12-29 10:43:54.769   554   601 W ActivityManager: Slow operation: 139ms so far, now at startProcess: done updating pids map
+12-29 10:43:55.013   192   192 I lowmemorykiller: Kill 'com.android.deskclock' (1257), uid 10198, oom_score_adj 985 to free 13732kB rss, 43852kB swap; reason: min watermark is breached and thrashing (214%)
+12-29 10:43:55.031  2453  2453 E droid.gallery3: Not starting debugger since process cannot load the jdwp agent.
+12-29 10:43:55.122   192   192 I lowmemorykiller: Kill 'android.process.acore' (1109), uid 10170, oom_score_adj 975 to free 14356kB rss, 45420kB swap; reason: min watermark is breached even after kill
+12-29 10:43:55.234   527   527 I Zygote  : Process 1257 exited due to signal 9 (Killed)
+12-29 10:43:55.235   554   794 I ActivityManager: Process com.android.deskclock (pid 1257) has died: cch+85 CEM 
+12-29 10:43:55.238   554   602 I libprocessgroup: Successfully killed process cgroup uid 10198 pid 1257 in 0ms
+12-29 10:43:55.245   192   192 I lowmemorykiller: Kill 'com.android.packageinstaller' (1297), uid 10178, oom_score_adj 965 to free 13704kB rss, 43596kB swap; reason: min watermark is breached even after kill
+12-29 10:43:55.246   554   602 I libprocessgroup: Successfully killed process cgroup uid 10198 pid 1257 in 0ms
+12-29 10:43:55.321   192   192 I lowmemorykiller: Kill 'com.android.settings' (1371), uid 1000, oom_score_adj 955 to free 13724kB rss, 44384kB swap; reason: min watermark is breached even after kill
+12-29 10:43:55.386  2453  2463 E ashmem  : memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+12-29 10:43:55.473   192   192 I lowmemorykiller: Kill 'com.android.externalstorage' (1398), uid 10175, oom_score_adj 945 to free 14260kB rss, 43220kB swap; reason: min watermark is breached even after kill
+12-29 10:43:55.566   192   192 I lowmemorykiller: Kill 'android.process.media' (1260), uid 10174, oom_score_adj 935 to free 14808kB rss, 43556kB swap; reason: min watermark is breached even after kill
+12-29 10:43:55.568   527   527 I Zygote  : Process 1109 exited due to signal 9 (Killed)
+12-29 10:43:55.568   554   602 I libprocessgroup: Successfully killed process cgroup uid 10170 pid 1109 in 0ms
+12-29 10:43:55.622   527   527 I Zygote  : Process 1297 exited due to signal 9 (Killed)
+12-29 10:43:55.623   554   602 I libprocessgroup: Successfully killed process cgroup uid 10178 pid 1297 in 0ms
+12-29 10:43:55.741   554   602 I libprocessgroup: Successfully killed process cgroup uid 1000 pid 1371 in 0ms
+12-29 10:43:55.741   527   527 I Zygote  : Process 1371 exited due to signal 9 (Killed)
+12-29 10:43:55.880   554   602 I libprocessgroup: Successfully killed process cgroup uid 10174 pid 1260 in 0ms
+12-29 10:43:55.881   527   527 I Zygote  : Process 1260 exited due to signal 9 (Killed)
+12-29 10:43:55.897   554   602 I libprocessgroup: Successfully killed process cgroup uid 10175 pid 1398 in 0ms
+12-29 10:43:55.897   527   527 I Zygote  : Process 1398 exited due to signal 9 (Killed)
+12-29 10:43:55.923   554  1140 W ActivityManager: Slow operation: 578ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+12-29 10:43:55.926   554   794 W system_server: Long monitor contention with owner Binder:554_E (1140) at void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread, long)(ActivityManagerService.java:4728) waiters=0 in void com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied() for 236ms
+12-29 10:43:55.926   554   794 I ActivityManager: Process android.process.acore (pid 1109) has died: cch+75 CEM 
+12-29 10:43:55.926   554   602 I libprocessgroup: Successfully killed process cgroup uid 10170 pid 1109 in 0ms
+12-29 10:43:55.948   554  1031 I ActivityManager: Process com.android.packageinstaller (pid 1297) has died: cch+65 CEM 
+12-29 10:43:55.949   554   602 I libprocessgroup: Successfully killed process cgroup uid 10178 pid 1297 in 0ms
+12-29 10:43:55.953   554   602 I libprocessgroup: Successfully killed process cgroup uid 1000 pid 1371 in 0ms
+12-29 10:43:55.953   554   790 I ActivityManager: Process com.android.settings (pid 1371) has died: cch+55 CEM 
+12-29 10:43:55.956   554   715 I ActivityManager: Process android.process.media (pid 1260) has died: cch+35 CEM 
+12-29 10:43:55.957   554   602 I libprocessgroup: Successfully killed process cgroup uid 10174 pid 1260 in 0ms
+12-29 10:43:55.959   192   192 W lowmemorykiller: Failed to open /proc/1398/oom_score_adj; errno=2: process 1398 might have been killed
+12-29 10:43:55.959   554   589 I ActivityManager: Process com.android.externalstorage (pid 1398) has died: cch+35 CEM 
+12-29 10:43:55.960   554   602 I libprocessgroup: Successfully killed process cgroup uid 10175 pid 1398 in 0ms
+12-29 10:43:56.113   192   192 I lowmemorykiller: Kill 'com.android.providers.calendar' (1349), uid 10171, oom_score_adj 925 to free 15308kB rss, 43208kB swap; reason: low watermark is breached and thrashing (95%)
+12-29 10:43:56.201   192   192 I lowmemorykiller: Kill 'com.android.keychain' (1229), uid 1000, oom_score_adj 915 to free 15228kB rss, 42932kB swap; reason: min watermark is breached even after kill
+12-29 10:43:56.294   192   192 I lowmemorykiller: Kill 'com.android.permissioncontroller' (1316), uid 10217, oom_score_adj 905 to free 16560kB rss, 43436kB swap; reason: min watermark is breached even after kill
+12-29 10:43:56.312   554   589 I ActivityManager: Process com.android.providers.calendar (pid 1349) has died: cch+25 CEM 
+12-29 10:43:56.312   554   602 I libprocessgroup: Successfully killed process cgroup uid 10171 pid 1349 in 0ms
+12-29 10:43:56.313   554   602 I libprocessgroup: Successfully killed process cgroup uid 10171 pid 1349 in 0ms
+12-29 10:43:56.313   527   527 I Zygote  : Process 1349 exited due to signal 9 (Killed)
+12-29 10:43:56.403   192   192 I lowmemorykiller: Kill 'com.android.inputmethod.latin' (1011), uid 10202, oom_score_adj 200 to free 15896kB rss, 44216kB swap; reason: min watermark is breached even after kill
+12-29 10:43:56.454   527   527 I Zygote  : Process 1229 exited due to signal 9 (Killed)
+12-29 10:43:56.454   554   602 I libprocessgroup: Successfully killed process cgroup uid 1000 pid 1229 in 0ms
+12-29 10:43:56.468   554   589 I ActivityManager: Process com.android.keychain (pid 1229) has died: cch+15 CEM 
+12-29 10:43:56.468   554   602 I libprocessgroup: Successfully killed process cgroup uid 1000 pid 1229 in 0ms
+12-29 10:43:56.557   192   192 I lowmemorykiller: Kill 'android.ext.services' (828), uid 10219, oom_score_adj 100 to free 14768kB rss, 43340kB swap; reason: min watermark is breached even after kill
+12-29 10:43:56.583   527   527 I Zygote  : Process 1316 exited due to signal 9 (Killed)
+12-29 10:43:56.585   554   602 I libprocessgroup: Successfully killed process cgroup uid 10217 pid 1316 in 1ms
+12-29 10:43:56.586   192   192 I lowmemorykiller: Kill 'com.android.gallery3d' (2453), uid 10201, oom_score_adj 0 to free 44624kB rss, 33148kB swap; reason: min watermark is breached even after kill
+12-29 10:43:56.589   554   589 I ActivityManager: Process com.android.permissioncontroller (pid 1316) has died: cch+5 CEM 
+12-29 10:43:56.590   554   602 I libprocessgroup: Successfully killed process cgroup uid 10217 pid 1316 in 0ms
+12-29 10:43:56.732   554   602 I libprocessgroup: Successfully killed process cgroup uid 10202 pid 1011 in 0ms
+12-29 10:43:56.733   554   713 I WindowManager: WIN DEATH: Window{53ac3a6 u0 InputMethod}
+12-29 10:43:56.740   527   527 I Zygote  : Process 1011 exited due to signal 9 (Killed)
+12-29 10:43:56.740   554   602 I libprocessgroup: Successfully killed process cgroup uid 10202 pid 1011 in 0ms
+12-29 10:43:56.773   554  1031 I ActivityManager: Process com.android.inputmethod.latin (pid 1011) has died: prcp IMPB
+12-29 10:43:56.838   527   527 I Zygote  : Process 2453 exited due to signal 9 (Killed)
+12-29 10:43:56.838   554   602 I libprocessgroup: Successfully killed process cgroup uid 10201 pid 2453 in 0ms
+12-29 10:43:56.841   554   602 I libprocessgroup: Successfully killed process cgroup uid 10219 pid 828 in 0ms
+12-29 10:43:56.841   527   527 I Zygote  : Process 828 exited due to signal 9 (Killed)
+12-29 10:43:56.841   554   713 W InputManager-JNI: Input channel object '53ac3a6 InputMethod (client)' was disposed without first being removed with the input manager!
+12-29 10:43:56.869   554   554 W InputMethodManagerService: Session failed to close due to remote exception
+12-29 10:43:56.869   554   554 W InputMethodManagerService: android.os.DeadObjectException
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:571)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at com.android.internal.view.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:425)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2678)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2669)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearCurMethodLocked(InputMethodManagerService.java:2696)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.onServiceDisconnected(InputMethodManagerService.java:2725)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doDeath(LoadedApk.java:2097)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2112)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:288)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:920)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:627)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-29 10:43:56.869   554   554 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:981)
+12-29 10:43:56.871   554   554 W Looper  : Slow dispatch took 139ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ServiceDispatcher$RunConnection@99c9c5d m=0
+12-29 10:43:56.902   554  1031 W ActivityManager: Scheduling restart of crashed service com.android.inputmethod.latin/.LatinIME in 1000ms for connection
+12-29 10:43:56.909   554   602 I libprocessgroup: Successfully killed process cgroup uid 10201 pid 2453 in 0ms
+12-29 10:43:56.910   554  1140 I ActivityManager: Process com.android.gallery3d (pid 2453) has died: fg  TOP 
+12-29 10:43:56.921   554   554 W AutofillManagerServiceImpl: remote service died: RemoteInlineSuggestionRenderService[ComponentInfo{android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl} 205593042 (unbound)]
+12-29 10:43:56.925   554   554 W AutofillManagerServiceImpl: remote service died: RemoteInlineSuggestionRenderService[ComponentInfo{android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl} 251396512 (unbound)]
+12-29 10:43:56.925   554   554 W AutofillManagerServiceImpl: remote service died: RemoteInlineSuggestionRenderService[ComponentInfo{android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl} 193700185 (unbound)]
+12-29 10:43:56.925   554   554 W AutofillManagerServiceImpl: remote service died: RemoteInlineSuggestionRenderService[ComponentInfo{android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl} 158531870 (unbound)]
+12-29 10:43:56.949   554  1703 W system_server: Long monitor contention with owner Binder:554_C (1031) at void com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied()(ActivityManagerService.java:1440) waiters=1 in void com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied() for 106ms
+12-29 10:43:56.950   554   602 I libprocessgroup: Successfully killed process cgroup uid 10219 pid 828 in 0ms
+12-29 10:43:56.951   554  1703 I ActivityManager: Process android.ext.services (pid 828) has died: vis BFGS
+12-29 10:43:56.956   554  1703 W ActivityManager: Scheduling restart of crashed service android.ext.services/.autofill.InlineSuggestionRenderServiceImpl in 10947ms for connection
+12-29 10:43:56.956   554  1703 W ActivityManager: Scheduling restart of crashed service android.ext.services/.notification.Assistant in 20947ms for connection
+12-29 10:43:56.958   554   593 W ActivityManager: setHasOverlayUi called on unknown pid: 1011
+12-29 10:43:56.975   554   601 I ActivityManager: Start proc 2472:com.android.gallery3d/u0a201 for top-activity {com.android.gallery3d/com.android.gallery3d.app.MovieActivity}
+12-29 10:43:57.151  2472  2472 E droid.gallery3: Not starting debugger since process cannot load the jdwp agent.
+12-29 10:43:57.169  2472  2482 E ashmem  : memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+12-29 10:43:57.357  2472  2472 W AudioManager: Use of stream types is deprecated for operations other than volume control
+12-29 10:43:57.357  2472  2472 W AudioManager: See the documentation of requestAudioFocus() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-29 10:43:57.366   554  1033 I MediaFocusControl: requestAudioFocus() from uid/pid 10201/2472 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@5515735 callingPack=com.android.gallery3d req=2 flags=0x0 sdk=29
+12-29 10:43:57.368   554  1033 I AudioService.FadeOutManager: unfadeOutUid() uid:10201
+12-29 10:43:57.390   554  1033 W WindowManager: Failed looking up window session=Session{1df9b82 2472:u0a10201} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5781 com.android.server.wm.Session.updateRequestedVisibilities:640 android.view.IWindowSession$Stub.onTransact:1175 
+12-29 10:43:57.469  2472  2484 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-29 10:43:57.508   409   614 E HWComposer: getSupportedContentTypes: getSupportedContentTypes failed for display 0: Unsupported (8)
+12-29 10:43:57.513   554  1031 I MediaFocusControl: requestAudioFocus() from uid/pid 10201/2472 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@5515735 callingPack=com.android.gallery3d req=1 flags=0x0 sdk=29
+12-29 10:43:57.521   554  1031 I AudioService.FadeOutManager: unfadeOutUid() uid:10201
+12-29 10:43:57.565  1189  1215 I MediaProvider: Open with lower FS for /storage/emulated/0/Movies/video.mp4. Uid: 10201
+12-29 10:43:57.608  1189  1215 W MediaProvider: Failed to fetch original file descriptor
+12-29 10:43:57.608  1189  1215 W MediaProvider: java.io.FileNotFoundException: Input file descriptor is already original
+12-29 10:43:57.608  1189  1215 W MediaProvider: 	at com.android.providers.media.MediaProvider.getOriginalMediaFormatFileDescriptor(MediaProvider.java:5757)
+12-29 10:43:57.608  1189  1215 W MediaProvider: 	at com.android.providers.media.MediaProvider.openTypedAssetFileCommon(MediaProvider.java:7173)
+12-29 10:43:57.608  1189  1215 W MediaProvider: 	at com.android.providers.media.MediaProvider.openTypedAssetFile(MediaProvider.java:7154)
+12-29 10:43:57.608  1189  1215 W MediaProvider: 	at android.content.ContentProvider$Transport.openTypedAssetFile(ContentProvider.java:548)
+12-29 10:43:57.608  1189  1215 W MediaProvider: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:327)
+12-29 10:43:57.608  1189  1215 W MediaProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1184)
+12-29 10:43:57.608  1189  1215 W MediaProvider: 	at android.os.Binder.execTransact(Binder.java:1143)
+12-29 10:43:57.617   195   195 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-29 10:43:57.661   455   455 I FFmpegExtractor: android-source:0x74c89d0271d0
+12-29 10:43:57.710  2472  2484 I Gralloc2: Adding additional valid usage bits: 0x0
+12-29 10:43:57.898  2472  2484 E HidlServiceManagement: Could not find instance 'default' in library android.hardware.graphics.mapper@4.0-impl.minigbm.so. Keeping library open.
+12-29 10:43:57.900  2472  2484 E HidlServiceManagement: Could not find instance 'default' in library android.hardware.graphics.mapper@4.0-impl.minigbm_arcvm.so. Keeping library open.
+12-29 10:43:57.901  2472  2484 E HidlServiceManagement: Could not find instance 'default' in library android.hardware.graphics.mapper@4.0-impl.minigbm_gbm_mesa.so. Keeping library open.
+12-29 10:43:57.902   195   195 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-29 10:43:57.950   554   601 I ActivityManager: Start proc 2498:com.android.inputmethod.latin/u0a202 for service {com.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME}
+12-29 10:43:58.062  2472  2472 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+12-29 10:43:58.204   554   590 I ActivityTaskManager: Displayed com.android.gallery3d/.app.MovieActivity: +3s781ms
+12-29 10:43:58.238   512  2491 I GenericSource: start
+12-29 10:43:58.262  2498  2498 E putmethod.lati: Not starting debugger since process cannot load the jdwp agent.
+12-29 10:43:58.301   512  2507 E Codec2Client: createComponent(c2.android.avc.decoder) -- transaction failed.
+12-29 10:43:58.301   512  2507 W Codec2Client: "create:c2.android.avc.decoder" failed for service "android.componentStore.platform" due to transaction failure. (Service may have crashed.) Retrying...
+12-29 10:43:58.377  2292  2292 I mediaswcodec: missing struct descriptor #Param::CoreIndex(--004) for field values of struct #Param::CoreIndex(F-12004)
+12-29 10:43:58.377  2292  2292 I mediaswcodec: missing struct descriptor #Param::CoreIndex(--1812) for field values of struct #Param::CoreIndex(F-11812)
+12-29 10:43:58.397  2292  2292 I mediaswcodec: missing struct descriptor #Param::CoreIndex(--004) for field values of struct #Param::CoreIndex(F-12004)
+12-29 10:43:58.413  2292  2292 I C2SoftVp8Enc: setting temporal layering 0 + 0
+12-29 10:43:58.417  2292  2292 I C2SoftVp9Enc: setting temporal layering 0 + 0
+12-29 10:43:58.423   512  2507 I CCodec  : Created component [c2.android.avc.decoder]
+12-29 10:43:58.439   512  2507 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-29 10:43:58.442   512  2507 W ColorUtils: expected specified color aspects (2:0:0:0)
+12-29 10:43:58.449   512  2506 I MediaCodec: [c2.android.avc.decoder] setting surface generation to 524296
+12-29 10:43:58.451   512  2507 W Codec2Client: query -- param skipped: index = 1107298332.
+12-29 10:43:58.451   512  2507 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-29 10:43:58.451   512  2507 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-29 10:43:58.451   512  2506 I MediaCodec: MediaCodec will operate in async mode
+12-29 10:43:58.452   512  2507 W Codec2Client: query -- param skipped: index = 1342179345.
+12-29 10:43:58.452   512  2507 W Codec2Client: query -- param skipped: index = 2415921170.
+12-29 10:43:58.452   512  2507 W Codec2Client: query -- param skipped: index = 1610614798.
+12-29 10:43:58.454   512  2507 I CCodecBufferChannel: [c2.android.avc.decoder#668] Created output block pool with allocatorID 18 => poolID 17 - OK
+12-29 10:43:58.456   512  2506 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-29 10:43:58.457   512  2507 I DMABUFHEAPS: Using DMA-BUF heap named: system
+12-29 10:43:58.459   456   463 E statsd_codec: Failed to write codec metrics to statsd (-2)
+12-29 10:43:58.462   512  2506 W MediaCodec: mapFormat: no mediaType information
+12-29 10:43:58.476  2292  2514 E vndksupport: Could not load /vendor/lib64/hw/android.hardware.graphics.mapper@2.0-impl-2.1.so from sphal namespace: dlopen failed: "/system/vendor/lib64/arm64/libsync.so" is for EM_AARCH64 (183) instead of EM_X86_64 (62).
+12-29 10:43:58.476  2292  2514 E HidlServiceManagement: Failed to dlopen android.hardware.graphics.mapper@2.0-impl-2.1.so: unknown error
+12-29 10:43:58.477  2292  2514 W Gralloc2: mapper 2.x is not supported
+12-29 10:43:58.477  2292  2514 F GraphicBufferMapper: gralloc-mapper is missing
+12-29 10:43:58.479   314   314 I tombstoned: received crash request for pid 2292
+12-29 10:43:58.483  2292  2514 E DEBUG   : failed to read /proc/uptime: Permission denied
+--------- beginning of crash
+12-29 10:43:58.512  2292  2514 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-29 10:43:58.513  2292  2514 F DEBUG   : Build fingerprint: 'Android-x86/bliss_x86_64/x86_64:12/SQ3A.220705.004/65:userdebug/test-keys'
+12-29 10:43:58.513  2292  2514 F DEBUG   : Revision: '0'
+12-29 10:43:58.513  2292  2514 F DEBUG   : ABI: 'x86_64'
+12-29 10:43:58.513  2292  2514 F DEBUG   : Timestamp: 2026-12-29 10:43:58.481475086+0000
+12-29 10:43:58.513  2292  2514 F DEBUG   : Process uptime: 0s
+12-29 10:43:58.513  2292  2514 F DEBUG   : Cmdline: media.swcodec oid.media.swcodec/bin/mediaswcodec
+12-29 10:43:58.513  2292  2514 F DEBUG   : pid: 2292, tid: 2514, name: oid.avc.decoder  >>> media.swcodec <<<
+12-29 10:43:58.513  2292  2514 F DEBUG   : uid: 1046
+12-29 10:43:58.513  2292  2514 F DEBUG   : signal 0 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-29 10:43:58.513  2292  2514 F DEBUG   : Abort message: 'gralloc-mapper is missing'
+12-29 10:43:58.513  2292  2514 F DEBUG   :     rax 0000000000000000  rbx 00000000000008f4  rcx 00007be6950cb46f  rdx 0000000000000006
+12-29 10:43:58.513  2292  2514 F DEBUG   :     r8  a76cc1197df04aee  r9  a76cc1197df04aee  r10 00007be60d4cdbe0  r11 0000000000000203
+12-29 10:43:58.513  2292  2514 F DEBUG   :     r12 0000000000000000  r13 00007be6920fe700  r14 00007be60d4cdbd8  r15 00000000000009d2
+12-29 10:43:58.513  2292  2514 F DEBUG   :     rdi 00000000000008f4  rsi 00000000000009d2
+12-29 10:43:58.513  2292  2514 F DEBUG   :     rbp 00007be60d4ce350  rsp 00007be60d4cdbd0  rip 00007be6950cb46f
+12-29 10:43:58.513  2292  2514 F DEBUG   : backtrace:
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #00 pc 000000000009e46f  /apex/com.android.runtime/lib64/bionic/libc.so (abort+191) (BuildId: cf6b3413334d177825eb2aa54b886978)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #01 pc 000000000000696a  /system/lib64/liblog.so (__android_log_default_aborter+10) (BuildId: 309efe26ab0105d80a122cf8eaddc503)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #02 pc 00000000000075a2  /system/lib64/liblog.so (__android_log_assert+370) (BuildId: 309efe26ab0105d80a122cf8eaddc503)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #03 pc 000000000003bd94  /system/lib64/libui.so (android::GraphicBufferMapper::GraphicBufferMapper()+388) (BuildId: 0b0673da2bbc2e8cccffccb0dc5fc81c)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #04 pc 00000000000388e8  /system/lib64/libui.so (android::GraphicBuffer::GraphicBuffer()+136) (BuildId: 0b0673da2bbc2e8cccffccb0dc5fc81c)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #05 pc 00000000000713fe  /system/lib64/libcodec2_vndk.so (C2BufferQueueBlockPool::Impl::fetchFromIgbp_l(unsigned int, unsigned int, unsigned int, C2MemoryUsage, std::__1::shared_ptr<C2GraphicBlock>*, C2Fence*)+1406) (BuildId: e8e4e87f52ef6770b6cb89d7208723de)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #06 pc 000000000006fed5  /system/lib64/libcodec2_vndk.so (C2BufferQueueBlockPool::Impl::fetchGraphicBlock(unsigned int, unsigned int, unsigned int, C2MemoryUsage, std::__1::shared_ptr<C2GraphicBlock>*, C2Fence*)+437) (BuildId: e8e4e87f52ef6770b6cb89d7208723de)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #07 pc 000000000006fd16  /system/lib64/libcodec2_vndk.so (C2BufferQueueBlockPool::fetchGraphicBlock(unsigned int, unsigned int, unsigned int, C2MemoryUsage, std::__1::shared_ptr<C2GraphicBlock>*)+22) (BuildId: e8e4e87f52ef6770b6cb89d7208723de)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #08 pc 000000000000edf7  /system/lib64/libcodec2_soft_common.so (android::SimpleC2Component::BlockingBlockPool::fetchGraphicBlock(unsigned int, unsigned int, unsigned int, C2MemoryUsage, std::__1::shared_ptr<C2GraphicBlock>*)+55) (BuildId: 67b9d4832b85749c1e3e5ca633d9305d)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #09 pc 00000000000290ff  /system/lib64/libcodec2_soft_avcdec.so (android::C2SoftAvcDec::ensureDecoderState(std::__1::shared_ptr<C2BlockPool> const&)+191) (BuildId: 2af8c4b06b87edbe0f717ee63b77b544)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #10 pc 0000000000029520  /system/lib64/libcodec2_soft_avcdec.so (android::C2SoftAvcDec::process(std::__1::unique_ptr<C2Work, std::__1::default_delete<C2Work> > const&, std::__1::shared_ptr<C2BlockPool> const&)+960) (BuildId: 2af8c4b06b87edbe0f717ee63b77b544)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #11 pc 000000000000bfae  /system/lib64/libcodec2_soft_common.so (android::SimpleC2Component::processQueue()+2846) (BuildId: 67b9d4832b85749c1e3e5ca633d9305d)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #12 pc 000000000000b1c6  /system/lib64/libcodec2_soft_common.so (android::SimpleC2Component::WorkHandler::onMessageReceived(android::sp<android::AMessage> const&)+134) (BuildId: 67b9d4832b85749c1e3e5ca633d9305d)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #13 pc 0000000000017901  /apex/com.android.media.swcodec/lib64/libstagefright_foundation.so (android::AHandler::deliverMessage(android::sp<android::AMessage> const&)+33) (BuildId: 04dc25a6f2076205f1f53fb67f1894ca)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #14 pc 000000000001b5ba  /apex/com.android.media.swcodec/lib64/libstagefright_foundation.so (android::AMessage::deliver()+122) (BuildId: 04dc25a6f2076205f1f53fb67f1894ca)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #15 pc 000000000001839c  /apex/com.android.media.swcodec/lib64/libstagefright_foundation.so (android::ALooper::loop()+556) (BuildId: 04dc25a6f2076205f1f53fb67f1894ca)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #16 pc 0000000000013b10  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+224) (BuildId: 87b04bae6b1ab0a21e5461cebf0afd51)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #17 pc 00000000000133d9  /system/lib64/libutils.so (thread_data_t::trampoline(thread_data_t const*)+425) (BuildId: 87b04bae6b1ab0a21e5461cebf0afd51)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #18 pc 00000000001074da  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+58) (BuildId: cf6b3413334d177825eb2aa54b886978)
+12-29 10:43:58.513  2292  2514 F DEBUG   :       #19 pc 000000000009fc27  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+55) (BuildId: cf6b3413334d177825eb2aa54b886978)
+12-29 10:43:58.516   314   314 E tombstoned: Tombstone written to: tombstone_07
+12-29 10:43:58.517   512  1558 I MediaPlayerService: Codec2 service "software" died. Sending death notification.
+12-29 10:43:58.517   512  1982 E CCodec  : Codec2 component "c2.android.avc.decoder" died.
+12-29 10:43:58.518   512  2506 E MediaCodec: Codec reported err 0xffffffe0, actionCode 0, while in state 6/STARTED
+12-29 10:43:58.518   512  2505 E NuPlayerDecoder: Decoder (video) reported error : 0xffffffe0
+12-29 10:43:58.518   512  2491 E NuPlayer: received error(0xffffffe0) from video decoder, flushing(0), now shutting down
+12-29 10:43:58.520   512  2505 E NuPlayerDecoder: failed to flush [c2.android.avc.decoder] (err=-38)
+12-29 10:43:58.520   456   463 E statsd_codec: Failed to write codec metrics to statsd (-2)
+12-29 10:43:58.525  2472  2489 E MediaPlayerNative: error (1, -32)
+12-29 10:43:58.526   512  2491 E NuPlayer: received error(0xffffffda) from video decoder, flushing(2), now shutting down
+12-29 10:43:58.531  2472  2482 E MediaPlayerNative: error (100, 2)
+12-29 10:43:58.531   554  1033 W InputManager-JNI: Input channel object '81df36c Splash Screen com.android.gallery3d (client)' was disposed without first being removed with the input manager!
+12-29 10:43:58.534  2472  2489 E MediaPlayerNative: error (1, -38)
+12-29 10:43:58.535   456   463 E statsd_codec: Failed to write codec metrics to statsd (-2)
+12-29 10:43:58.559   554   635 I BootReceiver: Copying /data/tombstones/tombstone_07 to DropBox (SYSTEM_TOMBSTONE)
+12-29 10:43:58.560   554   791 W ActivityManager: Slow operation: 80ms so far, now at attachApplicationLocked: immediately before bindApplication
+12-29 10:43:58.587   554   635 E NativeTombstoneManager: Tombstone's UID (1046) not an app, ignoring
+12-29 10:43:58.601  2498  2513 E ashmem  : memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+12-29 10:43:58.601   554   791 W ActivityManager: Slow operation: 121ms so far, now at attachApplicationLocked: immediately after bindApplication
+12-29 10:43:58.602   554   791 W ActivityManager: Slow operation: 122ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+12-29 10:43:58.603   554  1221 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-29 10:43:58.607  2472  2472 E MediaPlayer: Error (1,-32)
+12-29 10:43:58.636   554   791 W ActivityManager: Slow operation: 156ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+12-29 10:43:58.792  2472  2472 E MediaPlayer: Error (100,2)
+12-29 10:43:58.834  2472  2472 E MediaPlayer: Error (1,-38)
+12-29 10:43:58.883  2498  2498 E JniUtils: Could not load native library jni_latinimegoogle
+12-29 10:43:58.883  2498  2498 E JniUtils: java.lang.UnsatisfiedLinkError: dlopen failed: library "libjni_latinimegoogle.so" not found
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at java.lang.Runtime.loadLibrary0(Runtime.java:1077)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at java.lang.Runtime.loadLibrary0(Runtime.java:998)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at java.lang.System.loadLibrary(System.java:1656)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at com.android.inputmethod.latin.utils.JniUtils.<clinit>(JniUtils.java:29)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at com.android.inputmethod.latin.LatinIME.<clinit>(LatinIME.java:583)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at java.lang.Class.newInstance(Native Method)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:129)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:75)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:4536)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at android.app.ActivityThread.access$1700(ActivityThread.java:256)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2110)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at android.os.Looper.loop(Looper.java:288)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-29 10:43:58.883  2498  2498 E JniUtils: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
+12-29 10:43:58.917  2498  2498 I LatinIME: Hardware accelerated drawing: false
+12-29 10:43:59.660   554   563 I system_server: Background concurrent copying GC freed 36876(2231KB) AllocSpace objects, 37(2064KB) LOS objects, 24% free, 12MB/16MB, paused 55us,39us total 371.438ms
+12-29 10:43:59.695   554   565 W System  : A resource failed to call release. 
+12-29 10:43:59.877  2498  2498 W InputAttributes: No editor info for this field. Bug?
+12-29 10:43:59.980  2498  2525 I LatinIME:LogUtils: Dictionary info: dictionary = UserHistoryDictionary.en_US ; version = 1798541039 ; date = ?
+12-29 10:43:59.984  2498  2525 I LatinIME:LogUtils: Dictionary info: dictionary = userunigram.en_US ; version = 1798541039 ; date = ?
+12-29 10:44:00.024  2472  2472 I Choreographer: Skipped 69 frames!  The application may be doing too much work on its main thread.
+12-29 10:44:00.041   554   791 W ContentProviderHelper: Slow operation: 51ms so far, now at getContentProviderImpl: after start process
+12-29 10:44:00.041   554   791 W ContentProviderHelper: Slow operation: 51ms so far, now at getContentProviderImpl: updating data structures
+12-29 10:44:00.041   554   791 W ContentProviderHelper: Slow operation: 52ms so far, now at getContentProviderImpl: done!
+12-29 10:44:00.098   554   601 W ActivityManager: Slow operation: 86ms so far, now at startProcess: returned from zygote!
+12-29 10:44:00.099   554   601 W ActivityManager: Slow operation: 87ms so far, now at startProcess: done updating battery stats
+12-29 10:44:00.101   554   601 W ActivityManager: Slow operation: 89ms so far, now at startProcess: building log message
+12-29 10:44:00.102   554   601 I ActivityManager: Start proc 2528:android.process.acore/u0a170 for content provider {com.android.providers.userdictionary/com.android.providers.userdictionary.UserDictionaryProvider}
+12-29 10:44:00.102   554   601 W ActivityManager: Slow operation: 89ms so far, now at startProcess: starting to update pids map
+12-29 10:44:00.188   554   601 W ActivityManager: Slow operation: 175ms so far, now at startProcess: done updating pids map
+12-29 10:44:00.406  2528  2528 E d.process.acor: Not starting debugger since process cannot load the jdwp agent.
+12-29 10:44:00.514   554   791 W ActivityManager: Slow operation: 51ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+12-29 10:44:00.517  2528  2538 E ashmem  : memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+12-29 10:44:00.821  2472  2472 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+12-29 10:44:01.024  2528  2528 I ContactsPerf: VoicemailContentProvider.onCreate start
+12-29 10:44:01.035  2528  2528 I ContactsPerf: VoicemailContentProvider.onCreate finish
+12-29 10:44:01.086  2528  2528 I ContactsDatabaseHelper: updateUseStrictPhoneNumberComparison: US
+12-29 10:44:01.123  2528  2544 I CallLogProvider: Syncing call composer pics -- source user=0, isShadow=true, forAllUser=false
+12-29 10:44:01.123  2528  2544 I CallLogProvider: Fetching list of Uris to sync
+12-29 10:44:01.215  2528  2544 I CallLogProvider: Will sync following Uris:[]
+12-29 10:44:01.215  2528  2544 I CallLogProvider: Syncing call composer pics -- got []
+12-29 10:44:01.222  2528  2548 I ContactLocale: AddressBook Labels [[en_US]]: […, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Α, Β, Γ, Δ, Ε, Ζ, Η, Θ, Ι, Κ, Λ, Μ, Ν, Ξ, Ο, Π, Ρ, Σ, Τ, Υ, Φ, Χ, Ψ, Ω, …, А, Б, В, Г, Д, Ђ, Е, Є, Ж, З, И, І, Й, Ј, К, Л, Љ, М, Н, Њ, О, П, Р, С, Т, Ћ, У, Ф, Х, Ц, Ч, Џ, Ш, Щ, Ю, Я, …, א, ב, ג, ד, ה, ו, ז, ח, ט, י, כ, ל, מ, נ, ס, ע, פ, צ, ק, ר, ש, ת, …, ا, ب, ت, ث, ج, ح, خ, د, ذ, ر, ز, س, ش, ص, ض, ط, ظ, ع, غ, ف, ق, ك, ل, م, ن, ه, و, ي, …, ก, ข, ฃ, ค, ฅ, ฆ, ง, จ, ฉ, ช, ซ, ฌ, ญ, ฎ, ฏ, ฐ, ฑ, ฒ, ณ, ด, ต, ถ, ท, ธ, น, บ, ป, ผ, ฝ, พ, ฟ, ภ, ม, ย, ร, ฤ, ล, ฦ, ว, ศ, ษ, ส, ห, ฬ, อ, ฮ, …, ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅅ, ㅇ, ㅈ, ㅊ, ㅋ, ㅌ, ㅍ, ㅎ, …, あ, か, さ, た, な, は, ま, や, ら, わ, #, …]
+12-29 10:44:01.238  2498  2525 I LatinIME:LogUtils: Dictionary info: dictionary = main:en ; version = 54 ; date = 1414726273
