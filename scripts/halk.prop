@@ -46,3 +46,7 @@ ro.lmk.psi_complete_stall_ms=0
 ro.lmk.thrashing_limit_critical=10000
 # la recompilation d'arriere-plan d'Android demarrait dix minutes apres l'allumage et retardait le clavier jusqu'a 0,9 s : elle se fait maintenant ecran eteint (halk-veille)
 pm.dexopt.disable_bg_dexopt=true
+# memoire de Java : Android la nettoyait sans arret pendant le demarrage (tous les 1,5 Mo) ; le programme au premier plan attend maintenant plus longtemps
+dalvik.vm.foreground-heap-growth-multiplier=4.0
+# cinq bibliotheques etaient recompilees a chaque demarrage, sans resultat garde
+dalvik.vm.systemservercompilerfilter=verify

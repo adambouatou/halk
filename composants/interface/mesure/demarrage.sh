@@ -3,14 +3,14 @@
 set -uo pipefail; cd "$(dirname "$0")/../../.."; mkdir -p rapport; note(){ echo "$*" | tee -a rapport/resume.md; }; sudo chmod 666 /dev/kvm; S=127.0.0.1:5555; A="timeout 60 adb -s $S shell"
 note "$(lscpu | sed -n 's/^Model name: *//p')"
 case "$(lscpu)" in *7763*) V=1400;; *9V74*) V=1200;; *9V45*) V=900;; *6975P*) V=1000;; *8573C*) V=1350;; *) V=1200;; esac
-[ -n "${SANS_ESSAI:-}" ] || bash scripts/image-essai.sh > rapport/image.txt 2>&1 || { note 'ECHEC image'; tail -40 rapport/image.txt; exit 1; }
+[ -n "${COMPARE:-}" ] && cp --reflink=auto HALK.img avant.img; [ -n "${SANS_ESSAI:-}" ] || bash scripts/image-essai.sh > rapport/image.txt 2>&1 || { note 'ECHEC image'; tail -40 rapport/image.txt; exit 1; }
 lance(){ # nom, type de machine, part de coeur (0 : pleine vitesse), image
   rm -f qmp mon; qemu-system-x86_64 -name halk,debug-threads=on -accel ${ACC:-kvm} -cpu n270,+lm,+syscall,+lahf_lm,+cx16 -smp 2 -m 1024 -display none -vga none -device virtio-vga,xres=1024,yres=600,edid=off -serial file:rapport/$1-serie.txt -monitor unix:mon,server,nowait -nic user,model=e1000,hostfwd=tcp::5555-:5555 -device virtio-tablet-pci -audiodev none,id=a -device intel-hda -device hda-duplex,audiodev=a \
-    -drive file=$4,format=raw,if=none,id=h,cache=unsafe,snapshot=on,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500 -device virtio-blk,drive=h -smbios type=1,product=$2 -smbios type=3,manufacturer=Essai -boot c & P=$!; T=$(date +%s)
+    -drive file=$4,format=raw,if=none,id=h,cache=unsafe${LIBRE--,snapshot=on,throttling.bps-read=25000000,throttling.bps-write=10000000,throttling.iops-total=1500} -device virtio-blk,drive=h -smbios type=1,product=$2 -smbios type=3,manufacturer=Essai -boot c & P=$!; T=$(date +%s)
   if [ $3 != 0 ]; then for x in $(seq 60); do [ "$(grep -l "^CPU [0-9]" /proc/$P/task/*/comm 2>/dev/null | wc -l)" -ge 2 ] && break; sleep .5; done; C=/sys/fs/cgroup/halk; echo +cpu | sudo tee /sys/fs/cgroup/cgroup.subtree_control >/dev/null; sudo mkdir -p $C; echo $P | sudo tee $C/cgroup.procs >/dev/null; sudo mkdir -p $C/v; echo threaded | sudo tee $C/v/cgroup.type >/dev/null; echo +cpu | sudo tee $C/cgroup.subtree_control >/dev/null
     for t in /proc/$P/task/*; do grep -q "^CPU [0-9]" $t/comm && echo ${t##*/} | sudo tee $C/v/cgroup.threads >/dev/null; done; echo "$3 10000" | sudo tee $C/v/cpu.max >/dev/null; fi
   for i in $(seq 250); do sleep 2; adb connect $S >/dev/null 2>&1; [ "$(timeout 10 adb -s $S shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; done; D=$(( $(date +%s)-T )); }
-etapes(){ $A 'logcat -d -b events -v monotonic' | grep -aE 'boot_progress|sf_|wm_boot|sysui' > rapport/$1-etapes.txt; $A 'cat /proc/uptime; logcat -d -v monotonic' > rapport/$1-logcat.txt; $A 'cat /proc/[0-9]*/stat 2>/dev/null' > rapport/$1-cpu.txt; }
+etapes(){ $A 'logcat -d -b events -v monotonic' | grep -aE 'boot_progress|sf_|wm_boot|sysui' > rapport/$1-etapes.txt; $A 'cat /proc/uptime; logcat -d -v monotonic' > rapport/$1-logcat.txt; $A 'cat /proc/[0-9]*/stat 2>/dev/null' > rapport/$1-cpu.txt; $A 'cat /proc/uptime /proc/meminfo /proc/pressure/* /proc/vmstat; pm list packages | wc -l; getprop | grep dalvik; ps -A -o RSS,NAME | sort -rn | head -70' > rapport/$1-memoire.txt; note "   $(grep -E '^(pgmajfault|pswpout|workingset_refault_file) ' rapport/$1-memoire.txt | tr -d '\r' | tr '\n' ' ') nettoyages de memoire Java $(grep -c 'GC freed' rapport/$1-logcat.txt)"; }
 fin(){ kill $P; wait $P 2>/dev/null; sleep 2; }
 if [ -z "${SANS_PROFIL:-}" ]; then
   cp HALK.img profil.img; L=$(bash scripts/boucle.sh profil.img); mkdir -p s2; sudo mount -t erofs -o ro ${L}p3 s2; sudo rsync -aHAX s2/ arbre2/; sudo umount s2
@@ -23,5 +23,7 @@ if [ -z "${SANS_PROFIL:-}" ]; then
   # vrai processeur sans SSE4 (calcule par logiciel) : quels programmes demandent encore l'emulation du noyau
   ACC=tcg,thread=multi lance sse4 HALK-ESSAI-PREPARATION 0 profil.img; note "processeur sans SSE4 (simulation lente) : accueil apres $D s"; note "instructions emulees au demarrage : $($A cat /sys/module/halk_sse4/parameters/count | tr -d '\r'), exceptions : $($A cat /sys/module/halk_sse4/parameters/exceptions | tr -d '\r')"
   grep -a 'halk_sse4: ech' rapport/sse4-serie.txt | sed -E 's/^\[[^]]*\] //' > rapport/sse4.txt; gzip -9 rapport/sse4-serie.txt; fin; rm -f profil.img; fi
-for n in 1 2 ${PASSAGES:-}; do lance n450-$n HALK-ESSAI-LEGER $V HALK.img; note "vitesse N450, passage $n : accueil apres $D s"; sleep 5; etapes n450-$n; fin; done
-cat rapport/n450-1-etapes.txt
+# comme chez l'utilisateur : un premier demarrage deja fait, arret propre, puis demarrages mesures
+passe(){ local d; LIBRE= lance $1-chaud HALK-ESSAI-LEGER 0 $2; note "$1, premier demarrage a pleine vitesse : $D s"; sleep 60; adb -s $S root; sleep 5; adb connect $S; $A 'sync; svc power shutdown'; for i in $(seq 60); do sleep 2; kill -0 $P 2>/dev/null || break; done; kill $P 2>/dev/null; sleep 2
+  for n in ${PASSAGES:-1 2}; do lance $1-$n HALK-ESSAI-LEGER $V $2; note "$1, vitesse N450, passage $n : accueil apres $D s"; sleep 5; etapes $1-$n; fin; done; }
+[ -n "${COMPARE:-}" ] && passe avant avant.img; rm -f avant.img; passe apres HALK.img; tail -30 rapport/resume.md
