@@ -49,13 +49,13 @@ pub struct Image { pub base: *const u8, pub pas: usize, pub w: i32, pub h: i32, 
 #[derive(Clone, PartialEq, Debug)]
 pub struct Geo { pub cadre: Rect, pub crop: RectF, pub z: u32, pub melange: i32, pub alpha: f32, pub transfo: i32, pub genre: i32, pub couleur: [u8; 4] }
 #[derive(Clone)]
-struct Couche { geo: Geo, image: Option<Image>, barriere: i32, neuf: bool, degats: Vec<Rect>, degats_complets: bool, demande: i32,
+struct Couche { /** Image entierement transparente : fenetre qui ne fait que recevoir les clics. */ vide: bool, geo: Geo, image: Option<Image>, barriere: i32, neuf: bool, degats: Vec<Rect>, degats_complets: bool, demande: i32,
     /// Partie entierement opaque de l'image (dans ses propres coordonnees), cherchee une seule fois par image.
     plein: Option<Rect>, a_chercher: bool,
     /// Panneau en verre de l'interface HALK, reconnu a sa marque.
     special: Option<Entete> }
 impl Default for Couche {
-    fn default() -> Self { Couche { geo: Geo { cadre: Rect::default(), crop: RectF::default(), z: 0, melange: 1, alpha: 1.0, transfo: 0, genre: CLIENT, couleur: [0; 4] }, image: None, barriere: -1, neuf: false, degats: vec![], degats_complets: true, demande: CLIENT, plein: None, a_chercher: true, special: None } }
+    fn default() -> Self { Couche { geo: Geo { cadre: Rect::default(), crop: RectF::default(), z: 0, melange: 1, alpha: 1.0, transfo: 0, genre: CLIENT, couleur: [0; 4] }, image: None, barriere: -1, neuf: false, degats: vec![], degats_complets: true, demande: CLIENT, plein: None, a_chercher: true, special: None, vide: false } }
 }
 #[derive(Default)]
 struct Mesures { images: u64, client: u64, ns: u64, pixels: u64, vides: u64, pire: u64, longues: u64 }
@@ -206,8 +206,8 @@ impl Etat {
         let t = Instant::now();
         let l = self.ordre();
         for c in self.couches.values_mut().chain([&mut self.cible]) { attendre(&mut c.barriere); }
-        for c in self.couches.values_mut() { if c.neuf { c.special = scene::special(&c.image); } }
-        let l: Vec<u64> = l.into_iter().filter(|i| !self.couches[i].special.is_some_and(|s| s.repli)).collect();
+        for c in self.couches.values_mut() { if c.neuf { c.special = scene::special(&c.image); c.vide = c.special.is_none() && c.geo.melange == 2 && c.image.is_some_and(|i| i.format == RGBA_8888 && i.w as i64 * i.h as i64 >= ASSEZ_GRAND && unsafe { transparente(&i) }); } }
+        let l: Vec<u64> = l.into_iter().filter(|i| { let c = &self.couches[i]; !c.special.is_some_and(|s| s.repli) && !(c.vide && c.geo.genre == DEVICE) }).collect();
         let z = self.zones(&l);
         if !z.is_empty() { for c in self.couches.values_mut() {
             // une image qui change a chaque fois n'est pas examinee ; une image que l'on deplace l'est une fois
@@ -247,6 +247,8 @@ fn attendre(f: &mut i32) {
 
 pub type Dessin = (Geo, Option<Image>, Option<Rect>);
 const ASSEZ_GRAND: i64 = if cfg!(test) { 1000 } else { 40_000 };
+/// Vrai si l'image n'a pas un seul point visible. Une image ordinaire est ecartee des son premier point visible.
+unsafe fn transparente(i: &Image) -> bool { (0..i.h as usize).all(|y| std::slice::from_raw_parts(i.base.add(y * i.pas) as *const u32, i.w as usize).chunks(64).all(|c| c.iter().fold(0, |a, p| a | p) == 0)) }
 /// Plus grand rectangle opaque autour du centre de l'image. Une image transparente au centre est ecartee aussitot.
 unsafe fn partie_opaque(i: &Image) -> Option<Rect> {
     if i.w < 8 || i.h < 8 { return None; }
@@ -655,6 +657,13 @@ mod tests {
         e.couches.insert(i, c); i
     }
     fn r(g: i32, h: i32, d: i32, b: i32) -> Rect { Rect { gauche: g, haut: h, droite: d, bas: b } }
+    /// La fenetre vide qui recoit les clics pendant qu'un panneau est ouvert ne fait rien redessiner.
+    #[test]
+    fn fenetre_vide_gratuite() {
+        let (w, h) = (300, 200); let fond = vec![0xFF10_2030u32; (w * h) as usize]; let mut v = vec![0u32; (w * h) as usize]; let mut e = Etat::nouveau(None, w, h); cree(&mut e, 0, r(0, 0, w, h), &fond, w, h, 1); e.valider(); e.presenter(); let avant = e.image.clone();
+        let i = cree(&mut e, 5, r(0, 0, w, h), &v, w, h, 2); e.valider(); e.presenter(); assert!(e.vues.is_empty()); assert!(avant == e.image);
+        v[4000] = 0xFFFF_FFFF; e.couches.get_mut(&i).unwrap().neuf = true; e.valider(); e.presenter(); assert_eq!(e.image[4000], 0xFFFF_FFFF);
+    }
     /// Mouvements au hasard : le calcul partiel doit donner la meme image que le calcul complet.
     #[test]
     fn partiel_egal_complet() {
@@ -670,14 +679,14 @@ mod tests {
         let ids: Vec<u64> = (0..4).map(|k| cree(&mut e, k as u32 + 1, r(k * 20, k * 10, k * 20 + 64, k * 10 + 48), &fen[k as usize], 64, 48, 2)).collect();
         for tour in 0..4000 {
             let k = (alea(&mut g) % 4) as usize;
-            match alea(&mut g) % 6 {
+            match alea(&mut g) % 40 { 39 if tour > 500 => { fen[k].fill(0); let c = e.couches.get_mut(&ids[k]).unwrap(); c.neuf = true; c.degats_complets = true; } q => match q % 6 {
                 0 => { let (x, y) = ((alea(&mut g) % 200) as i32 - 40, (alea(&mut g) % 140) as i32 - 30); e.couches.get_mut(&ids[k]).unwrap().geo.cadre = r(x, y, x + 64, y + 48); }
                 1 => { let (x, y) = ((alea(&mut g) % 60) as usize, (alea(&mut g) % 44) as usize); for j in y..y + 4 { for i in x..x + 4 { fen[k][j * 64 + i] = 0xFF00_00FF; } } let c = e.couches.get_mut(&ids[k]).unwrap(); c.neuf = true; c.degats_complets = false; c.degats = vec![r(x as i32, y as i32, x as i32 + 4, y as i32 + 4)]; }
                 2 => e.couches.get_mut(&ids[k]).unwrap().geo.alpha = (alea(&mut g) % 100) as f32 / 99.0,
                 3 => e.couches.get_mut(&ids[k]).unwrap().geo.z = alea(&mut g) % 9 + 1,
                 4 => { let c = e.couches.get_mut(&ids[k]).unwrap(); let f = (alea(&mut g) % 90) as i32 + 10; c.geo.cadre.droite = c.geo.cadre.gauche + f; c.geo.crop = RectF { g: 0.0, h: 0.0, d: 64.0, b: 48.0 }; }
                 _ => { let g = &mut e.couches.get_mut(&ids[k]).unwrap().geo; g.alpha = 1.0; g.cadre = r(g.cadre.gauche, g.cadre.haut, g.cadre.gauche + 64, g.cadre.haut + 48); }
-            }
+            } }
             assert!(e.valider().is_empty());
             e.presenter();
             let zt = e.vues.clone();

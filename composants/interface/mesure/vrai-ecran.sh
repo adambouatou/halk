@@ -29,3 +29,4 @@ sudo pkill frein; $A 'logcat -d' > rapport/logcat-fin.txt; $A dumpsys SurfaceFli
 # 5
 # base 29 dec
 # base 2
+# fenetre vide
