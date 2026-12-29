@@ -1,0 +1,20 @@
+name: Applications
+on: { push: { branches: [essai], paths: ['composants/interface/mesure/applis*', '.github/workflows/applis.yml'] } }
+permissions: { contents: write, actions: read }
+concurrency: { group: applis, cancel-in-progress: true }
+jobs:
+  applis:
+    strategy: { fail-fast: false, matrix: { n: [1] } }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: sortie-interface/android-tout.jar, key: android-tout-1 }
+      - uses: actions/download-artifact@v4
+        with: { name: HALK-cle-USB, run-id: 52556754173, github-token: "${{ github.token }}", path: . }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb imagemagick >/dev/null; GH_TOKEN=${{ github.token }} bash composants/interface/mesure/applis.sh
+      - if: always()
+        run: |
+          cd rapport; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm "ecran ${{ github.run_id }} ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "r:rapports-applis-${{ matrix.n }}"
