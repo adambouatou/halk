@@ -12,6 +12,8 @@ faire(){
     echo "machine : $(cat /sys/class/dmi/id/sys_vendor) $(cat /sys/class/dmi/id/product_name) / $(cat /sys/class/dmi/id/board_name) / BIOS $(cat /sys/class/dmi/id/bios_version)"
     grep -m4 -E "model name|flags|bugs" /proc/cpuinfo; head -5 /proc/meminfo; cat /proc/loadavg /proc/pressure/cpu /proc/pressure/memory
     echo "Android demarre : $(getprop sys.boot_completed) ; SSE4 : $(cat /sys/module/halk_sse4/parameters/count) ; exceptions : $(cat /sys/module/halk_sse4/parameters/exceptions)"
+    echo "== duree du demarrage"; echo "accueil pret : ${pret:-pas encore} s apres le noyau"; logcat -d -b events -v uptime -s boot_progress_start:I boot_progress_system_run:I boot_progress_pms_ready:I boot_progress_ams_ready:I boot_progress_enable_screen:I wm_boot_animation_done:I 2>/dev/null | sed 's/^ *//' | cut -d' ' -f1,7- | grep -a boot
+    grep -E "^(pgmajfault|pswpout|workingset_refault_file|pgpgin) " /proc/vmstat | tr '\n' ' '; echo
     echo "== peripheriques PCI (classe, identifiant, pilote)"
     for d in /sys/bus/pci/devices/*; do echo "${d##*/} $(cat $d/class) $(cat $d/vendor) $(cat $d/device) $(basename $(readlink $d/driver) 2>/dev/null)"; done
     echo "== peripheriques USB"; for d in /sys/bus/usb/devices/*/idVendor; do x=${d%/idVendor}; echo "$(cat $x/idVendor):$(cat $x/idProduct) $(cat $x/product)"; done
@@ -27,8 +29,8 @@ faire(){
   } 2>&1 | sed -E 's/([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}/xx:xx:xx:xx:xx:xx/g; s/(SSID|ssid)[= ][^ ]*/\1=masque/g' > "/mnt/halkboot/rapport/$1.txt"
   sync; umount /mnt/halkboot
 }
-sleep 60; faire 1-demarrage
-i=0; while [ "$(getprop sys.boot_completed)" != 1 ] && [ $i -lt 60 ]; do sleep 10; i=$((i+1)); done
+sleep 60; [ "$(getprop sys.boot_completed)" = 1 ] && pret='moins de 70'; faire 1-demarrage
+i=0; while [ "$(getprop sys.boot_completed)" != 1 ] && [ $i -lt 300 ]; do sleep 2; i=$((i+1)); done; pret=${pret:-$(cut -d. -f1 /proc/uptime)}
 sleep 120; faire 2-android
 # apres un quart d'heure d'utilisation : fluidite reellement obtenue sur cet ecran
 sleep 900; faire 3-utilisation
