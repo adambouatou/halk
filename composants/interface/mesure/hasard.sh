@@ -22,3 +22,4 @@ import sys; sys.argv=['m']; exec(open('$M/mesure.py').read().split(\"if __name__
 C2="$($A 'pgrep -f graphics[.]composer; pidof org.halk.shell; pidof surfaceflinger; pidof system_server' | tr '\r\n' '  ')"; note "processus avant : $C1 apres : $C2"
 note "IG-13 : plantages $(grep -c 'FATAL EXC\|Fatal signal' rapport/logcat-hasard.txt), dont HALK $(grep -c 'Process: org.halk.shell' rapport/logcat-hasard.txt), blocages $(grep -c 'ANR in' rapport/logcat-hasard.txt), dont HALK $(grep -c 'ANR in org.halk' rapport/logcat-hasard.txt), panneaux ouverts $(grep -c 'OUVRE' rapport/logcat-hasard.txt), erreurs $(grep -c ' E HALK' rapport/logcat-hasard.txt)"
 grep -h -A12 'FATAL EXC\|ANR in' rapport/logcat-hasard.txt | head -80 > rapport/plantages.txt; $A 'input keyevent HOME'; sleep 3; python3 $M/mesure.py apres-hasard 5; gzip -9 rapport/logcat-hasard.txt; kill $P
+# 2
