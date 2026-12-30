@@ -8,3 +8,7 @@ for d in $(sudo ls $D); do case $d in Font*|IconPack*|IconShape*|*Signal|*WiFi|N
   sudo rm -rf "${D:?}/${d:?}"; n=$((n+1));; esac; done
 for x in CtsShimPrebuilt CtsShimPrivPrebuilt; do for r in app priv-app; do [ -d "$A/system/$r/$x" ] && { sudo rm -rf "${A:?}/system/$r/$x"; n=$((n+1)); }; done; done
 echo "$n paquets inutiles retires"; sudo ls $D | tr '\n' ' '; rm -rf "${W:?}"
+# pilotes graphiques jamais utilises : HALK a les siens (gralloc.default, hwcomposer.default). Chaque programme qui affiche essayait pourtant les trois « minigbm » l'un apres l'autre, et l'un d'eux chargeait 110 Mo de code 3D (Gallium, LLVM) : la barre arrivait 20 % plus tard sur 1 Go
+for l in lib64 lib; do sudo test -s "$A/system/vendor/$l/hw/gralloc.default.so"; done; sudo test -s "$A/system/vendor/lib64/hw/hwcomposer.default.so"
+sudo find "$A" -name 'android.hardware.graphics.mapper@4.0-impl.minigbm*.so' -print -delete
+! sudo find "$A" -name 'android.hardware.graphics.mapper@4.0-impl*' | grep -q .
