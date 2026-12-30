@@ -13,6 +13,8 @@ for t in secure:android_id secure:bluetooth_address secure:bluetooth_name secure
 cmd overlay list android | grep -iE 'accent|neutral'
 # le theme HALK est enregistre : on coupe son recalcul (Monet, option 800 de SystemUI), qui redessinait tout a chaque demarrage
 settings put secure systemui/flags/800 '{"type":"boolean","value":false}'; settings get secure systemui/flags/800
+# gestionnaire de fichiers fourni avec HALK : il recoit d'avance l'acces aux fichiers, son seul role. Sans cet acces, sa corbeille l'arretait
+i=0; while [ $i -lt 12 ] && ! pm path com.amaze.filemanager; do sleep 5; i=$((i+1)); done; cmd appops set --uid com.amaze.filemanager MANAGE_EXTERNAL_STORAGE allow; for p in READ WRITE; do pm grant com.amaze.filemanager android.permission.${p}_EXTERNAL_STORAGE; done; cmd appops write-settings; echo "AMAZE ACCES AUX FICHIERS : $(cmd appops get com.amaze.filemanager MANAGE_EXTERNAL_STORAGE)"
 locksettings set-disabled true; echo "verrouillage desactive : $(locksettings get-disabled)"
 sleep 3; echo PRET; sync
 ( sleep 90; sync; echo o > /proc/sysrq-trigger ) &
