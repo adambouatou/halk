@@ -75,6 +75,7 @@ P
 note "| Essai | Processeur | Memoire | Resultat | Duree |"; note "|---|---|---|---|---|"
 bash scripts/composants.sh > rapport/composants.log 2>&1 || { note "ECHEC : composants Rust"; tail -30 rapport/composants.log; exit 0; }
 bash scripts/image.sh > rapport/image.log 2>&1 || { note "ECHEC : fabrication de l'image"; tail -20 rapport/image.log; exit 0; }
+[ -n "${IMAGE_SEULE:-}" ] && { mkdir -p livraison-usb; mv img/halk.img livraison-usb/HALK.img; note "image fabriquee, sans essais"; exit 0; }
 V="-drive file=img/halk.img,format=raw,if=none,id=h,cache=unsafe,snapshot=on"
 cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd
 # marque du boitier : sans elle, Android-x86 reconnait QEMU et ne lance pas les services des vrais ordinateurs
