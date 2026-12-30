@@ -3,23 +3,7 @@ on: { push: { branches: [essai], paths: ['composants/interface/mesure/demarrage*
 permissions: { contents: write, actions: read }
 concurrency: { group: demarrage, cancel-in-progress: true }
 jobs:
-  image: # fabriquee en entier, comme celle qui sera livree
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { name: noyau, run-id: 52616529615, github-token: "${{ github.token }}", path: sortie }
-      - uses: actions/cache@v4
-        with: { path: bliss.iso, key: bliss-15-foss }
-      - run: IMAGE_SEULE=1 bash scripts/android.sh; tail -30 rapport/image.log; [ -s livraison-usb/HALK.img ]
-      - uses: actions/upload-artifact@v4
-        with: { name: HALK-essai, path: livraison-usb, retention-days: 14, compression-level: 6 }
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: rapport-image, path: rapport, retention-days: 14 }
-  demarrage:
-    needs: image
+  demarrage: # sur l'image complete, celle qui serait livree
     strategy: { fail-fast: false, matrix: { n: [1, 2, 3] } }
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -29,7 +13,7 @@ jobs:
         with: { name: HALK-cle-USB, run-id: 52556754173, github-token: "${{ github.token }}", path: ancien }
       - run: mv ancien/HALK.img avant.img; rm -rf ancien
       - uses: actions/download-artifact@v4
-        with: { name: HALK-essai, path: . }
+        with: { name: HALK-cle-USB, run-id: 52659987878, github-token: "${{ github.token }}", path: . }
       - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb socat imagemagick attr >/dev/null; df -h .; export SANS_PROFIL=1 SANS_ESSAI=1; export COMPARE=1; bash composants/interface/mesure/demarrage.sh
       - if: always()
         run: |
