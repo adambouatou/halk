@@ -95,6 +95,16 @@ if nom == 'services.jar':
 
     move-result v0
 
+    if-eqz v0, :oui
+
+    iget-object v0, p0, @W@->mAtmService:Lcom/android/server/wm/ActivityTaskManagerService;
+
+    iget-object v0, v0, Lcom/android/server/wm/ActivityTaskManagerService;->mKeyguardController:Lcom/android/server/wm/KeyguardController;
+
+    invoke-virtual {v0}, Lcom/android/server/wm/KeyguardController;->isKeyguardLocked()Z
+
+    move-result v0
+
     if-nez v0, :non
 
     :oui
@@ -102,7 +112,7 @@ if nom == 'services.jar':
 
     move-result-wide v0
 
-    const-wide/32 v2, 0x3a980
+    const-wide/32 v2, 0x927c0
 
     cmp-long v4, v0, v2
 
