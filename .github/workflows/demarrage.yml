@@ -10,8 +10,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: HALK-cle-USB, run-id: 52697546621, github-token: "${{ github.token }}", path: . }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb socat imagemagick attr erofs-utils >/dev/null; df -h .; export SANS_PROFIL=1 SANS_ESSAI=1; export VARIANTE=sans3d LOT=${{ matrix.n }}; bash composants/interface/mesure/demarrage.sh
+        with: { name: HALK-cle-USB, run-id: 52556754173, github-token: "${{ github.token }}", path: ancien }
+      - run: mv ancien/HALK.img avant.img; rm -rf ancien
+      - uses: actions/download-artifact@v4
+        with: { name: HALK-cle-USB, run-id: 52771852420, github-token: "${{ github.token }}", path: . }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb socat imagemagick attr >/dev/null; df -h .; export SANS_PROFIL=1 SANS_ESSAI=1; export COMPARE=1; bash composants/interface/mesure/demarrage.sh
       - if: always()
         run: |
           cd rapport; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm "demarrage ${{ github.run_id }} ${{ github.sha }}"
