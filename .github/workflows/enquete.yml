@@ -9,8 +9,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: HALK-cle-USB, run-id: 52419250304, github-token: "${{ github.token }}", path: . }
-      - run: bash scripts/enquete.sh
+        with: { name: HALK-cle-USB, run-id: 52697546621, github-token: "${{ github.token }}", path: . }
+      - run: COURT=1 bash scripts/enquete.sh
       - if: always()
         run: |
           cd rapport; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm "enquete ${{ github.run_id }} ${{ github.sha }}"

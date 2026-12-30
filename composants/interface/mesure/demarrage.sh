@@ -33,6 +33,17 @@ case ${VARIANTE:-} in
   memoire) PASSAGES="1 2 3" passe java4 HALK.img; prop HALK.img dalvik.vm.foreground-heap-growth-multiplier=1.0; PASSAGES="1 2 3" passe java1 HALK.img; prop HALK.img dalvik.vm.foreground-heap-growth-multiplier=2.0; PASSAGES="1 2 3" passe java2 HALK.img; exit 0;;
   elan) PASSAGES="1 2 3" passe elan HALK.img; prop HALK.img halk.elan=non; PASSAGES="1 2 3" passe sanselan HALK.img; exit 0;;
   fond) PASSAGES="1 2 3" passe fond HALK.img; prop HALK.img halk.attente=non; PASSAGES="1 2 3" passe sansfond HALK.img; exit 0;;
+  reglages) # memoire : ce que chaque reglage change vraiment, sur la meme image complete. madvise : Android lisait d'avance en entier les fichiers de code a chaque lancement de programme
+    varie(){ local L; L=$(bash scripts/boucle.sh HALK.img); mkdir -p vs; sudo mount -t erofs -o ro ${L}p3 vs; [ -d va ] || sudo rsync -aHAX vs/ va/; sudo umount vs; [ -s zram.origine ] || sudo cat va/system/bin/halk-zram > zram.origine
+      [ $# = 0 ] || { [ -n "${1:-}" ] && ! sudo grep -q '^dalvik.vm.madvise.odexfile.size=0' va/system/build.prop && { sudo grep -rlE '^dalvik.vm.madvise.(vdex|odex|art)file.size' va --include='*.prop' | while read -r f; do sudo sed -i -E '/^dalvik.vm.madvise.(vdex|odex|art)file.size/d' "$f"; echo "retire de $f"; done; printf '\ndalvik.vm.madvise.vdexfile.size=0\ndalvik.vm.madvise.odexfile.size=0\ndalvik.vm.madvise.artfile.size=0\n' | sudo tee -a va/system/build.prop >/dev/null; }; { cat zram.origine; printf '%s\n' "${2:-}"; } | sudo tee va/system/bin/halk-zram >/dev/null; }
+      sudo mkfs.erofs -zlz4hc,9 -C16384 vs.img va >/dev/null; sudo dd if=vs.img of=${L}p3 bs=4M status=none conv=fsync; sudo rm vs.img; sudo losetup -d $L; }
+    P="1 2 3"; varie; sudo getfattr -n security.selinux va/system/bin/halk-zram | head -3
+    case $LOT in
+      1) PASSAGES=$P passe origine HALK.img; varie 1; PASSAGES=$P passe madvise0 HALK.img; varie 1 'echo 160 > /proc/sys/vm/swappiness'; PASSAGES=$P passe madvise0-swap160 HALK.img;;
+      2) varie 1; PASSAGES=$P passe madvise0 HALK.img; varie 1 'echo 7 > /sys/kernel/mm/lru_gen/enabled'; PASSAGES=$P passe madvise0-lru7 HALK.img; varie 1 'echo 60 > /proc/sys/vm/swappiness'; PASSAGES=$P passe madvise0-swap60 HALK.img;;
+      3) varie 1; PASSAGES=$P passe madvise0 HALK.img; varie 1 'for q in /sys/block/[hmnsv]*/queue/read_ahead_kb; do echo 128 > $q; done'; PASSAGES=$P passe madvise0-lecture128 HALK.img; varie 1 'echo 1000 > /sys/kernel/mm/lru_gen/min_ttl_ms'; PASSAGES=$P passe madvise0-ttl HALK.img;;
+      4) PASSAGES=$P passe origine HALK.img; varie 1; PASSAGES=$P passe madvise0 HALK.img; varie 1 'echo 8192 > /proc/sys/vm/min_free_kbytes; echo 10 > /proc/sys/vm/watermark_scale_factor'; PASSAGES=$P passe madvise0-reserve HALK.img;;
+    esac; exit 0;;
   sse4) mv HALK.img retire.img; mv base.img HALK.img; { SSE4=garde GARDE_ARBRE=1 bash scripts/image-essai.sh && mkdir -p img && mv HALK.img img/halk.img && bash scripts/preparer.sh && bash scripts/premier.sh && mv img/halk.img HALK.img && sudo rm -rf arbre; } > rapport/image2.txt 2>&1 || { note 'ECHEC image 2'; exit 1; }; PASSAGES="1 2 3" passe garde HALK.img; PASSAGES="1 2 3" passe retire retire.img; exit 0;;
 esac
 [ -n "${SANS_VITESSE:-}" ] && exit 0
