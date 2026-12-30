@@ -4,14 +4,14 @@ permissions: { contents: write, actions: read }
 concurrency: { group: demarrage, cancel-in-progress: true }
 jobs:
   demarrage: # sur l'image complete, celle qui serait livree
-    strategy: { fail-fast: false, matrix: { n: [1, 2] } }
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3] } }
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: HALK-cle-USB, run-id: 52697546621, github-token: "${{ github.token }}", path: . }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb socat imagemagick attr erofs-utils >/dev/null; df -h .; export SANS_PROFIL=1 SANS_ESSAI=1; export VARIANTE=frein; bash composants/interface/mesure/demarrage.sh
+      - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb socat imagemagick attr erofs-utils >/dev/null; df -h .; export SANS_PROFIL=1 SANS_ESSAI=1; export VARIANTE=presents LOT=${{ matrix.n }}; bash composants/interface/mesure/demarrage.sh
       - if: always()
         run: |
           cd rapport; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm "demarrage ${{ github.run_id }} ${{ github.sha }}"
