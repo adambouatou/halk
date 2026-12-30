@@ -30,7 +30,7 @@ jobs:
       - run: mv ancien/HALK.img avant.img; rm -rf ancien
       - uses: actions/download-artifact@v4
         with: { name: HALK-essai, path: . }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb socat imagemagick attr >/dev/null; df -h .; export SANS_PROFIL=1 SANS_ESSAI=1; [ ${{ matrix.n }} = 3 ] && export VARIANTE=elan || export COMPARE=1; bash composants/interface/mesure/demarrage.sh
+      - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb socat imagemagick attr >/dev/null; df -h .; export SANS_PROFIL=1 SANS_ESSAI=1; export COMPARE=1; bash composants/interface/mesure/demarrage.sh
       - if: always()
         run: |
           cd rapport; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm "demarrage ${{ github.run_id }} ${{ github.sha }}"

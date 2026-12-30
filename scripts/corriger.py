@@ -30,9 +30,11 @@ if nom == 'services.jar':
     # ordinateur protege par un code : le bureau n'est jamais montre avant l'ecran de verrouillage
     corrige(w, '.method public enableScreenAfterBoot()V', lambda m: m.replace('    .line ', '    invoke-virtual {p0}, ' + W + '->halkSecurise()V\n\n    .line ', 1), lambda m: 'halkSecurise' in m)
     corrige('com/android/server/wm/DisplayContent', '.method shouldWaitForSystemDecorWindowsOnBoot()Z', lambda m: un(m, '    :cond_7\n    return v1\n', '    :cond_7\n    iget-object v0, p0, Lcom/android/server/wm/DisplayContent;->mWmService:' + W + '\n\n    invoke-virtual {v0}, ' + W + '->halkProtege()Z\n\n    move-result v0\n\n    return v0\n'), lambda m: 'halkProtege' in m)
+    # ordinateur sans code : la barre des taches n'attend plus que l'interface d'Android sache s'il est verrouille. Des la fin du demarrage, ou s'il y a un code, la regle d'Android s'applique telle quelle.
+    corrige('com/android/server/wm/DisplayPolicy', '.method private shouldBeHiddenByKeyguard(', lambda m: un(m, '    .locals 3\n', '    .locals 3\n\n    iget-object v0, p0, Lcom/android/server/wm/DisplayPolicy;->mService:' + W + '\n\n    invoke-virtual {v0}, ' + W + '->halkLibre()Z\n\n    move-result v0\n\n    if-eqz v0, :halk\n\n    const/4 v0, 0x0\n\n    return v0\n\n    :halk\n'), lambda m: 'halkLibre' in m)
     f = glob.glob(f'{D}/smali*/{w}.smali')[0]; t = open(f).read()
     if '.method public halkFin()V' not in t:
-        i = t.index('.field '); t = t[:i] + '.field private mHalkDebut:J\n\n.field private mHalkVu:J\n\n.field private mHalkSecurise:Z\n\n' + t[i:] + """
+        i = t.index('.field '); t = t[:i] + '.field private mHalkDebut:J\n\n.field private mHalkVu:J\n\n.field private mHalkSecurise:Z\n\n.field private mHalkLu:Z\n\n' + t[i:] + """
 .method public halkSecurise()V
     .locals 2
 
@@ -58,6 +60,10 @@ if nom == 'services.jar':
     :suite
     iput-boolean v0, p0, @W@->mHalkSecurise:Z
 
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, @W@->mHalkLu:Z
+
     return-void
 
     :erreur
@@ -66,6 +72,33 @@ if nom == 'services.jar':
     const/4 v0, 0x1
 
     goto :suite
+.end method
+
+.method public halkLibre()Z
+    .locals 6
+
+    const/4 v5, 0x0
+
+    iget-boolean v0, p0, @W@->mHalkLu:Z
+
+    if-eqz v0, :non
+
+    iget-boolean v0, p0, @W@->mHalkSecurise:Z
+
+    if-nez v0, :non
+
+    iget-wide v0, p0, @W@->mHalkDebut:J
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v4, v0, v2
+
+    if-ltz v4, :non
+
+    const/4 v5, 0x1
+
+    :non
+    return v5
 .end method
 
 .method public halkProtege()Z
