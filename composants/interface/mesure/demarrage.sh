@@ -41,11 +41,12 @@ case ${VARIANTE:-} in
     if [ $LOT = 1 ]; then LIBRE= lance chaud HALK-ESSAI-LEGER 0 HALK.img; sleep 60; adb -s $S root; sleep 5; adb connect $S; $A 'sync; svc power shutdown'; for i in $(seq 60); do sleep 2; kill -0 $P 2>/dev/null || break; done; kill $P 2>/dev/null; sleep 2
       MEM=2560 lance presents HALK-ESSAI-LEGER $V HALK.img; note "releve de la memoire : accueil apres $D s"; adb -s $S root; sleep 4; adb connect $S; adb -s $S push presents /data/local/tmp/; mkdir -p rapport/memoire; $A 'cat /proc/meminfo' > rapport/memoire/meminfo.txt; timeout 300 adb -s $S shell 'chmod 755 /data/local/tmp/presents; /data/local/tmp/presents /system /data /apex /metadata 2>/dev/null' > rapport/memoire/fichiers.txt
       timeout 300 adb -s $S shell 'for p in /proc/[0-9]*; do [ -s $p/smaps_rollup ] && echo "$(tr "\0" " " < $p/cmdline | cut -c1-60) $(grep -E "^(Rss|Pss|Pss_Anon|Pss_File|Private_Dirty|Swap):" $p/smaps_rollup | tr -s " " | tr "\n" " ")"; done' > rapport/memoire/programmes.txt; timeout 300 adb -s $S shell 'cat /proc/mounts; dumpsys -t 100 meminfo; for n in system_server com.android.systemui zygote64 org.halk.shell; do echo "=== $n"; cat /proc/$(pidof $n | cut -d" " -f1)/smaps; done' | gzip > rapport/memoire/details.gz; etapes presents; fin; fi
-    PS="1 2 3"; varie
+    exit 0;;
+  sans3d) # pilotes graphiques jamais utilises par HALK (minigbm) : chaque programme les essayait et chargeait 110 Mo de code 3D
+    PS="1 2 3"; varie; ls3(){ sudo find va/ -name 'android.hardware.graphics.mapper@4.0-impl.minigbm*.so'; }; ls3
     case $LOT in
-      1) PASSAGES="$PS" passe origine HALK.img; varie '' 'echo 0 > /sys/kernel/mm/lru_gen/enabled'; PASSAGES="$PS" passe lru0 HALK.img;;
-      2) PASSAGES="$PS" passe origine HALK.img; varie '' 'echo 8192 > /proc/sys/vm/min_free_kbytes; echo 10 > /proc/sys/vm/watermark_scale_factor'; PASSAGES="$PS" passe reserve HALK.img; varie '' 'echo 0 > /sys/kernel/mm/lru_gen/enabled; echo 8192 > /proc/sys/vm/min_free_kbytes; echo 10 > /proc/sys/vm/watermark_scale_factor'; PASSAGES="$PS" passe lru0-reserve HALK.img;;
-      3) PASSAGES="$PS" passe origine HALK.img; varie '' 'echo 7 > /sys/kernel/mm/lru_gen/enabled; echo 8192 > /proc/sys/vm/min_free_kbytes; echo 10 > /proc/sys/vm/watermark_scale_factor'; PASSAGES="$PS" passe lru7-reserve HALK.img; varie '' 'for q in /sys/block/[hmnsv]*/queue/read_ahead_kb; do echo 16 > $q; done'; PASSAGES="$PS" passe lecture16 HALK.img;;
+      1|3) PASSAGES="$PS" passe origine HALK.img; ls3 | sudo xargs rm; varie '' ''; PASSAGES="$PS" passe sans3d HALK.img;;
+      2) ls3 | sudo xargs rm; varie '' ''; PASSAGES="$PS" passe sans3d HALK.img; varie 1 ''; PASSAGES="$PS" passe sans3d-madvise0 HALK.img;;
     esac; exit 0;;
   reglages) # memoire : ce que chaque reglage change vraiment, sur la meme image complete. madvise : Android lisait d'avance en entier les fichiers de code a chaque lancement de programme
     PS="1 2 3"; varie; sudo getfattr -n security.selinux va/system/bin/halk-zram | head -3
