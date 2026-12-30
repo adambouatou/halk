@@ -246,7 +246,7 @@ elif nom == 'DocumentsUI.apk':
 elif nom == 'DeskClock.apk':
     # choix de sonnerie quitte avant la fin du chargement de la liste : elle est encore vide
     a = '    invoke-virtual {p0}, Lcom/android/deskclock/ItemAdapter;->getItems()Ljava/util/List;\n\n    move-result-object p0\n'
-    corrige('com/android/deskclock/ringtone/RingtonePickerActivity', '.method private getRingtoneHolder(', lambda m: un(m, a, a + '\n    if-nez p0, :halk\n\n    return-object p0\n\n    :halk\n'), lambda m: ':halk' in m)
+    corrige('com/android/deskclock/ringtone/RingtonePickerActivity', '.method private getRingtoneHolder(', lambda m: un(m, a, a + '\n    if-nez p0, :halk\n\n    const/4 p0, 0x0\n\n    return-object p0\n\n    :halk\n'), lambda m: ':halk' in m)
 elif nom == 'Jellyfish.apk':
     # page qui se recharge pendant un clic : le navigateur designait un element deja retire et s'arretait
     e = '    :cond_0\n    add-int/lit8 p1, p1, -0x1\n'

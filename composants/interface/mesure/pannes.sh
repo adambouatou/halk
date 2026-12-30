@@ -8,7 +8,7 @@ qemu-system-x86_64 -name halk -accel kvm -cpu n270,+lm,+syscall,+lahf_lm,+cx16 -
   -drive file=HALK.img,format=raw,if=none,id=h,cache=unsafe,snapshot=on -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER -smbios type=3,manufacturer=Essai -boot c & P=$!
 for i in $(seq 50); do sleep 6; adb connect $S >/dev/null 2>&1; [ "$($A getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; done; note "demarre apres $((i*6)) s, SELinux $($A getenforce)"; [ $i = 50 ] && { (cd . && python3 -c "import sys; sys.path.insert(0,'composants/interface/mesure'); from mesure import *; photo('bloque')"); $A 'logcat -d' > rapport/logcat.txt; kill $P; exit 1; }
 adb -s $S root; sleep 8; adb connect $S; sleep 25; $A 'settings put system screen_off_timeout 1800000'; adb -s $S push video.mp4 /sdcard/Movies/video.mp4
-timeout 900 python3 - <<'P' 2>&1 | tee rapport/journal.txt
+timeout 1200 python3 - <<'P' 2>&1 | tee rapport/journal.txt
 import sys; sys.path.insert(0,'composants/interface/mesure'); from mesure import *
 def note(b,n,t=''): l=('BON   ' if b else 'ECHEC ')+n+(' : '+t if t else ''); print(l,flush=True); open('rapport/resume.md','a').write(l+'\n')
 coeur=lambda: sh('pidof system_server').strip(); mort=lambda: [l for l in sh('logcat -d').splitlines() if 'FATAL EXC' in l or re.search(r'AndroidRuntime.*Process: ',l)]
@@ -45,6 +45,12 @@ def vide():
     qmp('input-send-event',events=abs_(500,300)+b(True)); [ (time.sleep(.05), qmp('input-send-event',events=abs_(500+20*k,300+10*k))) for k in range(12) ]; photo('selection'); qmp('input-send-event',events=b(False)); time.sleep(1)
 essai('selection a la souris dans un dossier vide',vide)
 def retouche(): u=re.findall(r'_id=(\d+)',sh('content query --uri content://media/external/images/media --projection _id')); sh(f'am start -W -a android.intent.action.EDIT -d content://media/external/images/media/{u[-1]} -t image/png -n com.android.gallery3d/.filtershow.FilterShowActivity --grant-read-uri-permission'); time.sleep(8)
+# choix de sonnerie : il s'ouvre, montre sa liste, et peut etre quitte pendant qu'il la charge
+sonnerie=lambda: sh('am start -n com.android.deskclock/.ringtone.RingtonePickerActivity --ei extra_title 17039370 --ei extra_default_ringtone_name 17039370 --eu extra_default_ringtone_uri content://settings/system/alarm_alert --eu extra_ringtone_uri content://settings/system/alarm_alert --el extra_alarm_id 1')
+def quitte():
+    for k in range(8): sh('am force-stop com.android.deskclock'); sonnerie(); time.sleep(.15*k); sh('input keyevent HOME'); time.sleep(1.5)
+essai('choix de sonnerie quitte pendant son chargement',quitte)
+essai('choix de sonnerie',sonnerie); note('RingtonePickerActivity' in sh('dumpsys activity activities | grep -m1 ResumedActivity'),'choix de sonnerie ouvert'); sh('input keyevent HOME'); time.sleep(2)
 essai('retouche d une photo',retouche); note(devant()=='com.android.gallery3d','retouche : la page reste ouverte',devant())
 # signatures : une application signee avec la cle d'essai publique ne doit rien obtenir
 note('com.android.shell' in sh('pm list packages com.android.shell'),'gestionnaire de paquets actif'); c=sh('dumpsys package org.halk.shell | grep -m1 -A2 signatures; dumpsys package android | grep -m1 signatures'); print(c)

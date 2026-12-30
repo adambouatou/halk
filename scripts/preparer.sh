@@ -6,6 +6,8 @@ sleep 25
 [ -s /mnt/halktest/coeur.sh ] && sh /mnt/halktest/coeur.sh
 for p in org.halk.shell com.android.systemui com.android.launcher3 com.android.settings com.android.inputmethod.latin com.android.phone com.android.providers.media.module com.android.permissioncontroller com.android.networkstack.inprocess com.android.bluetooth android.ext.services com.android.documentsui com.android.gallery3d com.android.deskclock org.eu.droid_ng.jellyfish com.android.server.telecom com.android.providers.contacts com.android.providers.calendar com.android.se com.android.shell; do
   echo "$p $(cmd package compile -m speed -f $p)"; done
+# une classe refusee par Android ne s'ouvrirait jamais : la fabrication s'arrete (verifie apres l'arret de la machine)
+logcat -d | grep -E 'Verifier rejected|Verification error|VerifyError' | sed 's/^/REFUS /' | cut -c1-300 | sort -u -k8 | head -40
 sync; cd /data/dalvik-cache && ls -laR . && tar -cf /mnt/halktest/cache.tar x86_64 x86; cd /data; tar -cf /mnt/halktest/donnees.tar system/package_cache dalvik-cache/x86_64/apex@*
 sync; echo PRET
 sync; sleep 2; echo o > /proc/sysrq-trigger
@@ -15,6 +17,7 @@ qemu-img create -q -f qcow2 -b halk.img -F raw img/prepa.qcow2
 timeout 600 qemu-system-x86_64 -accel kvm -cpu Nehalem -smp 4 -m 3072 -display none -vga virtio -serial file:rapport/preparation-serie.txt -nic none -smbios type=1,product=HALK-ESSAI-PREPARATION \
   -drive file=img/prepa.qcow2,format=qcow2,if=none,id=h,cache=unsafe -device ide-hd,drive=h -drive file=img/hote.img,format=raw,if=virtio,cache=unsafe || true
 mkdir -p t; sudo mount -o loop img/hote.img t; sudo cp t/sortie.txt "$R/preparation.txt" || echo vide > "$R/preparation.txt"; sudo chmod a+r "$R/preparation.txt"
+if grep -E '^REFUS .*(deskclock|documentsui|gallery3d|settings|swiperefresh|com.android.server|selection.GridModel|org.halk)' "$R/preparation.txt"; then echo "CODE CORRIGE REFUSE PAR ANDROID"; sudo umount t; rm -f img/prepa.qcow2 img/hote.img; exit 1; fi
 if ! sudo test -s t/cache.tar || ! grep -q PRET "$R/preparation.txt"; then echo "PREPARATION SANS RESULTAT"; sudo umount t; rm -f img/prepa.qcow2 img/hote.img; exit 1; fi
 [ -d scripts ] && sudo cp t/donnees.tar img/donnees.tar || true
 if [ -s services-origine.jar ]; then for e in odex vdex art; do sudo test -s t/services.$e && sudo cp t/services.$e services.$e; done; [ -s services.odex ]; fi
