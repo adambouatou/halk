@@ -1,0 +1,49 @@
+#!/bin/bash
+# Fenetres : ouverture, barre de titre, souris, clavier, tailles.
+set -uo pipefail; cd "$(dirname "$0")/../../.."; mkdir -p rapport; M=composants/interface/mesure; note(){ echo "$*" | tee -a rapport/resume.md; }; sudo chmod 666 /dev/kvm
+bash scripts/image-essai.sh > rapport/image.txt 2>&1 || { note 'ECHEC image'; tail -40 rapport/image.txt; exit 1; }
+S=127.0.0.1:5555; A="timeout 60 adb -s $S shell"
+qemu-system-x86_64 -name halk -accel kvm -cpu n270,+lm,+syscall,+lahf_lm,+cx16 -smp 2 -m 1024 -display none -vga none -device virtio-vga,${ECRAN:-xres=1024,yres=600},edid=off -serial file:rapport/serie.txt -qmp unix:qmp,server,nowait -netdev user,id=n0,hostfwd=tcp::5555-:5555 -device e1000,netdev=n0,id=c0 -netdev user,id=n1,net=10.9.0.0/24,restrict=on -device e1000,netdev=n1,id=c1 -device virtio-tablet-pci -audiodev none,id=a -device intel-hda -device hda-duplex,audiodev=a \
+  -drive file=HALK.img,format=raw,if=none,id=h,cache=unsafe,snapshot=on -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER -smbios type=3,manufacturer=Essai -boot c & P=$!; echo $P > pid
+for i in $(seq 50); do sleep 6; adb connect $S >/dev/null 2>&1; [ "$($A getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; done; note "demarre apres $((i*6)) s, SELinux $($A getenforce)"; [ $i = 50 ] && { (cd . && python3 -c "import sys; sys.path.insert(0,'composants/interface/mesure'); from mesure import *; photo('bloque')"); $A 'logcat -d' > rapport/logcat.txt; kill $P; exit 1; }
+adb -s $S root; sleep 8; adb connect $S; sleep 25; $A 'settings put system screen_off_timeout 1800000'
+timeout 1800 python3 - <<'P' 2>&1 | tee rapport/journal.txt
+import sys; sys.path.insert(0,'composants/interface/mesure'); import mesure; from mesure import *
+L,H=[int(x) for x in re.findall(r'=(\d+)',os.environ.get('ECRAN','xres=1024,yres=600'))]; B=H-68; petit=L<=1024
+def note(b,n,t=''): l=('BON   ' if b else 'ECHEC ')+n+(' : '+str(t) if t!='' else ''); print(l,flush=True); open('rapport/resume.md','a').write(l+'\n')
+def pos(x,y): return [{'type':'abs','data':{'axis':'x','value':int(x*32767/(L-1))}},{'type':'abs','data':{'axis':'y','value':int(y*32767/(H-1))}}]
+def va(x,y): qmp('input-send-event',events=pos(x,y))
+def clic(x,y): va(x,y); time.sleep(.05); qmp('input-send-event',events=bouton(True)); time.sleep(.05); qmp('input-send-event',events=bouton(False))
+def tire(a,b):
+    va(*a); time.sleep(.1); qmp('input-send-event',events=bouton(True)); time.sleep(.1)
+    for k in range(1,21): va(a[0]+(b[0]-a[0])*k/20,a[1]+(b[1]-a[1])*k/20); time.sleep(.03)
+    time.sleep(.2); photo('pendant'); qmp('input-send-event',events=bouton(False)); time.sleep(1)
+def combine(m,k): e=lambda d:[{'type':'key','data':{'down':d,'key':{'type':'qcode','data':m}}}]; qmp('input-send-event',events=e(True)); time.sleep(.1); tape(k); time.sleep(.1); qmp('input-send-event',events=e(False)); time.sleep(2)
+def fen(p): # cadre et mode de la fenetre d'une application
+    m=re.search(r'Task\{[^}]*A=\d+:'+re.escape(p)+r'[^}]*\}.*?mWindowingMode|Task\{[^\n]*'+re.escape(p),sh('dumpsys activity activities')); d=sh('dumpsys window windows'); w=re.search(r'Window\{\w+ u0 '+re.escape(p)+r'/[^\n]*\n(.*?)(?=\n  Window #|\Z)',d,re.S)
+    if not w: return None
+    c=re.search(r'frame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]',w[1]); return (tuple(map(int,c.groups())) if c else None, 'isVisible=true' in w[1], 'freeform' if 'mWindowingMode=freeform' in w[1] or 'windowingMode=freeform' in w[1].lower() else 'plein')
+F=lambda p: fen(p) or (None,False,'?')
+P={'com.amaze.filemanager':'fichiers','com.android.settings':'parametres','com.android.deskclock':'horloge','com.android.calculator2':'calculatrice','org.eu.droid_ng.jellyfish':'navigateur','com.android.gallery3d':'galerie','com.android.documentsui':'documents','com.aurora.store':'aurora'}
+def ouvre(p): sh(f'monkey -p {p} -c android.intent.category.LAUNCHER 1'); time.sleep(6)
+sh('logcat -c; input keyevent HOME'); time.sleep(4); photo('00-bureau')
+for i,(p,n) in enumerate(P.items()): ouvre(p); photo('1%d-%s'%(i,n)); f=F(p); print(n,f,flush=True); note(f[1] and ((f[0]==(0,0,L,H))==petit),f'{n} : premiere ouverture '+('agrandie' if petit else 'en fenetre'),f); sh('input keyevent HOME'); time.sleep(2)
+p='com.android.settings'; ouvre(p); f=F(p)
+def boutons(c): return [(c[2]-22-44*k,c[1]+17) for k in (2,1,0)] # reduire, agrandir, fermer
+if petit: clic(*boutons(f[0])[1]); time.sleep(3)
+f=F(p); photo('20-fenetre'); note(f[0] and f[0]!=(0,0,L,H) and f[0][3]<=H-60,'fenetre libre, au-dessus de la barre',f)
+va(*boutons(f[0])[2]); time.sleep(.6); photo('21-survol-fermer'); va(*boutons(f[0])[1]); time.sleep(.6); photo('22-survol-agrandir')
+a=f[0]; x,y=a[0]+200,a[1]+17; tire((x,y),(x+60,y+40)); f=F(p); photo('23-deplacee'); note(f[0]==(a[0]+60,a[1]+40,a[2]+60,a[3]+40),'fenetre deplacee a la souris',(a,f[0]))
+a=f[0]; tire((a[2]+2,a[3]+2),(a[2]-80,a[3]-60)); f=F(p); photo('24-taille'); note(f[0][:2]==a[:2] and f[0][2]<a[2]-40 and f[0][3]<a[3]-30,'fenetre redimensionnee par le coin',(a,f[0]))
+a=f[0]; clic(*boutons(a)[1]); time.sleep(3); f=F(p); photo('25-agrandie'); note(f[0]==(0,0,L,H),'bouton agrandir',f); clic(*boutons((0,0,L,H))[1]); time.sleep(3); f=F(p); note(f[0]==a,'bouton agrandir encore : sa taille revient',(a,f[0]))
+clic(*boutons(f[0])[0]); time.sleep(2); photo('26-reduite'); note(not F(p)[1],'bouton reduire',F(p)); ouvre(p); f=F(p); note(f[0]==a and f[1],'rouverte a la meme place',f)
+for k,n,v in (('left','moitie gauche',(0,0,L//2,H-60)),('right','moitie droite',(L//2,0,L,H-60)),('up','agrandir',(0,0,L,H))): combine('meta_l',k); f=F(p); photo('30-super-'+k); note(f[0]==v,'Super+fleche : '+n,f)
+combine('meta_l','down'); f=F(p); note(f[0]!=(0,0,L,H) and f[1],'Super+bas : rend sa taille',f); combine('meta_l','down'); note(not F(p)[1],'Super+bas encore : reduit',F(p))
+ouvre(p); ouvre('com.android.calculator2'); f=F('com.android.calculator2'); 
+if f[0]==(0,0,L,H): combine('meta_l','down')
+photo('40-deux-fenetres'); note(F(p)[1] and F('com.android.calculator2')[1],'deux fenetres visibles ensemble'); clic(L-30,60); time.sleep(2); photo('41-clic-bureau'); print('apres un clic sur le bureau',F(p),F('com.android.calculator2'))
+ouvre('com.android.calculator2'); combine('alt','f4'); note(not F('com.android.calculator2')[1],'Alt+F4 ferme'); photo('42-alt-f4'); f=F(p)
+ouvre(p); f=F(p); clic(*boutons(f[0])[2]); time.sleep(3); note(not F(p)[1] and p not in sh('dumpsys activity recents | grep "Recent #"'),'bouton fermer'); ouvre(p); g=F(p); note(g[0]==f[0],'fermee puis ouverte : place retenue',(f,g))
+open('rapport/fenetres.txt','w').write(sh('dumpsys window windows')); open('rapport/taches.txt','w').write(sh('dumpsys activity activities')); open('rapport/habillage.txt','w').write(sh('cmd overlay list; cmd overlay dump org.halk.fenetres')); open('rapport/logcat.txt','w').write(sh('logcat -d')); x=[l for l in sh('logcat -d').splitlines() if 'FATAL EXC' in l or re.search(r'AndroidRuntime.*Process: ',l)]; note(not x,'aucune application arretee',x[:4])
+P
+kill $P 2>/dev/null; true

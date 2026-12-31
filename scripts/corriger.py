@@ -4,6 +4,223 @@ usage : corriger.py <nom> <dossier apktool>        affiche les dossiers smali mo
 import glob, sys
 nom, D = sys.argv[1:]
 faits = set()
+FENETRES = '''.class final Lcom/android/server/wm/HalkFenetres;
+.super Ljava/lang/Object;
+
+.method static mode(ILcom/android/server/wm/LaunchParamsController$LaunchParams;Lcom/android/server/wm/LaunchParamsController$LaunchParams;Lcom/android/server/wm/DisplayContent;Lcom/android/server/wm/ActivityRecord;)I
+    .locals 3
+
+    if-nez p0, :fin
+
+    invoke-virtual {p3}, Lcom/android/server/wm/DisplayContent;->inFreeformWindowingMode()Z
+
+    move-result v0
+
+    if-eqz v0, :fin
+
+    invoke-virtual {p4}, Lcom/android/server/wm/ActivityRecord;->isActivityTypeStandardOrUndefined()Z
+
+    move-result v0
+
+    if-eqz v0, :fin
+
+    invoke-virtual {p1}, Lcom/android/server/wm/LaunchParamsController$LaunchParams;->hasWindowingMode()Z
+
+    move-result v0
+
+    if-nez v0, :fin
+
+    iget-object v0, p1, Lcom/android/server/wm/LaunchParamsController$LaunchParams;->mBounds:Landroid/graphics/Rect;
+
+    invoke-virtual {v0}, Landroid/graphics/Rect;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :fin
+
+    iget-object v0, p2, Lcom/android/server/wm/LaunchParamsController$LaunchParams;->mBounds:Landroid/graphics/Rect;
+
+    invoke-virtual {v0}, Landroid/graphics/Rect;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :fin
+
+    invoke-virtual {p3}, Lcom/android/server/wm/DisplayContent;->getDisplayInfo()Landroid/view/DisplayInfo;
+
+    move-result-object v0
+
+    iget v1, v0, Landroid/view/DisplayInfo;->logicalWidth:I
+
+    mul-int/lit16 v1, v1, 0xa0
+
+    iget v2, v0, Landroid/view/DisplayInfo;->logicalDensityDpi:I
+
+    div-int/2addr v1, v2
+
+    const/16 v2, 0x400
+
+    if-le v1, v2, :petit
+
+    iget v1, v0, Landroid/view/DisplayInfo;->logicalHeight:I
+
+    mul-int/lit16 v1, v1, 0xa0
+
+    iget v2, v0, Landroid/view/DisplayInfo;->logicalDensityDpi:I
+
+    div-int/2addr v1, v2
+
+    const/16 v2, 0x258
+
+    if-gt v1, v2, :fin
+
+    :petit
+
+    const/4 p0, 0x1
+
+    :fin
+
+    return p0
+.end method
+
+.method private static place(Lcom/android/server/wm/TaskDisplayArea;Landroid/graphics/Rect;)V
+    .locals 4
+
+    invoke-virtual {p0, p1}, Lcom/android/server/wm/TaskDisplayArea;->getStableRect(Landroid/graphics/Rect;)V
+
+    invoke-virtual {p1}, Landroid/graphics/Rect;->width()I
+
+    move-result v0
+
+    mul-int/lit8 v0, v0, 0xd
+
+    div-int/lit8 v0, v0, 0x64
+
+    invoke-virtual {p1}, Landroid/graphics/Rect;->height()I
+
+    move-result v1
+
+    mul-int/lit8 v2, v1, 0x9
+
+    div-int/lit8 v2, v2, 0x64
+
+    mul-int/lit8 v3, v1, 0xd
+
+    div-int/lit8 v3, v3, 0x64
+
+    iget v1, p1, Landroid/graphics/Rect;->left:I
+
+    add-int/2addr v1, v0
+
+    iput v1, p1, Landroid/graphics/Rect;->left:I
+
+    iget v1, p1, Landroid/graphics/Rect;->right:I
+
+    sub-int/2addr v1, v0
+
+    iput v1, p1, Landroid/graphics/Rect;->right:I
+
+    iget v1, p1, Landroid/graphics/Rect;->top:I
+
+    add-int/2addr v1, v2
+
+    iput v1, p1, Landroid/graphics/Rect;->top:I
+
+    iget v1, p1, Landroid/graphics/Rect;->bottom:I
+
+    sub-int/2addr v1, v3
+
+    iput v1, p1, Landroid/graphics/Rect;->bottom:I
+
+    return-void
+.end method
+
+.method static defaut(Landroid/content/pm/ActivityInfo;Lcom/android/server/wm/TaskDisplayArea;Landroid/content/pm/ActivityInfo$WindowLayout;ILandroid/graphics/Rect;)Z
+    .locals 2
+
+    if-nez p2, :non
+
+    if-nez p3, :non
+
+    invoke-virtual {p0}, Landroid/content/pm/ActivityInfo;->getMaxAspectRatio()F
+
+    move-result v0
+
+    const/high16 v1, 0x3f800000
+
+    cmpl-float v0, v0, v1
+
+    if-gez v0, :non
+
+    invoke-static {p1, p4}, Lcom/android/server/wm/HalkFenetres;->place(Lcom/android/server/wm/TaskDisplayArea;Landroid/graphics/Rect;)V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :non
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method static taille(Lcom/android/server/wm/Task;)V
+    .locals 2
+
+    iget-object v0, p0, Lcom/android/server/wm/Task;->mLastNonFullscreenBounds:Landroid/graphics/Rect;
+
+    if-eqz v0, :vide
+
+    invoke-virtual {v0}, Landroid/graphics/Rect;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :fin
+
+    :vide
+
+    invoke-virtual {p0}, Lcom/android/server/wm/Task;->getHasBeenVisible()Z
+
+    move-result v0
+
+    if-eqz v0, :fin
+
+    invoke-virtual {p0}, Lcom/android/server/wm/Task;->isActivityTypeStandardOrUndefined()Z
+
+    move-result v0
+
+    if-eqz v0, :fin
+
+    invoke-virtual {p0}, Lcom/android/server/wm/Task;->getRequestedOverrideBounds()Landroid/graphics/Rect;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/graphics/Rect;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :fin
+
+    invoke-virtual {p0}, Lcom/android/server/wm/Task;->getDisplayArea()Lcom/android/server/wm/TaskDisplayArea;
+
+    move-result-object v0
+
+    if-eqz v0, :fin
+
+    new-instance v1, Landroid/graphics/Rect;
+
+    invoke-direct {v1}, Landroid/graphics/Rect;-><init>()V
+
+    invoke-static {v0, v1}, Lcom/android/server/wm/HalkFenetres;->place(Lcom/android/server/wm/TaskDisplayArea;Landroid/graphics/Rect;)V
+
+    iput-object v1, p0, Lcom/android/server/wm/Task;->mLastNonFullscreenBounds:Landroid/graphics/Rect;
+
+    :fin
+
+    return-void
+.end method
+'''
 PONT = '''.class public final Lorg/halk/Pont;
 .super Ljava/lang/Object;
 
@@ -304,6 +521,17 @@ if nom == 'services.jar':
     return-void
 .end method
 """.replace('@W@', W); open(f, 'w').write(t); faits.add(f[len(D) + 1:].split('/')[0]); print('corrige :', w, 'protection au demarrage', file=sys.stderr)
+    # fenetres : l'ecran accepte des fenetres libres ; sur un petit ecran une application s'ouvre agrandie la premiere fois, puis Android retient son etat ; une fenetre jamais reduite recoit une taille
+    T = 'Lcom/android/server/wm/'; w = 'com/android/server/wm/'; H = T + 'HalkFenetres;'; fait = lambda m: 'Lcom/android/server/wm/HalkFenetres;' in m
+    corrige(w + 'DisplayWindowSettings', '.method private getWindowingModeLocked(', lambda m: un(m, '    iget-boolean p1, p1, ' + T + 'WindowManagerService;->mIsPc:Z\n', '    const/4 p1, 0x1\n'), lambda m: 'mIsPc' not in m)
+    P = T + 'LaunchParamsController$LaunchParams;'
+    corrige(w + 'TaskLaunchParamsModifier', '.method private calculate(', lambda m: un(m, '    :goto_b\n', f'    :goto_b\n    move-object/from16 v0, p3\n\n    invoke-static {{v4, v13, v14, v0, v15}}, {H}->mode(I{P}{P}{T}DisplayContent;{T}ActivityRecord;)I\n\n    move-result v4\n\n'), fait)
+    A = 'Landroid/content/pm/ActivityInfo'
+    corrige(w + 'TaskLaunchParamsModifier', '.method private getDefaultFreeformSize(', lambda m: un(m, '    .locals 7\n', f'    .locals 7\n\n    invoke-static/range {{p1 .. p5}}, {H}->defaut({A};{T}TaskDisplayArea;{A}$WindowLayout;ILandroid/graphics/Rect;)Z\n\n    move-result v0\n\n    if-eqz v0, :halk\n\n    return-void\n\n    :halk\n'), fait)
+    c = '    iget-object v0, p0, ' + T + 'Task;->mLastNonFullscreenBounds:Landroid/graphics/Rect;\n\n    if-eqz v0, :cond_1\n'
+    corrige(w + 'Task', '.method private onConfigurationChangedInner(', lambda m: un(m, c, f'    invoke-static {{p0}}, {H}->taille({T}Task;)V\n\n' + c), fait)
+    f = glob.glob(f'{D}/smali*/{w}TaskLaunchParamsModifier.smali')[0].replace('TaskLaunchParamsModifier', 'HalkFenetres')
+    if any('smali' in x for x in faits): open(f, 'w').write(FENETRES)
 elif nom == 'SystemUI.apk':
     # touches de son et bouton d'alimentation : HALK montre ses propres panneaux. Android garde les siens sur l'ecran verrouille, avant que HALK soit pret et quand l'accueil de secours a pris la main
     V = 'Lcom/android/systemui/volume/VolumeDialogImpl;'; G = 'Lcom/android/systemui/globalactions/GlobalActionsImpl;'; M = 'Lcom/android/systemui/plugins/GlobalActions$GlobalActionsManager;'
