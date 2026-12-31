@@ -29,7 +29,8 @@ def verrou(): return 'mDreamingLockscreen=true' in sh('dumpsys window')
 def dort(n,s=40): # vraie mise en veille : la machine virtuelle elle-meme est suspendue
     t=time.time(); v=''
     while time.time()-t<s and v!='suspended': time.sleep(.5); v=qmp('query-status').get('return',{}).get('status','')
-    note(v=='suspended',n,f'{v} apres {time.time()-t:.0f} s'); d=sh('cat /sys/power/wake_lock; echo --; dumpsys power | grep -E "WAKE_LOCK|mWakefulness=|mHalAuto"; echo --; cat /d/wakeup_sources | awk "\$6>0"; echo --; dmesg | tail -15; logcat -d | grep suspend@ | tail -5') if v!='suspended' else ''; print('VERROUS',n,d,flush=True); time.sleep(3); qmp('system_wakeup'); time.sleep(8)
+    note(v=='suspended',n,f'{v} apres {time.time()-t:.0f} s'); d=sh('cat /sys/power/wake_lock; echo --; dumpsys power | grep -E "WAKE_LOCK|mWakefulness=|mHalAuto"; echo --; cat /d/wakeup_sources | awk "\$6>0"; echo --; dmesg | tail -15; logcat -d | grep suspend@ | tail -5; ps -AT -o PID,TID,S,WCHAN:30,CMD | grep -E " (R|D) "; for p in $(pidof surfaceflinger) $(pgrep -f graphics.composer); do debuggerd -b $p; done; cat /proc/$(pidof surfaceflinger)/task/*/stack; dmesg | grep -iE "drm|virtio|blocked|hung" | tail -20',90) if v!='suspended' else ''; open('rapport/verrous-'+re.sub(r'\W+','-',n)+'.txt','w').write(d); time.sleep(3); qmp('system_wakeup'); time.sleep(8)
+    if v!='suspended': trace('bloque'); photo('bloque')
     for _ in range(10):
         if eveil()=='Awake': break
         sp.run(['adb','connect','127.0.0.1:5555'],capture_output=True); time.sleep(3)
@@ -38,6 +39,7 @@ VOL=(364,470,660,516); EXT=(264,150,760,450); X={'eteindre':338,'redemarrer':454
 def menu():
     t0=bas('power',True); time.sleep(1.2); bas('power',False); time.sleep(1.5)
 sh('input keyevent HOME'); time.sleep(4); qmp('input-send-event',events=abs_(900,100)); time.sleep(1)
+for k in range(4): menu(); clic(X['veille'],292); dort(f'Veille {k+1}'); sh('input keyevent WAKEUP'); time.sleep(3); sh('wm dismiss-keyguard'); time.sleep(3); photo(f'reveil-{k+1}')
 d=[]
 for i in range(12): d.append(delai(VOL,lambda: touche('volumeup' if i%2 else 'volumedown'))); time.sleep(4)
 d.sort(); note(d[-1]<=150,'volume montre en 150 ms',f'{d[6]:.0f} ms en general, {d[-1]:.0f} ms au pire')
