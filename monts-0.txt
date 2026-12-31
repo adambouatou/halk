@@ -1,0 +1,264 @@
+25 1 254:3 / / ro,nodev,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+26 25 0:21 /fakeboot.xml /system/vendor/etc/vintf/manifest/android.hardware.boot@1.2.xml rw,relatime shared:2 - tmpfs tmpfs rw,seclabel
+27 25 0:21 /device.prop /system/vendor/etc/device.prop rw,relatime shared:3 - tmpfs tmpfs rw,seclabel
+28 25 254:2 /HALK/data /data rw,noatime shared:4 - ext4 /dev/block/vda2 rw,seclabel
+29 25 0:22 / /dev rw,nosuid,relatime shared:5 - tmpfs tmpfs rw,seclabel,mode=755
+30 29 0:23 / /dev/pts rw,relatime shared:6 - devpts devpts rw,seclabel,mode=600,ptmxmode=000
+31 25 0:24 / /proc rw,relatime shared:7 - proc proc rw,gid=3009,hidepid=invisible
+32 25 0:20 / /sys rw,relatime shared:8 - sysfs sysfs rw,seclabel
+33 32 0:16 / /sys/fs/selinux rw,relatime shared:9 - selinuxfs selinuxfs rw
+34 25 0:25 / /mnt rw,nosuid,nodev,noexec,relatime shared:10 - tmpfs tmpfs rw,seclabel,mode=755,gid=1000
+35 25 0:26 / /apex rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=755
+36 25 0:27 / /linkerconfig rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=755
+37 34 0:25 /user /mnt/installer rw,nosuid,nodev,noexec,relatime shared:11 master:10 - tmpfs tmpfs rw,seclabel,mode=755,gid=1000
+38 34 0:25 /user /mnt/androidwritable rw,nosuid,nodev,noexec,relatime shared:12 master:10 - tmpfs tmpfs rw,seclabel,mode=755,gid=1000
+39 35 254:3 /system/apex/com.android.adbd /apex/com.android.adbd ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+40 35 254:3 /system/apex/com.android.appsearch /apex/com.android.appsearch ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+41 35 254:3 /system/apex/com.android.art /apex/com.android.art ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+42 35 254:3 /system/apex/com.android.conscrypt /apex/com.android.conscrypt ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+43 35 254:3 /system/apex/com.android.extservices /apex/com.android.extservices ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+44 35 254:3 /system/apex/com.android.i18n /apex/com.android.i18n ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+45 35 254:3 /system/apex/com.android.ipsec /apex/com.android.ipsec ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+46 35 254:3 /system/apex/com.android.media /apex/com.android.media ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+47 35 254:3 /system/apex/com.android.media.swcodec /apex/com.android.media.swcodec ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+48 35 254:3 /system/apex/com.android.mediaprovider /apex/com.android.mediaprovider ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+49 35 254:3 /system/apex/com.android.neuralnetworks /apex/com.android.neuralnetworks ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+50 35 254:3 /system/apex/com.android.os.statsd /apex/com.android.os.statsd ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+51 35 254:3 /system/apex/com.android.permission /apex/com.android.permission ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+52 35 254:3 /system/apex/com.android.resolv /apex/com.android.resolv ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+53 35 254:3 /system/apex/com.android.runtime /apex/com.android.runtime ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+54 35 254:3 /system/apex/com.android.scheduling /apex/com.android.scheduling ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+55 35 254:3 /system/apex/com.android.sdkext /apex/com.android.sdkext ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+56 35 254:3 /system/apex/com.android.tethering /apex/com.android.tethering ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+57 56 254:3 /system/apex/com.android.tethering.inprocess /apex/com.android.tethering ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+58 25 254:3 /system/apex/com.android.tethering.inprocess /system/apex/com.android.tethering ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+59 35 254:3 /system/apex/com.android.tzdata /apex/com.android.tzdata ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+60 35 254:3 /system/apex/com.android.wifi /apex/com.android.wifi ro,noatime shared:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+61 29 0:28 / /dev/blkio rw,nosuid,nodev,noexec,relatime shared:13 - cgroup none rw,blkio
+62 32 0:29 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime shared:14 - cgroup2 none rw
+63 29 0:30 / /dev/cpuctl rw,nosuid,nodev,noexec,relatime shared:15 - cgroup none rw,cpu
+64 29 0:31 / /dev/cpuset rw,nosuid,nodev,noexec,relatime shared:16 - cgroup none rw,cpuset,noprefix,release_agent=/sbin/cpuset_release_agent
+65 29 0:32 / /dev/memcg rw,nosuid,nodev,noexec,relatime shared:17 - cgroup none rw,memory
+66 36 0:27 /bootstrap /linkerconfig rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=755
+67 32 0:11 / /sys/kernel/tracing rw,relatime shared:18 - tracefs tracefs rw,seclabel,gid=3012
+68 25 0:18 / /config rw,nosuid,nodev,noexec,relatime shared:19 - configfs none rw
+69 29 0:33 / /dev/binderfs rw,relatime shared:20 - binder binder rw,max=1048576,stats=global
+70 32 0:34 / /sys/fs/fuse/connections rw,relatime shared:21 - fusectl none rw
+71 32 0:35 / /sys/fs/bpf rw,nosuid,nodev,noexec,relatime shared:22 - bpf bpf rw
+72 32 0:36 / /sys/fs/pstore rw,nosuid,nodev,noexec,relatime shared:23 - pstore none rw,seclabel
+73 25 0:37 / /cache rw,nosuid,nodev,noatime shared:24 - tmpfs none rw,seclabel
+74 25 0:25 /user/0 /storage rw,nosuid,nodev,noexec,relatime master:10 - tmpfs tmpfs rw,seclabel,mode=755,gid=1000
+75 28 254:2 /HALK/data/data /data/user/0 rw,noatime shared:4 - ext4 /dev/block/vda2 rw,seclabel
+76 25 0:38 / /data_mirror rw,nosuid,nodev,noexec,relatime shared:25 - tmpfs tmpfs rw,seclabel,mode=700,gid=1000
+77 76 254:2 /HALK/data/user /data_mirror/data_ce/null rw,noatime shared:4 - ext4 /dev/block/vda2 rw,seclabel
+78 77 254:2 /HALK/data/data /data_mirror/data_ce/null/0 rw,noatime shared:4 - ext4 /dev/block/vda2 rw,seclabel
+79 76 254:2 /HALK/data/user_de /data_mirror/data_de/null rw,noatime shared:4 - ext4 /dev/block/vda2 rw,seclabel
+80 76 254:2 /HALK/data/misc/profiles/cur /data_mirror/cur_profiles rw,noatime shared:4 - ext4 /dev/block/vda2 rw,seclabel
+81 76 254:2 /HALK/data/misc/profiles/ref /data_mirror/ref_profiles rw,noatime shared:4 - ext4 /dev/block/vda2 rw,seclabel
+341 34 0:44 / /mnt/user/0/emulated rw,nosuid,nodev,noexec,noatime shared:26 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+356 74 0:44 / /storage/emulated rw,nosuid,nodev,noexec,noatime master:26 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+357 38 0:44 / /mnt/androidwritable/0/emulated rw,nosuid,nodev,noexec,noatime shared:27 master:26 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+366 37 0:44 / /mnt/installer/0/emulated rw,nosuid,nodev,noexec,noatime shared:28 master:26 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+375 34 254:2 /HALK/data/media /mnt/pass_through/0/emulated rw,noatime shared:4 - ext4 /dev/block/vda2 rw,seclabel
+1222 341 254:2 /HALK/data/media/0/Android/data /mnt/user/0/emulated/0/Android/data rw,noatime shared:4 - ext4 /dev/block/vda2 rw,seclabel
+1223 366 254:2 /HALK/data/media/0/Android/data /mnt/installer/0/emulated/0/Android/data rw,noatime shared:29 master:4 - ext4 /dev/block/vda2 rw,seclabel
+1239 357 254:2 /HALK/data/media/0/Android/data /mnt/androidwritable/0/emulated/0/Android/data rw,noatime shared:30 master:4 - ext4 /dev/block/vda2 rw,seclabel
+1255 356 254:2 /HALK/data/media/0/Android/data /storage/emulated/0/Android/data rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+1283 341 254:2 /HALK/data/media/0/Android/obb /mnt/user/0/emulated/0/Android/obb rw,noatime shared:4 - ext4 /dev/block/vda2 rw,seclabel
+1284 366 254:2 /HALK/data/media/0/Android/obb /mnt/installer/0/emulated/0/Android/obb rw,noatime shared:31 master:4 - ext4 /dev/block/vda2 rw,seclabel
+1300 357 254:2 /HALK/data/media/0/Android/obb /mnt/androidwritable/0/emulated/0/Android/obb rw,noatime shared:32 master:4 - ext4 /dev/block/vda2 rw,seclabel
+1316 356 254:2 /HALK/data/media/0/Android/obb /storage/emulated/0/Android/obb rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+1590 34 254:1 / /mnt/halkboot rw,relatime shared:33 - vfat /dev/block/vda1 rw,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+======
+150 138 254:3 / / ro,nodev,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+151 150 0:21 /fakeboot.xml /system/vendor/etc/vintf/manifest/android.hardware.boot@1.2.xml rw,relatime master:2 - tmpfs tmpfs rw,seclabel
+152 150 0:21 /device.prop /system/vendor/etc/device.prop rw,relatime master:3 - tmpfs tmpfs rw,seclabel
+153 150 254:2 /HALK/data /data rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+154 153 254:2 /HALK/data/data /data/user/0 rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+155 150 0:22 / /dev rw,nosuid,relatime master:5 - tmpfs tmpfs rw,seclabel,mode=755
+156 155 0:23 / /dev/pts rw,relatime master:6 - devpts devpts rw,seclabel,mode=600,ptmxmode=000
+157 155 0:28 / /dev/blkio rw,nosuid,nodev,noexec,relatime master:13 - cgroup none rw,blkio
+158 155 0:30 / /dev/cpuctl rw,nosuid,nodev,noexec,relatime master:15 - cgroup none rw,cpu
+159 155 0:31 / /dev/cpuset rw,nosuid,nodev,noexec,relatime master:16 - cgroup none rw,cpuset,noprefix,release_agent=/sbin/cpuset_release_agent
+160 155 0:32 / /dev/memcg rw,nosuid,nodev,noexec,relatime master:17 - cgroup none rw,memory
+161 155 0:33 / /dev/binderfs rw,relatime master:20 - binder binder rw,max=1048576,stats=global
+162 150 0:24 / /proc rw,relatime master:7 - proc proc rw,gid=3009,hidepid=invisible
+163 150 0:20 / /sys rw,relatime master:8 - sysfs sysfs rw,seclabel
+164 163 0:16 / /sys/fs/selinux rw,relatime master:9 - selinuxfs selinuxfs rw
+165 163 0:29 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime master:14 - cgroup2 none rw
+166 163 0:11 / /sys/kernel/tracing rw,relatime master:18 - tracefs tracefs rw,seclabel,gid=3012
+167 163 0:34 / /sys/fs/fuse/connections rw,relatime master:21 - fusectl none rw
+168 163 0:35 / /sys/fs/bpf rw,nosuid,nodev,noexec,relatime master:22 - bpf bpf rw
+169 163 0:36 / /sys/fs/pstore rw,nosuid,nodev,noexec,relatime master:23 - pstore none rw,seclabel
+170 150 0:25 / /mnt rw,nosuid,nodev,noexec,relatime master:10 - tmpfs tmpfs rw,seclabel,mode=755,gid=1000
+171 170 0:25 /user /mnt/installer rw,nosuid,nodev,noexec,relatime master:11 - tmpfs tmpfs rw,seclabel,mode=755,gid=1000
+172 170 0:25 /user /mnt/androidwritable rw,nosuid,nodev,noexec,relatime master:12 - tmpfs tmpfs rw,seclabel,mode=755,gid=1000
+173 150 0:26 / /apex rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=755
+174 173 254:3 /system/apex/com.android.adbd /apex/com.android.adbd ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+175 173 254:3 /system/apex/com.android.appsearch /apex/com.android.appsearch ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+176 173 254:3 /system/apex/com.android.art /apex/com.android.art ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+177 173 254:3 /system/apex/com.android.conscrypt /apex/com.android.conscrypt ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+178 173 254:3 /system/apex/com.android.extservices /apex/com.android.extservices ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+179 173 254:3 /system/apex/com.android.i18n /apex/com.android.i18n ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+180 173 254:3 /system/apex/com.android.ipsec /apex/com.android.ipsec ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+181 173 254:3 /system/apex/com.android.media /apex/com.android.media ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+182 173 254:3 /system/apex/com.android.media.swcodec /apex/com.android.media.swcodec ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+183 173 254:3 /system/apex/com.android.mediaprovider /apex/com.android.mediaprovider ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+184 173 254:3 /system/apex/com.android.neuralnetworks /apex/com.android.neuralnetworks ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+185 173 254:3 /system/apex/com.android.os.statsd /apex/com.android.os.statsd ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+186 173 254:3 /system/apex/com.android.permission /apex/com.android.permission ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+187 173 254:3 /system/apex/com.android.resolv /apex/com.android.resolv ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+188 173 254:3 /system/apex/com.android.runtime /apex/com.android.runtime ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+189 173 254:3 /system/apex/com.android.scheduling /apex/com.android.scheduling ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+190 173 254:3 /system/apex/com.android.sdkext /apex/com.android.sdkext ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+191 173 254:3 /system/apex/com.android.tethering /apex/com.android.tethering ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+192 191 254:3 /system/apex/com.android.tethering.inprocess /apex/com.android.tethering ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+193 173 254:3 /system/apex/com.android.tzdata /apex/com.android.tzdata ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+194 173 254:3 /system/apex/com.android.wifi /apex/com.android.wifi ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+195 150 0:27 / /linkerconfig rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=755
+196 195 0:27 /bootstrap /linkerconfig rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=755
+197 150 254:3 /system/apex/com.android.tethering.inprocess /system/apex/com.android.tethering ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+198 150 0:18 / /config rw,nosuid,nodev,noexec,relatime master:19 - configfs none rw
+199 150 0:37 / /cache rw,nosuid,nodev,noatime master:24 - tmpfs none rw,seclabel
+200 150 0:38 / /data_mirror rw,nosuid,nodev,noexec,relatime master:25 - tmpfs tmpfs rw,seclabel,mode=700,gid=1000
+201 200 254:2 /HALK/data/user /data_mirror/data_ce/null rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+202 201 254:2 /HALK/data/data /data_mirror/data_ce/null/0 rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+203 200 254:2 /HALK/data/user_de /data_mirror/data_de/null rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+204 200 254:2 /HALK/data/misc/profiles/cur /data_mirror/cur_profiles rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+205 200 254:2 /HALK/data/misc/profiles/ref /data_mirror/ref_profiles rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+206 150 0:25 /user/0 /storage rw,nosuid,nodev,noexec,relatime master:10 - tmpfs tmpfs rw,seclabel,mode=755,gid=1000
+354 170 0:44 / /mnt/user/0/emulated rw,nosuid,nodev,noexec,noatime master:26 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+355 206 0:44 / /storage/emulated rw,nosuid,nodev,noexec,noatime master:26 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+365 172 0:44 / /mnt/androidwritable/0/emulated rw,nosuid,nodev,noexec,noatime master:27 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+374 171 0:44 / /mnt/installer/0/emulated rw,nosuid,nodev,noexec,noatime master:28 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+383 170 254:2 /HALK/data/media /mnt/pass_through/0/emulated rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+1224 374 254:2 /HALK/data/media/0/Android/data /mnt/installer/0/emulated/0/Android/data rw,noatime master:29 - ext4 /dev/block/vda2 rw,seclabel
+1240 365 254:2 /HALK/data/media/0/Android/data /mnt/androidwritable/0/emulated/0/Android/data rw,noatime master:30 - ext4 /dev/block/vda2 rw,seclabel
+1256 355 254:2 /HALK/data/media/0/Android/data /storage/emulated/0/Android/data rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+1257 354 254:2 /HALK/data/media/0/Android/data /mnt/user/0/emulated/0/Android/data rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+1285 374 254:2 /HALK/data/media/0/Android/obb /mnt/installer/0/emulated/0/Android/obb rw,noatime master:31 - ext4 /dev/block/vda2 rw,seclabel
+1301 365 254:2 /HALK/data/media/0/Android/obb /mnt/androidwritable/0/emulated/0/Android/obb rw,noatime master:32 - ext4 /dev/block/vda2 rw,seclabel
+1317 355 254:2 /HALK/data/media/0/Android/obb /storage/emulated/0/Android/obb rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+1318 354 254:2 /HALK/data/media/0/Android/obb /mnt/user/0/emulated/0/Android/obb rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+1608 170 254:1 / /mnt/halkboot rw,relatime master:33 - vfat /dev/block/vda1 rw,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+=====
+285 279 254:3 / / ro,nodev,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+286 285 0:21 /fakeboot.xml /system/vendor/etc/vintf/manifest/android.hardware.boot@1.2.xml rw,relatime master:2 - tmpfs tmpfs rw,seclabel
+287 285 0:21 /device.prop /system/vendor/etc/device.prop rw,relatime master:3 - tmpfs tmpfs rw,seclabel
+288 285 254:2 /HALK/data /data rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+289 288 254:2 /HALK/data/data /data/user/0 rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+290 285 0:22 / /dev rw,nosuid,relatime master:5 - tmpfs tmpfs rw,seclabel,mode=755
+291 290 0:23 / /dev/pts rw,relatime master:6 - devpts devpts rw,seclabel,mode=600,ptmxmode=000
+292 290 0:28 / /dev/blkio rw,nosuid,nodev,noexec,relatime master:13 - cgroup none rw,blkio
+293 290 0:30 / /dev/cpuctl rw,nosuid,nodev,noexec,relatime master:15 - cgroup none rw,cpu
+294 290 0:31 / /dev/cpuset rw,nosuid,nodev,noexec,relatime master:16 - cgroup none rw,cpuset,noprefix,release_agent=/sbin/cpuset_release_agent
+295 290 0:32 / /dev/memcg rw,nosuid,nodev,noexec,relatime master:17 - cgroup none rw,memory
+296 290 0:33 / /dev/binderfs rw,relatime master:20 - binder binder rw,max=1048576,stats=global
+297 285 0:24 / /proc rw,relatime master:7 - proc proc rw,gid=3009,hidepid=invisible
+298 285 0:20 / /sys rw,relatime master:8 - sysfs sysfs rw,seclabel
+299 298 0:16 / /sys/fs/selinux rw,relatime master:9 - selinuxfs selinuxfs rw
+300 298 0:29 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime master:14 - cgroup2 none rw
+301 298 0:11 / /sys/kernel/tracing rw,relatime master:18 - tracefs tracefs rw,seclabel,gid=3012
+302 298 0:34 / /sys/fs/fuse/connections rw,relatime master:21 - fusectl none rw
+303 298 0:35 / /sys/fs/bpf rw,nosuid,nodev,noexec,relatime master:22 - bpf bpf rw
+304 298 0:36 / /sys/fs/pstore rw,nosuid,nodev,noexec,relatime master:23 - pstore none rw,seclabel
+305 285 0:25 / /mnt rw,nosuid,nodev,noexec,relatime master:10 - tmpfs tmpfs rw,seclabel,mode=755,gid=1000
+306 305 0:25 /user /mnt/installer rw,nosuid,nodev,noexec,relatime master:11 - tmpfs tmpfs rw,seclabel,mode=755,gid=1000
+307 305 0:25 /user /mnt/androidwritable rw,nosuid,nodev,noexec,relatime master:12 - tmpfs tmpfs rw,seclabel,mode=755,gid=1000
+308 285 0:26 / /apex rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=755
+309 308 254:3 /system/apex/com.android.adbd /apex/com.android.adbd ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+310 308 254:3 /system/apex/com.android.appsearch /apex/com.android.appsearch ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+311 308 254:3 /system/apex/com.android.art /apex/com.android.art ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+312 308 254:3 /system/apex/com.android.conscrypt /apex/com.android.conscrypt ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+313 308 254:3 /system/apex/com.android.extservices /apex/com.android.extservices ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+314 308 254:3 /system/apex/com.android.i18n /apex/com.android.i18n ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+315 308 254:3 /system/apex/com.android.ipsec /apex/com.android.ipsec ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+316 308 254:3 /system/apex/com.android.media /apex/com.android.media ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+317 308 254:3 /system/apex/com.android.media.swcodec /apex/com.android.media.swcodec ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+318 308 254:3 /system/apex/com.android.mediaprovider /apex/com.android.mediaprovider ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+319 308 254:3 /system/apex/com.android.neuralnetworks /apex/com.android.neuralnetworks ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+320 308 254:3 /system/apex/com.android.os.statsd /apex/com.android.os.statsd ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+321 308 254:3 /system/apex/com.android.permission /apex/com.android.permission ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+322 308 254:3 /system/apex/com.android.resolv /apex/com.android.resolv ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+323 308 254:3 /system/apex/com.android.runtime /apex/com.android.runtime ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+324 308 254:3 /system/apex/com.android.scheduling /apex/com.android.scheduling ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+325 308 254:3 /system/apex/com.android.sdkext /apex/com.android.sdkext ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+326 308 254:3 /system/apex/com.android.tethering /apex/com.android.tethering ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+327 326 254:3 /system/apex/com.android.tethering.inprocess /apex/com.android.tethering ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+328 308 254:3 /system/apex/com.android.tzdata /apex/com.android.tzdata ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+329 308 254:3 /system/apex/com.android.wifi /apex/com.android.wifi ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+330 285 0:27 / /linkerconfig rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=755
+331 330 0:27 /bootstrap /linkerconfig rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=755
+332 285 254:3 /system/apex/com.android.tethering.inprocess /system/apex/com.android.tethering ro,noatime master:1 - erofs /dev/vda3 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+333 285 0:18 / /config rw,nosuid,nodev,noexec,relatime master:19 - configfs none rw
+334 285 0:37 / /cache rw,nosuid,nodev,noatime master:24 - tmpfs none rw,seclabel
+335 285 0:38 / /data_mirror rw,nosuid,nodev,noexec,relatime master:25 - tmpfs tmpfs rw,seclabel,mode=700,gid=1000
+336 335 254:2 /HALK/data/user /data_mirror/data_ce/null rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+337 336 254:2 /HALK/data/data /data_mirror/data_ce/null/0 rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+338 335 254:2 /HALK/data/user_de /data_mirror/data_de/null rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+339 335 254:2 /HALK/data/misc/profiles/cur /data_mirror/cur_profiles rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+340 335 254:2 /HALK/data/misc/profiles/ref /data_mirror/ref_profiles rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+480 285 0:25 /user/0 /storage rw,nosuid,nodev,noexec,relatime master:10 - tmpfs tmpfs rw,seclabel,mode=755,gid=1000
+481 288 0:54 / /data/data rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=751
+482 288 0:55 / /data/user rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=751
+483 288 0:56 / /data/user_de rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=751
+484 483 254:2 /HALK/data/user_de/0/org.halk.shell /data/user_de/0/org.halk.shell rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+485 481 254:2 /HALK/data/data/org.halk.shell /data/data/org.halk.shell rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+486 288 0:57 / /data/misc/profiles/cur rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=751
+487 288 0:58 / /data/misc/profiles/ref rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,seclabel,mode=751
+488 486 254:2 /HALK/data/misc/profiles/cur/0/org.halk.shell /data/misc/profiles/cur/0/org.halk.shell rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+489 487 254:2 /HALK/data/misc/profiles/ref/org.halk.shell /data/misc/profiles/ref/org.halk.shell rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+349 305 0:44 / /mnt/user/0/emulated rw,nosuid,nodev,noexec,noatime master:26 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+350 480 0:44 / /storage/emulated rw,nosuid,nodev,noexec,noatime master:26 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+362 307 0:44 / /mnt/androidwritable/0/emulated rw,nosuid,nodev,noexec,noatime master:27 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+371 306 0:44 / /mnt/installer/0/emulated rw,nosuid,nodev,noexec,noatime master:28 - fuse /dev/fuse rw,lazytime,user_id=0,group_id=0,allow_other
+380 305 254:2 /HALK/data/media /mnt/pass_through/0/emulated rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+1227 371 254:2 /HALK/data/media/0/Android/data /mnt/installer/0/emulated/0/Android/data rw,noatime master:29 - ext4 /dev/block/vda2 rw,seclabel
+1243 362 254:2 /HALK/data/media/0/Android/data /mnt/androidwritable/0/emulated/0/Android/data rw,noatime master:30 - ext4 /dev/block/vda2 rw,seclabel
+1261 350 254:2 /HALK/data/media/0/Android/data /storage/emulated/0/Android/data rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+1262 349 254:2 /HALK/data/media/0/Android/data /mnt/user/0/emulated/0/Android/data rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+1288 371 254:2 /HALK/data/media/0/Android/obb /mnt/installer/0/emulated/0/Android/obb rw,noatime master:31 - ext4 /dev/block/vda2 rw,seclabel
+1304 362 254:2 /HALK/data/media/0/Android/obb /mnt/androidwritable/0/emulated/0/Android/obb rw,noatime master:32 - ext4 /dev/block/vda2 rw,seclabel
+1322 350 254:2 /HALK/data/media/0/Android/obb /storage/emulated/0/Android/obb rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+1323 349 254:2 /HALK/data/media/0/Android/obb /mnt/user/0/emulated/0/Android/obb rw,noatime master:4 - ext4 /dev/block/vda2 rw,seclabel
+1605 305 254:1 / /mnt/halkboot rw,relatime master:33 - vfat /dev/block/vda1 rw,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+  467     1       01:00 wificond
+  468     1       01:00 rild
+  469     1       01:00 media.swcodec
+  470     1       01:00 mdnsd
+  471     1       01:00 gatekeeperd
+  498     2       01:00 [kworker/R-cfg80211]
+  523   408       00:59 system_server
+  644     2       00:58 [kworker/1:4-events]
+  645     2       00:58 [kworker/1:5-events]
+  676     1       00:55 audioserver
+  677     1       00:55 android.hardware.audio.service
+  715   408       00:55 com.android.systemui
+  793   408       00:55 webview_zygote
+  806   408       00:55 org.halk.shell
+  817   408       00:55 com.android.phone
+ 1048     2       00:52 [kworker/1:2H-kblockd]
+ 1084   408       00:52 android.process.acore
+ 1090     2       00:52 [kworker/0:3-events]
+ 1104     2       00:52 [kworker/0:4-events]
+ 1113     1       00:52 thermal-daemon
+ 1121     1       00:52 inotifyd
+ 1127   408       00:52 com.android.providers.media.module
+ 1155   408       00:52 android.ext.services
+ 1225   408       00:52 com.android.keychain
+ 1258   408       00:52 android.process.media
+ 1260   408       00:52 com.android.deskclock
+ 1293   408       00:52 com.android.inputmethod.latin
+ 1311   408       00:52 com.android.packageinstaller
+ 1326   408       00:51 com.android.permissioncontroller
+ 1364   408       00:51 com.android.providers.calendar
+ 1387   408       00:50 com.android.settings
+ 1410   408       00:50 com.android.externalstorage
+ 1470     1       00:42 adbd
+ 1519     1       00:09 sh
+ 1607  1519       00:00 sleep
+ 1657   368       00:00 sh
+ 1658   368       00:00 sed
+ 1662  1470       00:00 sh
+ 1678  1662       00:00 ps
+ 1679  1662       00:00 tail
