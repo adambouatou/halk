@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Dessine les planches d'icones de l'interface, a l'echelle 1 et 2, a partir des dessins d'origine de ce dossier.
-applications-N.png : une ligne par application, colonnes 44, 28, 20 et 16, marge de 8 pour l'ombre. pictogrammes-N.png : opacite seule, colonnes 16, 18, 20, 22 et 36.
+applications-N.png : une ligne par application, colonnes 44, 28, 20 et 16, marge de 8 pour l'ombre. pictogrammes-N.png : opacite seule, colonnes 16, 18, 20, 22, 34 et 36.
 Necessite playwright et Chrome. A relancer seulement si un dessin change."""
 import io, os, glob, sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
 D=os.path.dirname(os.path.abspath(__file__)); S=D+'/../android/assets/'
-A=sorted(glob.glob(D+'/applications/*.svg')); P=sorted(glob.glob(D+'/pictogrammes/*.svg')); TA=(44,28,20,16); TP=(16,18,20,22,36)
+A=sorted(glob.glob(D+'/applications/*.svg')); P=sorted(glob.glob(D+'/pictogrammes/*.svg')); TA=(44,28,20,16); TP=(16,18,20,22,34,36)
 def page(l,t,m,ombre):
     y=0; o=''
     for f in l:
