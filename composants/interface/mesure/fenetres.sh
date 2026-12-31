@@ -29,14 +29,14 @@ def tire(a,b):
     time.sleep(.2); photo('pendant'); qmp('input-send-event',events=bouton(False)); time.sleep(1)
 def combine(m,k): e=lambda d:[{'type':'key','data':{'down':d,'key':{'type':'qcode','data':m}}}]; qmp('input-send-event',events=e(True)); time.sleep(.1); tape(k); time.sleep(.1); qmp('input-send-event',events=e(False)); time.sleep(2)
 def fen(p): # cadre et mode de la fenetre d'une application
-    m=re.search(r'Task\{[^}]*A=\d+:'+re.escape(p)+r'[^}]*\}.*?mWindowingMode|Task\{[^\n]*'+re.escape(p),sh('dumpsys activity activities')); d=sh('dumpsys window windows'); w=re.search(r'Window\{\w+ u0 '+re.escape(p)+r'/[^\n]*\n(.*?)(?=\n  Window #|\Z)',d,re.S)
+    d=sh('dumpsys window windows'); w=re.search(r'\n  Window #\d+ Window\{\w+ u0 '+re.escape(p)+r'/.*?(?=\n  Window #|\Z)',d,re.S)
     if not w: return None
-    c=re.search(r'frame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]',w[1]); return (tuple(map(int,c.groups())) if c else None, 'isVisible=true' in w[1], 'freeform' if 'mWindowingMode=freeform' in w[1] or 'windowingMode=freeform' in w[1].lower() else 'plein')
+    w=w[0]; c=re.search(r'mBounds=Rect\((-?\d+), (-?\d+) - (-?\d+), (-?\d+)\)',w); g=re.search(r' frame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]',w) or c; return (tuple(map(int,g.groups())) if g else None,'isVisible=true' in w,(re.search(r'mWindowingMode=(\w+)',w) or [0,'?'])[1])
 F=lambda p: fen(p) or (None,False,'?')
 P={'com.amaze.filemanager':'fichiers','com.android.settings':'parametres','com.android.deskclock':'horloge','com.android.calculator2':'calculatrice','org.eu.droid_ng.jellyfish':'navigateur','com.android.gallery3d':'galerie','com.android.documentsui':'documents','com.aurora.store':'aurora'}
 def ouvre(p): sh(f'monkey -p {p} -c android.intent.category.LAUNCHER 1'); time.sleep(6)
-sh('logcat -c; input keyevent HOME'); time.sleep(4); photo('00-bureau')
-for i,(p,n) in enumerate(P.items()): ouvre(p); photo('1%d-%s'%(i,n)); f=F(p); print(n,f,flush=True); note(f[1] and ((f[0]==(0,0,L,H))==petit),f'{n} : premiere ouverture '+('agrandie' if petit else 'en fenetre'),f); sh('input keyevent HOME'); time.sleep(2)
+sh('logcat -c; input keyevent HOME'); time.sleep(4); photo('00-bureau'); print(sh('dumpsys window displays | grep -oE "mWindowingMode=[a-z]+ mDisplayWindowingMode=[a-z]+" | sort | uniq -c')); open('rapport/fenetres-0.txt','w').write(sh('dumpsys window windows'))
+for i,(p,n) in enumerate(P.items()): ouvre(p); photo('1%d-%s'%(i,n)); f=F(p); print(n,f,flush=True); note(bool(f[0]) and f[1] and ((f[0]==(0,0,L,H))==petit),f'{n} : premiere ouverture '+('agrandie' if petit else 'en fenetre'),f); sh('input keyevent HOME'); time.sleep(2)
 p='com.android.settings'; ouvre(p); f=F(p)
 def boutons(c): return [(c[2]-22-44*k,c[1]+17) for k in (2,1,0)] # reduire, agrandir, fermer
 if petit: clic(*boutons(f[0])[1]); time.sleep(3)

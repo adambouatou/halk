@@ -524,6 +524,9 @@ if nom == 'services.jar':
     # fenetres : l'ecran accepte des fenetres libres ; sur un petit ecran une application s'ouvre agrandie la premiere fois, puis Android retient son etat ; une fenetre jamais reduite recoit une taille
     T = 'Lcom/android/server/wm/'; w = 'com/android/server/wm/'; H = T + 'HalkFenetres;'; fait = lambda m: 'Lcom/android/server/wm/HalkFenetres;' in m
     corrige(w + 'DisplayWindowSettings', '.method private getWindowingModeLocked(', lambda m: un(m, '    iget-boolean p1, p1, ' + T + 'WindowManagerService;->mIsPc:Z\n', '    const/4 p1, 0x1\n'), lambda m: 'mIsPc' not in m)
+    # Android refuse les fenetres aux appareils a peu de memoire. Seule cette interdiction est levee : image dans l'image, ecran partage et ecrans multiples restent coupes, les economies de memoire aussi
+    v = '    iget-object v1, v0, ' + T + 'ActivityTaskManagerService;->mGlobalLock:' + T + 'WindowManagerGlobalLock;\n'
+    corrige(w + 'ActivityTaskManagerService', '.method public retrieveSettings(', lambda m: un(m, v, '    const/4 v2, 0x1\n\n    const/4 v5, 0x1\n\n    const/4 v8, 0x0\n\n' + v), lambda m: 'const/4 v5, 0x1' in m)
     P = T + 'LaunchParamsController$LaunchParams;'
     corrige(w + 'TaskLaunchParamsModifier', '.method private calculate(', lambda m: un(m, '    :goto_b\n', f'    :goto_b\n    move-object/from16 v0, p3\n\n    invoke-static {{v4, v13, v14, v0, v15}}, {H}->mode(I{P}{P}{T}DisplayContent;{T}ActivityRecord;)I\n\n    move-result v4\n\n'), fait)
     A = 'Landroid/content/pm/ActivityInfo'
