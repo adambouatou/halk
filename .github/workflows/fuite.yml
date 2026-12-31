@@ -13,7 +13,7 @@ jobs:
         with: { path: sortie-interface/android-tout.jar, key: android-tout-1 }
       - uses: actions/download-artifact@v4
         with: { name: HALK-cle-USB, run-id: 52805229233, github-token: "${{ github.token }}", path: . }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb imagemagick >/dev/null; ECRAN=${{ matrix.n == 1 && 'xres=1024,yres=600' || 'xres=1366,yres=768' }} bash composants/interface/mesure/fuite.sh
+      - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb imagemagick >/dev/null; MODE=${{ matrix.n == 1 && 'essai' || 'livree' }} ECRAN=${{ matrix.n == 1 && 'xres=1024,yres=600' || 'xres=1366,yres=768' }} bash composants/interface/mesure/fuite.sh
       - if: always()
         run: |
           cd rapport; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm "ecran ${{ github.run_id }} ${{ github.sha }}"

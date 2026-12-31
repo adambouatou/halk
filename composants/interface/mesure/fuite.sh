@@ -1,7 +1,7 @@
 #!/bin/bash
 # Memoire du noyau perdue quand deux fenetres se superposent : quel objet, a quel moment, quel programme.
 set -uo pipefail; cd "$(dirname "$0")/../../.."; mkdir -p rapport; M=composants/interface/mesure; note(){ echo "$*" | tee -a rapport/resume.md; }; sudo chmod 666 /dev/kvm
-bash scripts/image-essai.sh > rapport/image.txt 2>&1 || { note 'ECHEC image'; tail -40 rapport/image.txt; exit 1; }
+[ "$MODE" = livree ] || bash scripts/image-essai.sh > rapport/image.txt 2>&1 || { note 'ECHEC image'; tail -40 rapport/image.txt; exit 1; }
 S=127.0.0.1:5555; A="timeout 60 adb -s $S shell"
 qemu-system-x86_64 -name halk -accel kvm -cpu n270,+lm,+syscall,+lahf_lm,+cx16 -smp 2 -m 1024 -display none -vga none -device virtio-vga,${ECRAN:-xres=1024,yres=600},edid=off -chardev socket,id=s,path=console,server=on,wait=off,logfile=rapport/serie.txt -serial chardev:s -qmp unix:qmp,server,nowait -netdev user,id=n0,hostfwd=tcp::5555-:5555 -device e1000,netdev=n0,id=c0 -netdev user,id=n1,net=10.9.0.0/24,restrict=on -device e1000,netdev=n1,id=c1 -device virtio-tablet-pci -audiodev none,id=a -device intel-hda -device hda-duplex,audiodev=a \
   -drive file=HALK.img,format=raw,if=none,id=h,cache=unsafe,snapshot=on -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-LEGER -smbios type=3,manufacturer=Essai -boot c & P=$!; echo $P > pid
@@ -41,28 +41,20 @@ coeur0=sh('pidof system_server').strip(); sh('logcat -c; input keyevent HOME'); 
 
 E=max(1,int(re.search(r'density: (\d+)',sh('wm density'))[1])/160); print('echelle',E)
 def boutons(c): return [(c[2]-(22+44*k)*E,c[1]+17*E) for k in (2,1,0)] # reduire, agrandir, fermer
-def slab(n):
-    x=sh('cat /proc/slabinfo'); L=[]
-    for l in x.splitlines()[2:]:
-        c=l.split()
-        if len(c)>3: L.append((int(c[2])*int(c[3])//1024,int(c[1]),c[0]))
-    L.sort(reverse=True); m=re.search(r'Slab:\s+(\d+)',sh('cat /proc/meminfo')); note(True,f'{n} : Slab {int(m[1])//1024 if m else 0} Mo',' '.join(f'{c}={a//1024}Mo({b})' for a,b,c in L[:7]))
-def fds(n): open('rapport/fd-'+n+'.txt','w').write(sh('for p in $(pidof surfaceflinger system_server) $(pgrep -f graphics.composer) $(pidof com.android.settings com.android.calculator2 org.halk.shell); do echo "$p $(cat /proc/$p/comm) $(ls /proc/$p/fd | wc -l) $(ls /proc/$p/task | wc -l)"; ls -l /proc/$p/fd | sed "s/.*-> //; s/[0-9]*//g" | sort | uniq -c | sort -rn | head -6; done; top -b -H -n 1 -m 25; cat /d/dma_buf/bufinfo | tail -2; cat /proc/loadavg',60))
-slab('depart'); fds('0')
-S='com.android.settings'; C='com.android.calculator2'
-def essaie(nom,f,n=5):
-    for k in range(n): f(); time.sleep(3)
-    slab(f'{nom} x{n}')
-if petit:
-    ouvre(S); combine('meta_l','right'); essaie('rien',lambda: time.sleep(2)); essaie('moities',lambda: (combine('meta_l','left'),combine('meta_l','right')))
-    essaie('agrandir puis rendre',lambda: (combine('meta_l','up'),combine('meta_l','down')))
-    essaie('reduire par Super+bas et rouvrir',lambda: (combine('meta_l','down'),ouvre(S))); fds('reduit'); essaie('reduire encore',lambda: (combine('meta_l','down'),ouvre(S)))
-else:
-    ouvre(S); combine('meta_l','right'); f=F(S); essaie('bouton reduire et rouvrir',lambda: (clic(*boutons(F(S)[0])[0]),time.sleep(2),ouvre(S))); fds('bouton')
-    essaie('bouton agrandir deux fois',lambda: (clic(*boutons(F(S)[0])[1]),time.sleep(2),clic(*boutons(F(S)[0])[1])))
-    essaie('dumpsys',lambda: [fen(S) for _ in range(5)]); essaie('accueil et rouvrir',lambda: (sh('input keyevent HOME'),time.sleep(2),ouvre(S)))
-    f=F(S)[0]; essaie('taille au coin',lambda: (tire((F(S)[0][2]+2,F(S)[0][3]+2),(F(S)[0][2]-28,F(S)[0][3]-18))),4); essaie('deplacer',lambda: (tire((F(S)[0][0]+100,F(S)[0][1]+17),(F(S)[0][0]+60,F(S)[0][1]+40)))); fds('fin')
-for k in range(3): photo(f'x{k}'); time.sleep(5)
-slab('fin'); open('rapport/logcat.txt','w').write(sh('logcat -d'))
+def monte(n):
+    sh('for p in 1 $(pidof zygote64 zygote vold adbd system_server org.halk.shell com.android.settings com.android.systemui surfaceflinger); do echo "$p $(cat /proc/$p/comm) $(wc -l < /proc/$p/mountinfo)"; done > /data/local/tmp/n.txt'); a=' '.join('='.join(l.split()[1:]) for l in sh('cat /data/local/tmp/n.txt').splitlines()); m=re.search(r'mnt_cache\s+(\d+)',sh('cat /proc/slabinfo')); note(True,n,f'{m[1] if m else 0} montages en tout ; {a}')
+def garde(n): open('rapport/monts-'+n+'.txt','w').write(sh('cat /proc/1/mountinfo; echo ======; cat /proc/$(pidof system_server)/mountinfo; echo =====; cat /proc/$(pidof org.halk.shell)/mountinfo | tail -400; ps -A -o PID,PPID,ETIME,NAME | tail -40'))
+S='com.android.settings'
+monte('depart'); garde('0')
+for k in range(4): time.sleep(20); monte(f'sans rien faire {20*k+20} s')
+if L<=1024:
+    for k in range(6): sh(f'am start -W -n {S}/.Settings'); time.sleep(3); sh('input keyevent HOME'); time.sleep(3)
+    monte('6 ouvertures par am'); 
+    for k in range(6): sh('dumpsys window windows >/dev/null'); 
+    monte('6 dumpsys')
+for k in range(12): ouvre(S); monte(f'ouverture {k+1} par monkey'); sh('input keyevent HOME'); time.sleep(1)
+garde('1')
+for q in list(P): ouvre(q); monte('application '+P[q])
+garde('2'); open('rapport/logcat.txt','w').write(sh('logcat -d'))
 P
 kill $P 2>/dev/null; true
