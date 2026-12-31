@@ -1,0 +1,256 @@
+  392   406 D virtio_gpu_queue_fenced_ctrl_buffer composer@2.1-se
+== 411 Binder:411_3 poll_schedule_timeout 271 0x74c056e08cc8 0x1 0x74bfcb3939d0 0x0 0x0 0x7fffffffffffffff 0x74bfcb3939c8 0x74c05db3299a
+[<0>] poll_schedule_timeout+0x3e/0x80
+[<0>] do_sys_poll+0x41b/0x530
+[<0>] __se_sys_ppoll+0x9d/0xe0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 Binder:411_4 futex_do_wait 202 0x74c056e35b40 0x89 0x0 0x0 0x0 0xffffffff 0x74bfcbaf9248 0x74c05dad9d28
+[<0>] futex_do_wait+0x31/0x70
+[<0>] __futex_wait+0x7e/0x100
+[<0>] futex_wait+0x74/0x110
+[<0>] do_futex+0x145/0x1b0
+[<0>] __se_sys_futex+0x15c/0x1a0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 surfaceflinger _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_ 16 0x3 0xc0306201 0x7fff8e912a60 0xfffffc00 0x7fff8e912cd0 0x0 0x7fff8e9128a8 0x74c05db318d7
+[<0>] _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_+0x1e/0x39
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar13wait_internalNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1e_+0x47/0x72
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar28wait_interruptible_freezableNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1t_+0x18/0x39
+[<0>] _RNvMs2_NtCskDQVOo9v79Q_16rust_binder_main6threadNtB5_6Thread14get_work_local+0xa7/0x145
+[<0>] _RNvMs5_NtCskDQVOo9v79Q_16rust_binder_main7processNtB5_7Process16ioctl_write_read+0x2735/0x3069
+[<0>] _RNvCskDQVOo9v79Q_16rust_binder_main26rust_binder_unlocked_ioctl+0x12/0x2a
+[<0>] __se_sys_ioctl+0x6c/0xc0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 Binder:411_1 _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_ 16 0x5 0xc0306201 0x74bfd6bffb30 0x0 0x0 0x74bf00000000 0x74bfd6bffa28 0x74c05db318d7
+[<0>] _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_+0x1e/0x39
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar13wait_internalNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1e_+0x47/0x72
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar28wait_interruptible_freezableNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1t_+0x18/0x39
+[<0>] _RNvMs2_NtCskDQVOo9v79Q_16rust_binder_main6threadNtB5_6Thread8get_work+0x259/0x334
+[<0>] _RNvMs5_NtCskDQVOo9v79Q_16rust_binder_main7processNtB5_7Process16ioctl_write_read+0x2735/0x3069
+[<0>] _RNvCskDQVOo9v79Q_16rust_binder_main26rust_binder_unlocked_ioctl+0x12/0x2a
+[<0>] __se_sys_ioctl+0x6c/0xc0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 RenderEngine futex_do_wait 202 0x74c056e4e440 0x89 0xf0 0x0 0x0 0xffffffff 0x74bfd6b02af8 0x74c05dad9d28
+[<0>] futex_do_wait+0x31/0x70
+[<0>] __futex_wait+0x7e/0x100
+[<0>] futex_wait+0x74/0x110
+[<0>] do_futex+0x145/0x1b0
+[<0>] __se_sys_futex+0x15c/0x1a0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 ImageManager futex_do_wait 202 0x74c056e2bcd0 0x89 0xa4 0x0 0x0 0x74c0ffffffff 0x74bfcded9b48 0x74c05dad9d28
+[<0>] futex_do_wait+0x31/0x70
+[<0>] __futex_wait+0x7e/0x100
+[<0>] futex_wait+0x74/0x110
+[<0>] do_futex+0x145/0x1b0
+[<0>] __se_sys_futex+0x15c/0x1a0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 HwBinder:411_1 _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_ 16 0x3 0xc0306201 0x74bfcdd42a50 0x3fffffffffffffff 0x0 0x74c056e45780 0x74bfcdd428a8 0x74c05db318d7
+[<0>] _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_+0x1e/0x39
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar13wait_internalNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1e_+0x47/0x72
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar28wait_interruptible_freezableNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1t_+0x18/0x39
+[<0>] _RNvMs2_NtCskDQVOo9v79Q_16rust_binder_main6threadNtB5_6Thread8get_work+0x259/0x334
+[<0>] _RNvMs5_NtCskDQVOo9v79Q_16rust_binder_main7processNtB5_7Process16ioctl_write_read+0x2735/0x3069
+[<0>] _RNvCskDQVOo9v79Q_16rust_binder_main26rust_binder_unlocked_ioctl+0x12/0x2a
+[<0>] __se_sys_ioctl+0x6c/0xc0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 ConsoleManagerT do_sigtimedwait 128 0x74bfcdc45b60 0x0 0x0 0x8 0x0 0x0 0x74bfcdc45b58 0x74c05db322da
+[<0>] do_sigtimedwait+0x149/0x1e0
+[<0>] __se_sys_rt_sigtimedwait+0xa8/0x100
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 ConsoleManagerT do_sigtimedwait 128 0x74bfcd440b60 0x0 0x0 0x8 0x0 0x0 0x74bfcd440b58 0x74c05db322da
+[<0>] do_sigtimedwait+0x149/0x1e0
+[<0>] __se_sys_rt_sigtimedwait+0xa8/0x100
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 TimerDispatch do_epoll_wait 281 0x10 0x74bfcd343bc0 0x2 0xffffffff 0x0 0x8 0x74bfcd343b48 0x74c05db3289a
+[<0>] do_epoll_wait+0x44d/0x4e0
+[<0>] do_epoll_pwait+0x34/0xa0
+[<0>] __x64_sys_epoll_pwait+0x55/0x80
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 app futex_do_wait 202 0x74c056e58568 0x89 0x764 0x0 0x0 0xffffffff 0x74bfcd246aa8 0x74c05dad9d28
+[<0>] futex_do_wait+0x31/0x70
+[<0>] __futex_wait+0x7e/0x100
+[<0>] futex_wait+0x74/0x110
+[<0>] do_futex+0x145/0x1b0
+[<0>] __se_sys_futex+0x15c/0x1a0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 appSf futex_do_wait 202 0x74c056e586e8 0x89 0x318 0x0 0x0 0x74c0ffffffff 0x74bfcd149aa8 0x74c05dad9d28
+[<0>] futex_do_wait+0x31/0x70
+[<0>] __futex_wait+0x7e/0x100
+[<0>] futex_wait+0x74/0x110
+[<0>] do_futex+0x145/0x1b0
+[<0>] __se_sys_futex+0x15c/0x1a0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 RegionSampling futex_do_wait 202 0x74c056e56910 0x89 0xf4 0x0 0x0 0x74bfffffffff 0x74bfcd04c948 0x74c05dad9d28
+[<0>] futex_do_wait+0x31/0x70
+[<0>] __futex_wait+0x7e/0x100
+[<0>] futex_wait+0x74/0x110
+[<0>] do_futex+0x145/0x1b0
+[<0>] __se_sys_futex+0x15c/0x1a0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 RegSampIdle futex_do_wait 202 0x74c056e56840 0x89 0xfffffffe 0x0 0x0 0xffffffff 0x74bfccf4fa88 0x74c05dad9d28
+[<0>] futex_do_wait+0x31/0x70
+[<0>] __futex_wait+0x7e/0x100
+[<0>] futex_wait+0x74/0x110
+[<0>] do_futex+0x145/0x1b0
+[<0>] __se_sys_futex+0x15c/0x1a0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 surfaceflinger futex_do_wait 202 0x74c056e55a20 0x89 0xfffffffe 0x0 0x0 0x74c0ffffffff 0x74bfcce52a88 0x74c05dad9d28
+[<0>] futex_do_wait+0x31/0x70
+[<0>] __futex_wait+0x7e/0x100
+[<0>] futex_wait+0x74/0x110
+[<0>] do_futex+0x145/0x1b0
+[<0>] __se_sys_futex+0x15c/0x1a0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 Binder:411_2 _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_ 16 0x5 0xc0306201 0x74bfcc9d5b30 0x3fffffffffffffff 0x2 0x74bfcc9d5a00 0x74bfcc9d5a28 0x74c05db318d7
+[<0>] _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_+0x1e/0x39
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar13wait_internalNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1e_+0x47/0x72
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar28wait_interruptible_freezableNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1t_+0x18/0x39
+[<0>] _RNvMs2_NtCskDQVOo9v79Q_16rust_binder_main6threadNtB5_6Thread8get_work+0x259/0x334
+[<0>] _RNvMs5_NtCskDQVOo9v79Q_16rust_binder_main7processNtB5_7Process16ioctl_write_read+0x2735/0x3069
+[<0>] _RNvCskDQVOo9v79Q_16rust_binder_main26rust_binder_unlocked_ioctl+0x12/0x2a
+[<0>] __se_sys_ioctl+0x6c/0xc0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 ConsoleManagerT do_sigtimedwait 128 0x74bfcc8d8b60 0x0 0x0 0x8 0x0 0x0 0x74bfcc8d8b58 0x74c05db322da
+[<0>] do_sigtimedwait+0x149/0x1e0
+[<0>] __se_sys_rt_sigtimedwait+0xa8/0x100
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 411 Binder:411_3 _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_ 16 0x5 0xc0306201 0x74bfcc7dbb30 0x3fffffffffffffff 0x0 0x7fffffffffffffff 0x74bfcc7dba28 0x74c05db318d7
+[<0>] _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_+0x1e/0x39
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar13wait_internalNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1e_+0x47/0x72
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar28wait_interruptible_freezableNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1t_+0x18/0x39
+[<0>] _RNvMs2_NtCskDQVOo9v79Q_16rust_binder_main6threadNtB5_6Thread8get_work+0x259/0x334
+[<0>] _RNvMs5_NtCskDQVOo9v79Q_16rust_binder_main7processNtB5_7Process16ioctl_write_read+0x2735/0x3069
+[<0>] _RNvCskDQVOo9v79Q_16rust_binder_main26rust_binder_unlocked_ioctl+0x12/0x2a
+[<0>] __se_sys_ioctl+0x6c/0xc0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 392 HwBinder:392_3 futex_do_wait 202 0x7ed1f542d070 0x89 0x132 0x0 0x0 0xffffffff 0x7ed171c9e2b8 0x7ed1fc8acd28
+[<0>] futex_do_wait+0x31/0x70
+[<0>] __futex_wait+0x7e/0x100
+[<0>] futex_wait+0x74/0x110
+[<0>] do_futex+0x145/0x1b0
+[<0>] __se_sys_futex+0x15c/0x1a0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 392 composer@2.1-se _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_ 16 0x4 0xc0306201 0x7ffd17c4ba40 0xb 0x0 0x7ed1f542e500 0x7ffd17c4b898 0x7ed1fc9048d7
+[<0>] _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_+0x1e/0x39
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar13wait_internalNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1e_+0x47/0x72
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar28wait_interruptible_freezableNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1t_+0x18/0x39
+[<0>] _RNvMs2_NtCskDQVOo9v79Q_16rust_binder_main6threadNtB5_6Thread8get_work+0x259/0x334
+[<0>] _RNvMs5_NtCskDQVOo9v79Q_16rust_binder_main7processNtB5_7Process16ioctl_write_read+0x2735/0x3069
+[<0>] _RNvCskDQVOo9v79Q_16rust_binder_main26rust_binder_unlocked_ioctl+0x12/0x2a
+[<0>] __se_sys_ioctl+0x6c/0xc0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 392 Binder:392_1 _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_ 16 0x3 0xc0306201 0x7ed1752fdb30 0x12 0x0 0x7000000000000000 0x7ed1752fda28 0x7ed1fc9048d7
+[<0>] _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_+0x1e/0x39
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar13wait_internalNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1e_+0x47/0x72
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar28wait_interruptible_freezableNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1t_+0x18/0x39
+[<0>] _RNvMs2_NtCskDQVOo9v79Q_16rust_binder_main6threadNtB5_6Thread8get_work+0x259/0x334
+[<0>] _RNvMs5_NtCskDQVOo9v79Q_16rust_binder_main7processNtB5_7Process16ioctl_write_read+0x2735/0x3069
+[<0>] _RNvCskDQVOo9v79Q_16rust_binder_main26rust_binder_unlocked_ioctl+0x12/0x2a
+[<0>] __se_sys_ioctl+0x6c/0xc0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 392 composer@2.1-se virtio_gpu_queue_fenced_ctrl_buffer 16 0x5 0xc06864a2 0x7ed1746db5c0 0x0 0x2c 0x1066069d96 0x7ed1746db498 0x7ed1fc9048d7
+[<0>] virtio_gpu_queue_fenced_ctrl_buffer+0x2c7/0x5a0
+[<0>] virtio_gpu_primary_plane_update+0x14f/0x430
+[<0>] drm_atomic_helper_commit_planes+0x15e/0x290
+[<0>] drm_atomic_helper_commit_tail+0x1f/0x50
+[<0>] commit_tail+0x90/0x110
+[<0>] drm_atomic_helper_commit+0xfd/0x100
+[<0>] drm_atomic_commit+0xb0/0xe0
+[<0>] drm_atomic_helper_set_config+0x50/0x90
+[<0>] drm_mode_setcrtc+0x727/0x870
+[<0>] drm_ioctl_kernel+0xb3/0xf0
+[<0>] drm_ioctl+0x294/0x420
+[<0>] __se_sys_ioctl+0x6c/0xc0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 392 composer@2.1-se futex_do_wait 202 0x7ed1f540c378 0x89 0xffffffff 0x0 0x0 0x7ed1ffffffff 0x7ed1744d6428 0x7ed1fc8acd28
+[<0>] futex_do_wait+0x31/0x70
+[<0>] __futex_wait+0x7e/0x100
+[<0>] futex_wait+0x74/0x110
+[<0>] do_futex+0x145/0x1b0
+[<0>] __se_sys_futex+0x15c/0x1a0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 392 composer@2.1-se futex_do_wait 202 0x7ed1750e4960 0x89 0x17 0x0 0x0 0x7ed1ffffffff 0x7ed1742d1b98 0x7ed1fc8acd28
+[<0>] futex_do_wait+0x31/0x70
+[<0>] __futex_wait+0x7e/0x100
+[<0>] futex_wait+0x74/0x110
+[<0>] do_futex+0x145/0x1b0
+[<0>] __se_sys_futex+0x15c/0x1a0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 392 HwBinder:392_1 _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_ 16 0x4 0xc0306201 0x7ed1740cca50 0x3 0x2 0x7ed1f542e780 0x7ed1740cc8a8 0x7ed1fc9048d7
+[<0>] _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_+0x1e/0x39
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar13wait_internalNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1e_+0x47/0x72
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar28wait_interruptible_freezableNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1t_+0x18/0x39
+[<0>] _RNvMs2_NtCskDQVOo9v79Q_16rust_binder_main6threadNtB5_6Thread8get_work+0x259/0x334
+[<0>] _RNvMs5_NtCskDQVOo9v79Q_16rust_binder_main7processNtB5_7Process16ioctl_write_read+0x2735/0x3069
+[<0>] _RNvCskDQVOo9v79Q_16rust_binder_main26rust_binder_unlocked_ioctl+0x12/0x2a
+[<0>] __se_sys_ioctl+0x6c/0xc0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 392 HwBinder:392_2 _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_ 16 0x4 0xc0306201 0x7ed173fcfa50 0xb 0x0 0x7ed1f542ea00 0x7ed173fcf8a8 0x7ed1fc9048d7
+[<0>] _RINvMs4_NtNtCs1ewLyjEZ7Le_6kernel4sync4lockINtB6_5GuardNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtB6_8spinlock15SpinLockBackendE11do_unlockediNCINvMs0_NtB8_7condvarNtB2G_7CondVar13wait_internalBR_B1L_E0EBV_+0x1e/0x39
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar13wait_internalNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1e_+0x47/0x72
+[<0>] _RINvMs0_NtNtCs1ewLyjEZ7Le_6kernel4sync7condvarNtB6_7CondVar28wait_interruptible_freezableNtNtCskDQVOo9v79Q_16rust_binder_main6thread11InnerThreadNtNtNtB8_4lock8spinlock15SpinLockBackendEB1t_+0x18/0x39
+[<0>] _RNvMs2_NtCskDQVOo9v79Q_16rust_binder_main6threadNtB5_6Thread8get_work+0x259/0x334
+[<0>] _RNvMs5_NtCskDQVOo9v79Q_16rust_binder_main7processNtB5_7Process16ioctl_write_read+0x2735/0x3069
+[<0>] _RNvCskDQVOo9v79Q_16rust_binder_main26rust_binder_unlocked_ioctl+0x12/0x2a
+[<0>] __se_sys_ioctl+0x6c/0xc0
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+== 1768 sh anon_pipe_read 0 0xa 0x790a1e814ce0 0x200 0x8 0xffffffffffffffff 0x790a1e8109ec 0x7ffcd0605b88 0x790a1ed06637
+[<0>] sigsuspend+0x44/0x70
+[<0>] __se_sys_rt_sigsuspend+0x4f/0x80
+[<0>] do_syscall_64+0x5e/0x1c0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+
+12-31 19:25:13.529   389   389 I HidlServiceManagement: Registered android.hardware.configstore@1.1::ISurfaceFlingerConfigs/default
+12-31 19:25:13.582   392   392 I halk-affichage: ecran card0 (virtio-pci) 1024x600 a 60.0 Hz, permutation true
+12-31 19:25:13.598   392   392 I HidlServiceManagement: Registered android.hardware.graphics.composer@2.1::IComposer/default
+12-31 19:25:13.598   392   392 I HidlServiceManagement: Removing namespace from process name android.hardware.graphics.composer@2.1-service to composer@2.1-service.
+12-31 19:25:13.773   411   411 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-31 19:25:13.773   411   411 I SurfaceFlinger: Using HWComposer service: default
+12-31 19:25:13.773   411   411 I SurfaceFlinger: SurfaceFlinger is starting
+12-31 19:25:13.785   411   411 I SurfaceFlinger: Disabling blur effects, they are not supported.
+12-31 19:25:13.792   411   411 I SurfaceFlinger: SurfaceFlinger's main thread ready to run. Initializing graphics H/W...
+12-31 19:25:13.895   392   410 I ComposerResources: failed to get mapper 4.0 service, falling back to mapper 3.0
+12-31 19:25:13.895   392   410 I ComposerResources: failed to get mapper 3.0 service, falling back to mapper 2.0
+12-31 19:25:13.899   411   411 I SurfaceFlinger: onComposerHalHotplug(0, connected)
+12-31 19:25:13.899   411   411 I HWComposer: Switching to legacy multi-display mode
+12-31 19:25:13.899   411   411 E HWComposer: getDisplayConnectionType: getDisplayConnectionType failed for display 0: Unsupported (8)
+12-31 19:25:13.909   411   411 I SurfaceFlinger: Dispatching display hotplug event displayId=0, connected=1
+12-31 19:25:13.909   411   464 W SurfaceFlinger: Failed to set thread name on dispatch thread
+12-31 19:25:20.656   411   437 E HWComposer: getSupportedContentTypes: getSupportedContentTypes failed for display 0: Unsupported (8)
+12-31 19:25:21.521   566   566 I android_os_HwBinder: HwBinder: Starting thread pool for getting: android.hardware.configstore@1.1::ISurfaceFlingerConfigs/default
+12-31 19:25:21.528   566   566 I android_os_HwBinder: HwBinder: Starting thread pool for getting: android.hardware.configstore@1.1::ISurfaceFlingerConfigs/default
+12-31 19:25:21.529   566   566 I android_os_HwBinder: HwBinder: Starting thread pool for getting: android.hardware.configstore@1.1::ISurfaceFlingerConfigs/default
+12-31 19:25:22.102   715   715 I SystemUIService: Found SurfaceFlinger's GPU Priority: 0
+12-31 19:25:23.831   411   411 I SurfaceFlinger: Enter boot animation
+12-31 19:25:24.637   411   604 E HWComposer: getSupportedContentTypes: getSupportedContentTypes failed for display 0: Unsupported (8)
+12-31 19:25:26.292   411   881 I SurfaceFlinger: Boot is finished (12519 ms)
+12-31 19:25:27.670  1177  1272 I CallLogProvider: Syncing call composer pics -- source user=0, isShadow=true, forAllUser=false
+12-31 19:25:27.706  1177  1272 I CallLogProvider: Syncing call composer pics -- got []
+12-31 19:26:17.858   392   406 I halk-affichage: depart : etat 62 us, attente 9 us, dessins 3542 (preparation 2906, calcul 1498, 83 k points) et 562 us, image 2 attendue 1380 us
+12-31 19:26:18.523   194   194 E SELinux : avc:  denied  { find } for pid=1640 uid=0 name=SurfaceFlinger scontext=u:r:halk:s0 tcontext=u:object_r:surfaceflinger_service:s0 tclass=service_manager permissive=0
+12-31 19:26:22.739   392   406 I halk-affichage: depart : etat 21 us, attente 7 us, dessins 94 (preparation 5, calcul 94, 53 k points) et 69 us, image 2 attendue 83 us
