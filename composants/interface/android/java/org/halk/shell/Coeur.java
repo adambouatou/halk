@@ -80,12 +80,13 @@ final class Coeur {
     void efface(Ecoute.Carte n) { cacheCarte(); ecoute.efface(n.cle); List<Ecoute.Carte> l = new ArrayList<>(cartes); l.remove(n); notifications(l, null); }
     void effaceTout() { ecoute.effaceTout(); List<Ecoute.Carte> l = new ArrayList<>(); for (Ecoute.Carte n : cartes) if (!n.effacable) l.add(n); notifications(l, null); }
     // --- session, theme, capture
-    void verrouille() { ferme(); try { WindowManagerGlobal.getWindowManagerService().lockNow(null); fil.postDelayed(() -> c.getSystemService(PowerManager.class).goToSleep(SystemClock.uptimeMillis()), RELACHE); } catch (RemoteException e) { Log.e(T, "ECHEC verrou", e); } }
+    void verrouille() { ferme(); try { WindowManagerGlobal.getWindowManagerService().lockNow(null); if (dort()) fil.postDelayed(() -> c.getSystemService(PowerManager.class).goToSleep(SystemClock.uptimeMillis()), RELACHE); } catch (RemoteException e) { Log.e(T, "ECHEC verrou", e); } }
     void eteint() { if (!bloque() && ouvert != extinction) ouvre(extinction); }
     void arrete() { ferme(); machine.fais("arret", () -> c.getSystemService(PowerManager.class).shutdown(false, PowerManager.SHUTDOWN_USER_REQUESTED, false)); }
     void redemarre() { ferme(); machine.fais("redemarrage", () -> c.getSystemService(PowerManager.class).reboot(null)); }
     /** Le relachement de la touche ou de la souris rallumerait aussitot l'ecran : il passe d'abord. */ private static final int RELACHE = 400;
-    void veille() { ferme(); fil.postDelayed(() -> c.getSystemService(PowerManager.class).goToSleep(SystemClock.uptimeMillis()), RELACHE); }
+    /** Faux quand la veille est coupee sur cet ordinateur (halk-veille) : Android rallumerait l'ecran aussitot. */ boolean dort() { return "active".equals(android.os.SystemProperties.get("halk.veille", "active")); }
+    void veille() { if (!dort()) return; ferme(); fil.postDelayed(() -> c.getSystemService(PowerManager.class).goToSleep(SystemClock.uptimeMillis()), RELACHE); }
     // --- volume : montre par les touches de son
     void montreVolume() { if (groupe == null || bloque() || ouvert == rapide || ouvert == extinction) return; machine.lit(); if (volumeVisible) redessine(volume); else { long a = SystemClock.uptimeMillis(); volume.ouvre(); prepare(volume); volume.pret = false; volumeVisible = true; volume.couche.visible(true); entrees.flottant(volume, true); Log.i(T, "OUVRE volume en " + (SystemClock.uptimeMillis() - a)); } prolongeVolume(); }
     void prolongeVolume() { fil.removeCallbacks(finVolume); fil.postDelayed(finVolume, 2000); }
