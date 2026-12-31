@@ -39,6 +39,8 @@ open('m.sh','w').write('while :; do echo "== $(cat /proc/uptime)"; grep -E "MemF
 sp.run('adb -s 127.0.0.1:5555 push m.sh /data/local/tmp/m.sh',shell=True); sp.Popen(['adb','-s','127.0.0.1:5555','shell','nohup sh /data/local/tmp/m.sh >/dev/null 2>&1 &']); time.sleep(3)
 coeur0=sh('pidof system_server').strip(); sh('logcat -c; input keyevent HOME'); time.sleep(4); photo('00-bureau'); print(sh('dumpsys window displays | grep -oE "mWindowingMode=[a-z]+ mDisplayWindowingMode=[a-z]+" | sort | uniq -c')); open('rapport/fenetres-0.txt','w').write(sh('dumpsys window windows'))
 
+E=max(1,int(re.search(r'density: (\d+)',sh('wm density'))[1])/160); print('echelle',E)
+def boutons(c): return [(c[2]-(22+44*k)*E,c[1]+17*E) for k in (2,1,0)] # reduire, agrandir, fermer
 def slab(n):
     x=sh('cat /proc/slabinfo'); L=[]
     for l in x.splitlines()[2:]:
@@ -48,11 +50,18 @@ def slab(n):
 def fds(n): open('rapport/fd-'+n+'.txt','w').write(sh('for p in $(pidof surfaceflinger system_server) $(pgrep -f graphics.composer) $(pidof com.android.settings com.android.calculator2 org.halk.shell); do echo "$p $(cat /proc/$p/comm) $(ls /proc/$p/fd | wc -l) $(ls /proc/$p/task | wc -l)"; ls -l /proc/$p/fd | sed "s/.*-> //; s/[0-9]*//g" | sort | uniq -c | sort -rn | head -6; done; top -b -H -n 1 -m 25; cat /d/dma_buf/bufinfo | tail -2; cat /proc/loadavg',60))
 slab('depart'); fds('0')
 S='com.android.settings'; C='com.android.calculator2'
-ouvre(S); combine('meta_l','right'); time.sleep(10); slab('parametres a droite, 10 s'); time.sleep(15); slab('encore 15 s')
-ouvre(C); slab('calculatrice ouverte'); fds('1'); time.sleep(15); slab('superposees, 15 s'); fds('2'); time.sleep(20); slab('superposees, 35 s')
-combine('alt','f4'); time.sleep(15); slab('calculatrice fermee, 15 s'); time.sleep(15); slab('30 s')
-sh('input keyevent HOME'); time.sleep(20); slab('bureau, 20 s'); ouvre(S); time.sleep(15); slab('parametres rouverts, 15 s'); fds('3')
-sh('am force-stop '+S); time.sleep(15); slab('parametres arretes'); ouvre('com.amaze.filemanager'); time.sleep(15); slab('fichiers, 15 s')
+def essaie(nom,f,n=5):
+    for k in range(n): f(); time.sleep(3)
+    slab(f'{nom} x{n}')
+if petit:
+    ouvre(S); combine('meta_l','right'); essaie('rien',lambda: time.sleep(2)); essaie('moities',lambda: (combine('meta_l','left'),combine('meta_l','right')))
+    essaie('agrandir puis rendre',lambda: (combine('meta_l','up'),combine('meta_l','down')))
+    essaie('reduire par Super+bas et rouvrir',lambda: (combine('meta_l','down'),ouvre(S))); fds('reduit'); essaie('reduire encore',lambda: (combine('meta_l','down'),ouvre(S)))
+else:
+    ouvre(S); combine('meta_l','right'); f=F(S); essaie('bouton reduire et rouvrir',lambda: (clic(*boutons(F(S)[0])[0]),time.sleep(2),ouvre(S))); fds('bouton')
+    essaie('bouton agrandir deux fois',lambda: (clic(*boutons(F(S)[0])[1]),time.sleep(2),clic(*boutons(F(S)[0])[1])))
+    essaie('dumpsys',lambda: [fen(S) for _ in range(5)]); essaie('accueil et rouvrir',lambda: (sh('input keyevent HOME'),time.sleep(2),ouvre(S)))
+    f=F(S)[0]; essaie('taille au coin',lambda: (tire((F(S)[0][2]+2,F(S)[0][3]+2),(F(S)[0][2]-28,F(S)[0][3]-18))),4); essaie('deplacer',lambda: (tire((F(S)[0][0]+100,F(S)[0][1]+17),(F(S)[0][0]+60,F(S)[0][1]+40)))); fds('fin')
 for k in range(3): photo(f'x{k}'); time.sleep(5)
 slab('fin'); open('rapport/logcat.txt','w').write(sh('logcat -d'))
 P
