@@ -86,7 +86,7 @@ def exigences():
     print('exigences tenues :',sum(r),'sur',len(r))
 def secours():
     for i in range(3): sh('kill -9 $(pidof org.halk.shell)'); time.sleep(9)
-    time.sleep(20); d=devant(); s=sh('getprop halk.interface.secours; cmd overlay list | grep cadre'); print('IG-14 accueil de secours apres trois arrets :','BON' if 'launcher3' in d else 'ECHEC',d,s.split()); photo('secours'); sh('halk-interface normal'); time.sleep(3); sh('input keyevent HOME'); time.sleep(12); print('retour a HALK :','BON' if devant()=='org.halk.shell' and sh('pidof org.halk.shell').strip() else 'ECHEC '+devant()); photo('retour')
+    time.sleep(35); d=devant(); w=sh('dumpsys window windows | grep "Window #"'); a=len(re.findall(r'FATAL EXC',sh('logcat -d'))); print('secours : barre HALK retiree','BON' if 'HALK' not in w and 'StatusBar' in w else 'ECHEC '+w[-600:],'arrets',a); s=sh('getprop halk.interface.secours; cmd overlay list | grep cadre'); print('IG-14 accueil de secours apres trois arrets :','BON' if 'launcher3' in d else 'ECHEC',d,s.split()); photo('secours'); sh('halk-interface normal'); time.sleep(15); w=sh('dumpsys window windows | grep "Window #"'); print('retour : barre d origine retiree','BON' if 'Taskbar' not in w and 'Barre HALK' in w else 'ECHEC '+w[-600:]); print('retour a HALK :','BON' if devant()=='org.halk.shell' and sh('pidof org.halk.shell').strip() else 'ECHEC '+devant()); photo('retour')
 if __name__=='__main__' and sys.argv[3:4]==['exigences']: exigences()
 elif __name__=='__main__' and sys.argv[3:4]==['secours']: secours()
 elif __name__=='__main__' and sys.argv[3:4]==['frappe']: frappe(sys.argv[1])
