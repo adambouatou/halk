@@ -29,7 +29,7 @@ def verrou(): return 'mDreamingLockscreen=true' in sh('dumpsys window')
 def dort(n,s=40): # vraie mise en veille : la machine virtuelle elle-meme est suspendue
     t=time.time(); v=''
     while time.time()-t<s and v!='suspended': time.sleep(.5); v=qmp('query-status').get('return',{}).get('status','')
-    note(v=='suspended',n,f'{v} apres {time.time()-t:.0f} s'); time.sleep(3); qmp('system_wakeup'); time.sleep(8)
+    note(v=='suspended',n,f'{v} apres {time.time()-t:.0f} s'); d=sh('cat /sys/power/wake_lock; echo --; dumpsys power | grep -E "WAKE_LOCK|mWakefulness=|mHalAuto"; echo --; cat /d/wakeup_sources | awk "\$6>0"; echo --; dmesg | tail -15; logcat -d | grep suspend@ | tail -5') if v!='suspended' else ''; print('VERROUS',n,d,flush=True); time.sleep(3); qmp('system_wakeup'); time.sleep(8)
     for _ in range(10):
         if eveil()=='Awake': break
         sp.run(['adb','connect','127.0.0.1:5555'],capture_output=True); time.sleep(3)
