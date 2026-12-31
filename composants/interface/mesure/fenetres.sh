@@ -19,7 +19,7 @@ adb -s $S root; sleep 8; adb connect $S; sleep 25; $A 'settings put system scree
 timeout 1800 python3 - <<'P' 2>&1 | tee rapport/journal.txt
 import sys; sys.path.insert(0,'composants/interface/mesure'); import mesure; from mesure import *
 L,H=[int(x) for x in re.findall(r'=(\d+)',os.environ.get('ECRAN','xres=1024,yres=600'))]; B=H-68; petit=L<=1024; L=int(re.search(r'size: (\d+)x',sh('wm size'))[1])
-def note(b,n,t=''): l=('BON   ' if b else 'ECHEC ')+n+(' : '+str(t) if t!='' else ''); print(l,flush=True); open('rapport/resume.md','a').write(l+'\n')
+def note(b,n,t=''): l=('BON   ' if b else 'ECHEC ')+n+(' : '+str(t) if t!='' else ''); print(l,flush=True); open('rapport/resume.md','a').write(l+'\n'); open('rapport/temps.txt','a').write(sh('cat /proc/uptime').split(' ')[0]+' '+n+'\n')
 def pos(x,y): return [{'type':'abs','data':{'axis':'x','value':int(x*32767/(L-1))}},{'type':'abs','data':{'axis':'y','value':int(y*32767/(H-1))}}]
 def va(x,y): qmp('input-send-event',events=pos(x,y))
 def clic(x,y): va(x,y); time.sleep(.05); qmp('input-send-event',events=bouton(True)); time.sleep(.05); qmp('input-send-event',events=bouton(False))
@@ -35,6 +35,8 @@ def fen(p): # cadre et mode de la fenetre d'une application
 F=lambda p: fen(p) or (None,False,'?')
 P={'com.amaze.filemanager':'fichiers','com.android.settings':'parametres','com.android.deskclock':'horloge','com.android.calculator2':'calculatrice','org.eu.droid_ng.jellyfish':'navigateur','com.android.gallery3d':'galerie','com.android.documentsui':'documents','com.aurora.store':'aurora'}
 def ouvre(p): sh(f'monkey -p {p} -c android.intent.category.LAUNCHER 1'); time.sleep(6)
+open('m.sh','w').write('while :; do echo "== $(cat /proc/uptime)"; grep -E "MemFree|MemAvail|SwapFree|Shmem:|AnonPages|Slab:|Mapped" /proc/meminfo | tr -s " " | tr "\\n" " "; echo; ps -A -o RSS,PID,NAME | sort -rn | head -9; sleep 1; done > /data/local/tmp/m.txt\n')
+sp.run('adb -s 127.0.0.1:5555 push m.sh /data/local/tmp/m.sh',shell=True); sp.Popen(['adb','-s','127.0.0.1:5555','shell','nohup sh /data/local/tmp/m.sh >/dev/null 2>&1 &']); time.sleep(3)
 coeur0=sh('pidof system_server').strip(); sh('logcat -c; input keyevent HOME'); time.sleep(4); photo('00-bureau'); print(sh('dumpsys window displays | grep -oE "mWindowingMode=[a-z]+ mDisplayWindowingMode=[a-z]+" | sort | uniq -c')); open('rapport/fenetres-0.txt','w').write(sh('dumpsys window windows'))
 for i,(p,n) in enumerate(P.items()): ouvre(p); photo('1%d-%s'%(i,n)); f=F(p); print(n,f,flush=True); note(bool(f[0]) and f[1] and ((f[0]==(0,0,L,H))==petit),f'{n} : premiere ouverture '+('agrandie' if petit else 'en fenetre'),f); sh('input keyevent HOME'); time.sleep(2)
 p='com.android.settings'; ouvre(p); f=F(p)
@@ -54,12 +56,13 @@ if f[0]==(0,0,L,H): combine('meta_l','down')
 photo('40-deux-fenetres'); note(F(p)[1] and F('com.android.calculator2')[1],'deux fenetres visibles ensemble'); clic(60,H-100); time.sleep(2); photo('41-clic-bureau'); print('apres un clic sur le bureau',F(p),F('com.android.calculator2'))
 ouvre('com.android.calculator2'); combine('alt','f4'); note(not F('com.android.calculator2')[1],'Alt+F4 ferme'); photo('42-alt-f4'); f=F(p)
 ouvre(p); f=F(p); clic(*boutons(f[0])[2]); time.sleep(3); note(not F(p)[1],'bouton fermer'); ouvre(p); g=F(p); note(g[0]==f[0],'fermee puis ouverte : place retenue',(f,g))
+mem=lambda n: open('rapport/meminfo-'+n+'.txt','w').write(sh('cat /proc/meminfo; dumpsys meminfo -c; dumpsys SurfaceFlinger | grep -A200 "GraphicBufferAllocator\|Total allocated"; ls -l /proc/$(pidof surfaceflinger)/fd | wc -l; ls -l /proc/$(pgrep -f graphics.composer)/fd | wc -l; cat /d/dma_buf/bufinfo | tail -3',120)); mem('avant-clair')
 # application a fond clair, et barre de HALK par-dessus
 sh('cmd uimode night no'); time.sleep(4); [ (ouvre(q),combine('meta_l','down') if petit else 0,photo('50-clair-'+P[q])) for q in ('com.android.settings','com.android.calculator2','com.amaze.filemanager','com.android.documentsui') ]; sh('cmd uimode night yes'); time.sleep(3)
 sh('input keyevent HOME'); time.sleep(3); photo('60-accueil')
 for q in list(P)[:6]: ouvre(q); combine('meta_l','down') if F(q)[2]=='fullscreen' else 0
 v=[q for q in P if F(q)[1]]; photo('70-beaucoup'); note(1<=len(v)<=3,'beaucoup de fenetres : les plus anciennes sont reduites',v); note(coeur0==sh('pidof system_server').strip(),'Android n a pas redemarre')
 print('memoire',sh('cat /proc/meminfo | grep -E "MemAvailable|SwapFree"'))
-open('rapport/fenetres.txt','w').write(sh('dumpsys window windows')); open('rapport/taches.txt','w').write(sh('dumpsys activity activities')); open('rapport/habillage.txt','w').write(sh('cmd overlay list; cmd overlay dump org.halk.fenetres')); open('rapport/logcat.txt','w').write(sh('logcat -d')); x=[l for l in sh('logcat -d').splitlines() if 'FATAL EXC' in l or re.search(r'AndroidRuntime.*Process: ',l)]; note(not x,'aucune application arretee',x[:4])
+open('rapport/memoire.txt','w').write(sh('cat /data/local/tmp/m.txt')); open('rapport/fenetres.txt','w').write(sh('dumpsys window windows')); open('rapport/taches.txt','w').write(sh('dumpsys activity activities')); open('rapport/habillage.txt','w').write(sh('cmd overlay list; cmd overlay dump org.halk.fenetres')); open('rapport/logcat.txt','w').write(sh('logcat -d')); x=[l for l in sh('logcat -d').splitlines() if 'FATAL EXC' in l or re.search(r'AndroidRuntime.*Process: ',l)]; note(not x,'aucune application arretee',x[:4])
 P
 kill $P 2>/dev/null; true
