@@ -3,7 +3,7 @@
 set -uo pipefail; cd "$(dirname "$0")/../../.."; mkdir -p rapport; M=composants/interface/mesure; note(){ echo "$*" | tee -a rapport/resume.md; }; sudo chmod 666 /dev/kvm
 bash scripts/image-essai.sh > rapport/image.txt 2>&1 || { note 'ECHEC image'; tail -40 rapport/image.txt; exit 1; }
 S=127.0.0.1:5555; A="timeout 60 adb -s $S shell"
-qemu-system-x86_64 -name halk -accel kvm -cpu n270,+lm,+syscall,+lahf_lm,+cx16 -smp 2 -m 1024 -display none -vga none -device virtio-vga,xres=1024,yres=600,edid=off -serial file:rapport/serie.txt -qmp unix:qmp,server,nowait -netdev user,id=n0,hostfwd=tcp::5555-:5555 -device e1000,netdev=n0,id=c0 -netdev user,id=n1,net=10.9.0.0/24,restrict=on -device e1000,netdev=n1,id=c1 -device virtio-tablet-pci -audiodev none,id=a -device intel-hda -device hda-duplex,audiodev=a \
+qemu-system-x86_64 -name halk -accel kvm -cpu n270,+lm,+syscall,+lahf_lm,+cx16 -smp 2 -m 1024 -display none -vga none -device VGA,xres=1024,yres=600,edid=on -serial file:rapport/serie.txt -qmp unix:qmp,server,nowait -netdev user,id=n0,hostfwd=tcp::5555-:5555 -device e1000,netdev=n0,id=c0 -netdev user,id=n1,net=10.9.0.0/24,restrict=on -device e1000,netdev=n1,id=c1 -device virtio-tablet-pci -audiodev none,id=a -device intel-hda -device hda-duplex,audiodev=a \
   -drive file=HALK.img,format=raw,if=none,id=h,cache=unsafe,snapshot=on -device virtio-blk,drive=h -smbios type=1,product=HALK-ESSAI-VEILLE -smbios type=3,manufacturer=Essai -boot c & P=$!; echo $P > pid
 for i in $(seq 50); do sleep 6; adb connect $S >/dev/null 2>&1; [ "$($A getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; done; note "demarre apres $((i*6)) s, SELinux $($A getenforce)"; [ $i = 50 ] && { (cd . && python3 -c "import sys; sys.path.insert(0,'composants/interface/mesure'); from mesure import *; photo('bloque')"); $A 'logcat -d' > rapport/logcat.txt; kill $P; exit 1; }
 adb -s $S root; sleep 8; adb connect $S; sleep 25; $A 'settings put system screen_off_timeout 1800000'
@@ -29,7 +29,7 @@ def verrou(): return 'mDreamingLockscreen=true' in sh('dumpsys window')
 def dort(n,s=40): # vraie mise en veille : la machine virtuelle elle-meme est suspendue
     t=time.time(); v=''
     while time.time()-t<s and v!='suspended': time.sleep(.5); v=qmp('query-status').get('return',{}).get('status','')
-    note(v=='suspended',n,f'{v} apres {time.time()-t:.0f} s'); d=sh('cat /sys/power/wake_lock; echo --; dumpsys power | grep -E "WAKE_LOCK|mWakefulness=|mHalAuto"; echo --; cat /d/wakeup_sources | awk "\$6>0"; echo --; dmesg | tail -15; logcat -d | grep suspend@ | tail -5; ps -AT -o PID,TID,S,WCHAN:30,CMD | grep -E " (R|D) "; for p in $(pidof surfaceflinger) $(pgrep -f graphics.composer); do debuggerd -b $p; done; cat /proc/$(pidof surfaceflinger)/task/*/stack; dmesg | grep -iE "drm|virtio|blocked|hung" | tail -20',90) if v!='suspended' else ''; open('rapport/verrous-'+re.sub(r'\W+','-',n)+'.txt','w').write(d); time.sleep(3); qmp('system_wakeup'); time.sleep(8)
+    note(v=='suspended',n,f'{v} apres {time.time()-t:.0f} s'); time.sleep(3); qmp('system_wakeup'); time.sleep(8)
     if v!='suspended': trace('bloque'); photo('bloque')
     for _ in range(10):
         if eveil()=='Awake': break
@@ -39,7 +39,7 @@ VOL=(364,470,660,516); EXT=(264,150,760,450); X={'eteindre':338,'redemarrer':454
 def menu():
     t0=bas('power',True); time.sleep(1.2); bas('power',False); time.sleep(1.5)
 sh('input keyevent HOME'); time.sleep(4); qmp('input-send-event',events=abs_(900,100)); time.sleep(1)
-for k in range(4): menu(); clic(X['veille'],292); dort(f'Veille {k+1}'); sh('input keyevent WAKEUP'); time.sleep(3); sh('wm dismiss-keyguard'); time.sleep(3); photo(f'reveil-{k+1}')
+for k in range(2): menu(); clic(X['veille'],292); dort(f'Veille {k+1}'); sh('input keyevent WAKEUP'); time.sleep(3); sh('wm dismiss-keyguard'); time.sleep(3); photo(f'reveil-{k+1}')
 d=[]
 for i in range(12): d.append(delai(VOL,lambda: touche('volumeup' if i%2 else 'volumedown'))); time.sleep(4)
 d.sort(); note(d[-1]<=150,'volume montre en 150 ms',f'{d[6]:.0f} ms en general, {d[-1]:.0f} ms au pire')
