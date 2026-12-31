@@ -1,0 +1,125 @@
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+ro.config.low_ram=true
+ro.lmk.critical_upgrade=true
+ro.lmk.upgrade_pressure=40
+ro.lmk.downgrade_pressure=60
+ro.lmk.kill_heaviest_task=true
+ro.lmk.use_psi=true
+ro.lmk.swap_free_low_percentage=10
+pm.dexopt.shared=quicken
+ro.statsd.enable=false
+persist.traced.enable=0
+debug.sf.nobootanimation=1
+ro.halk.version=2.0-dev
+external_storage.sdcardfs.enabled=0
+ro.sf.blurs_are_expensive=1
+ro.surface_flinger.supports_background_blur=0
+persist.sys.sf.disable_blurs=1
+persist.logd.size=4194304
+ro.lmk.thrashing_limit=100
+ro.lmk.thrashing_limit_decay=10
+debug.ui.default_mapper=2
+debug.ui.default_gralloc=2
+dalvik.vm.isa.x86_64.variant=atom
+dalvik.vm.isa.x86.variant=atom
+ro.config.per_app_memcg=false
+service.adb.listen_addrs=tcp:localhost:5555
+persist.device_config.runtime_native.usap_pool_enabled=false
+dalvik.vm.usap_pool_enabled=false
+ro.logd.kernel=false
+ro.logd.auditd=false
+persist.log.tag=I
+ro.config.wallpaper=/system/etc/halk-fond.jpg
+ro.lmk.psi_complete_stall_ms=0
+ro.lmk.thrashing_limit_critical=10000
+pm.dexopt.disable_bg_dexopt=true
+dalvik.vm.systemservercompilerfilter=verify
+dalvik.vm.heapgrowthlimit=320m
+garde : AndroidBlackTheme (com.android.system.theme.black)
+garde : IconPackCircularAndroid (com.android.theme.icon_pack.circular.android)
+garde : IconPackFilledAndroid (com.android.theme.icon_pack.filled.android)
+garde : IconPackRoundedAndroid (com.android.theme.icon_pack.rounded.android)
+garde : NavigationBarModeGestural (com.android.internal.systemui.navbar.gestural)
+garde : OneHandedModeGestural (com.android.internal.systemui.onehanded.gestural)
+0 paquets inutiles retires
+AndroidBlackTheme HalkCadre.apk HalkCapot.apk HalkDemarre.apk HalkTouches.apk IconPackCircularAndroid IconPackFilledAndroid IconPackRoundedAndroid NavigationBarMode2Button NavigationBarMode3Button NavigationBarModeGestural OneHandedModeGestural config WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+   127 remplacees,     0 laissees au noyau,     9 Ko : arbre/system/vendor/lib64/hw/hwcomposer.default.so
+   125 remplacees,     0 laissees au noyau,     9 Ko : arbre/system/vendor/lib64/hw/gralloc.default.so
+     6 remplacees,   151 laissees au noyau,     4 Ko : arbre/system/bin/halk-fwcutter
+LAISSE TEL QUEL arbre/system/vendor/bin/houdini64 : KeyError 'FDE_encoding'
+     0 remplacees,     5 laissees au noyau,     0 Ko : arbre/system/vendor/lib64/hw/audio.usb.default.so
+     0 remplacees,     5 laissees au noyau,     0 Ko : arbre/system/vendor/lib64/hw/audio.primary.default.so
+     0 remplacees,     4 laissees au noyau,     0 Ko : arbre/system/vendor/lib64/hw/android.hardware.audio@6.0-impl.so
+     0 remplacees,     2 laissees au noyau,     0 Ko : arbre/system/lib64/libaudioclient_aidl_conversion.so
+LAISSE TEL QUEL arbre/system/vendor/bin/houdini64 : KeyError 'FDE_encoding'
+SANS SSE4 : 7 fichiers, 258 instructions remplacees, 167 laissees au noyau, 22 Ko
+121:key 99    TV_TIMER_PROGRAMMING
+147:key 125   META_LEFT
+148:key 126   META_RIGHT
+INTERFACE POSEE
+/tmp/tmp.HF0v6CarVR/apktool.jar: OK
+corrige : com/android/server/wm/DisplayWindowSettings
+corrige : com/android/server/wm/ActivityTaskManagerService
+corrige : com/android/server/wm/TaskLaunchParamsModifier
+corrige : com/android/server/wm/TaskLaunchParamsModifier
+corrige : com/android/server/wm/Task
+    ['smali_classes2']
+    classes2.dex b'dex\n039\x00' -> b'dex\n039\x00' 10359788 -> 10360472
+arbre/system/framework/oat/x86_64/services.odex
+arbre/system/framework/oat/x86_64/services.vdex
+arbre/system/framework/oat/x86_64/services.art
+services.jar : corrige
+corrige : com/android/systemui/volume/VolumeDialogImpl
+corrige : com/android/systemui/globalactions/GlobalActionsImpl
+    ['smali', 'smali_classes2']
+    classes.dex b'dex\n039\x00' -> b'dex\n039\x00' 9318844 -> 9429736
+    classes2.dex b'dex\n039\x00' -> b'dex\n039\x00' 7824696 -> 7891212
+SystemUI.apk : corrige
+DocumentsUI.apk : deja corrige
+Settings.apk : deja corrige
+Gallery2.apk : deja corrige
+Jellyfish.apk : deja corrige
+corrige : com/android/deskclock/ringtone/RingtonePickerActivity
+    ['smali']
+    classes.dex b'dex\n039\x00' -> b'dex\n039\x00' 2886392 -> 2886400
+DeskClock.apk : corrige
+ANDROID CORRIGE
+      2 connectivity
+      8 garde
+      6 media
+      2 networkstack
+      1 osulogin
+     43 platform
+      4 shared
+     26 testkey
+      1 wifi
+garde arbre/system/app/com.aurora.store/com.aurora.store.apk ancienne-signature
+garde arbre/system/app/com.machiav3lli.fdroid/com.machiav3lli.fdroid.apk 6d8fa0e2d8f4c1d811b85cc733e87d5dac666740c5d73238e2375b81a11761b5
+garde arbre/system/app/de.marmaro.krt.ffupdater/de.marmaro.krt.ffupdater.apk 194370c0f729e44ec16c9f7308df645a6b086a071a770e431db5d2eb567be7be
+garde arbre/system/app/org.fdroid.fdroid.privileged/org.fdroid.fdroid.privileged.apk 43238d512c1e5eb2d6569f4a3afbf5523418b82e0a3ed1552770abb9a9c9ccab
+garde arbre/system/app/org.fitchfamily.android.gsmlocation/org.fitchfamily.android.gsmlocation.apk 7a8a916d204e93da705dd517b91ad19060fc0be01b491d476b13fd8818384fb1
+garde arbre/system/etc/user_app/amaze.apk aff656d7ca84d71254d272c55fb420edf172b2549de14f5ccefd5a82528df554
+garde arbre/system/product/overlay/HalkCapot.apk 1f3c0d8d6683f7bf5be57f4c7dda6a315b35ef9fd7f64f03fe5f297c2ea70a43
+garde arbre/system/product/overlay/HalkDemarre.apk 26ead3939b87d80461e2355650615dea11f4144ee663967d3a883840acf6432d
+arbre/system/vendor/etc/selinux/vendor_mac_permissions.xml : 1 signature(s) remplacee(s)
+arbre/system/system_ext/etc/selinux/system_ext_mac_permissions.xml : 0 signature(s) remplacee(s)
+arbre/system/etc/selinux/plat_mac_permissions.xml : 3 signature(s) remplacee(s)
+SYSTEME SIGNE AVEC DES CLES PRIVEES, DETRUITES
+(class system (ipc_info syslog_read syslog_mod syslog_console module_request module_load firmware_load))
+14
+*                                         u:object_r:halk_service:s0
+-rw-r--r-- 1 root root 579858 Dec 31 19:29 arbre/system/vendor/etc/selinux/precompiled_sepolicy
+REGLES SELINUX COMPILEES
+-rw-r--r-- 1 root root 2145996800 Dec 31 19:29 system.img
+2193620992
+IMAGE D'ESSAI PRETE
