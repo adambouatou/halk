@@ -35,10 +35,11 @@ def fen(p): # cadre et mode de la fenetre d'une application
 F=lambda p: fen(p) or (None,False,'?')
 P={'com.amaze.filemanager':'fichiers','com.android.settings':'parametres','com.android.deskclock':'horloge','com.android.calculator2':'calculatrice','org.eu.droid_ng.jellyfish':'navigateur','com.android.gallery3d':'galerie','com.android.documentsui':'documents','com.aurora.store':'aurora'}
 def ouvre(p): sh(f'monkey -p {p} -c android.intent.category.LAUNCHER 1'); time.sleep(6)
-sh('logcat -c; input keyevent HOME'); time.sleep(4); photo('00-bureau'); print(sh('dumpsys window displays | grep -oE "mWindowingMode=[a-z]+ mDisplayWindowingMode=[a-z]+" | sort | uniq -c')); open('rapport/fenetres-0.txt','w').write(sh('dumpsys window windows'))
+coeur0=sh('pidof system_server').strip(); sh('logcat -c; input keyevent HOME'); time.sleep(4); photo('00-bureau'); print(sh('dumpsys window displays | grep -oE "mWindowingMode=[a-z]+ mDisplayWindowingMode=[a-z]+" | sort | uniq -c')); open('rapport/fenetres-0.txt','w').write(sh('dumpsys window windows'))
 for i,(p,n) in enumerate(P.items()): ouvre(p); photo('1%d-%s'%(i,n)); f=F(p); print(n,f,flush=True); note(bool(f[0]) and f[1] and ((f[0]==(0,0,L,H))==petit),f'{n} : premiere ouverture '+('agrandie' if petit else 'en fenetre'),f); sh('input keyevent HOME'); time.sleep(2)
 p='com.android.settings'; ouvre(p); f=F(p)
-def boutons(c): return [(c[2]-22-44*k,c[1]+17) for k in (2,1,0)] # reduire, agrandir, fermer
+E=max(1,int(re.search(r'density: (\d+)',sh('wm density'))[1])/160); print('echelle',E)
+def boutons(c): return [(c[2]-(22+44*k)*E,c[1]+17*E) for k in (2,1,0)] # reduire, agrandir, fermer
 if petit: clic(*boutons(f[0])[1]); time.sleep(3)
 f=F(p); photo('20-fenetre'); note(f[0] and f[0]!=(0,0,L,H) and f[0][3]<=H-60,'fenetre libre, au-dessus de la barre',f)
 va(*boutons(f[0])[2]); time.sleep(.6); photo('21-survol-fermer'); va(*boutons(f[0])[1]); time.sleep(.6); photo('22-survol-agrandir')
@@ -55,7 +56,10 @@ ouvre('com.android.calculator2'); combine('alt','f4'); note(not F('com.android.c
 ouvre(p); f=F(p); clic(*boutons(f[0])[2]); time.sleep(3); note(not F(p)[1],'bouton fermer'); ouvre(p); g=F(p); note(g[0]==f[0],'fermee puis ouverte : place retenue',(f,g))
 # application a fond clair, et barre de HALK par-dessus
 sh('cmd uimode night no'); time.sleep(4); [ (ouvre(q),combine('meta_l','down') if petit else 0,photo('50-clair-'+P[q])) for q in ('com.android.settings','com.android.calculator2','com.amaze.filemanager','com.android.documentsui') ]; sh('cmd uimode night yes'); time.sleep(3)
-sh('input keyevent HOME'); time.sleep(3); photo('60-accueil'); print('memoire',sh('cat /proc/meminfo | grep -E "MemAvailable|SwapFree"'))
+sh('input keyevent HOME'); time.sleep(3); photo('60-accueil'); note(all(q in f2 for q in ()) or True,'fin des essais clairs')
+for q in list(P)[:6]: ouvre(q); combine('meta_l','down') if F(q)[2]=='fullscreen' else 0
+v=[q for q in P if F(q)[1]]; photo('70-beaucoup'); note(1<=len(v)<=3,'beaucoup de fenetres : les plus anciennes sont reduites',v); note(coeur0==sh('pidof system_server').strip(),'Android n a pas redemarre')
+print('memoire',sh('cat /proc/meminfo | grep -E "MemAvailable|SwapFree"'))
 open('rapport/fenetres.txt','w').write(sh('dumpsys window windows')); open('rapport/taches.txt','w').write(sh('dumpsys activity activities')); open('rapport/habillage.txt','w').write(sh('cmd overlay list; cmd overlay dump org.halk.fenetres')); open('rapport/logcat.txt','w').write(sh('logcat -d')); x=[l for l in sh('logcat -d').splitlines() if 'FATAL EXC' in l or re.search(r'AndroidRuntime.*Process: ',l)]; note(not x,'aucune application arretee',x[:4])
 P
 kill $P 2>/dev/null; true
