@@ -4,6 +4,77 @@ usage : corriger.py <nom> <dossier apktool>        affiche les dossiers smali mo
 import glob, sys
 nom, D = sys.argv[1:]
 faits = set()
+PONT = '''.class public final Lorg/halk/Pont;
+.super Ljava/lang/Object;
+
+.method public static montre(Landroid/content/Context;Ljava/lang/String;)Z
+    .locals 5
+
+    const/4 v4, 0x0
+
+    :try_debut
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v0
+
+    const-string v1, "halk_panneaux"
+
+    const/4 v2, -0x1
+
+    invoke-static {v0, v1, v2}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+
+    move-result v1
+
+    if-ltz v1, :non
+
+    const-string v2, "boot_count"
+
+    const/4 v3, -0x2
+
+    invoke-static {v0, v2, v3}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+
+    move-result v0
+
+    if-ne v0, v1, :non
+
+    const-string v0, "keyguard"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/app/KeyguardManager;
+
+    invoke-virtual {v0}, Landroid/app/KeyguardManager;->isKeyguardLocked()Z
+
+    move-result v0
+
+    if-nez v0, :non
+
+    new-instance v0, Landroid/content/Intent;
+
+    invoke-direct {v0, p1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    const-string v1, "org.halk.shell"
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+
+    const/high16 v1, 0x50000000
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
+    :try_fin
+    .catch Ljava/lang/RuntimeException; {:try_debut .. :try_fin} :non
+
+    const/4 v4, 0x1
+
+    return v4
+
+    :non
+    return v4
+.end method
+'''
 def corrige(classe, debut, change, deja):
     f = glob.glob(f'{D}/smali*/{glob.escape(classe)}.smali'); assert len(f) == 1, (classe, f); f = f[0]; s = open(f).read(); assert s.count(debut) == 1, debut; i = s.index(debut); j = s.index('.end method', i); m = s[i:j]
     if deja(m): return # deja corrige dans une fabrication precedente
@@ -233,6 +304,14 @@ if nom == 'services.jar':
     return-void
 .end method
 """.replace('@W@', W); open(f, 'w').write(t); faits.add(f[len(D) + 1:].split('/')[0]); print('corrige :', w, 'protection au demarrage', file=sys.stderr)
+elif nom == 'SystemUI.apk':
+    # touches de son et bouton d'alimentation : HALK montre ses propres panneaux. Android garde les siens sur l'ecran verrouille, avant que HALK soit pret et quand l'accueil de secours a pris la main
+    V = 'Lcom/android/systemui/volume/VolumeDialogImpl;'; G = 'Lcom/android/systemui/globalactions/GlobalActionsImpl;'; M = 'Lcom/android/systemui/plugins/GlobalActions$GlobalActionsManager;'
+    pont = lambda c, a: f'\n    iget-object v0, p0, {c}->mContext:Landroid/content/Context;\n\n    const-string v1, "{a}"\n\n    invoke-static {{v0, v1}}, Lorg/halk/Pont;->montre(Landroid/content/Context;Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-eqz v0, :halk\n'
+    corrige('com/android/systemui/volume/VolumeDialogImpl', '.method private showH(I)V', lambda m: un(m, '    .locals 4\n', '    .locals 4\n' + pont(V, 'org.halk.VOLUME') + '\n    return-void\n\n    :halk\n'), lambda m: 'Lorg/halk/Pont;' in m)
+    corrige('com/android/systemui/globalactions/GlobalActionsImpl', '.method public showGlobalActions(' + M + ')V', lambda m: un(m, '    .locals 2\n', '    .locals 2\n\n    iget-boolean v0, p0, ' + G + '->mDisabled:Z\n\n    if-nez v0, :halk\n' + pont(G, 'org.halk.EXTINCTION') + '\n    invoke-interface {p1}, ' + M + '->onGlobalActionsShown()V\n\n    invoke-interface {p1}, ' + M + '->onGlobalActionsHidden()V\n\n    return-void\n\n    :halk\n'), lambda m: 'Lorg/halk/Pont;' in m)
+    f = glob.glob(f'{D}/smali*/com/android/systemui/volume/VolumeDialogImpl.smali')[0].split('/com/')[0] + '/org/halk/Pont.smali'
+    if faits: import os; os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w').write(PONT)
 elif nom == 'DocumentsUI.apk':
     # selection a la souris commencee dans un dossier vide
     b = '    iget-object v0, p0, Landroidx/recyclerview/selection/GridModel;->mRelPointer:Landroidx/recyclerview/selection/GridModel$RelativePoint;\n'

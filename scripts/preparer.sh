@@ -17,7 +17,7 @@ qemu-img create -q -f qcow2 -b halk.img -F raw img/prepa.qcow2
 timeout 600 qemu-system-x86_64 -accel kvm -cpu Nehalem -smp 4 -m 3072 -display none -vga virtio -serial file:rapport/preparation-serie.txt -nic none -smbios type=1,product=HALK-ESSAI-PREPARATION \
   -drive file=img/prepa.qcow2,format=qcow2,if=none,id=h,cache=unsafe -device ide-hd,drive=h -drive file=img/hote.img,format=raw,if=virtio,cache=unsafe || true
 mkdir -p t; sudo mount -o loop img/hote.img t; sudo cp t/sortie.txt "$R/preparation.txt" || echo vide > "$R/preparation.txt"; sudo chmod a+r "$R/preparation.txt"
-if grep -E '^REFUS .*(deskclock|documentsui|gallery3d|settings|swiperefresh|com.android.server|selection.GridModel|org.halk)' "$R/preparation.txt"; then echo "CODE CORRIGE REFUSE PAR ANDROID"; sudo umount t; rm -f img/prepa.qcow2 img/hote.img; exit 1; fi
+if grep -E '^REFUS .*(deskclock|documentsui|gallery3d|settings|swiperefresh|com.android.server|selection.GridModel|org.halk|systemui.volume|systemui.globalactions)' "$R/preparation.txt"; then echo "CODE CORRIGE REFUSE PAR ANDROID"; sudo umount t; rm -f img/prepa.qcow2 img/hote.img; exit 1; fi
 if ! sudo test -s t/cache.tar || ! grep -q PRET "$R/preparation.txt"; then echo "PREPARATION SANS RESULTAT"; sudo umount t; rm -f img/prepa.qcow2 img/hote.img; exit 1; fi
 [ -d scripts ] && sudo cp t/donnees.tar img/donnees.tar || true
 if [ -s services-origine.jar ]; then for e in odex vdex art; do sudo test -s t/services.$e && sudo cp t/services.$e services.$e; done; [ -s services.odex ]; fi
