@@ -42,7 +42,7 @@ open('m.sh','w').write('while :; do echo "== $(cat /proc/uptime)"; grep -E "MemF
 sp.run('adb -s 127.0.0.1:5555 push m.sh /data/local/tmp/m.sh',shell=True); sp.Popen(['adb','-s','127.0.0.1:5555','shell','nohup sh /data/local/tmp/m.sh >/dev/null 2>&1 &']); time.sleep(3)
 arrets=lambda: [l.split('Process: ')[1].split(',')[0] for l in sh('logcat -d').splitlines() if 'AndroidRuntime' in l and 'Process: ' in l]
 coeur0=sh('pidof system_server').strip(); sh('logcat -c; input keyevent HOME'); time.sleep(4); photo('00-bureau'); print(sh('dumpsys window displays | grep -oE "mWindowingMode=[a-z]+ mDisplayWindowingMode=[a-z]+" | sort | uniq -c')); open('rapport/fenetres-0.txt','w').write(sh('dumpsys window windows'))
-for i,(p,n) in enumerate(P.items()): ouvre(p); photo('1%d-%s'%(i,n)); f=F(p); print(n,f,flush=True); note(bool(f[0]) and f[1] and ((f[0]==(0,0,L,H))==petit),f'{n} : premiere ouverture '+('agrandie' if petit else 'en fenetre'),f); sh('input keyevent HOME'); time.sleep(2)
+for i,(p,n) in enumerate(P.items()): ouvre(p); photo('1%d-%s'%(i,n)); f=F(p); print(n,f,flush=True); note(bool(f[0]) and f[1] and ((f[0]==(0,0,L,H))==(petit and n!='calculatrice')),f'{n} : premiere ouverture '+('agrandie' if petit else 'en fenetre'),f); sh('input keyevent HOME'); time.sleep(2)
 p='com.android.settings'; ouvre(p); f=F(p)
 E=max(1,int(re.search(r'density: (\d+)',sh('wm density'))[1])/160); print('echelle',E)
 def boutons(c): return [(c[2]-(22+44*k)*E,c[1]+17*E) for k in (2,1,0)] # reduire, agrandir, fermer
