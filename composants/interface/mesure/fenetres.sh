@@ -34,7 +34,10 @@ def fen(p): # cadre et mode de la fenetre d'une application
     w=w[0]; c=re.search(r'mBounds=Rect\((-?\d+), (-?\d+) - (-?\d+), (-?\d+)\)',w); g=re.search(r' frame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]',w) or c; return (tuple(map(int,g.groups())) if g else None,'isVisible=true' in w,(re.search(r'mWindowingMode=(\w+)',w) or [0,'?'])[1])
 F=lambda p: fen(p) or (None,False,'?')
 P={'com.amaze.filemanager':'fichiers','com.android.settings':'parametres','com.android.deskclock':'horloge','com.android.calculator2':'calculatrice','org.eu.droid_ng.jellyfish':'navigateur','com.android.gallery3d':'galerie','com.android.documentsui':'documents','com.aurora.store':'aurora'}
-def ouvre(p): sh(f'monkey -p {p} -c android.intent.category.LAUNCHER 1'); time.sleep(6)
+LANCE={}
+def ouvre(p): # jamais monkey : lance par l'administrateur, il empile des montages dans le noyau
+    if p not in LANCE: LANCE[p]=sh(f'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {p} | tail -1').strip()
+    sh(f"am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -f 0x10200000 -n '{LANCE[p]}'"); time.sleep(6)
 open('m.sh','w').write('while :; do echo "== $(cat /proc/uptime)"; grep -E "MemFree|MemAvail|SwapFree|Shmem:|AnonPages|Slab:|Mapped" /proc/meminfo | tr -s " " | tr "\\n" " "; echo; ps -A -o RSS,PID,NAME | sort -rn | head -9; sleep 1; done > /data/local/tmp/m.txt\n')
 sp.run('adb -s 127.0.0.1:5555 push m.sh /data/local/tmp/m.sh',shell=True); sp.Popen(['adb','-s','127.0.0.1:5555','shell','nohup sh /data/local/tmp/m.sh >/dev/null 2>&1 &']); time.sleep(3)
 coeur0=sh('pidof system_server').strip(); sh('logcat -c; input keyevent HOME'); time.sleep(4); photo('00-bureau'); print(sh('dumpsys window displays | grep -oE "mWindowingMode=[a-z]+ mDisplayWindowingMode=[a-z]+" | sort | uniq -c')); open('rapport/fenetres-0.txt','w').write(sh('dumpsys window windows'))
