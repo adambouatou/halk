@@ -52,23 +52,11 @@ FENETRES = '''.class final Lcom/android/server/wm/HalkFenetres;
 
     iget v1, v0, Landroid/view/DisplayInfo;->logicalWidth:I
 
-    mul-int/lit16 v1, v1, 0xa0
-
-    iget v2, v0, Landroid/view/DisplayInfo;->logicalDensityDpi:I
-
-    div-int/2addr v1, v2
-
     const/16 v2, 0x400
 
     if-le v1, v2, :petit
 
     iget v1, v0, Landroid/view/DisplayInfo;->logicalHeight:I
-
-    mul-int/lit16 v1, v1, 0xa0
-
-    iget v2, v0, Landroid/view/DisplayInfo;->logicalDensityDpi:I
-
-    div-int/2addr v1, v2
 
     const/16 v2, 0x258
 
@@ -140,7 +128,23 @@ FENETRES = '''.class final Lcom/android/server/wm/HalkFenetres;
 
     if-nez p2, :non
 
-    if-nez p3, :non
+    iget v0, p0, Landroid/content/pm/ActivityInfo;->screenOrientation:I
+
+    const/4 v1, 0x1
+
+    if-eq v0, v1, :non
+
+    const/4 v1, 0x7
+
+    if-eq v0, v1, :non
+
+    const/16 v1, 0x9
+
+    if-eq v0, v1, :non
+
+    const/16 v1, 0xc
+
+    if-eq v0, v1, :non
 
     invoke-virtual {p0}, Landroid/content/pm/ActivityInfo;->getMaxAspectRatio()F
 

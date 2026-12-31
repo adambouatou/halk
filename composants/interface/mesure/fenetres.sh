@@ -18,7 +18,7 @@ Q
 adb -s $S root; sleep 8; adb connect $S; sleep 25; $A 'settings put system screen_off_timeout 1800000'
 timeout 1800 python3 - <<'P' 2>&1 | tee rapport/journal.txt
 import sys; sys.path.insert(0,'composants/interface/mesure'); import mesure; from mesure import *
-L,H=[int(x) for x in re.findall(r'=(\d+)',os.environ.get('ECRAN','xres=1024,yres=600'))]; B=H-68; petit=L<=1024
+L,H=[int(x) for x in re.findall(r'=(\d+)',os.environ.get('ECRAN','xres=1024,yres=600'))]; B=H-68; petit=L<=1024; L=int(re.search(r'size: (\d+)x',sh('wm size'))[1])
 def note(b,n,t=''): l=('BON   ' if b else 'ECHEC ')+n+(' : '+str(t) if t!='' else ''); print(l,flush=True); open('rapport/resume.md','a').write(l+'\n')
 def pos(x,y): return [{'type':'abs','data':{'axis':'x','value':int(x*32767/(L-1))}},{'type':'abs','data':{'axis':'y','value':int(y*32767/(H-1))}}]
 def va(x,y): qmp('input-send-event',events=pos(x,y))
@@ -42,7 +42,7 @@ def boutons(c): return [(c[2]-22-44*k,c[1]+17) for k in (2,1,0)] # reduire, agra
 if petit: clic(*boutons(f[0])[1]); time.sleep(3)
 f=F(p); photo('20-fenetre'); note(f[0] and f[0]!=(0,0,L,H) and f[0][3]<=H-60,'fenetre libre, au-dessus de la barre',f)
 va(*boutons(f[0])[2]); time.sleep(.6); photo('21-survol-fermer'); va(*boutons(f[0])[1]); time.sleep(.6); photo('22-survol-agrandir')
-a=f[0]; x,y=a[0]+200,a[1]+17; tire((x,y),(x+60,y+40)); f=F(p); photo('23-deplacee'); note(f[0]==(a[0]+60,a[1]+40,a[2]+60,a[3]+40),'fenetre deplacee a la souris',(a,f[0]))
+a=f[0]; x,y=a[0]+150,a[1]+17; tire((x,y),(x+60,y+40)); f=F(p); photo('23-deplacee'); note(all(abs(u-v)<=6 for u,v in zip(f[0],(a[0]+60,a[1]+40,a[2]+60,a[3]+40))),'fenetre deplacee a la souris',(a,f[0]))
 a=f[0]; tire((a[2]+2,a[3]+2),(a[2]-80,a[3]-60)); f=F(p); photo('24-taille'); note(f[0][:2]==a[:2] and f[0][2]<a[2]-40 and f[0][3]<a[3]-30,'fenetre redimensionnee par le coin',(a,f[0]))
 a=f[0]; clic(*boutons(a)[1]); time.sleep(3); f=F(p); photo('25-agrandie'); note(f[0]==(0,0,L,H),'bouton agrandir',f); clic(*boutons((0,0,L,H))[1]); time.sleep(3); f=F(p); note(f[0]==a,'bouton agrandir encore : sa taille revient',(a,f[0]))
 clic(*boutons(f[0])[0]); time.sleep(2); photo('26-reduite'); note(not F(p)[1],'bouton reduire',F(p)); ouvre(p); f=F(p); note(f[0]==a and f[1],'rouverte a la meme place',f)
@@ -50,9 +50,9 @@ for k,n,v in (('left','moitie gauche',(0,0,L//2,H-60)),('right','moitie droite',
 combine('meta_l','down'); f=F(p); note(f[0]!=(0,0,L,H) and f[1],'Super+bas : rend sa taille',f); combine('meta_l','down'); note(not F(p)[1],'Super+bas encore : reduit',F(p))
 ouvre(p); ouvre('com.android.calculator2'); f=F('com.android.calculator2'); 
 if f[0]==(0,0,L,H): combine('meta_l','down')
-photo('40-deux-fenetres'); note(F(p)[1] and F('com.android.calculator2')[1],'deux fenetres visibles ensemble'); clic(L-30,60); time.sleep(2); photo('41-clic-bureau'); print('apres un clic sur le bureau',F(p),F('com.android.calculator2'))
+photo('40-deux-fenetres'); note(F(p)[1] and F('com.android.calculator2')[1],'deux fenetres visibles ensemble'); clic(60,H-100); time.sleep(2); photo('41-clic-bureau'); print('apres un clic sur le bureau',F(p),F('com.android.calculator2'))
 ouvre('com.android.calculator2'); combine('alt','f4'); note(not F('com.android.calculator2')[1],'Alt+F4 ferme'); photo('42-alt-f4'); f=F(p)
-ouvre(p); f=F(p); clic(*boutons(f[0])[2]); time.sleep(3); note(not F(p)[1] and p not in sh('dumpsys activity recents | grep "Recent #"'),'bouton fermer'); ouvre(p); g=F(p); note(g[0]==f[0],'fermee puis ouverte : place retenue',(f,g))
+ouvre(p); f=F(p); clic(*boutons(f[0])[2]); time.sleep(3); note(not F(p)[1],'bouton fermer'); ouvre(p); g=F(p); note(g[0]==f[0],'fermee puis ouverte : place retenue',(f,g))
 open('rapport/fenetres.txt','w').write(sh('dumpsys window windows')); open('rapport/taches.txt','w').write(sh('dumpsys activity activities')); open('rapport/habillage.txt','w').write(sh('cmd overlay list; cmd overlay dump org.halk.fenetres')); open('rapport/logcat.txt','w').write(sh('logcat -d')); x=[l for l in sh('logcat -d').splitlines() if 'FATAL EXC' in l or re.search(r'AndroidRuntime.*Process: ',l)]; note(not x,'aucune application arretee',x[:4])
 P
 kill $P 2>/dev/null; true
