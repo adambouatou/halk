@@ -12,7 +12,9 @@ B=$(ls -d ${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools/3*/ | sort -V 
 echo '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="essai.simple" android:versionCode="1"><uses-sdk android:minSdkVersion="32" android:targetSdkVersion="32"/><application android:hasCode="false" android:debuggable="true"/></manifest>' > $W/m.xml; "$B/aapt2" link --manifest $W/m.xml -I $J -o $W/a.apk; "$B/zipalign" -f 4 $W/a.apk $W/z.apk; keytool -genkeypair -keystore $W/k -storepass essaiessai -alias a -keyalg RSA -dname CN=essai >/dev/null 2>&1; "$B/apksigner" sign --ks $W/k --ks-pass pass:essaiessai $W/z.apk; adb -s $S install $W/z.apk
 timeout 1800 python3 - <<'P' 2>&1 | tee rapport/journal.txt
 import sys; sys.path.insert(0,'composants/interface/mesure'); from mesure import *
-def note(b,n,t=''): l=('BON   ' if b else 'ECHEC ')+n+(' : '+str(t) if t!='' else ''); print(l,flush=True); open('rapport/resume.md','a').write(l+'\n')
+def note(b,n,t=''):
+    if 'vivant' in globals() and not n.startswith('Eteindre') and not vivant(): b=False; t='la machine ne repond pas'
+    l=('BON   ' if b else 'ECHEC ')+n+(' : '+str(t) if t!='' else ''); print(l,flush=True); open('rapport/resume.md','a').write(l+'\n')
 def image(): qmp('screendump',filename='v.ppm'); d=open('v.ppm','rb').read(); return d[-1024*HAUT*3:]
 def zone(d,x0,y0,x1,y1): return b''.join(d[(y*1024+x0)*3:(y*1024+x1)*3] for y in range(y0,y1,4))
 def delai(z,geste): # temps entre la touche et la premiere image changee a l'ecran
@@ -33,7 +35,12 @@ def dort(n,s=40): # vraie mise en veille : la machine virtuelle elle-meme est su
     if v!='suspended': trace('bloque'); photo('bloque')
     for _ in range(10):
         if eveil()=='Awake': break
-        sp.run(['adb','connect','127.0.0.1:5555'],capture_output=True); time.sleep(3)
+        vivant()
+def vivant():
+    for _ in range(12):
+        if sh('echo vivant',8).strip()=='vivant': return True
+        sp.run('adb disconnect 127.0.0.1:5555; adb connect 127.0.0.1:5555',shell=True,capture_output=True); time.sleep(3)
+    return False
 def trace(n): open('rapport/logcat-'+n+'.txt','w').write(sh('logcat -d -b all | tail -6000'))
 VOL=(364,470,660,516); EXT=(264,150,760,450); X={'eteindre':338,'redemarrer':454,'veille':570,'verrouiller':686}
 def menu():
@@ -59,15 +66,15 @@ menu(); clic(X['veille'],292); dort('Veille au clic'); sh('input keyevent WAKEUP
 trace('veille'); sh('locksettings set-pin 1357'); menu(); clic(X['verrouiller'],292); dort('Verrouiller'); sh('input keyevent WAKEUP'); time.sleep(4); note(verrou(),'l ecran est verrouille'); photo('verrouille'); vide()
 touche('volumeup'); time.sleep(1); photo('verrouille-volume'); note(not halk(),'verrouille : volume laisse a Android',halk()); time.sleep(4); menu(); photo('verrouille-extinction'); note(not halk(),'verrouille : menu laisse a Android',halk()); note(not [x for x in w() if 'ctionsDialog' in x],'verrouille : menu ferme, regle d Android gardee'); note(verrou(),'verrouille : toujours verrouille'); sh('input keyevent BACK'); time.sleep(1)
 # une application ordinaire ne peut pas demander ces panneaux : sans le droit du systeme, la demande est refusee
-sh('input keyevent WAKEUP; wm dismiss-keyguard'); time.sleep(2); sh('input text 1357; input keyevent ENTER'); time.sleep(4); note(not verrou(),'deverrouille par le code'); sh('locksettings clear --old 1357'); time.sleep(2); sh('settings get global adb_enabled'); vide(); r=sh('run-as essai.simple am broadcast -a org.halk.EXTINCTION -p org.halk.shell 2>&1'); time.sleep(2); note('completed' in r and not halk(),'demande sans le droit du systeme refusee',r[-160:].strip()); trace('refus')
+tape('spc'); time.sleep(2); photo('code'); [ (tape(c),time.sleep(.3)) for c in '1357' ]; tape('ret'); time.sleep(5); vivant(); photo('deverrouille'); note(not verrou(),'deverrouille par le code'); sh('locksettings clear --old 1357'); time.sleep(2); sh('settings get global adb_enabled'); vide(); r=sh('run-as essai.simple am broadcast -a org.halk.EXTINCTION -p org.halk.shell 2>&1'); time.sleep(2); note('completed' in r and not halk(),'demande sans le droit du systeme refusee',r[-160:].strip()); trace('refus')
 # secours : les panneaux d Android reviennent
-sh('halk-interface secours'); time.sleep(25); trace('secours'); photo('secours'); print('secours : coeur',sh('pidof system_server; getprop sys.boot_completed; uptime')); sh('input keyevent HOME'); time.sleep(5); menu(); photo('secours-extinction'); note(bool([x for x in w() if 'ctions' in x]),'secours : menu d Android',w()); sh('input keyevent BACK'); time.sleep(1); touche('volumeup'); time.sleep(1); photo('secours-volume'); trace('secours-2'); sh('halk-interface normal'); time.sleep(3); sh('input keyevent HOME'); time.sleep(15)
+sh('halk-interface secours'); time.sleep(25); vivant(); trace('secours'); photo('secours'); print('secours : coeur',sh('pidof system_server; getprop sys.boot_completed; uptime')); sh('input keyevent HOME'); time.sleep(5); menu(); photo('secours-extinction'); note(bool([x for x in w() if 'ctions' in x]),'secours : menu d Android',w()); sh('input keyevent BACK'); time.sleep(1); touche('volumeup'); time.sleep(1); photo('secours-volume'); trace('secours-2'); sh('halk-interface normal'); time.sleep(3); sh('input keyevent HOME'); time.sleep(15)
 menu(); note(halk()[-1:]==['OUVRE extinction'],'retour a HALK : son menu revient',halk()[-2:]); open('rapport/logcat.txt','w').write(sh('logcat -d'))
 def attend():
     for _ in range(60):
         time.sleep(4); sp.run(['adb','connect','127.0.0.1:5555'],capture_output=True)
         if sh('getprop sys.boot_completed',8).strip()=='1': return True
-n=sh('settings get global boot_count').strip(); clic(X['redemarrer'],292); time.sleep(12); b=attend(); time.sleep(25); m=sh('settings get global boot_count').strip(); note(b and m!=n,'Redemarrer',n+' puis '+m); photo('redemarre')
+n=sh('settings get global boot_count').strip(); clic(X['redemarrer'],292); time.sleep(12); b=attend(); vivant(); time.sleep(25); m=sh('settings get global boot_count').strip(); note(b and m!=n,'Redemarrer',n+' puis '+m); photo('redemarre')
 menu(); photo('extinction-apres-redemarrage'); clic(X['eteindre'],292); fin=time.time()
 while time.time()-fin<90 and os.path.exists('/proc/'+open('pid').read().strip()): time.sleep(1); 
 P
