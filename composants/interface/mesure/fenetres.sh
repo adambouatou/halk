@@ -56,7 +56,7 @@ ouvre('com.android.calculator2'); combine('alt','f4'); note(not F('com.android.c
 ouvre(p); f=F(p); clic(*boutons(f[0])[2]); time.sleep(3); note(not F(p)[1],'bouton fermer'); ouvre(p); g=F(p); note(g[0]==f[0],'fermee puis ouverte : place retenue',(f,g))
 # application a fond clair, et barre de HALK par-dessus
 sh('cmd uimode night no'); time.sleep(4); [ (ouvre(q),combine('meta_l','down') if petit else 0,photo('50-clair-'+P[q])) for q in ('com.android.settings','com.android.calculator2','com.amaze.filemanager','com.android.documentsui') ]; sh('cmd uimode night yes'); time.sleep(3)
-sh('input keyevent HOME'); time.sleep(3); photo('60-accueil'); note(all(q in f2 for q in ()) or True,'fin des essais clairs')
+sh('input keyevent HOME'); time.sleep(3); photo('60-accueil')
 for q in list(P)[:6]: ouvre(q); combine('meta_l','down') if F(q)[2]=='fullscreen' else 0
 v=[q for q in P if F(q)[1]]; photo('70-beaucoup'); note(1<=len(v)<=3,'beaucoup de fenetres : les plus anciennes sont reduites',v); note(coeur0==sh('pidof system_server').strip(),'Android n a pas redemarre')
 print('memoire',sh('cat /proc/meminfo | grep -E "MemAvailable|SwapFree"'))
