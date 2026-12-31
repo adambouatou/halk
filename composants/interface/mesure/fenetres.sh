@@ -76,3 +76,4 @@ print('memoire',sh('cat /proc/meminfo | grep -E "MemAvailable|SwapFree"'))
 open('rapport/memoire.txt','w').write(sh('cat /data/local/tmp/m.txt')); open('rapport/fenetres.txt','w').write(sh('dumpsys window windows')); open('rapport/taches.txt','w').write(sh('dumpsys activity activities')); open('rapport/habillage.txt','w').write(sh('cmd overlay list; cmd overlay dump org.halk.fenetres')); open('rapport/logcat.txt','w').write(sh('logcat -d')); x=[l for l in sh('logcat -d').splitlines() if 'FATAL EXC' in l or re.search(r'AndroidRuntime.*Process: ',l)]; note(not x,'aucune application arretee',x[:4])
 P
 kill $P 2>/dev/null; true
+# barre prevenue

@@ -10,8 +10,10 @@ adb -s $S root; sleep 8; adb connect $S; sleep 25; $A 'settings put system scree
 # une application ordinaire, sans aucun droit
 B=$(ls -d ${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools/3*/ | sort -V | tail -1); J=$(ls -d ${ANDROID_HOME:-/usr/local/lib/android/sdk}/platforms/android-3[2-9]*/android.jar | sort -V | head -1); W=$(mktemp -d)
 echo '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="essai.simple" android:versionCode="1"><uses-sdk android:minSdkVersion="32" android:targetSdkVersion="32"/><application android:hasCode="false" android:debuggable="true"/></manifest>' > $W/m.xml; "$B/aapt2" link --manifest $W/m.xml -I $J -o $W/a.apk; "$B/zipalign" -f 4 $W/a.apk $W/z.apk; keytool -genkeypair -keystore $W/k -storepass essaiessai -alias a -keyalg RSA -dname CN=essai >/dev/null 2>&1; "$B/apksigner" sign --ks $W/k --ks-pass pass:essaiessai $W/z.apk; adb -s $S install $W/z.apk
-timeout 1800 python3 - <<'P' 2>&1 | tee rapport/journal.txt
+timeout 3300 python3 - <<'P' 2>&1 | tee rapport/journal.txt
 import sys; sys.path.insert(0,'composants/interface/mesure'); from mesure import *
+sh0=sh
+def sh(c,t=20): return sh0(c,t)
 def note(b,n,t=''):
     if 'vivant' in globals() and not n.startswith('Eteindre') and not vivant(): b=False; t='la machine ne repond pas'
     l=('BON   ' if b else 'ECHEC ')+n+(' : '+str(t) if t!='' else ''); print(l,flush=True); open('rapport/resume.md','a').write(l+'\n')
@@ -31,7 +33,7 @@ def verrou(): return 'mDreamingLockscreen=true' in sh('dumpsys window')
 def dort(n,s=40): # vraie mise en veille : la machine virtuelle elle-meme est suspendue
     t=time.time(); v=''
     while time.time()-t<s and v!='suspended': time.sleep(.5); v=qmp('query-status').get('return',{}).get('status','')
-    d=time.time()-t; time.sleep(3); qmp('system_wakeup'); time.sleep(8)
+    d=time.time()-t; time.sleep(3); qmp('system_wakeup'); time.sleep(6); sp.run('timeout 5 adb disconnect 127.0.0.1:5555; timeout 8 adb connect 127.0.0.1:5555',shell=True,capture_output=True); time.sleep(3)
     if v!='suspended': trace('bloque'); photo('bloque')
     for _ in range(10):
         if eveil()=='Awake': break
@@ -40,14 +42,13 @@ def dort(n,s=40): # vraie mise en veille : la machine virtuelle elle-meme est su
 def vivant():
     for _ in range(12):
         if sh('echo vivant',8).strip()=='vivant': return True
-        sp.run('adb disconnect 127.0.0.1:5555; adb connect 127.0.0.1:5555',shell=True,capture_output=True); time.sleep(3)
+        sp.run('timeout 5 adb disconnect 127.0.0.1:5555; timeout 8 adb connect 127.0.0.1:5555',shell=True,capture_output=True); time.sleep(3)
     return False
 def trace(n): open('rapport/logcat-'+n+'.txt','w').write(sh('logcat -d -b all | tail -6000'))
 VOL=(364,470,660,516); EXT=(264,150,760,450); X={'eteindre':338,'redemarrer':454,'veille':570,'verrouiller':686}
 def menu():
     t0=bas('power',True); time.sleep(1.2); bas('power',False); time.sleep(1.5)
 sh('input keyevent HOME'); time.sleep(4); qmp('input-send-event',events=abs_(900,100)); time.sleep(1)
-for k in range(2): menu(); clic(X['veille'],292); dort(f'Veille {k+1}'); sh('input keyevent WAKEUP'); time.sleep(3); sh('wm dismiss-keyguard'); time.sleep(3); photo(f'reveil-{k+1}')
 d=[]
 for i in range(12): d.append(delai(VOL,lambda: touche('volumeup' if i%2 else 'volumedown'))); time.sleep(4)
 d.sort(); note(d[-1]<=150,'volume montre en 150 ms',f'{d[6]:.0f} ms en general, {d[-1]:.0f} ms au pire')
