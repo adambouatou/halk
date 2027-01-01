@@ -19,6 +19,7 @@ python3 $M/mesure.py rapide-super 3 super; python3 $M/mesure.py rapide-acces 5 r
 $A logcat -d > rapport/logcat-super.txt
 $A am start -W -a android.settings.SETTINGS >/dev/null; sleep 6; python3 $M/mesure.py rapide-parametres 10; $A input keyevent HOME; sleep 3
 $A 'dumpsys SurfaceFlinger' > rapport/sf-rapide.txt; note "$(grep -h 'halk-hwc :' rapport/sf-rapide.txt | head -1)"
+python3 $M/mesure.py rapide-fenetres 0 fenetres | tee -a rapport/resume.md
 sudo taskset -apc 0-1 $P > rapport/coeurs.txt; V=(); k=2; for t in $(grep -l "^CPU [0-9]" /proc/$P/task/*/comm); do t=${t%/comm}; t=${t##*/}; sudo taskset -pc $k $t >> rapport/coeurs.txt; V+=($k $t); k=$((k+1)); done
 # calcul identique avec un fil, puis avec deux : le ralentisseur est regle jusqu'a obtenir les durees d'un N450
 un(){ $A 't(){ date +%s%N | cut -c6-13; }; f(){ x=0; while [ $x -lt '$1' ]; do x=$((x+1)); done; }; s=$(t); for k in '$2'; do f & done; wait; e=$(t); echo $(( (1$e-1$s) ))' | tr -d '\r'; }
@@ -34,6 +35,7 @@ python3 $M/mesure.py n450-bureau 50
 $A "$T" > rapport/fils2.txt; python3 $M/fils.py rapport/fils1.txt rapport/fils2.txt | tee -a rapport/resume.md
 python3 $M/mesure.py n450-super 40 super; python3 $M/mesure.py n450-acces 40 rapide; python3 $M/mesure.py n450-notifs 40 notifs; python3 $M/mesure.py n450-heure 40 heure
 python3 $M/mesure.py n450-recherche 0 frappe
+python3 $M/mesure.py n450-fenetres 0 fenetres | tee -a rapport/resume.md; $A 'dumpsys gfxinfo com.android.calculator2; dumpsys gfxinfo com.android.settings' > rapport/fenetres-dessin.txt; tail -200 images.txt > rapport/images-fenetres.txt
 timeout 90 adb -s 127.0.0.1:5555 shell am start -W -a android.settings.SETTINGS >/dev/null; sleep 25; python3 $M/mesure.py n450-parametres 50
 python3 $M/mesure.py n450-souris 30 souris
 python3 $M/mesure.py n450-repos 10 clic 8

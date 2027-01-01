@@ -525,6 +525,8 @@ if nom == 'services.jar':
     return-void
 .end method
 """.replace('@W@', W); open(f, 'w').write(t); faits.add(f[len(D) + 1:].split('/')[0]); print('corrige :', w, 'protection au demarrage', file=sys.stderr)
+    # touches de son : Android attendait 150 ms une seconde touche avant d'agir. Elles agissent tout de suite ; les combinaisons avec le bouton d'alimentation marchent toujours
+    corrige('com/android/server/policy/KeyCombinationManager', '.method getKeyInterceptTimeout(I)J', lambda m: un(m, '    .locals 5\n', '    .locals 5\n\n    const/16 v0, 0x18\n\n    if-eq p1, v0, :halk\n\n    const/16 v0, 0x19\n\n    if-ne p1, v0, :suite\n\n    :halk\n    const-wide/16 v0, 0x0\n\n    return-wide v0\n\n    :suite\n'), lambda m: ':halk' in m)
     # fenetres : l'ecran accepte des fenetres libres ; sur un petit ecran une application s'ouvre agrandie la premiere fois, puis Android retient son etat ; une fenetre jamais reduite recoit une taille
     T = 'Lcom/android/server/wm/'; w = 'com/android/server/wm/'; H = T + 'HalkFenetres;'; fait = lambda m: 'Lcom/android/server/wm/HalkFenetres;' in m
     corrige(w + 'DisplayWindowSettings', '.method private getWindowingModeLocked(', lambda m: un(m, '    iget-boolean p1, p1, ' + T + 'WindowManagerService;->mIsPc:Z\n', '    const/4 p1, 0x1\n'), lambda m: 'mIsPc' not in m)
@@ -609,6 +611,13 @@ elif nom == 'Gallery2.apk':
     f = glob.glob(f'{D}/smali*/com/android/gallery3d/ui/GLRootView.smali')[0]; s = open(f).read(); assert '.super Landroid/opengl/GLSurfaceView;' in s
     if 'surfaceRedrawNeededAsync' not in s:
         open(f, 'w').write(s + '\n.method public surfaceRedrawNeededAsync(Landroid/view/SurfaceHolder;Ljava/lang/Runnable;)V\n    .locals 0\n\n    invoke-virtual {p0}, Lcom/android/gallery3d/ui/GLRootView;->requestRender()V\n\n    invoke-interface {p2}, Ljava/lang/Runnable;->run()V\n\n    return-void\n.end method\n'); faits.add(f[len(D) + 1:].split('/')[0])
+    # coins du bas arrondis en fenetre : image avec transparence, coins effaces apres chaque dessin (org.halk.fenetres.Coins)
+    G = 'com/android/gallery3d/ui/GLRootView'; halk = lambda m: 'Lorg/halk/fenetres/Coins;' in m
+    def naissance(m):
+        m = un(m, '    const/16 v3, 0x8\n\n    const/4 v4, 0x0\n', '    const/16 v3, 0x8\n\n    const/16 v4, 0x8\n')
+        return un(m, '\n    return-void\n', '\n    invoke-static {p0}, Lorg/halk/fenetres/Coins;->format(Landroid/opengl/GLSurfaceView;)V\n\n    return-void\n')
+    corrige(G, '.method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V', naissance, halk)
+    corrige(G, '.method public onDrawFrame(', lambda m: un(m, 'GL10;)V\n    :try_end_0\n', 'GL10;)V\n\n    invoke-static {p0}, Lorg/halk/fenetres/Coins;->coupe(Landroid/opengl/GLSurfaceView;)V\n    :try_end_0\n'), halk)
     # photo regardee : plein ecran entier, barre des taches comprise ; un clic la fait revenir
     corrige('com/android/gallery3d/ui/GLRootView', '.method public setLightsOutMode(Z)V', lambda m: un(m, '    const/16 v0, 0x105\n', '    const/16 v0, 0xb07\n'), lambda m: '0xb07' in m)
     # la barre d'outils des photos (partager, supprimer...) n'apparaissait jamais sur un ordinateur sans ecran tactile

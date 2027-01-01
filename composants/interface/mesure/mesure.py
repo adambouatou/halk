@@ -87,7 +87,28 @@ def exigences():
 def secours():
     for i in range(3): sh('kill -9 $(pidof org.halk.shell)'); time.sleep(9)
     time.sleep(55); d=devant(); w=sh('dumpsys window windows | grep "Window #"'); a=len(re.findall(r'FATAL EXC',sh('logcat -d'))); print('secours : barre HALK retiree','BON' if 'HALK' not in w and 'StatusBar' in w else 'ECHEC '+w[-600:],'arrets',a); s=sh('getprop halk.interface.secours; cmd overlay list | grep cadre'); print('IG-14 accueil de secours apres trois arrets :','BON' if 'launcher3' in d else 'ECHEC',d,s.split()); photo('secours'); sh('halk-interface normal'); time.sleep(25); w=sh('dumpsys window windows | grep "Window #"'); print('retour : barre d origine retiree','BON' if 'Taskbar' not in w and 'Barre HALK' in w else 'ECHEC '+w[-600:]); print('retour a HALK :','BON' if devant()=='org.halk.shell' and sh('pidof org.halk.shell').strip() else 'ECHEC '+devant()); photo('retour')
-if __name__=='__main__' and sys.argv[3:4]==['exigences']: exigences()
+def fenetres(nom): # fluidite des fenetres : deplacement et changement de taille a la souris, image par image
+    e=lambda d:[{'type':'key','data':{'down':d,'key':{'type':'qcode','data':'meta_l'}}}]
+    def cadre(p):
+        w=re.search(r'\n  Window #\d+ Window\{\w+ u0 '+re.escape(p)+r'/.*?(?=\n  Window #|\Z)',sh('dumpsys window windows'),re.S); c=w and re.search(r'mBounds=Rect\((-?\d+), (-?\d+) - (-?\d+), (-?\d+)\)',w[0]); return [int(x) for x in c.groups()] if c else None
+    def tire(quoi,x,y,dx,dy,s=5):
+        sh('logcat -c'); qmp('input-send-event',events=abs_(x,y)); time.sleep(.3); qmp('input-send-event',events=bouton(True)); time.sleep(.1); t0=time.time(); n=0
+        import math
+        while time.time()-t0<s: a=(time.time()-t0)*2; qmp('input-send-event',events=abs_(int(x+dx*math.sin(a)),int(y+dy*math.sin(a*1.3)))); n+=1; time.sleep(max(0,t0+n/60-time.time()))
+        t1=time.time(); photo(nom+'-'+quoi); qmp('input-send-event',events=bouton(False)); time.sleep(4)
+        F=[(float(m[1]),l) for l in open('images.txt',errors='replace') for m in [re.search(r'@(\d+\.\d+):virtio_gpu_cmd_res_flush',l)] if m and t0+.3<float(m[1])<t1]
+        g=[m for m in (re.search(r'w (\d+), h (\d+)',l) for _,l in F) if m and int(m[1])*int(m[2])>40000]; v=sorted((b-a)*1000 for (a,_),(b,_) in zip(F,F[1:])) or [9999]
+        print(f'{nom}, {quoi} : {len(F)/(t1-t0-.3):.0f} images par seconde dont {len(g)/(t1-t0-.3):.0f} grandes, ecart median {v[len(v)//2]:.0f} ms, 95 % {v[int(len(v)*.95)]:.0f} ms, pire {v[-1]:.0f} ms',flush=True)
+    for p,c in (('com.android.settings','-a android.settings.SETTINGS'),('com.android.calculator2','-n com.android.calculator2/.Calculator')):
+        t=time.time(); o=sh('am start -W '+c,120); time.sleep(8); f=cadre(p)
+        if f and f[2]-f[0]>=1000: qmp('input-send-event',events=e(True)); time.sleep(.1); tape('down'); time.sleep(.1); qmp('input-send-event',events=e(False)); time.sleep(6); f=cadre(p)
+        print(nom,p,'ouverte en',(re.search(r'TotalTime: (\d+)',o) or [0,'?'])[1],'ms, cadre',f,flush=True)
+        if not f: continue
+        if 'settings' in p: tire('deplacement de '+p.split('.')[-1],f[0]+200,f[1]+17,90,40); f=cadre(p); tire('taille de '+p.split('.')[-1],f[2]+2,f[3]+2,60,40)
+        else: tire('deplacement de '+p.split('.')[-1],f[0]+60,f[1]+17,140,30)
+        sh('input keyevent HOME'); time.sleep(3)
+if __name__=='__main__' and sys.argv[3:4]==['fenetres']: fenetres(sys.argv[1])
+elif __name__=='__main__' and sys.argv[3:4]==['exigences']: exigences()
 elif __name__=='__main__' and sys.argv[3:4]==['secours']: secours()
 elif __name__=='__main__' and sys.argv[3:4]==['frappe']: frappe(sys.argv[1])
 elif __name__=='__main__' and sys.argv[3:4]==['fonctions']: fonctions()
