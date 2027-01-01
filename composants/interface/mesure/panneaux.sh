@@ -74,12 +74,12 @@ def attend():
     for _ in range(60):
         time.sleep(4); sp.run(['adb','connect','127.0.0.1:5555'],capture_output=True)
         if sh('getprop sys.boot_completed',8).strip()=='1': return True
-# vraies veilles, a la fin : le reseau de l'essai en souffre
-sh('setprop sleep.state mem'); time.sleep(2); tape('esc'); time.sleep(1)
-menu(); tape('right'); tape('right'); time.sleep(.3); photo('clavier'); tape('ret'); dort('Veille au clavier'); sh('input keyevent WAKEUP'); time.sleep(3); sh('wm dismiss-keyguard'); time.sleep(3)
-menu(); clic(X['veille'],292); dort('Veille au clic'); sh('input keyevent WAKEUP'); time.sleep(3); sh('wm dismiss-keyguard'); time.sleep(3)
 menu()
 n=sh('settings get global boot_count').strip(); clic(X['redemarrer'],292); time.sleep(12); b=attend(); vivant(); time.sleep(25); m=sh('settings get global boot_count').strip(); note(b and m!=n,'Redemarrer',n+' puis '+m); photo('redemarre')
+# vraies veilles, apres le redemarrage : Android retient le mode de veille de sa premiere demande, et l'essai l'avait coupee au debut
+menu(); tape('right'); tape('right'); time.sleep(.3); photo('clavier'); tape('ret'); dort('Veille au clavier'); sh('input keyevent WAKEUP'); time.sleep(3); sh('wm dismiss-keyguard'); time.sleep(3)
+menu(); clic(X['veille'],292); dort('Veille au clic'); sh('input keyevent WAKEUP'); time.sleep(3); sh('wm dismiss-keyguard'); time.sleep(3)
+vivant()
 menu(); photo('extinction-apres-redemarrage'); clic(X['eteindre'],292); fin=time.time()
 while time.time()-fin<90 and os.path.exists('/proc/'+open('pid').read().strip()): time.sleep(1); 
 P
