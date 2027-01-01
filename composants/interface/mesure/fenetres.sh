@@ -67,6 +67,7 @@ mem=lambda n: open('rapport/meminfo-'+n+'.txt','w').write(sh('cat /proc/meminfo;
 # chaque application change de taille et de theme plusieurs fois : aucune ne doit s'arreter
 for q in P:
     a=len(arrets()); ouvre(q)
+    combine('meta_l','left'); time.sleep(2); photo('45-moitie-'+P[q])
     for k in range(3): [combine('meta_l',c) for c in ('left','right','up','down')]
     for k in range(2): sh('cmd uimode night no'); time.sleep(3); sh('cmd uimode night yes'); time.sleep(3)
     note(len(arrets())==a,f'{P[q]} : 12 changements de taille, 4 de theme',arrets()[a:]); sh('input keyevent HOME'); time.sleep(1)
