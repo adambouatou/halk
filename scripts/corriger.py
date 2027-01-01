@@ -588,7 +588,12 @@ elif nom == 'Jellyfish.apk':
     # page qui se recharge pendant un clic : le navigateur designait un element deja retire et s'arretait
     e = '    :cond_0\n    add-int/lit8 p1, p1, -0x1\n'
     corrige('androidx/swiperefreshlayout/widget/SwipeRefreshLayout', '.method public final getChildDrawingOrder(II)I', lambda m: un(m, e, '    :cond_0\n    if-lt v0, p1, :halk\n\n    return p2\n\n    :halk\n    add-int/lit8 p1, p1, -0x1\n'), lambda m: 'if-lt v0, p1' in m)
+    # chemin du dossier, en haut : des clics rapides pendant son animation arretaient l'application. Il change maintenant sans animation
+    a = '    invoke-virtual {p0, p1}, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$LayoutManager;)V\n'
+    corrige('com/android/documentsui/HorizontalBreadcrumb', '.method public setup(', lambda m: un(m, a, a + '\n    const/4 p1, 0x0\n\n    invoke-virtual {p0, p1}, Landroidx/recyclerview/widget/RecyclerView;->setItemAnimator(Landroidx/recyclerview/widget/RecyclerView$ItemAnimator;)V\n'), lambda m: 'setItemAnimator' in m)
 elif nom == 'Settings.apk':
+    # page Batterie : l'historique est garde par une application de Google absente de HALK. Android s'arretait en la cherchant
+    corrige('com/google/android/settings/fuelgauge/DatabaseUtils', '.method static isContentProviderEnabled(', lambda m: un(m, '    .locals 3\n', '    .locals 3\n\n    const/4 v0, 0x0\n\n    return v0\n\n    # halk\n'), lambda m: '# halk' in m or 'return v0\n' in m[:200])
     # pages Batterie et Urgence : elles demandent des applications absentes de HALK
     a = '    invoke-virtual {v1, v0, v2, p0}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V\n'
     corrige('com/android/settings/fuelgauge/PowerUsageAdvanced', '.method public onResume()V', lambda m: un(m, a, '    :halk_a\n' + a + '    :halk_b\n    .catch Ljava/lang/SecurityException; {:halk_a .. :halk_b} :halk_c\n\n    goto :cond_0\n\n    :halk_c\n    move-exception v0\n'), lambda m: 'SecurityException' in m)

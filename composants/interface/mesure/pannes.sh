@@ -39,6 +39,8 @@ def video():
     sh('logcat -c'); ouvre('video','video/mp4','.app.MovieActivity'); time.sleep(8); photo('video-1'); time.sleep(1.5); photo('video-2'); d=sp.run('compare -metric AE rapport/video-1.png rapport/video-2.png null: 2>&1',shell=True,capture_output=True,text=True).stdout; l=sh('logcat -d'); note('gralloc-mapper' not in l and 'MediaPlayer: Error' not in l and float((re.findall(r'[\d.e+]+',d) or ['0'])[0])>5000,'video : elle se lit et bouge',d[:30])
 video(); time.sleep(3); note(not barre(),'video : barre effacee'); photo('video-plein-ecran'); clic(500,300); time.sleep(1.2); note(barre(),'video : un clic ramene la barre'); photo('video-clic'); time.sleep(7); note(not barre(),'video : la barre repart seule'); sh('input keyevent HOME'); time.sleep(3); note(barre(),'retour au bureau apres la video'); photo('fin')
 # page d'une application dans Parametres, selection a la souris dans un dossier vide, retouche d'une photo
+essai('page Batterie',lambda: sh('am start -W -a android.intent.action.POWER_USAGE_SUMMARY'))
+essai('utilisation de la batterie',lambda: sh('am start -W -n com.android.settings/.SubSettings -e :settings:show_fragment com.android.settings.fuelgauge.PowerUsageAdvanced'))
 essai('page d une application, ligne Batterie',lambda: sh('am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:com.android.deskclock'))
 def vide():
     sh('mkdir -p /sdcard/Vide'); sh('am start -W -a android.intent.action.VIEW -d content://com.android.externalstorage.documents/document/primary%3AVide -t vnd.android.document/directory -n com.android.documentsui/.files.FilesActivity'); time.sleep(5); b=lambda d:[{'type':'btn','data':{'button':'left','down':d}}]
