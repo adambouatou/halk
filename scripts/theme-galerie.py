@@ -11,5 +11,9 @@ def places(d, parent): # style de deux valeurs dont le parent est « parent »
 def change(d):
     s, a = places(d, SANS), places(d, AVEC); assert len(s) == 1 and len(a) == 1 and s[0][1] == a[0][1], (s, a) # meme nom de style des deux cotes
     i = s[0][0]; return d[:i] + struct.pack('<I', AVEC) + d[i+4:]
+# Documents : son fond de nuit n'est pas ouvert aux habillages ; il prend directement la couleur de HALK
+GRIS, NUIT = struct.pack('<HBBI', 8, 0, 0x1c, 0xff202124), struct.pack('<HBBI', 8, 0, 0x1c, 0xff181b28)
+def documents(d): assert GRIS in d; return d.replace(GRIS, NUIT)
+if __name__ == '__main__' and sys.argv[1] == 'documents': sys.exit(1 if GRIS in zipfile.ZipFile(sys.argv[2]).read('resources.arsc') else 0)
 if __name__ == '__main__':
     d = zipfile.ZipFile(sys.argv[2]).read('resources.arsc'); assert places(d, AVEC); sys.exit(1 if places(d, SANS) else 0)

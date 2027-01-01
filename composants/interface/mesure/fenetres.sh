@@ -62,7 +62,7 @@ ouvre(p); ouvre('com.android.calculator2'); f=F('com.android.calculator2');
 if f[0]==(0,0,L,H): combine('meta_l','down')
 photo('40-deux-fenetres'); note(F(p)[1] and F('com.android.calculator2')[1],'deux fenetres visibles ensemble'); clic(60,H-100); time.sleep(2); photo('41-clic-bureau'); print('apres un clic sur le bureau',F(p),F('com.android.calculator2'))
 ouvre('com.android.calculator2'); combine('alt','f4'); note(not F('com.android.calculator2')[1],'Alt+F4 ferme'); photo('42-alt-f4'); f=F(p)
-ouvre(p); f=F(p); clic(*boutons(f[0])[2]); time.sleep(3); note(not F(p)[1],'bouton fermer'); ouvre(p); g=F(p); note(g[0]==f[0],'fermee puis ouverte : place retenue',(f,g))
+ouvre(p); f=F(p); open('rapport/avant-fermer.txt','w').write(sh('dumpsys activity activities')); clic(*boutons(f[0])[2]); time.sleep(3); note(not F(p)[1],'bouton fermer'); open('rapport/apres-fermer.txt','w').write(sh('dumpsys activity activities')); ouvre(p); g=F(p); note(g[0]==f[0],'fermee puis ouverte : place retenue',(f,g))
 mem=lambda n: open('rapport/meminfo-'+n+'.txt','w').write(sh('cat /proc/meminfo; dumpsys meminfo -c; dumpsys SurfaceFlinger | grep -A200 "GraphicBufferAllocator\|Total allocated"; ls -l /proc/$(pidof surfaceflinger)/fd | wc -l; ls -l /proc/$(pgrep -f graphics.composer)/fd | wc -l; cat /d/dma_buf/bufinfo | tail -3',120)); mem('avant-clair')
 # chaque application change de taille et de theme plusieurs fois : aucune ne doit s'arreter
 for q in P:

@@ -4,7 +4,7 @@ set -euo pipefail; cd "$(dirname "$0")/.."; A=${1:-arbre}; S=${ANDROID_HOME:-/us
 curl -fsSL --retry 5 -o "$W/apktool.jar" https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar; echo "7956eb04194300ce0d0a84ad18771eebc94b89fb8d1ddcce8ea4c056818646f4  $W/apktool.jar" | sha256sum -c -
 for n in services.jar SystemUI.apk DocumentsUI.apk Settings.apk Gallery2.apk Jellyfish.apk DeskClock.apk; do f=$(sudo find "$A/system" -name $n -type f); [ "$(echo "$f" | wc -w)" = 1 ]; X="$W/$n.d"; mkdir "$X"; sudo cp "$f" "$X/$n"; sudo chown "$USER" "$X/$n"; chmod u+rw "$X/$n"
   [ $n = services.jar ] || c="$("$B/apksigner" verify --print-certs --min-sdk-version 32 "$X/$n" | grep -oE 'certificate SHA-256 digest: [0-9a-f]+' | head -1 | awk '{print $NF}')"
-  java -Xmx4g -jar "$W/apktool.jar" d -r -q -api 32 "$X/$n" -o "$X/d"; python3 scripts/corriger.py $n "$X/d" > "$X/faits"; [ $n != Gallery2.apk ] || python3 scripts/theme-galerie.py verifie "$X/$n" || echo ressources >> "$X/faits"; [ -s "$X/faits" ] || { echo "$n : deja corrige"; continue; }
+  java -Xmx4g -jar "$W/apktool.jar" d -r -q -api 32 "$X/$n" -o "$X/d"; python3 scripts/corriger.py $n "$X/d" > "$X/faits"; [ $n != Gallery2.apk ] || python3 scripts/theme-galerie.py verifie "$X/$n" || echo ressources >> "$X/faits"; [ $n != DocumentsUI.apk ] || python3 scripts/theme-galerie.py documents "$X/$n" || echo ressources >> "$X/faits"; [ -s "$X/faits" ] || { echo "$n : deja corrige"; continue; }
   java -Xmx4g -jar "$W/apktool.jar" b -q -api 32 "$X/d" -o "$X/n"; python3 - "$X/$n" "$X/n" "$X/faits" "$X/r" <<'P'
 import sys, zipfile
 o, n, faits, r = sys.argv[1:]; N = zipfile.ZipFile(n); O = zipfile.ZipFile(o)
@@ -14,7 +14,7 @@ with zipfile.ZipFile(r, 'w') as R:
     for i in O.infolist():
         d = O.read(i); j = zipfile.ZipInfo(i.filename, i.date_time); j.compress_type = i.compress_type; j.external_attr = i.external_attr
         if i.filename in dex: v = N.read(i.filename); assert v != d; print('   ', i.filename, d[:8], '->', v[:8], len(d), '->', len(v)); d = v; dex.discard(i.filename)
-        if i.filename == 'resources.arsc' and 'ressources' in L: d = T.change(d)
+        if i.filename == 'resources.arsc' and 'ressources' in L: d = T.documents(d) if 'DocumentsUI' in o else T.change(d)
         R.writestr(j, d)
 assert not dex, dex
 P
