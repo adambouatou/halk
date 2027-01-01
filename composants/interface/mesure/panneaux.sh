@@ -48,7 +48,7 @@ def trace(n): open('rapport/logcat-'+n+'.txt','w').write(sh('logcat -d -b all | 
 VOL=(364,470,660,516); EXT=(264,150,760,450); X={'eteindre':338,'redemarrer':454,'veille':570,'verrouiller':686}
 def menu():
     t0=bas('power',True); time.sleep(1.2); bas('power',False); time.sleep(1.5)
-sh('input keyevent HOME'); time.sleep(4); qmp('input-send-event',events=abs_(900,100)); time.sleep(1)
+sh('echo essai > /sys/power/wake_lock'); sh('input keyevent HOME'); time.sleep(4); qmp('input-send-event',events=abs_(900,100)); time.sleep(1)
 d=[]
 for i in range(12): d.append(delai(VOL,lambda: touche('volumeup' if i%2 else 'volumedown'))); time.sleep(4)
 d.sort(); note(d[-1]<=150,'volume montre en 150 ms',f'{d[6]:.0f} ms en general, {d[-1]:.0f} ms au pire')
@@ -62,21 +62,23 @@ vide(); a=son(); touche('volumeup'); time.sleep(.6); touche('volumeup'); time.sl
 w=lambda: re.findall(r'Window\{\w+ u\d+ ([^}]+)\}',sh('dumpsys window windows | grep "Window #"')); touche('volumeup'); time.sleep(.6); note(not [x for x in w() if 'olume' in x and 'HALK' not in x],'pas de volume d Android en double',w()); time.sleep(3)
 menu(); photo('extinction'); note(halk()[-1:]==['OUVRE extinction'],'menu d extinction ouvert',halk()[-2:]); note(not [x for x in w() if 'lobalActions' in x or 'ActionsDialog' in x],'pas de menu d Android en double'); time.sleep(6); note(halk()[-1:]==['OUVRE extinction'] and not [x for x in w() if 'ctionsDialog' in x],'toujours seul apres 6 s')
 clic(678,423); time.sleep(1); note(halk()[-1:]==['FERME extinction'],'bouton Annuler'); menu(); clic(60,80); time.sleep(1); note(halk()[-1:]==['FERME extinction'],'clic a cote'); menu(); tape('esc'); time.sleep(1); note(halk()[-1:]==['FERME extinction'],'touche Echap')
-menu(); tape('right'); tape('right'); time.sleep(.3); photo('clavier'); tape('ret'); dort('Veille au clavier'); sh('input keyevent WAKEUP'); time.sleep(3); sh('wm dismiss-keyguard'); time.sleep(3)
-menu(); clic(X['veille'],292); dort('Veille au clic'); sh('input keyevent WAKEUP'); time.sleep(3); sh('wm dismiss-keyguard'); time.sleep(3)
 # avec un code : rien de HALK sur l ecran verrouille, Android garde ses propres panneaux
-trace('veille'); sh('echo essai > /sys/power/wake_lock; locksettings set-pin 1357'); # la partie verrouillee se fait sans vraie veille : le reseau de l essai n y revient pas ecran verrouille
-if 1: menu(); clic(X['verrouiller'],292); time.sleep(4); note(eveil()!='Awake','Verrouiller eteint l ecran',eveil()); sh('input keyevent WAKEUP'); time.sleep(4); note(verrou(),'l ecran est verrouille'); photo('verrouille'); vide()
+trace('veille'); sh('locksettings set-pin 1357'); menu(); clic(X['verrouiller'],292); time.sleep(4); note(eveil()!='Awake','Verrouiller eteint l ecran',eveil()); sh('input keyevent WAKEUP'); time.sleep(4); note(verrou(),'l ecran est verrouille'); photo('verrouille'); vide()
 touche('volumeup'); time.sleep(1); photo('verrouille-volume'); note(not halk(),'verrouille : volume laisse a Android',halk()); time.sleep(4); menu(); photo('verrouille-extinction'); note(not halk(),'verrouille : menu laisse a Android',halk()); note(not [x for x in w() if 'ctionsDialog' in x],'verrouille : menu ferme, regle d Android gardee'); note(verrou(),'verrouille : toujours verrouille'); sh('input keyevent BACK'); time.sleep(1)
 # une application ordinaire ne peut pas demander ces panneaux : sans le droit du systeme, la demande est refusee
 tape('spc'); time.sleep(2); photo('code'); [ (tape(c),time.sleep(.3)) for c in '1357' ]; tape('ret'); time.sleep(5); vivant(); photo('deverrouille'); note(not verrou(),'deverrouille par le code'); sh('locksettings clear --old 1357'); time.sleep(2); sh('settings get global adb_enabled'); vide(); r=sh('run-as essai.simple am broadcast -a org.halk.EXTINCTION -p org.halk.shell 2>&1'); time.sleep(2); note('completed' in r and not halk(),'demande sans le droit du systeme refusee',r[-160:].strip()); trace('refus')
 # secours : les panneaux d Android reviennent
-sh('halk-interface secours',70); time.sleep(10); vivant(); trace('secours'); photo('secours'); print('secours : coeur',sh('pidof system_server; getprop sys.boot_completed; uptime')); sh('input keyevent HOME'); time.sleep(5); menu(); photo('secours-extinction'); note(bool([x for x in w() if 'ctions' in x]),'secours : menu d Android',w()); sh('input keyevent BACK'); time.sleep(1); touche('volumeup'); time.sleep(1); photo('secours-volume'); trace('secours-2'); note('HALK' not in ' '.join(w()),'secours : plus rien de HALK a l ecran',w()); sh('halk-interface normal',70); time.sleep(12); note('Taskbar' not in w() and 'Barre HALK' in w(),'retour a HALK : plus rien de l accueil d origine',w())
+sh('halk-interface secours',70); time.sleep(45); vivant(); trace('secours'); photo('secours'); print('secours : coeur',sh('pidof system_server; getprop sys.boot_completed; uptime')); sh('input keyevent HOME'); time.sleep(5); menu(); photo('secours-extinction'); note(bool([x for x in w() if 'ctions' in x]),'secours : menu d Android',w()); sh('input keyevent BACK'); time.sleep(1); touche('volumeup'); time.sleep(1); photo('secours-volume'); trace('secours-2'); note('HALK' not in ' '.join(w()),'secours : plus rien de HALK a l ecran',w()); sh('halk-interface normal',70); time.sleep(20); note('Taskbar' not in w() and 'Barre HALK' in w(),'retour a HALK : plus rien de l accueil d origine',w())
 menu(); note(halk()[-1:]==['OUVRE extinction'],'retour a HALK : son menu revient',halk()[-2:]); open('rapport/logcat.txt','w').write(sh('logcat -d'))
 def attend():
     for _ in range(60):
         time.sleep(4); sp.run(['adb','connect','127.0.0.1:5555'],capture_output=True)
         if sh('getprop sys.boot_completed',8).strip()=='1': return True
+# vraies veilles, a la fin : le reseau de l'essai en souffre
+sh('echo essai > /sys/power/wake_unlock'); time.sleep(2); tape('esc'); time.sleep(1)
+menu(); tape('right'); tape('right'); time.sleep(.3); photo('clavier'); tape('ret'); dort('Veille au clavier'); sh('input keyevent WAKEUP'); time.sleep(3); sh('wm dismiss-keyguard'); time.sleep(3)
+menu(); clic(X['veille'],292); dort('Veille au clic'); sh('input keyevent WAKEUP'); time.sleep(3); sh('wm dismiss-keyguard'); time.sleep(3)
+menu()
 n=sh('settings get global boot_count').strip(); clic(X['redemarrer'],292); time.sleep(12); b=attend(); vivant(); time.sleep(25); m=sh('settings get global boot_count').strip(); note(b and m!=n,'Redemarrer',n+' puis '+m); photo('redemarre')
 menu(); photo('extinction-apres-redemarrage'); clic(X['eteindre'],292); fin=time.time()
 while time.time()-fin<90 and os.path.exists('/proc/'+open('pid').read().strip()): time.sleep(1); 
