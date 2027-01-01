@@ -525,6 +525,9 @@ if nom == 'services.jar':
     return-void
 .end method
 """.replace('@W@', W); open(f, 'w').write(t); faits.add(f[len(D) + 1:].split('/')[0]); print('corrige :', w, 'protection au demarrage', file=sys.stderr)
+    # hauteur de la barre d'etat d'Android (cachee par HALK) : Android la lisait parfois avant l'habillage de HALK et decalait les fenetres de 24 points. Relue a l'arrivee de cette barre
+    Q = 'Lcom/android/server/wm/DisplayPolicy;'
+    corrige('com/android/server/wm/DisplayPolicy', '.method addWindowLw(', lambda m: un(m, '    .locals 7\n', '    .locals 7\n\n    iget v0, p2, Landroid/view/WindowManager$LayoutParams;->type:I\n\n    const/16 v1, 0x7d0\n\n    if-ne v0, v1, :halk\n\n    invoke-direct {p0}, ' + Q + '->updateCurrentUserResources()V\n\n    invoke-virtual {p0}, ' + Q + '->onConfigurationChanged()V\n\n    :halk\n'), lambda m: ':halk' in m)
     # touches de son : Android attendait 150 ms une seconde touche avant d'agir. Elles agissent tout de suite ; les combinaisons avec le bouton d'alimentation marchent toujours
     corrige('com/android/server/policy/KeyCombinationManager', '.method getKeyInterceptTimeout(I)J', lambda m: un(m, '    .locals 5\n', '    .locals 5\n\n    const/16 v0, 0x18\n\n    if-eq p1, v0, :halk\n\n    const/16 v0, 0x19\n\n    if-ne p1, v0, :suite\n\n    :halk\n    const-wide/16 v0, 0x0\n\n    return-wide v0\n\n    :suite\n'), lambda m: ':halk' in m)
     # fenetres : l'ecran accepte des fenetres libres ; sur un petit ecran une application s'ouvre agrandie la premiere fois, puis Android retient son etat ; une fenetre jamais reduite recoit une taille

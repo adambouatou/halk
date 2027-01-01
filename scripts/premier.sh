@@ -35,7 +35,7 @@ sudo mount /dev/nbd1p2 e; D=e/HALK/data; sudo test -s $D/system/packages.xml
 # (asound.state : reglage du son d'une machine sans carte son, il doit etre fait sur l'ordinateur de l'utilisateur)
 for x in vendor/asound.state halk/asound.state.lock system/users/0/settings_ssaid.xml system/entropy.dat system/dropbox system/usagestats system/procstats system/graphicsstats system/netstats \
   system/batterystats.bin system/batterystats-daily.xml system/battery-history system/heapdump misc/keystore misc/gatekeeper misc/bluedroid misc/wifi misc/adb misc/logd misc/net misc/stats-data misc/stats-active-metric misc/stats-metadata \
-  misc/apexdata/com.android.wifi system_ce/0/recent_tasks system_ce/0/snapshots system/recent_tasks anr tombstones bootchart local/tmp; do
+  misc/apexdata/com.android.wifi system_ce/0/launch_params system_ce/0/recent_tasks system_ce/0/snapshots system/recent_tasks anr tombstones bootchart local/tmp; do
   if sudo test -d "$D/$x"; then sudo find "$D/$x" -mindepth 1 -delete; elif sudo test -e "$D/$x"; then sudo rm "$D/$x"; fi; done
 sudo cp $D/system/locksettings.db* t/; sudo python3 -c "import sqlite3; print('verrouillage :', sqlite3.connect('t/locksettings.db').execute('select name,user,length(value) from locksettings').fetchall())"
 sudo find $D/system/users/0 -name '*.fallback' -delete; sudo find $D/ssh $D/adb -type f | sed 's/^/a verifier : /'
