@@ -15,7 +15,7 @@ for c in ('','','id','getprop init.svc.zygote','logcat -d -b crash | tail -150',
         except socket.timeout: break
 Q
  (cd . && python3 -c "import sys; sys.path.insert(0,'composants/interface/mesure'); from mesure import *; photo('bloque')"); $A 'logcat -d' > rapport/logcat.txt; kill $P; exit 1; }
-adb -s $S root; sleep 8; adb connect $S; sleep 25; $A 'settings put system screen_off_timeout 1800000'
+adb -s $S root; sleep 8; adb connect $S; sleep 25; $A 'settings put system screen_off_timeout 1800000; for x in neutral accent; do cmd overlay disable --user 0 com.android.systemui:$x; done'; sleep 5
 timeout 1800 python3 - <<'P' 2>&1 | tee rapport/journal.txt
 import sys; sys.path.insert(0,'composants/interface/mesure'); import mesure; from mesure import *
 L,H=[int(x) for x in re.findall(r'=(\d+)',os.environ.get('ECRAN','xres=1024,yres=600'))]; B=H-68; petit=L<=1024; L=int(re.search(r'size: (\d+)x',sh('wm size'))[1])

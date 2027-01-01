@@ -544,6 +544,8 @@ if nom == 'services.jar':
     # une nouvelle fenetre decalee pour ne pas couvrir les autres ne doit pas passer sous la barre des taches
     b = '->adjustBoundsToAvoidConflict(Landroid/graphics/Rect;Ljava/util/List;Landroid/graphics/Rect;)V\n'
     def borne(m): m = un(m, '    .locals 3\n', '    .locals 4\n\n    move-object v3, p1\n'); return un(m, '\n    return-void\n', '\n    invoke-direct {p0, v3, p2}, ' + T + 'TaskLaunchParamsModifier;->adjustBoundsToFitInDisplayArea(' + T + 'TaskDisplayArea;Landroid/graphics/Rect;)V\n\n    return-void\n')
+    # seules les fenetres visibles comptent : une fenetre reduite ne deplace plus la place retenue d'une autre
+    corrige(w + 'TaskLaunchParamsModifier', '.method static synthetic lambda$adjustBoundsToAvoidConflictInDisplayArea$1(', lambda m: un(m, '    .locals 2\n', '    .locals 2\n\n    const/4 v0, 0x0\n\n    invoke-virtual {p1, v0}, ' + T + 'Task;->shouldBeVisible(' + T + 'ActivityRecord;)Z\n\n    move-result v0\n\n    if-nez v0, :halk\n\n    return-void\n\n    :halk\n'), lambda m: ':halk' in m)
     corrige(w + 'TaskLaunchParamsModifier', '.method private adjustBoundsToAvoidConflictInDisplayArea(', borne, lambda m: 'adjustBoundsToFit' in m)
     f = glob.glob(f'{D}/smali*/{w}TaskLaunchParamsModifier.smali')[0].replace('TaskLaunchParamsModifier', 'HalkFenetres')
     if any('smali' in x for x in faits): open(f, 'w').write(FENETRES)

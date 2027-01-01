@@ -12,11 +12,6 @@ if [ ! -e /data/halk/regle ]; then
   settings put global network_watchlist_enabled 0
   touch /data/halk/regle
 fi
-# couleurs de HALK : elles sont fixes, dans l'habillage du systeme. Le calcul d'Android (Monet, option 800) et son resultat sont retires
-if [ ! -e /data/halk/couleurs ]; then
-  settings put secure systemui/flags/800 '{"type":"boolean","value":false}'
-  for x in neutral accent; do cmd overlay disable --user 0 com.android.systemui:$x; done; touch /data/halk/couleurs
-fi
 # Hors essai automatique : ferme le port adb reseau, ouvert par defaut dans BlissOS
 if grep -q halk.essai=1 /proc/cmdline || grep -q HALK-ESSAI /sys/class/dmi/id/product_name; then
   setprop service.adb.listen_addrs tcp:5555; setprop ctl.restart adbd
