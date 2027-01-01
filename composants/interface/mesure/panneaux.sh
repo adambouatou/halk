@@ -87,3 +87,4 @@ sleep 1; kill -0 $P 2>/dev/null && note 'ECHEC Eteindre : la machine tourne enco
 # ordre des habillages
 # etape 2
 # sans attente
+# construction 53189855087

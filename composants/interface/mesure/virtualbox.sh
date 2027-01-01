@@ -2,7 +2,7 @@
 # Souris dans le vrai VirtualBox : integree (absolue) et ordinaire (relative)
 set -uo pipefail; cd "$(dirname "$0")/../../.."; mkdir -p rapport; R=$PWD/rapport
 note(){ echo "$*" | tee -a "$R/resume.md"; }
-RUN=53167712731; note "Image de l'execution $RUN"
+RUN=53189855087; note "Image de l'execution $RUN"
 sudo df -h / | tail -1; sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
 gh run download "$RUN" -n HALK-cle-USB -D tele && mv tele/HALK.img . || { note "ECHEC : telechargement de l'image"; exit 0; }
 bash scripts/image-essai.sh > "$R/image.txt" 2>&1 || { note 'ECHEC image'; tail -40 "$R/image.txt"; exit 1; }; sudo apt-get update -q >/dev/null; sudo apt-get install -y -q qemu-utils >/dev/null; mkdir -p vb; qemu-img convert -O vdi HALK.img vb/HALK.vdi; rm -f HALK.img
@@ -48,3 +48,4 @@ time.sleep(2); photo('clic-menu'); c.putMouseEventAbsolute(700,300,0,0,0); time.
 P
 VBoxManage controlvm $V poweroff; cp "$HOME/VirtualBox VMs/$V/Logs/VBox.log" "$R/"; sudo chmod -R a+r "$R"; exit 0
 # base 1er janvier
+# construction 53189855087
