@@ -26,7 +26,7 @@ public final class Titre extends DecorCaptionView {
     /** La barre elle-meme : fond Mica, icone, nom, trois boutons. */
     public static final class Barre extends FrameLayout {
         private final float e; private static Bitmap[] micas = new Bitmap[2]; private static Typeface police; private static Bitmap icone; private static String nom; private final Paint fond = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG), texte = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG), image = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG); private final Matrix place = new Matrix(); private final int[] ou = new int[2];
-        private float x0, y0; private boolean pris; private long clic; private float cx, cy;
+        private float x0, y0; private boolean pris; private long clic; private float cx, cy; static float sx = -1, sy = -1;
         public Barre(Context c, AttributeSet a) { super(c, a); e = echelle(c); setWillNotDraw(false); int l = Math.round(44 * e);
             bouton(FERMER, 0, l, "Fermer", "Close"); bouton(AGRANDIR, l, l, "Agrandir", "Maximize"); bouton(REDUIRE, 2 * l, l, "Réduire", "Minimize"); for (int i : new int[] {RETOUR, VIGNETTE}) { Muet m = new Muet(c); m.setId(i); addView(m, new LayoutParams(0, 0)); } }
         private void bouton(int id, int marge, int l, String f, String en) { Bouton b = new Bouton(getContext(), this, id); b.setId(id); b.setContentDescription("fr".equals(Locale.getDefault().getLanguage()) ? f : en); LayoutParams p = new LayoutParams(l, LayoutParams.MATCH_PARENT, Gravity.RIGHT); p.rightMargin = marge; addView(b, p); }
@@ -56,6 +56,9 @@ public final class Titre extends DecorCaptionView {
     static final class Bouton extends View { private final Barre b; private final int id; private final float e; private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), f = new Paint();
         Bouton(Context c, Barre b, int id) { super(c); this.b = b; this.id = id; e = echelle(c); setClickable(true); setFocusable(false); p.setStyle(Paint.Style.STROKE); p.setStrokeCap(Paint.Cap.ROUND); p.setStrokeJoin(Paint.Join.ROUND); }
         @Override public void setBackgroundResource(int r) { /* les images d'origine d'Android */ }
+        /** Apres un clic, la fenetre a pu bouger sous une souris immobile : pas de survol avant que la souris ne bouge vraiment. */
+        @Override public boolean onHoverEvent(MotionEvent m) { if (Math.hypot(m.getRawX() - Barre.sx, m.getRawY() - Barre.sy) < 2) { setHovered(false); return true; } Barre.sx = Barre.sy = -1; return super.onHoverEvent(m); }
+        @Override public boolean onTouchEvent(MotionEvent m) { if (m.getActionMasked() == MotionEvent.ACTION_UP) { Barre.sx = m.getRawX(); Barre.sy = m.getRawY(); setHovered(false); } return super.onTouchEvent(m); }
         @Override public void onHoverChanged(boolean h) { invalidate(); }
         @Override protected void drawableStateChanged() { super.drawableStateChanged(); invalidate(); }
         @Override public boolean performClick() { super.performClick(); Titre t = b.titre(); if (t != null) { if (id == FERMER) t.ferme(); else if (id == AGRANDIR) t.agrandit(); else t.reduit(); } return true; }

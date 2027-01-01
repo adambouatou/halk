@@ -537,6 +537,10 @@ if nom == 'services.jar':
     corrige(w + 'TaskLaunchParamsModifier', '.method private getDefaultFreeformSize(', lambda m: un(m, '    .locals 7\n', f'    .locals 7\n\n    invoke-static/range {{p1 .. p5}}, {H}->defaut({A};{T}TaskDisplayArea;{A}$WindowLayout;ILandroid/graphics/Rect;)Z\n\n    move-result v0\n\n    if-eqz v0, :halk\n\n    return-void\n\n    :halk\n'), fait)
     c = '    iget-object v0, p0, ' + T + 'Task;->mLastNonFullscreenBounds:Landroid/graphics/Rect;\n\n    if-eqz v0, :cond_1\n'
     corrige(w + 'Task', '.method private onConfigurationChangedInner(', lambda m: un(m, c, f'    invoke-static {{p0}}, {H}->taille({T}Task;)V\n\n' + c), fait)
+    # Android decalait chaque fenetre de la largeur de son ombre, puis la coupait a sa taille sans ombre : le bord droit et le bas des applications manquaient. Plus de decalage ici, plus de coupe dans SystemUI
+    corrige(w + 'Task', '.method getTaskOutset()I', lambda m: un(m, '    .locals 4\n', '    .locals 4\n\n    const/4 v0, 0x0\n\n    return v0\n    # halk\n'), lambda m: 'return v0\n' in m[:120])
+    # applications en forme de telephone (calculatrice) : plus toute la hauteur de l'ecran
+    corrige(w + 'TaskLaunchParamsModifier', '.method private getDefaultFreeformSize(', lambda m: un(m, '    :goto_6\n', '    :goto_6\n    mul-int/lit8 p2, p2, 0x54\n\n    div-int/lit8 p2, p2, 0x64\n\n'), lambda m: 'mul-int/lit8 p2, p2, 0x54' in m)
     f = glob.glob(f'{D}/smali*/{w}TaskLaunchParamsModifier.smali')[0].replace('TaskLaunchParamsModifier', 'HalkFenetres')
     if any('smali' in x for x in faits): open(f, 'w').write(FENETRES)
 elif nom == 'SystemUI.apk':
@@ -545,6 +549,14 @@ elif nom == 'SystemUI.apk':
     pont = lambda c, a: f'\n    iget-object v0, p0, {c}->mContext:Landroid/content/Context;\n\n    const-string v1, "{a}"\n\n    invoke-static {{v0, v1}}, Lorg/halk/Pont;->montre(Landroid/content/Context;Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-eqz v0, :halk\n'
     corrige('com/android/systemui/volume/VolumeDialogImpl', '.method private showH(I)V', lambda m: un(m, '    .locals 4\n', '    .locals 4\n' + pont(V, 'org.halk.VOLUME') + '\n    # sans cela, Android croit le volume cache et chaque pression ne fait que le montrer\n    iget-object v0, p0, ' + V + '->mController:Lcom/android/systemui/plugins/VolumeDialogController;\n\n    const/4 v1, 0x1\n\n    invoke-interface {v0, v1}, Lcom/android/systemui/plugins/VolumeDialogController;->notifyVisible(Z)V\n\n    return-void\n\n    :halk\n'), lambda m: 'Lorg/halk/Pont;' in m)
     corrige('com/android/systemui/globalactions/GlobalActionsImpl', '.method public showGlobalActions(' + M + ')V', lambda m: un(m, '    .locals 2\n', '    .locals 2\n\n    iget-boolean v0, p0, ' + G + '->mDisabled:Z\n\n    if-nez v0, :halk\n' + pont(G, 'org.halk.EXTINCTION') + '\n    invoke-interface {p1}, ' + M + '->onGlobalActionsShown()V\n\n    invoke-interface {p1}, ' + M + '->onGlobalActionsHidden()V\n\n    return-void\n\n    :halk\n'), lambda m: 'Lorg/halk/Pont;' in m)
+    # fenetres : ne plus les couper a leur taille, l'ombre et les bords ont besoin de la place
+    import re; k = 0
+    for f in glob.glob(f'{D}/smali*/com/android/wm/shell/freeform/*.smali'):
+        s = open(f).read(); c = re.compile(r'( *)(invoke-virtual \{[vp]\d+, [vp]\d+, ([vp]\d+), ([vp]\d+)\}, Landroid/view/SurfaceControl\$Transaction;->setWindowCrop\(Landroid/view/SurfaceControl;II\))')
+        for m in c.finditer(s): print('decoupe :', f[len(D):], s[max(0, m.start() - 900):m.end() + 400], file=sys.stderr); k += 1
+        n = c.sub(lambda m: f'{m[1]}const/4 {m[3]}, 0x0\n\n{m[1]}const/4 {m[4]}, 0x0\n\n{m[1]}{m[2]}' if f'const/4 {m[4]}, 0x0\n\n{m[1]}{m[2]}' not in s else m[0], s)
+        if n != s: open(f, 'w').write(n); faits.add(f[len(D) + 1:].split('/')[0])
+    assert k, 'decoupe des fenetres introuvable'
     f = glob.glob(f'{D}/smali*/com/android/systemui/volume/VolumeDialogImpl.smali')[0].split('/com/')[0] + '/org/halk/Pont.smali'
     if faits: import os; os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w').write(PONT)
 elif nom == 'DocumentsUI.apk':
