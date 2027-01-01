@@ -1,8 +1,9 @@
 #!/system/bin/sh
 # Interface HALK. materiel : dit ce que l'ordinateur possede, pour ne pas montrer de bouton inutile. secours : rend l'accueil et les barres d'origine d'Android.
-arrete(){ p=$(pidof $1); [ -z "$p" ] || kill -9 $p; }
+# les regles de securite interdisent a cette commande de tuer un programme d'Android : Android le fait lui-meme
+arrete(){ am force-stop $1; }
 # redemarre l'interface d'Android et attend qu'elle soit la
-systeme(){ sleep 1; a=$(pidof com.android.systemui); kill $a; i=0; while [ $i -lt 25 ]; do sleep 1; i=$((i+1)); b=$(pidof com.android.systemui); [ -n "$b" ] && [ "$b" != "$a" ] && dumpsys window windows | grep -q ' StatusBar}' && break; done; sleep 2; }
+systeme(){ sleep 1; a=$(pidof com.android.systemui); am crash com.android.systemui; i=0; while [ $i -lt 25 ]; do sleep 1; i=$((i+1)); b=$(pidof com.android.systemui); [ -n "$b" ] && [ "$b" != "$a" ] && dumpsys window windows | grep -q ' StatusBar}' && break; done; sleep 2; }
 case $1 in
   materiel) existe(){ for f in $1; do [ -e "$f" ] && echo 1 && return; done; echo 0; }
     # l'accueil d'origine reste installe pour le secours, mais eteint : sa barre passerait devant celle de HALK
