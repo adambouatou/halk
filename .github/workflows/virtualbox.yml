@@ -1,0 +1,19 @@
+name: VirtualBox
+on:
+  push: { branches: [essai], paths: ['composants/interface/mesure/virtualbox*', '.github/workflows/virtualbox.yml'] }
+permissions: { contents: write, actions: read }
+concurrency: { group: vbox, cancel-in-progress: true }
+jobs:
+  virtualbox:
+    strategy: { fail-fast: false, matrix: { n: [1, 2] } }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: SOURISVB=${{ matrix.n == 1 && 'ps2' || 'usbtablet' }} PRODUIT="HALK-ESSAI-SECOURS" bash composants/interface/mesure/virtualbox.sh
+      - if: always()
+        run: |
+          mkdir -p rapport; cd rapport; find . -type f -size +8M -exec truncate -s 8M {} +
+          git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm "virtualbox ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "r:rapports-vbox-${{ matrix.n }}"

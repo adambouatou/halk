@@ -1,0 +1,24 @@
+name: Pointeur
+on: { push: { branches: [essai], paths: ['composants/interface/mesure/souris*', '.github/workflows/souris.yml'] } }
+permissions: { contents: write, actions: read }
+concurrency: { group: souris, cancel-in-progress: true }
+jobs:
+  souris:
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5] } }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: sortie-interface/android-tout.jar, key: android-tout-1 }
+      - uses: actions/download-artifact@v4
+        with: { name: HALK-cle-USB, run-id: 52805229233, github-token: "${{ github.token }}", path: . }
+      - run: |
+          sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb imagemagick >/dev/null
+          V="-vga none -device virtio-vga,xres=1024,yres=600,edid=off"; X="-vga none -device VGA,xres=1024,yres=600,edid=on"; MODE=essai
+          case ${{ matrix.n }} in 1) SOURIS="" CARTE=$V;; 2) SOURIS="-device qemu-xhci -device usb-mouse" CARTE=$X;; 3) SOURIS="-device qemu-xhci -device usb-tablet" CARTE=$X;; 4) SOURIS="" CARTE=$X MODE=livree;; 5) SOURIS="-device virtio-mouse-pci" CARTE=$V;; esac
+          export SOURIS CARTE MODE; bash composants/interface/mesure/souris.sh
+      - if: always()
+        run: |
+          cd rapport; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm "ecran ${{ github.run_id }} ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "r:rapports-souris-${{ matrix.n }}"
