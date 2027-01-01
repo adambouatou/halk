@@ -4,13 +4,33 @@ on:
 permissions: { contents: write, actions: read }
 concurrency: { group: vbox, cancel-in-progress: true }
 jobs:
+  noyau:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - id: cache
+        uses: actions/cache@v4
+        with: { path: sortie, key: "noyau-${{ hashFiles('noyau/**') }}" }
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache@v4
+        with: { path: ccache, key: "ccache-${{ github.run_id }}", restore-keys: ccache- }
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: bash scripts/noyau.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: noyau, path: sortie, retention-days: 7 }
   virtualbox:
+    needs: noyau
     strategy: { fail-fast: false, matrix: { n: [1, 2] } }
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: sortie-interface/android-tout.jar, key: android-tout-1 }
+      - uses: actions/download-artifact@v4
+        with: { name: noyau, path: sortie }
       - run: SOURISVB=${{ matrix.n == 1 && 'ps2' || 'usbtablet' }} PRODUIT="HALK-ESSAI-SECOURS" bash composants/interface/mesure/virtualbox.sh
       - if: always()
         run: |

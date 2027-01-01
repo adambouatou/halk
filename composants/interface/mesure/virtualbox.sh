@@ -4,7 +4,8 @@ set -uo pipefail; cd "$(dirname "$0")/../../.."; mkdir -p rapport; R=$PWD/rappor
 note(){ echo "$*" | tee -a "$R/resume.md"; }
 RUN=52805229233; note "Image de l'execution $RUN"
 sudo df -h / | tail -1; sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
-gh run download "$RUN" -n HALK-VirtualBox -D vb || { note "ECHEC : telechargement de l'image"; exit 0; }
+gh run download "$RUN" -n HALK-cle-USB -D . || { note "ECHEC : telechargement de l'image"; exit 0; }
+bash scripts/image-essai.sh > "$R/image.txt" 2>&1 || { note 'ECHEC image'; tail -40 "$R/image.txt"; exit 1; }; sudo apt-get install -y -q qemu-utils >/dev/null; mkdir -p vb; qemu-img convert -O vdi HALK.img vb/HALK.vdi; rm -f HALK.img
 curl -fsSL https://www.virtualbox.org/download/oracle_vbox_2016.asc | sudo gpg --dearmor -o /usr/share/keyrings/vb.gpg
 FP=B9F8D658297AF3EFC18D5CDFA2F683C52980AECF; ok(){ gpg --show-keys --with-colons /usr/share/keyrings/vb.gpg 2>/dev/null | grep -q "^fpr.*:$FP:"; }
 ok || { sudo rm -f /usr/share/keyrings/vb.gpg; curl -fsSL --retry 5 "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x$FP" | sudo gpg --dearmor -o /usr/share/keyrings/vb.gpg; sudo chmod a+r /usr/share/keyrings/vb.gpg; }
@@ -43,6 +44,6 @@ if c.absoluteSupported:
 w=sh('wm size'); m2=re.search(r'(\d+)x(\d+)',w); X,Y=map(int,m2.groups()); note(w.strip())
 x,y=36,Y-34
 if c.absoluteSupported: c.putMouseEventAbsolute(x,y,0,0,0); time.sleep(.3); c.putMouseEventAbsolute(x,y,0,0,1); time.sleep(.08); c.putMouseEventAbsolute(x,y,0,0,0)
-time.sleep(2); photo('clic-menu'); note('clic : '+' '.join(re.findall(r'(?:OUVRE|FERME) \w+',sh('logcat -d -s HALK:*'))[-2:])); open('rapport/logcat.txt','w').write(sh('logcat -d'))
+time.sleep(2); photo('clic-menu'); c.putMouseEventAbsolute(700,300,0,0,0); time.sleep(1); photo('apres'); note('clic : '+' '.join(re.findall(r'(?:OUVRE|FERME) \w+',sh('logcat -d -s HALK:*'))[-2:])); open('rapport/logcat.txt','w').write(sh('logcat -d'))
 P
 VBoxManage controlvm $V poweroff; cp "$HOME/VirtualBox VMs/$V/Logs/VBox.log" "$R/"; sudo chmod -R a+r "$R"; exit 0

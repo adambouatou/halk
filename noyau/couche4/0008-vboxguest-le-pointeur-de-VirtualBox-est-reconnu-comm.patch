@@ -1,0 +1,32 @@
+From 88820eaa7180fa08f209eb5238f6d6eee9a3f086 Mon Sep 17 00:00:00 2001
+From: HALK agent <halk@localhost>
+Date: Fri, 1 Jan 2027 13:26:06 +0000
+Subject: [PATCH] vboxguest : le pointeur de VirtualBox est reconnu comme une
+ souris par Android
+
+---
+ drivers/virt/vboxguest/vboxguest_linux.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/virt/vboxguest/vboxguest_linux.c b/drivers/virt/vboxguest/vboxguest_linux.c
+index 8c92ea5..5e3de83 100644
+--- a/drivers/virt/vboxguest/vboxguest_linux.c
++++ b/drivers/virt/vboxguest/vboxguest_linux.c
+@@ -246,6 +246,14 @@ static int vbg_create_input_device(struct vbg_dev *gdev)
+ 	input_set_abs_params(input, ABS_Y, VMMDEV_MOUSE_RANGE_MIN,
+ 			     VMMDEV_MOUSE_RANGE_MAX, 0, 0);
+ 	input_set_capability(input, EV_KEY, BTN_MOUSE);
++	/*
++	 * Android classe les pointeurs d'apres leurs boutons et leur molette.
++	 * Sans eux, celui-ci passe pour un ecran tactile et le curseur reste
++	 * fige : on annonce donc les memes que la tablette USB de VirtualBox.
++	 */
++	input_set_capability(input, EV_KEY, BTN_RIGHT);
++	input_set_capability(input, EV_KEY, BTN_MIDDLE);
++	input_set_capability(input, EV_REL, REL_WHEEL);
+ 	input_set_drvdata(input, gdev);
+ 
+ 	gdev->input = input;
+-- 
+2.43.0
+
