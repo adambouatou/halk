@@ -80,3 +80,4 @@ open('rapport/memoire.txt','w').write(sh('cat /data/local/tmp/m.txt')); open('ra
 P
 kill $P 2>/dev/null; true
 # barre prevenue
+
