@@ -34,7 +34,7 @@ def dort(n,s=40): # vraie mise en veille : la machine virtuelle elle-meme est su
     t=time.time(); v=''
     while time.time()-t<s and v!='suspended': time.sleep(.5); v=qmp('query-status').get('return',{}).get('status','')
     d=time.time()-t; time.sleep(3); qmp('system_wakeup'); time.sleep(6); sp.run('timeout 5 adb disconnect 127.0.0.1:5555; timeout 8 adb connect 127.0.0.1:5555',shell=True,capture_output=True); time.sleep(3)
-    if v!='suspended': trace('bloque'); photo('bloque')
+    if v!='suspended': trace('bloque'); photo('bloque'); open('rapport/veille.txt','a').write(n+'\n'+sh('getprop | grep -iE "sleep|veille"; cat /sys/power/state /sys/power/mem_sleep; grep -r . /sys/power/suspend_stats; cat /sys/power/wake_lock; dmesg | tail -40; cat /proc/cmdline'))
     for _ in range(10):
         if eveil()=='Awake': break
         vivant()
