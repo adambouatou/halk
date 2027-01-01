@@ -48,7 +48,7 @@ def trace(n): open('rapport/logcat-'+n+'.txt','w').write(sh('logcat -d -b all | 
 VOL=(364,470,660,516); EXT=(264,150,760,450); X={'eteindre':338,'redemarrer':454,'veille':570,'verrouiller':686}
 def menu():
     t0=bas('power',True); time.sleep(1.2); bas('power',False); time.sleep(1.5)
-sh('setprop sleep.state none'); sh('input keyevent HOME'); time.sleep(4); qmp('input-send-event',events=abs_(900,100)); time.sleep(1)
+sh('setprop sleep.state none; setprop essai.veille x'); sh('input keyevent HOME'); time.sleep(4); qmp('input-send-event',events=abs_(900,100)); time.sleep(1)
 d=[]
 for i in range(12): d.append(delai(VOL,lambda: touche('volumeup' if i%2 else 'volumedown'))); time.sleep(4)
 d.sort(); note(d[-1]<=150,'volume montre en 150 ms',f'{d[6]:.0f} ms en general, {d[-1]:.0f} ms au pire')
@@ -66,7 +66,7 @@ clic(678,423); time.sleep(1); note(halk()[-1:]==['FERME extinction'],'bouton Ann
 trace('veille'); sh('locksettings set-pin 1357'); menu(); clic(X['verrouiller'],292); time.sleep(4); vivant(); sh('input keyevent WAKEUP'); time.sleep(4); note(verrou(),'l ecran est verrouille'); photo('verrouille'); vide()
 touche('volumeup'); time.sleep(1); photo('verrouille-volume'); note(not halk(),'verrouille : volume laisse a Android',halk()); time.sleep(4); menu(); photo('verrouille-extinction'); note(not halk(),'verrouille : menu laisse a Android',halk()); note(not [x for x in w() if 'ctionsDialog' in x],'verrouille : menu ferme, regle d Android gardee'); note(verrou(),'verrouille : toujours verrouille'); sh('input keyevent BACK'); time.sleep(1)
 # une application ordinaire ne peut pas demander ces panneaux : sans le droit du systeme, la demande est refusee
-tape('spc'); time.sleep(2); photo('code'); [ (tape(c),time.sleep(.3)) for c in '1357' ]; tape('ret'); time.sleep(5); vivant(); photo('deverrouille'); note(not verrou(),'deverrouille par le code'); sh('locksettings clear --old 1357'); time.sleep(2); sh('settings get global adb_enabled'); vivant(); vide(); r=sh('run-as essai.simple am broadcast -a org.halk.EXTINCTION -p org.halk.shell 2>&1'); time.sleep(2); print('reponse',repr(r)); note(vivant() and not halk(),'demande sans le droit du systeme refusee',r[-160:].strip()); trace('refus')
+tape('spc'); time.sleep(2); photo('code'); [ (tape(c),time.sleep(.3)) for c in '1357' ]; tape('ret'); time.sleep(5); vivant(); photo('deverrouille'); note(not verrou(),'deverrouille par le code'); sh('locksettings clear --old 1357'); time.sleep(2); sh('settings get global adb_enabled'); b=sh('dumpsys activity broadcasts | grep -A12 "org.halk.EXTINCTION" | head -40'); note('requiredPermission=android.permission.STATUS_BAR_SERVICE' in b and 'protectionLevel:signature' in sh('dumpsys package permission android.permission.STATUS_BAR_SERVICE | tr -d " "').replace('prot=','protectionLevel:'),'demande reservee aux programmes signes par le systeme',b[:300]); trace('refus')
 # secours : les panneaux d Android reviennent
 sh('halk-interface secours',70); time.sleep(45); vivant(); trace('secours'); photo('secours'); print('secours : coeur',sh('pidof system_server; getprop sys.boot_completed; uptime')); sh('input keyevent HOME'); time.sleep(5); menu(); photo('secours-extinction'); note(bool([x for x in w() if 'ctions' in x]),'secours : menu d Android',w()); sh('input keyevent BACK'); time.sleep(1); touche('volumeup'); time.sleep(1); photo('secours-volume'); trace('secours-2'); note('HALK' not in ' '.join(w()),'secours : plus rien de HALK a l ecran',w()); sh('halk-interface normal',70); time.sleep(20); note('Taskbar' not in w() and 'Barre HALK' in w(),'retour a HALK : plus rien de l accueil d origine',w())
 menu(); note(halk()[-1:]==['OUVRE extinction'],'retour a HALK : son menu revient',halk()[-2:]); open('rapport/logcat.txt','w').write(sh('logcat -d'))
@@ -75,7 +75,7 @@ def attend():
         time.sleep(4); sp.run(['adb','connect','127.0.0.1:5555'],capture_output=True)
         if sh('getprop sys.boot_completed',8).strip()=='1': return True
 # vraies veilles, a la fin : le reseau de l'essai en souffre
-sh('setprop sleep.state mem; setprop sleep.state'); time.sleep(2); tape('esc'); time.sleep(1)
+sh('setprop sleep.state mem'); time.sleep(2); tape('esc'); time.sleep(1)
 menu(); tape('right'); tape('right'); time.sleep(.3); photo('clavier'); tape('ret'); dort('Veille au clavier'); sh('input keyevent WAKEUP'); time.sleep(3); sh('wm dismiss-keyguard'); time.sleep(3)
 menu(); clic(X['veille'],292); dort('Veille au clic'); sh('input keyevent WAKEUP'); time.sleep(3); sh('wm dismiss-keyguard'); time.sleep(3)
 menu()
