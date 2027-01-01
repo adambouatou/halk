@@ -27,8 +27,18 @@ V
   echo '<resources><bool name="config_checkWallpaperAtBoot">false</bool></resources>' > $W/r/values/v.xml; echo '<bookmarks><bookmark category="android.intent.category.APP_BROWSER" shortcut="b"/></bookmarks>' > $W/r/xml/bookmarks.xml; sed 's/org.halk.cadre/org.halk.touches/; s/isStatic="false"/isStatic="true"/' $W/m.xml > $W/m2.xml
   "$B/aapt2" compile --dir $W/r -o $W/r2.zip; "$B/aapt2" link -I "$J" --manifest $W/m2.xml -o $W/t.apk $W/r2.zip; "$B/zipalign" -f 4 $W/t.apk $W/tz.apk; signe $W/tz.apk $O/HalkTouches.apk
   # barre de titre des fenetres : dessin de HALK sur la barre d'Android
-  sed 's/org.halk.cadre/org.halk.fenetres/; s/isStatic="false"/isStatic="true" android:resourcesMap="@xml\/remplace"/' $W/m.xml > $W/m3.xml; "$B/aapt2" compile --dir composants/fenetres/res -o $W/r3.zip; "$B/aapt2" link -I "$J" --manifest $W/m3.xml -o $W/f.apk $W/r3.zip --no-resource-deduping; "$B/zipalign" -f 4 $W/f.apk $W/fz.apk; signe $W/fz.apk $O/HalkFenetres.apk; ls -la $O; }
+  sed 's/org.halk.cadre/org.halk.fenetres/; s/isStatic="false"/isStatic="true" android:resourcesMap="@xml\/remplace"/' $W/m.xml > $W/m3.xml; "$B/aapt2" compile --dir composants/fenetres/res -o $W/r3.zip; "$B/aapt2" link -I "$J" --manifest $W/m3.xml -o $W/f.apk $W/r3.zip --no-resource-deduping; "$B/zipalign" -f 4 $W/f.apk $W/fz.apk; signe $W/fz.apk $O/HalkFenetres.apk
+  # le petit programme de cette barre, commun a toutes les applications
+  mkdir -p $W/f $W/fd; javac -nowarn --release 11 -cp $O/android-tout.jar:"$J" -d $W/f composants/fenetres/java/org/halk/fenetres/*.java; "$B/d8" --release --min-api 32 --lib $O/android-tout.jar --lib "$J" --output $W/fd $(find $W/f -name '*.class'); rm -f $O/halk-fenetres.jar; (cd $W/fd; zip -q -0 $O/halk-fenetres.jar classes.dex); ls -la $O; }
 poser(){ A=$1; D=$A/system/product/overlay; sudo mkdir -p $A/system/priv-app/HalkShell $D/config; sudo install -m 644 $O/HalkShell.apk $A/system/priv-app/HalkShell/HalkShell.apk; sudo install -m 644 $O/HalkCadre.apk $D/HalkCadre.apk; sudo install -m 644 $O/HalkTouches.apk $D/HalkTouches.apk; sudo install -m 644 $O/HalkFenetres.apk $D/HalkFenetres.apk
+  sudo install -m 644 $O/halk-fenetres.jar $A/system/framework/halk-fenetres.jar; sudo mkdir -p $A/system/etc/halk; sudo rm -rf $A/system/etc/halk/fenetres; sudo cp -r composants/fenetres/systeme $A/system/etc/halk/fenetres; sudo chown -R 0:0 $A/system/etc/halk; sudo chmod -R u=rwX,go=rX $A/system/etc/halk
+  # ajoute ce programme a la liste du code commun, et au prechargement (une seule copie en memoire pour toutes les applications)
+  sudo python3 - $A <<'V'
+import sys; a=sys.argv[1]; p=a+'/system/etc/classpaths/bootclasspath.pb'; d=open(p,'rb').read(); j=b'/system/framework/halk-fenetres.jar'
+if j not in d: e=bytes([0x0a,len(j)])+j+b'\x10\x01'; open(p,'ab').write(bytes([0x0a,len(e)])+e)
+p=a+'/system/etc/preloaded-classes'; s=open(p).read(); c=[l for l in s.split('\n') if not l.startswith('org.halk.')]; i=max(k for k,l in enumerate(c) if l and not l.startswith('#'))+1
+open(p,'w').write('\n'.join(c[:i]+['org.halk.fenetres.Titre','org.halk.fenetres.Titre$Barre','org.halk.fenetres.Titre$Bouton','org.halk.fenetres.Titre$Muet']+c[i:])); print('CODE COMMUN : halk-fenetres.jar ajoute')
+V
   # des que ce fichier existe, Android ne lit plus que lui : les autres reglages de HALK y sont donc aussi
   echo '<config><overlay package="org.halk.capot" mutable="false" enabled="true"/><overlay package="org.halk.demarre" mutable="false" enabled="true"/><overlay package="org.halk.touches" mutable="false" enabled="true"/><overlay package="org.halk.fenetres" mutable="false" enabled="true"/><overlay package="org.halk.cadre" mutable="true" enabled="true"/></config>' | sudo tee $D/config/config.xml >/dev/null
   sudo install -o 0 -g 2000 -m 755 scripts/interface-secours.sh $A/system/bin/halk-interface

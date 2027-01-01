@@ -50,6 +50,9 @@ if petit: clic(*boutons(f[0])[1]); time.sleep(3)
 f=F(p); photo('20-fenetre'); note(f[0] and f[0]!=(0,0,L,H) and f[0][3]<=H-60,'fenetre libre, au-dessus de la barre',f)
 va(*boutons(f[0])[2]); time.sleep(.6); photo('21-survol-fermer'); va(*boutons(f[0])[1]); time.sleep(.6); photo('22-survol-agrandir')
 a=f[0]; x,y=a[0]+150,a[1]+17; tire((x,y),(x+60,y+40)); f=F(p); photo('23-deplacee'); note(all(abs(u-v)<=6 for u,v in zip(f[0],(a[0]+60,a[1]+40,a[2]+60,a[3]+40))),'fenetre deplacee a la souris',(a,f[0]))
+g=f[0]
+def double(c): [clic(c[0]+250,c[1]+17) for _ in '12']; time.sleep(3)
+double(f[0]); h=F(p)[0]; note(h==(0,0,L,H),'double-clic sur la barre : agrandit',h); double(h); note(F(p)[0]==g,'double-clic encore : sa taille revient',F(p)[0]); f=F(p)
 tire((f[0][0]+150,f[0][1]+17),(f[0][0]+110,f[0][1]-13)); f=F(p); a=f[0]; tire((a[2]+2,a[3]+2),(a[2]-80,a[3]-60)); f=F(p); photo('24-taille'); note(f[0][:2]==a[:2] and f[0][2]<a[2]-40 and f[0][3]<a[3]-30,'fenetre redimensionnee par le coin',(a,f[0]))
 a=f[0]; clic(*boutons(a)[1]); time.sleep(3); f=F(p); photo('25-agrandie'); note(f[0]==(0,0,L,H),'bouton agrandir',f); clic(*boutons((0,0,L,H))[1]); time.sleep(3); f=F(p); note(f[0]==a,'bouton agrandir encore : sa taille revient',(a,f[0]))
 va(500,H-30); time.sleep(.5); clic(*boutons(f[0])[0]); time.sleep(3); photo('26-reduite'); note(not F(p)[1],'bouton reduire',F(p)); ouvre(p); f=F(p); note(f[0]==a and f[1],'rouverte a la meme place',f)
@@ -72,7 +75,7 @@ sh('cmd uimode night no'); time.sleep(4); [ (ouvre(q),combine('meta_l','down') i
 sh('input keyevent HOME'); time.sleep(3); photo('60-accueil')
 for q in list(P)[:6]: ouvre(q); combine('meta_l','down') if F(q)[2]=='fullscreen' else 0
 v=[q for q in P if F(q)[1]]; photo('70-beaucoup'); note(1<=len(v)<=3,'beaucoup de fenetres : les plus anciennes sont reduites',v); note(coeur0==sh('pidof system_server').strip(),'Android n a pas redemarre')
-print('memoire',sh('cat /proc/meminfo | grep -E "MemAvailable|SwapFree"'))
+open('rapport/commun.txt','w').write(sh('echo $BOOTCLASSPATH; cat /proc/$(pidof zygote64)/maps | grep -E "halk|boot.*(oat|art)"; logcat -d | grep -iE "halk.fenetres|bootclasspath|boot image|hiddenapi.*halk" | head -40; ls -lZ /system/framework/halk* /system/etc/halk/fenetres | head')); print('memoire',sh('cat /proc/meminfo | grep -E "MemAvailable|SwapFree"'))
 open('rapport/memoire.txt','w').write(sh('cat /data/local/tmp/m.txt')); open('rapport/fenetres.txt','w').write(sh('dumpsys window windows')); open('rapport/taches.txt','w').write(sh('dumpsys activity activities')); open('rapport/habillage.txt','w').write(sh('cmd overlay list; cmd overlay dump org.halk.fenetres')); open('rapport/logcat.txt','w').write(sh('logcat -d')); x=[l for l in sh('logcat -d').splitlines() if 'FATAL EXC' in l or re.search(r'AndroidRuntime.*Process: ',l)]; note(not x,'aucune application arretee',x[:4])
 P
 kill $P 2>/dev/null; true
