@@ -37,3 +37,4 @@ kill $P; grep -hE " HALK +:|AndroidRuntime|avc:  denied" rapport/logcat.txt rapp
 # signature
 # base 29 dec
 # base 2
+# base 1er janvier

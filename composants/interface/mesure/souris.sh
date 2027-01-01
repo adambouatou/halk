@@ -81,3 +81,4 @@ open('rapport/logcat.txt','w').write(sh('logcat -d'))
 P
 kill $P 2>/dev/null; true
 # etape 2
+# base 1er janvier
