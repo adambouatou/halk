@@ -80,3 +80,4 @@ if os.environ['MODE']=='essai':
 open('rapport/logcat.txt','w').write(sh('logcat -d'))
 P
 kill $P 2>/dev/null; true
+# etape 2

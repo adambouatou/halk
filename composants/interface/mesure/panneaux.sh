@@ -85,3 +85,4 @@ while time.time()-fin<90 and os.path.exists('/proc/'+open('pid').read().strip())
 P
 sleep 1; kill -0 $P 2>/dev/null && note 'ECHEC Eteindre : la machine tourne encore' || note 'BON   Eteindre : la machine est arretee'; cat rapport/resume.md; kill $P 2>/dev/null; true
 # ordre des habillages
+# etape 2
