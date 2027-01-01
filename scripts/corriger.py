@@ -541,6 +541,10 @@ if nom == 'services.jar':
     corrige(w + 'Task', '.method getTaskOutset()I', lambda m: un(m, '    .locals 4\n', '    .locals 4\n\n    const/4 v0, 0x0\n\n    return v0\n    # halk\n'), lambda m: 'return v0\n' in m[:120])
     # applications en forme de telephone (calculatrice) : plus toute la hauteur de l'ecran
     corrige(w + 'TaskLaunchParamsModifier', '.method private getDefaultFreeformSize(', lambda m: un(m, '    :goto_6\n', '    :goto_6\n    mul-int/lit8 p2, p2, 0x54\n\n    div-int/lit8 p2, p2, 0x64\n\n'), lambda m: 'mul-int/lit8 p2, p2, 0x54' in m)
+    # une nouvelle fenetre decalee pour ne pas couvrir les autres ne doit pas passer sous la barre des taches
+    b = '->adjustBoundsToAvoidConflict(Landroid/graphics/Rect;Ljava/util/List;Landroid/graphics/Rect;)V\n'
+    def borne(m): m = un(m, '    .locals 3\n', '    .locals 4\n\n    move-object v3, p1\n'); return un(m, '\n    return-void\n', '\n    invoke-direct {p0, v3, p2}, ' + T + 'TaskLaunchParamsModifier;->adjustBoundsToFitInDisplayArea(' + T + 'TaskDisplayArea;Landroid/graphics/Rect;)V\n\n    return-void\n')
+    corrige(w + 'TaskLaunchParamsModifier', '.method private adjustBoundsToAvoidConflictInDisplayArea(', borne, lambda m: 'adjustBoundsToFit' in m)
     f = glob.glob(f'{D}/smali*/{w}TaskLaunchParamsModifier.smali')[0].replace('TaskLaunchParamsModifier', 'HalkFenetres')
     if any('smali' in x for x in faits): open(f, 'w').write(FENETRES)
 elif nom == 'SystemUI.apk':
@@ -599,6 +603,10 @@ elif nom == 'Settings.apk':
     # page du geste d'urgence : elle surveillait une application absente ; rien a surveiller, la demande est retiree
     corrige('com/android/settings/emergency/EmergencyGestureNumberOverridePreferenceController', '.method public onStart()V', lambda m: ''.join(l for l in m.splitlines(True) if 'ContentResolver;->registerContentObserver(' not in l), lambda m: 'registerContentObserver' not in m)
 elif nom == 'Gallery2.apk':
+    # dans une fenetre, sa surface change de taille avant la premiere image ; Android attendait alors pour toujours un signal perdu (defaut de GLSurfaceView) et la Galerie restait noire
+    f = glob.glob(f'{D}/smali*/com/android/gallery3d/ui/GLRootView.smali')[0]; s = open(f).read(); assert '.super Landroid/opengl/GLSurfaceView;' in s
+    if 'surfaceRedrawNeededAsync' not in s:
+        open(f, 'w').write(s + '\n.method public surfaceRedrawNeededAsync(Landroid/view/SurfaceHolder;Ljava/lang/Runnable;)V\n    .locals 0\n\n    invoke-virtual {p0}, Lcom/android/gallery3d/ui/GLRootView;->requestRender()V\n\n    invoke-interface {p2}, Ljava/lang/Runnable;->run()V\n\n    return-void\n.end method\n'); faits.add(f[len(D) + 1:].split('/')[0])
     # photo regardee : plein ecran entier, barre des taches comprise ; un clic la fait revenir
     corrige('com/android/gallery3d/ui/GLRootView', '.method public setLightsOutMode(Z)V', lambda m: un(m, '    const/16 v0, 0x105\n', '    const/16 v0, 0xb07\n'), lambda m: '0xb07' in m)
     # la barre d'outils des photos (partager, supprimer...) n'apparaissait jamais sur un ordinateur sans ecran tactile
