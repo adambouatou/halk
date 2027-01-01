@@ -571,6 +571,9 @@ elif nom == 'SystemUI.apk':
     f = glob.glob(f'{D}/smali*/com/android/systemui/volume/VolumeDialogImpl.smali')[0].split('/com/')[0] + '/org/halk/Pont.smali'
     if faits: import os; os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w').write(PONT)
 elif nom == 'DocumentsUI.apk':
+    # chemin du dossier, en haut : des clics rapides pendant son animation arretaient l'application. Il change maintenant sans animation
+    a = '    invoke-virtual {p0, p1}, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$LayoutManager;)V\n'
+    corrige('com/android/documentsui/HorizontalBreadcrumb', '.method public setup(', lambda m: un(m, a, a + '\n    const/4 p1, 0x0\n\n    invoke-virtual {p0, p1}, Landroidx/recyclerview/widget/RecyclerView;->setItemAnimator(Landroidx/recyclerview/widget/RecyclerView$ItemAnimator;)V\n'), lambda m: 'setItemAnimator' in m)
     # selection a la souris commencee dans un dossier vide
     b = '    iget-object v0, p0, Landroidx/recyclerview/selection/GridModel;->mRelPointer:Landroidx/recyclerview/selection/GridModel$RelativePoint;\n'
     corrige('androidx/recyclerview/selection/GridModel', '.method private updateModel()V', lambda m: un(m, b, '    iget-object v0, p0, Landroidx/recyclerview/selection/GridModel;->mRelOrigin:Landroidx/recyclerview/selection/GridModel$RelativePoint;\n\n    if-eqz v0, :halk_fin\n\n    invoke-direct {p0}, Landroidx/recyclerview/selection/GridModel;->isEmpty()Z\n\n    move-result v0\n\n    if-eqz v0, :halk\n\n    :halk_fin\n    return-void\n\n    :halk\n' + b), lambda m: 'isEmpty' in m)
@@ -588,9 +591,6 @@ elif nom == 'Jellyfish.apk':
     # page qui se recharge pendant un clic : le navigateur designait un element deja retire et s'arretait
     e = '    :cond_0\n    add-int/lit8 p1, p1, -0x1\n'
     corrige('androidx/swiperefreshlayout/widget/SwipeRefreshLayout', '.method public final getChildDrawingOrder(II)I', lambda m: un(m, e, '    :cond_0\n    if-lt v0, p1, :halk\n\n    return p2\n\n    :halk\n    add-int/lit8 p1, p1, -0x1\n'), lambda m: 'if-lt v0, p1' in m)
-    # chemin du dossier, en haut : des clics rapides pendant son animation arretaient l'application. Il change maintenant sans animation
-    a = '    invoke-virtual {p0, p1}, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$LayoutManager;)V\n'
-    corrige('com/android/documentsui/HorizontalBreadcrumb', '.method public setup(', lambda m: un(m, a, a + '\n    const/4 p1, 0x0\n\n    invoke-virtual {p0, p1}, Landroidx/recyclerview/widget/RecyclerView;->setItemAnimator(Landroidx/recyclerview/widget/RecyclerView$ItemAnimator;)V\n'), lambda m: 'setItemAnimator' in m)
 elif nom == 'Settings.apk':
     # page Batterie : l'historique est garde par une application de Google absente de HALK. Android s'arretait en la cherchant
     corrige('com/google/android/settings/fuelgauge/DatabaseUtils', '.method static isContentProviderEnabled(', lambda m: un(m, '    .locals 3\n', '    .locals 3\n\n    const/4 v0, 0x0\n\n    return v0\n\n    # halk\n'), lambda m: '# halk' in m or 'return v0\n' in m[:200])
