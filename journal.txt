@@ -1,0 +1,12 @@
+
+absolue acceptee : False, relative : True
+relatif : 1023x750+0+1 0.156202
+Traceback (most recent call last):
+  File "<stdin>", line 20, in <module>
+AttributeError: 'NoneType' object has no attribute 'groups'
+Exception ignored in: <function VirtualBoxManager.__del__ at 0x7fcac4509120>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/vboxapi/__init__.py", line 1022, in __del__
+  File "/usr/local/lib/python3.12/dist-packages/vboxapi/__init__.py", line 1093, in deinit
+  File "/usr/local/lib/python3.12/dist-packages/vboxapi/__init__.py", line 788, in deinit
+ImportError: sys.meta_path is None, Python is likely shutting down
