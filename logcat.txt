@@ -1,0 +1,38 @@
+--------- beginning of main
+01-02 18:58:31.212  2023  2023 I ESSAI   : DOIGTS 1 ACTION_DOWN src 1002
+01-02 18:58:31.417  2023  2023 I ESSAI   : DOIGTS 1 ACTION_UP src 1002
+01-02 18:58:31.417  2023  2023 I ESSAI   : SUIVANTE 1
+--------- beginning of system
+01-02 18:58:32.462   552   694 I ActivityTaskManager: Config changes=200 {1.0 ?mcc?mnc [en_US] ldltr sw738dp w1260dp h722dp 130dpi xlrg long land -touch qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 600) mAppBounds=Rect(0, 0 - 1024, 587) mMaxBounds=Rect(0, 0 - 1024, 600) mWindowingMode=freeform mDisplayWindowingMode=freeform mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.26 fontWeightAdjustment=0}
+01-02 18:58:32.466   552   694 I WindowManager: Override config changes=200 {1.0 ?mcc?mnc [en_US] ldltr sw738dp w1260dp h722dp 130dpi xlrg long land -touch qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 600) mAppBounds=Rect(0, 0 - 1024, 587) mMaxBounds=Rect(0, 0 - 1024, 600) mWindowingMode=freeform mDisplayWindowingMode=freeform mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.26 fontWeightAdjustment=0} for displayId=0
+01-02 18:58:32.527   731   731 I DataUsageUtils: Subscription is not inited: -1
+01-02 18:58:32.545   526   728 I netd    : trafficSwapActiveStatsMap() <13.38ms>
+01-02 18:58:32.546   526   728 I netd    : tetherGetStats() -> {[]} <0.46ms>
+01-02 18:58:35.985   552  1181 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-02 18:58:38.573   552   949 I ActivityTaskManager: Config changes=200 {1.0 ?mcc?mnc [en_US] ldltr sw738dp w1260dp h722dp 130dpi xlrg long land night -touch qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 600) mAppBounds=Rect(0, 0 - 1024, 587) mMaxBounds=Rect(0, 0 - 1024, 600) mWindowingMode=freeform mDisplayWindowingMode=freeform mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.45 fontWeightAdjustment=0}
+01-02 18:58:38.575   552   949 I WindowManager: Override config changes=200 {1.0 ?mcc?mnc [en_US] ldltr sw738dp w1260dp h722dp 130dpi xlrg long land night -touch qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 600) mAppBounds=Rect(0, 0 - 1024, 587) mMaxBounds=Rect(0, 0 - 1024, 600) mWindowingMode=freeform mDisplayWindowingMode=freeform mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.45 fontWeightAdjustment=0} for displayId=0
+01-02 18:58:38.601   552  1051 I ActivityManager: Force stopping org.halk.essai appid=10071 user=0: from pid 2071
+01-02 18:58:38.602   552  1051 I ActivityManager: Killing 2023:org.halk.essai/u0a71 (adj 0): stop org.halk.essai due to from pid 2071
+01-02 18:58:38.603   552  1051 W ActivityTaskManager: Force removing ActivityRecord{1a84131 u0 org.halk.essai/.Page t9 f}}: app died, no saved state
+01-02 18:58:38.607   552  1051 W InputManager-JNI: Input channel object '2816b95 org.halk.essai/org.halk.essai.Page (client)' was disposed without first being removed with the input manager!
+01-02 18:58:38.608   552   585 I libprocessgroup: Successfully killed process cgroup uid 10071 pid 2023 in 5ms
+01-02 18:58:38.610   519   519 I Zygote  : Process 2023 exited due to signal 9 (Killed)
+01-02 18:58:38.612   552  1051 W ActivityTaskManager: Can't find TaskDisplayArea to determine support for multi window. Task id=9 attached=false
+01-02 18:58:38.613   552   585 I libprocessgroup: Successfully killed process cgroup uid 10071 pid 2023 in 0ms
+01-02 18:58:38.617   552   576 W ActivityManager: setHasOverlayUi called on unknown pid: 2023
+01-02 18:58:38.621   849   849 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+01-02 18:58:38.622   407   407 E BpTransactionCompletedListener: Failed to transact (-32)
+01-02 18:58:38.637   731   731 I DataUsageUtils: Subscription is not inited: -1
+01-02 18:58:38.661   552   694 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.halk.essai/.Page} from uid 0
+01-02 18:58:38.662   552   694 W ActivityTaskManager: Can't find TaskDisplayArea to determine support for multi window. Task id=10 attached=false
+01-02 18:58:38.681   552   584 I ActivityManager: Start proc 2083:org.halk.essai/u0a71 for pre-top-activity {org.halk.essai/org.halk.essai.Page}
+01-02 18:58:38.699  2083  2083 E org.halk.essai: Not starting debugger since process cannot load the jdwp agent.
+01-02 18:58:38.703  2083  2093 E ashmem  : memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+01-02 18:58:38.785  2083  2097 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 18:58:38.792   407   865 E HWComposer: getSupportedContentTypes: getSupportedContentTypes failed for display 0: Unsupported (8)
+01-02 18:58:38.793  2083  2083 E BitmapFactory: Unable to decode stream: java.io.FileNotFoundException: /system/etc/halk/fenetres/org.halk.essai-20.png: open failed: ENOENT (No such file or directory)
+01-02 18:58:38.794  2083  2106 I Gralloc2: Adding additional valid usage bits: 0x0
+01-02 18:58:39.323   194   194 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+01-02 18:58:39.329  2083  2083 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+01-02 18:58:39.332   552   573 I ActivityTaskManager: Displayed org.halk.essai/.Page: +669ms
+01-02 18:58:39.528   552   694 W InputManager-JNI: Input channel object 'aa76589 Splash Screen org.halk.essai (client)' was disposed without first being removed with the input manager!
