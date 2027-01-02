@@ -1,0 +1,23 @@
+name: Touches des applications
+on: { push: { branches: [essai], paths: ['composants/interface/mesure/touches*', '.github/workflows/touches.yml'] } }
+permissions: { contents: write, actions: read }
+concurrency: { group: touches, cancel-in-progress: true }
+jobs:
+  touches:
+    strategy: { fail-fast: false, matrix: { n: [apres] } }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: sortie-interface/android-tout.jar, key: android-tout-1 }
+      - uses: actions/download-artifact@v4
+        with: { name: HALK-cle-USB, run-id: 53320693293, github-token: "${{ github.token }}", path: . }
+      - uses: actions/download-artifact@v4
+        with: { name: originaux, run-id: 53338949678, github-token: "${{ github.token }}", path: originaux }
+      - env: { QUOI: "${{ matrix.n }}" }
+        run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb imagemagick >/dev/null; bash composants/interface/mesure/touches.sh
+      - if: always()
+        run: |
+          cd rapport; git init -q -b r; git config user.name HALK; git config user.email halk@localhost; git add -A; git commit -qm "ecran ${{ github.run_id }} ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "r:rapports-touches-${{ matrix.n }}"
