@@ -4,7 +4,7 @@ permissions: { contents: write, actions: read }
 concurrency: { group: amorce, cancel-in-progress: true }
 jobs:
   amorce:
-    strategy: { fail-fast: false, matrix: { n: [tout, telephone, retraits] } }
+    strategy: { fail-fast: false, matrix: { n: [tout] } }
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     steps:
