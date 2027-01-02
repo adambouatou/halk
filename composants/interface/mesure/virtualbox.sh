@@ -2,7 +2,7 @@
 # Souris dans le vrai VirtualBox : integree (absolue) et ordinaire (relative)
 set -uo pipefail; cd "$(dirname "$0")/../../.."; mkdir -p rapport; R=$PWD/rapport
 note(){ echo "$*" | tee -a "$R/resume.md"; }
-RUN=53189855087; note "Image de l'execution $RUN"
+RUN=53320693293; note "Image de l'execution $RUN"
 sudo df -h / | tail -1; sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
 gh run download "$RUN" -n HALK-cle-USB -D tele && mv tele/HALK.img . || { note "ECHEC : telechargement de l'image"; exit 0; }
 bash scripts/image-essai.sh > "$R/image.txt" 2>&1 || { note 'ECHEC image'; tail -40 "$R/image.txt"; exit 1; }; sudo apt-get update -q >/dev/null; sudo apt-get install -y -q qemu-utils >/dev/null; mkdir -p vb; qemu-img convert -O vdi HALK.img vb/HALK.vdi; rm -f HALK.img
@@ -21,7 +21,7 @@ VBoxManage storageattach $V --storagectl SATA --port 0 --device 0 --type hdd --m
 VBoxManage showvminfo $V > "$R/reglages.txt"; VBoxManage startvm $V --type headless | tee "$R/lancement.txt"
 for i in $(seq 40); do sleep 12; timeout 5 adb connect 127.0.0.1:5555 >/dev/null 2>&1; [ "$(timeout 8 adb -s 127.0.0.1:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; done; note "demarre : tour $i"; sleep 45
 export VBOX_INSTALL_PATH=/usr/lib/virtualbox VBOX_PROGRAM_PATH=/usr/lib/virtualbox VBOX_SDK_PATH=/usr/lib/virtualbox/sdk; export PYTHONPATH=/usr/lib/virtualbox/sdk/installer/python:/usr/lib/virtualbox/sdk/installer:/usr/lib/virtualbox/sdk/bindings/xpcom/python:/usr/lib/virtualbox; ls -R /usr/lib/virtualbox/sdk | head -40 > "$R/sdk.txt"
-timeout 600 python3 - <<'P' 2>&1 | tee "$R/journal.txt"
+timeout 900 python3 - <<'P' 2>&1 | tee "$R/journal.txt"
 import subprocess as sp,time,re
 def sh(c,t=40):
     try: return sp.run(['adb','-s','127.0.0.1:5555','shell',c],capture_output=True,text=True,timeout=t,errors='replace').stdout
@@ -44,8 +44,28 @@ if c.absoluteSupported:
 w=sh('wm size'); m2=re.search(r'(\d+)x(\d+)',w); X,Y=map(int,m2.groups()); note(w.strip())
 x,y=36,Y-34
 if c.absoluteSupported: c.putMouseEventAbsolute(x,y,0,0,0); time.sleep(.3); c.putMouseEventAbsolute(x,y,0,0,1); time.sleep(.08); c.putMouseEventAbsolute(x,y,0,0,0)
-time.sleep(2); photo('clic-menu'); c.putMouseEventAbsolute(700,300,0,0,0); time.sleep(1); photo('apres'); note('clic : '+' '.join(re.findall(r'(?:OUVRE|FERME) \w+',sh('logcat -d -s HALK:*'))[-2:])); open('rapport/logcat.txt','w').write(sh('logcat -d'))
+time.sleep(2); photo('clic-menu'); c.putMouseEventAbsolute(700,300,0,0,0); time.sleep(1); photo('apres'); note('clic : '+' '.join(re.findall(r'(?:OUVRE|FERME) \w+',sh('logcat -d -s HALK:*'))[-2:])); # fenetres a la souris : deplacer, agrandir au double-clic, tirer les bords, choisir du texte, molette, clic droit
+def va(x,y,b=0): c.putMouseEventAbsolute(int(x),int(y),0,0,b)
+def glisse(a,b,t=.8,n=40):
+    va(*a); time.sleep(.25); va(*a,1); time.sleep(.12)
+    for k in range(1,n+1): va(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,1); time.sleep(t/n)
+    time.sleep(.25); va(*b,0); time.sleep(1.2)
+def cadre(p):
+    w=re.search(r'\n  Window #\d+ Window\{\w+ u0 '+re.escape(p)+r'/.*?(?=\n  Window #|\Z)',sh('dumpsys window windows'),re.S); k=w and re.search(r'mBounds=Rect\((-?\d+), (-?\d+) - (-?\d+), (-?\d+)\)',w[0]); return tuple(int(z) for z in k.groups()) if k else None
+if c.absoluteSupported:
+    sh('input keyevent ESCAPE; input keyevent HOME'); S='com.android.settings'; sh('am start -W -a android.settings.SETTINGS'); time.sleep(6); f=cadre(S); note(f'parametres ouverts : {f}'); photo('f-0')
+    if f and f[2]-f[0]>=X-2:
+        va(f[0]+300,f[1]+17); [ (va(f[0]+300,f[1]+17,1),time.sleep(.05),va(f[0]+300,f[1]+17,0),time.sleep(.08)) for _ in '12']; time.sleep(2); f=cadre(S); note(f'double-clic sur la barre : {f}')
+        if f and f[2]-f[0]>=X-2: glisse((f[0]+300,f[1]+17),(f[0]+360,f[1]+170)); f=cadre(S); note(f'tiree depuis le plein ecran : {f}')
+    photo('f-1'); g=f
+    if f: glisse((f[0]+200,f[1]+17),(f[0]+280,f[1]+77)); f=cadre(S); note(('BON   ' if f and g and f!=g and f[2]-f[0]==g[2]-g[0] else 'ECHEC ')+f'deplacer : {g} -> {f}'); photo('f-2')
+    if f:
+        g=f; glisse((f[2]+3,f[3]+3),(f[2]-120,f[3]-60)); f=cadre(S); note(('BON   ' if f and f[2]-f[0]<g[2]-g[0] else 'ECHEC ')+f'coin bas droit : {g} -> {f}'); photo('f-3')
+        g=f; glisse((f[0]-3,(f[1]+f[3])//2),(f[0]+60,(f[1]+f[3])//2)); f=cadre(S); note(('BON   ' if f and f[0]>g[0] else 'ECHEC ')+f'bord gauche : {g} -> {f}'); photo('f-4')
+    for _ in range(5): c.putMouseEventAbsolute(f[0]+200,f[1]+250,1,0,0) if f else None; time.sleep(.1)
+    time.sleep(1); photo('f-5-molette')
+open('rapport/fenetres.txt','w').write(sh('dumpsys window windows')); open('rapport/logcat.txt','w').write(sh('logcat -d'))
 P
 VBoxManage controlvm $V poweroff; cp "$HOME/VirtualBox VMs/$V/Logs/VBox.log" "$R/"; sudo chmod -R a+r "$R"; exit 0
 # base 1er janvier
-# construction 53189855087
+# construction 53320693293

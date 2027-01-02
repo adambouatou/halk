@@ -71,4 +71,4 @@ if [ -n "${COMPARE:-}" ]; then # ordinateur protege par un code : que montre l'e
  ACC=tcg,thread=multi lance sse4 HALK-ESSAI-LEGER 0 HALK.img; note "processeur sans SSE4 (simulation lente) : accueil apres $D s"; adb -s $S root; sleep 5; adb connect $S; note "instructions encore emulees au demarrage : $($A cat /sys/module/halk_sse4/parameters/count | tr -d '\r'), exceptions $($A cat /sys/module/halk_sse4/parameters/exceptions | tr -d '\r')"; $A 'cat /sys/module/halk_sse4/parameters/histo' > rapport/sse4-histo.txt; timeout 60 adb -s $S exec-out screencap -p > rapport/sse4.png; etapes sse4; fin; tail -30 rapport/resume.md
 # sans sse4 2
 # base 1er janvier
-# construction 53189855087
+# construction 53320693293

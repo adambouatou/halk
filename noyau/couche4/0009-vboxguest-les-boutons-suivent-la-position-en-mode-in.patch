@@ -1,0 +1,192 @@
+From 3917f05ac838fdc37c2de062e8d458d46b5475bc Mon Sep 17 00:00:00 2001
+From: HALK agent <halk@localhost>
+Date: Sat, 2 Jan 2027 18:13:17 +0000
+Subject: [PATCH] vboxguest : les boutons suivent la position en mode integre
+ (glisser, deplacer, selectionner)
+
+---
+ drivers/virt/vboxguest/vboxguest_core.h  |   3 +
+ drivers/virt/vboxguest/vboxguest_linux.c | 110 ++++++++++++++++++++++-
+ 2 files changed, 112 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/virt/vboxguest/vboxguest_core.h b/drivers/virt/vboxguest/vboxguest_core.h
+index ab4bf64..ea9c716 100644
+--- a/drivers/virt/vboxguest/vboxguest_core.h
++++ b/drivers/virt/vboxguest/vboxguest_core.h
+@@ -98,6 +98,9 @@ struct vbg_dev {
+ 	struct vmmdev_mouse_status *mouse_status_req;
+ 	/** Input device for reporting abs mouse coordinates to the guest. */
+ 	struct input_dev *input;
++	/** La position vient de l'hote : les boutons PS/2 passent par input. */
++	bool mouse_integrated;
++	bool buttons_registered;
+ 
+ 	/** Memory balloon information. */
+ 	struct vbg_mem_balloon mem_balloon;
+diff --git a/drivers/virt/vboxguest/vboxguest_linux.c b/drivers/virt/vboxguest/vboxguest_linux.c
+index 5e3de83..9638d28 100644
+--- a/drivers/virt/vboxguest/vboxguest_linux.c
++++ b/drivers/virt/vboxguest/vboxguest_linux.c
+@@ -7,6 +7,7 @@
+ 
+ #include <linux/cred.h>
+ #include <linux/input.h>
++#include <linux/slab.h>
+ #include <linux/kernel.h>
+ #include <linux/miscdevice.h>
+ #include <linux/module.h>
+@@ -220,7 +221,7 @@ static void vbg_input_close(struct input_dev *input)
+ 	vbg_core_set_mouse_status(gdev, 0);
+ }
+ 
+-/*
++/**
+  * Creates the kernel input device.
+  *
+  * Return: 0 on success, negated errno on failure.
+@@ -253,7 +254,12 @@ static int vbg_create_input_device(struct vbg_dev *gdev)
+ 	 */
+ 	input_set_capability(input, EV_KEY, BTN_RIGHT);
+ 	input_set_capability(input, EV_KEY, BTN_MIDDLE);
++	input_set_capability(input, EV_KEY, BTN_SIDE);
++	input_set_capability(input, EV_KEY, BTN_EXTRA);
+ 	input_set_capability(input, EV_REL, REL_WHEEL);
++	input_set_capability(input, EV_REL, REL_HWHEEL);
++	input_set_capability(input, EV_REL, REL_WHEEL_HI_RES);
++	input_set_capability(input, EV_REL, REL_HWHEEL_HI_RES);
+ 	input_set_drvdata(input, gdev);
+ 
+ 	gdev->input = input;
+@@ -277,6 +283,98 @@ static ssize_t host_features_show(struct device *dev,
+ 	return sprintf(buf, "%#x\n", gdev->host_features);
+ }
+ 
++/*
++ * En mode integre, VirtualBox donne la position par ce peripherique et les
++ * boutons par la souris PS/2 emulee. Pour Android ce sont deux souris : un
++ * bouton enfonce sur l'une ne se voit pas quand l'autre bouge, et rien ne se
++ * glisse. Tant que la position vient d'ici, les boutons et la molette de la
++ * souris PS/2 sont donc rendus par ce peripherique.
++ */
++static struct input_handler vbg_buttons_handler;
++
++static bool vbg_buttons_filter(struct input_handle *handle, unsigned int type,
++			       unsigned int code, int value)
++{
++	struct vbg_dev *gdev = handle->handler->private;
++
++	if (type == EV_REL && (code == REL_X || code == REL_Y)) {
++		if (value)
++			WRITE_ONCE(gdev->mouse_integrated, false);
++		return false;
++	}
++	if (type == EV_KEY && code >= BTN_MOUSE && code < BTN_JOYSTICK) {
++		/* un bouton pris ici est toujours relache ici */
++		if (value ? !READ_ONCE(gdev->mouse_integrated) :
++			    !test_bit(code, gdev->input->key))
++			return false;
++		input_report_key(gdev->input, code, value);
++		input_sync(gdev->input);
++		return true;
++	}
++	if (type == EV_REL && READ_ONCE(gdev->mouse_integrated) &&
++	    (code == REL_WHEEL || code == REL_HWHEEL ||
++	     code == REL_WHEEL_HI_RES || code == REL_HWHEEL_HI_RES)) {
++		input_report_rel(gdev->input, code, value);
++		input_sync(gdev->input);
++		return true;
++	}
++	return false;
++}
++
++static int vbg_buttons_connect(struct input_handler *handler,
++			       struct input_dev *dev,
++			       const struct input_device_id *id)
++{
++	struct input_handle *handle;
++	int ret;
++
++	handle = kzalloc(sizeof(*handle), GFP_KERNEL);
++	if (!handle)
++		return -ENOMEM;
++	handle->dev = dev;
++	handle->handler = handler;
++	handle->name = "vbox-buttons";
++	ret = input_register_handle(handle);
++	if (ret)
++		goto err_free;
++	ret = input_open_device(handle);
++	if (ret)
++		goto err_unregister;
++	return 0;
++
++err_unregister:
++	input_unregister_handle(handle);
++err_free:
++	kfree(handle);
++	return ret;
++}
++
++static void vbg_buttons_disconnect(struct input_handle *handle)
++{
++	input_close_device(handle);
++	input_unregister_handle(handle);
++	kfree(handle);
++}
++
++static const struct input_device_id vbg_buttons_ids[] = {
++	{
++		.flags = INPUT_DEVICE_ID_MATCH_BUS | INPUT_DEVICE_ID_MATCH_EVBIT |
++			 INPUT_DEVICE_ID_MATCH_RELBIT,
++		.bustype = BUS_I8042,
++		.evbit = { BIT_MASK(EV_KEY) | BIT_MASK(EV_REL) },
++		.relbit = { BIT_MASK(REL_X) | BIT_MASK(REL_Y) },
++	},
++	{ }
++};
++
++static struct input_handler vbg_buttons_handler = {
++	.filter = vbg_buttons_filter,
++	.connect = vbg_buttons_connect,
++	.disconnect = vbg_buttons_disconnect,
++	.name = "vbox-buttons",
++	.id_table = vbg_buttons_ids,
++};
++
+ static DEVICE_ATTR_RO(host_version);
+ static DEVICE_ATTR_RO(host_features);
+ 
+@@ -408,6 +506,12 @@ static int vbg_pci_probe(struct pci_dev *pci, const struct pci_device_id *id)
+ 
+ 	pci_set_drvdata(pci, gdev);
+ 
++	vbg_buttons_handler.private = gdev;
++	if (input_register_handler(&vbg_buttons_handler))
++		vbg_warn("vboxguest: mouse buttons stay on the PS/2 mouse\n");
++	else
++		gdev->buttons_registered = true;
++
+ 	return 0;
+ 
+ err_unregister_misc_device_user:
+@@ -428,6 +532,9 @@ static void vbg_pci_remove(struct pci_dev *pci)
+ {
+ 	struct vbg_dev *gdev = pci_get_drvdata(pci);
+ 
++	if (gdev->buttons_registered)
++		input_unregister_handler(&vbg_buttons_handler);
++
+ 	mutex_lock(&vbg_gdev_mutex);
+ 	vbg_gdev = NULL;
+ 	mutex_unlock(&vbg_gdev_mutex);
+@@ -481,6 +588,7 @@ void vbg_linux_mouse_event(struct vbg_dev *gdev)
+ 	gdev->mouse_status_req->pointer_pos_y = 0;
+ 	rc = vbg_req_perform(gdev, gdev->mouse_status_req);
+ 	if (rc >= 0) {
++		WRITE_ONCE(gdev->mouse_integrated, true);
+ 		input_report_abs(gdev->input, ABS_X,
+ 				 gdev->mouse_status_req->pointer_pos_x);
+ 		input_report_abs(gdev->input, ABS_Y,
+-- 
+2.43.0
+
