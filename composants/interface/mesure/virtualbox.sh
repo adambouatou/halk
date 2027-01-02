@@ -69,3 +69,4 @@ P
 VBoxManage controlvm $V poweroff; cp "$HOME/VirtualBox VMs/$V/Logs/VBox.log" "$R/"; sudo chmod -R a+r "$R"; exit 0
 # base 1er janvier
 # construction 53320693293
+# 2
