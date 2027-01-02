@@ -1,0 +1,86 @@
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+ro.config.low_ram=true
+ro.lmk.critical_upgrade=true
+ro.lmk.upgrade_pressure=40
+ro.lmk.downgrade_pressure=60
+ro.lmk.kill_heaviest_task=true
+ro.lmk.use_psi=true
+ro.lmk.swap_free_low_percentage=10
+pm.dexopt.shared=quicken
+ro.statsd.enable=false
+persist.traced.enable=0
+debug.sf.nobootanimation=1
+ro.halk.version=2.0-dev
+external_storage.sdcardfs.enabled=0
+ro.sf.blurs_are_expensive=1
+ro.surface_flinger.supports_background_blur=0
+persist.sys.sf.disable_blurs=1
+persist.logd.size=4194304
+ro.lmk.thrashing_limit=100
+ro.lmk.thrashing_limit_decay=10
+debug.ui.default_mapper=2
+debug.ui.default_gralloc=2
+dalvik.vm.isa.x86_64.variant=atom
+dalvik.vm.isa.x86.variant=atom
+ro.config.per_app_memcg=false
+service.adb.listen_addrs=tcp:localhost:5555
+persist.device_config.runtime_native.usap_pool_enabled=false
+dalvik.vm.usap_pool_enabled=false
+ro.logd.kernel=false
+ro.logd.auditd=false
+persist.log.tag=I
+ro.config.wallpaper=/system/etc/halk-fond.jpg
+ro.lmk.psi_complete_stall_ms=0
+ro.lmk.thrashing_limit_critical=10000
+pm.dexopt.disable_bg_dexopt=true
+dalvik.vm.systemservercompilerfilter=verify
+dalvik.vm.heapgrowthlimit=320m
+garde : AndroidBlackTheme (com.android.system.theme.black)
+garde : IconPackCircularAndroid (com.android.theme.icon_pack.circular.android)
+garde : IconPackFilledAndroid (com.android.theme.icon_pack.filled.android)
+garde : IconPackRoundedAndroid (com.android.theme.icon_pack.rounded.android)
+garde : NavigationBarModeGestural (com.android.internal.systemui.navbar.gestural)
+garde : OneHandedModeGestural (com.android.internal.systemui.onehanded.gestural)
+0 paquets inutiles retires
+AndroidBlackTheme HalkCadre.apk HalkCapot.apk HalkDemarre.apk HalkFenetres.apk HalkTouches.apk IconPackCircularAndroid IconPackFilledAndroid IconPackRoundedAndroid NavigationBarMode2Button NavigationBarMode3Button NavigationBarModeGestural OneHandedModeGestural config org.halk.style.android.apk org.halk.style.com_amaze_filemanager.apk org.halk.style.com_android_calculator2.apk org.halk.style.com_android_documentsui.apk org.halk.style.com_android_gallery3d.apk org.halk.style.com_android_settings.apk org.halk.style.org_eu_droid_ng_jellyfish.apk WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+   127 remplacees,     0 laissees au noyau,     9 Ko : arbre/system/vendor/lib64/hw/hwcomposer.default.so
+   125 remplacees,     0 laissees au noyau,     9 Ko : arbre/system/vendor/lib64/hw/gralloc.default.so
+     6 remplacees,   151 laissees au noyau,     4 Ko : arbre/system/bin/halk-fwcutter
+LAISSE TEL QUEL arbre/system/vendor/bin/houdini64 : KeyError 'FDE_encoding'
+     0 remplacees,     5 laissees au noyau,     0 Ko : arbre/system/vendor/lib64/hw/audio.usb.default.so
+     0 remplacees,     5 laissees au noyau,     0 Ko : arbre/system/vendor/lib64/hw/audio.primary.default.so
+     0 remplacees,     4 laissees au noyau,     0 Ko : arbre/system/vendor/lib64/hw/android.hardware.audio@6.0-impl.so
+     0 remplacees,     2 laissees au noyau,     0 Ko : arbre/system/lib64/libaudioclient_aidl_conversion.so
+LAISSE TEL QUEL arbre/system/vendor/bin/houdini64 : KeyError 'FDE_encoding'
+SANS SSE4 : 7 fichiers, 258 instructions remplacees, 167 laissees au noyau, 22 Ko
+CODE COMMUN : halk-fenetres.jar ajoute
+121:key 99    TV_TIMER_PROGRAMMING
+147:key 125   META_LEFT
+148:key 126   META_RIGHT
+INTERFACE POSEE
+/tmp/tmp.yvv2otvthy/apktool.jar: OK
+corrige : com/android/server/wm/DisplayPolicy
+Traceback (most recent call last):
+  File "/home/runner/work/halk/halk/scripts/corriger.py", line 560, in <module>
+    corrige('com/android/server/wm/ClientLifecycleManager', '.method scheduleTransaction(Landroid/app/IApplicationThread;' + I + 'Landroid/app/servertransaction/ClientTransactionItem;)V', lambda m: un(un(m, '    .locals 0\n', '    .locals 3\n'), '    invoke-static {p1, p2, p3}', '    if-eqz p2, :halk\n\n    invoke-static {p2}, ' + A + ';->forTokenLocked(' + I + ')' + A + ';\n\n    move-result-object v0\n\n    if-eqz v0, :halk\n\n    sget-object v1, ' + A + '$State;->DESTROYING:' + A + '$State;\n\n    sget-object v2, ' + A + '$State;->DESTROYED:' + A + '$State;\n\n    invoke-virtual {v0, v1, v2}, ' + A + ';->isState(' + A + '$State;' + A + '$State;)Z\n\n    move-result v0\n\n    if-eqz v0, :halk\n\n    return-void\n\n    :halk\n    invoke-static {p1, p2, p3}'), lambda m: ':halk' in m)
+  File "/home/runner/work/halk/halk/scripts/corriger.py", line 329, in corrige
+    n = change(m); assert n != m; open(f, 'w').write(s[:i] + n + s[j:]); faits.add(f[len(D) + 1:].split('/')[0]); print('corrige :', classe, file=sys.stderr)
+        ^^^^^^^^^
+  File "/home/runner/work/halk/halk/scripts/corriger.py", line 560, in <lambda>
+    corrige('com/android/server/wm/ClientLifecycleManager', '.method scheduleTransaction(Landroid/app/IApplicationThread;' + I + 'Landroid/app/servertransaction/ClientTransactionItem;)V', lambda m: un(un(m, '    .locals 0\n', '    .locals 3\n'), '    invoke-static {p1, p2, p3}', '    if-eqz p2, :halk\n\n    invoke-static {p2}, ' + A + ';->forTokenLocked(' + I + ')' + A + ';\n\n    move-result-object v0\n\n    if-eqz v0, :halk\n\n    sget-object v1, ' + A + '$State;->DESTROYING:' + A + '$State;\n\n    sget-object v2, ' + A + '$State;->DESTROYED:' + A + '$State;\n\n    invoke-virtual {v0, v1, v2}, ' + A + ';->isState(' + A + '$State;' + A + '$State;)Z\n\n    move-result v0\n\n    if-eqz v0, :halk\n\n    return-void\n\n    :halk\n    invoke-static {p1, p2, p3}'), lambda m: ':halk' in m)
+                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/halk/halk/scripts/corriger.py", line 330, in un
+    def un(m, a, b): assert m.count(a) == 1, a; return m.replace(a, b)
+                            ^^^^^^^^^^^^^^^
+AssertionError:     .locals 0
+
