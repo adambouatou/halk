@@ -169,6 +169,31 @@ FENETRES = '''.class final Lcom/android/server/wm/HalkFenetres;
     return v0
 .end method
 
+.method static souple(Landroid/content/pm/ActivityInfo;)V
+    .locals 2
+
+    if-eqz p0, :fin
+
+    iget-object v0, p0, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
+
+    const-string v1, "com.amaze.filemanager"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :fin
+
+    iget v0, p0, Landroid/content/pm/ActivityInfo;->configChanges:I
+
+    or-int/lit16 v0, v0, 0xd80
+
+    iput v0, p0, Landroid/content/pm/ActivityInfo;->configChanges:I
+
+    :fin
+    return-void
+.end method
+
 .method static taille(Lcom/android/server/wm/Task;)V
     .locals 2
 
@@ -528,6 +553,11 @@ if nom == 'services.jar':
     # hauteur de la barre d'etat d'Android (cachee par HALK) : Android la lisait parfois avant l'habillage de HALK et decalait les fenetres de 24 points. Relue a l'arrivee de cette barre
     Q = 'Lcom/android/server/wm/DisplayPolicy;'
     corrige('com/android/server/wm/DisplayPolicy', '.method addWindowLw(', lambda m: un(m, '    .locals 7\n', '    .locals 7\n\n    iget v0, p2, Landroid/view/WindowManager$LayoutParams;->type:I\n\n    const/16 v1, 0x7d0\n\n    if-ne v0, v1, :halk\n\n    invoke-direct {p0}, ' + Q + '->updateCurrentUserResources()V\n\n    invoke-virtual {p0}, ' + Q + '->onConfigurationChanged()V\n\n    :halk\n'), lambda m: ':halk' in m)
+    # une page deja fermee recevait encore des messages (fin de l'ecran d'attente, changement de taille) et son application s'arretait : le Navigateur, dont la page d'accueil ne vit qu'un instant
+    A = 'Lcom/android/server/wm/ActivityRecord'; I = 'Landroid/os/IBinder;'
+    corrige('com/android/server/wm/ClientLifecycleManager', '.method scheduleTransaction(Landroid/app/IApplicationThread;' + I + 'Landroid/app/servertransaction/ClientTransactionItem;)V', lambda m: un(un(m, '    .locals 0\n', '    .locals 3\n'), '    invoke-static {p1, p2, p3}', '    if-eqz p2, :halk\n\n    invoke-static {p2}, ' + A + ';->forTokenLocked(' + I + ')' + A + ';\n\n    move-result-object v0\n\n    if-eqz v0, :halk\n\n    sget-object v1, ' + A + '$State;->DESTROYING:' + A + '$State;\n\n    sget-object v2, ' + A + '$State;->DESTROYED:' + A + '$State;\n\n    invoke-virtual {v0, v1, v2}, ' + A + ';->isState(' + A + '$State;' + A + '$State;)Z\n\n    move-result v0\n\n    if-eqz v0, :halk\n\n    return-void\n\n    :halk\n    invoke-static {p1, p2, p3}'), lambda m: ':halk' in m)
+    # Fichiers (Amaze) se recreait entierement a chaque changement de taille et gardait chaque fois son ancien etat : au bout de quelque 150 fois, Android l'arretait. Il change maintenant de taille sans se recreer
+    corrige('com/android/server/wm/ActivityTaskSupervisor', '.method resolveActivity(Landroid/content/Intent;Landroid/content/pm/ResolveInfo;I', lambda m: un(m, '    :cond_3\n    return-object p2\n', '    :cond_3\n    invoke-static {p2}, Lcom/android/server/wm/HalkFenetres;->souple(Landroid/content/pm/ActivityInfo;)V\n\n    return-object p2\n'), lambda m: 'souple' in m)
     # touches de son : Android attendait 150 ms une seconde touche avant d'agir. Elles agissent tout de suite ; les combinaisons avec le bouton d'alimentation marchent toujours
     corrige('com/android/server/policy/KeyCombinationManager', '.method getKeyInterceptTimeout(I)J', lambda m: un(m, '    .locals 5\n', '    .locals 5\n\n    const/16 v0, 0x18\n\n    if-eq p1, v0, :halk\n\n    const/16 v0, 0x19\n\n    if-ne p1, v0, :suite\n\n    :halk\n    const-wide/16 v0, 0x0\n\n    return-wide v0\n\n    :suite\n'), lambda m: ':halk' in m)
     # fenetres : l'ecran accepte des fenetres libres ; sur un petit ecran une application s'ouvre agrandie la premiere fois, puis Android retient son etat ; une fenetre jamais reduite recoit une taille
