@@ -1,0 +1,591 @@
+TASK 10070:com.amaze.filemanager id=4 userId=0
+  ACTIVITY com.amaze.filemanager/.ui.activities.MainActivity 6ab49d5 pid=1476
+    Local Activity 9e3ad74 State:
+      mResumed=true mStopped=false mFinished=false
+      mIsInMultiWindowMode=false mIsInPictureInPictureMode=false
+      mChangingConfigurations=false
+      mCurrentConfig={1.0 ?mcc?mnc [en_US] ldltr sw738dp w1260dp h722dp 130dpi xlrg long land night -touch qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 600) mAppBounds=Rect(0, 0 - 1024, 587) mMaxBounds=Rect(0, 0 - 1024, 600) mWindowingMode=fullscreen mDisplayWindowingMode=freeform mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.1 fontWeightAdjustment=0}
+      mLoadersStarted=true
+      Active Fragments in 57e49ca:
+        #0: ReportFragment{d7d273b #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+          mFragmentId=#0 mContainerId=#0 mTag=androidx.lifecycle.LifecycleDispatcher.report_fragment_tag
+          mState=5 mIndex=0 mWho=android:fragment:0 mBackStackNesting=0
+          mAdded=true mRemoving=false mFromLayout=false mInLayout=false
+          mHidden=false mDetached=false mMenuVisible=true mHasMenu=false
+          mRetainInstance=false mRetaining=false mUserVisibleHint=true
+          mFragmentManager=FragmentManager{57e49ca in HostCallbacks{2dfde58}}
+          mHost=android.app.Activity$HostCallbacks@2dfde58
+          Child FragmentManager{f20abb1 in ReportFragment{d7d273b}}:
+            FragmentManager misc state:
+              mHost=android.app.Activity$HostCallbacks@2dfde58
+              mContainer=android.app.Fragment$1@11f3896
+              mParent=ReportFragment{d7d273b #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+              mCurState=5 mStateSaved=false mDestroyed=false
+      Added Fragments:
+        #0: ReportFragment{d7d273b #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+      FragmentManager misc state:
+        mHost=android.app.Activity$HostCallbacks@2dfde58
+        mContainer=android.app.Activity$HostCallbacks@2dfde58
+        mCurState=5 mStateSaved=false mDestroyed=false
+    ViewRoot:
+      mAdded=true
+      mRemoved=false
+      mStopped=false
+      mPausedForTransition=false
+      mConsumeBatchedInputScheduled=false
+      mConsumeBatchedInputImmediatelyScheduled=false
+      mPendingInputEventCount=0
+      mProcessInputEventsScheduled=false
+      mTraversalScheduled=false
+      mIsAmbientMode=false
+      mUnbufferedInputSource=0
+      mAttachInfo=       AttachInfo:
+        mHasWindowFocus=true
+        mWindowVisibility=0
+        mInTouchMode=true
+        mUnbufferedDispatchRequested=false
+      android.view.ViewRootImpl$NativePreImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$ImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$NativePostImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$WindowInputEventReceiver
+       mInputChannel: 3e1604d com.amaze.filemanager/com.amaze.filemanager.ui.activities.MainActivity (client)
+       mSeqMap: {}
+       mReceiverPtr:
+        mInputConsumer:
+          mResampleTouch = true
+          mChannel = 3e1604d com.amaze.filemanager/com.amaze.filemanager.ui.activities.MainActivity (client)
+          mMsgDeferred: false
+          Batches:
+              <empty>
+          mSeqChains:
+              <empty>
+          mConsumeTimes:
+              <empty>
+          
+        mBatchedInputEventPending: false
+        mOutboundQueue:
+          <empty>
+        
+    Choreographer:
+      mFrameScheduled=false
+      mLastFrameTime=56956 (5697 ms ago)
+    InsetsController:
+      InsetsState
+        mDisplayFrame=Rect(0, 0 - 1024, 600)
+        mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0}}}}
+        mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+        mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(950, 0 - 1016, 0) rotation=0}
+          InsetsSource type=ITYPE_STATUS_BAR frame=[0,0][1024,0] visible=true
+          InsetsSource type=ITYPE_NAVIGATION_BAR frame=[0,540][1024,600] visible=true
+          InsetsSource type=ITYPE_CAPTION_BAR frame=[0,0][1024,34] visible=true
+          InsetsSource type=ITYPE_TOP_MANDATORY_GESTURES frame=[0,0][1024,0] visible=true
+          InsetsSource type=ITYPE_TOP_TAPPABLE_ELEMENT frame=[0,0][1024,0] visible=true
+          InsetsSource type=ITYPE_IME frame=[0,0][0,0] visible=false
+    View Hierarchy:
+      DecorView@78cfc17[MainActivity]
+        org.halk.fenetres.Titre{ca08804 V.E...... ........ 0,0-1024,600}
+          android.widget.LinearLayout{e351ed V.E...... ........ 0,0-1024,540}
+            android.view.ViewStub{e0e4822 G.E...... ......I. 0,0-0,0 #10201b3 android:id/action_mode_bar_stub}
+            android.widget.FrameLayout{25b42b3 V.E...... ........ 0,0-1024,540}
+              androidx.appcompat.widget.FitWindowsFrameLayout{8a02070 V.E...... ........ 0,0-1024,540 #7f090042 app:id/action_bar_root}
+                androidx.appcompat.widget.ContentFrameLayout{cb01fe9 V.E...... ........ 0,0-1024,540 #1020002 android:id/content}
+                  android.widget.FrameLayout{7ecc46e V.E...... ........ 0,0-1024,540 #7f09033f app:id/tab_frame}
+                    androidx.coordinatorlayout.widget.CoordinatorLayout{ebd570f V.E...... ........ 203,34-1024,540 #7f0901d2 app:id/main_parent}
+                      android.widget.FrameLayout{520a296 V.E...... ........ 0,111-821,558 #7f0900c9 app:id/content_frame}
+                        androidx.constraintlayout.widget.ConstraintLayout{bbed39c V.E...... ........ 0,0-821,447}
+                          androidx.viewpager2.widget.ViewPager2{b61d1a5 V.E...... ........ 0,0-821,447 #7f090266 app:id/pager}
+                            androidx.viewpager2.widget.ViewPager2$RecyclerViewImpl{124b97a VFED..... ........ 0,0-821,447 #1}
+                              android.widget.FrameLayout{b82552b V.E...... ........ -821,0-0,447 #2}
+                                android.widget.FrameLayout{6b38d88 V.E...... ........ 0,0-821,447}
+                                  androidx.swiperefreshlayout.widget.SwipeRefreshLayout{ec2e321 V.ED..... ........ 0,0-821,447 #7f090052 app:id/activity_main_swipe_refresh_layout}
+                                    androidx.recyclerview.widget.RecyclerView{6b4f346 VFED..... ........ 0,0-821,447 #7f0901c7 app:id/listView}
+                                      android.widget.RelativeLayout{b4f1907 V.E...... ........ 0,0-821,39 #7f0902ec app:id/second}
+                                        androidx.appcompat.widget.AppCompatTextView{cb7fa34 V.ED..... ........ 0,0-821,39 #7f090354 app:id/text}
+                                      android.widget.RelativeLayout{c9905d VFE...CL. ........ 0,40-821,99 #7f0902ec app:id/second}
+                                        android.widget.RelativeLayout{4bcfdd2 V.E...... ........ 13,0-59,59 #7f090183 app:id/icon_frame_grid}
+                                          android.widget.FrameLayout{c3a3ea3 V.E...... ........ 0,13-33,46}
+                                            androidx.appcompat.widget.AppCompatImageView{8f485a0 IFED..C.. ......I. 0,0-33,33 #7f090065 app:id/apk_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{a93d559 IFED..C.. ......I. 0,0-33,33 #7f09027a app:id/picture_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{7c9251e VFED..C.. ........ 0,0-33,33 #7f090169 app:id/generic_icon}
+                                            androidx.appcompat.widget.AppCompatTextView{d2821ff V.ED..... ........ 0,0-33,33 #7f09016a app:id/generictext}
+                                          androidx.appcompat.widget.AppCompatImageView{eac5bcc I.ED..... ......I. 22,35-38,51 #7f0900a3 app:id/check_icon}
+                                        androidx.appcompat.widget.AppCompatImageButton{f236e15 VFED..C.. ........ 774,12-808,46 #7f090290 app:id/properties}
+                                        android.widget.RelativeLayout{6de752a V.E...... ........ 59,10-761,48}
+                                          com.amaze.filemanager.ui.views.ThemedTextView{ce6df1b V.ED..... ..S..... 0,0-43,19 #7f090154 app:id/firstline}
+                                          android.widget.RelativeLayout{2968b8 V.E...... ........ 0,23-702,38 #7f090333 app:id/summary}
+                                            androidx.appcompat.widget.AppCompatTextView{5d9d691 V.ED..... ........ 0,0-77,15 #7f0900db app:id/date}
+                                            com.amaze.filemanager.ui.views.ThemedTextView{246b9f6 G.ED..... ......I. 0,0-0,0 #7f09006d app:id/appManagerPackageName}
+                                            androidx.appcompat.widget.AppCompatTextView{f0a51f7 V.ED..... ......ID 85,0-85,15 #7f0902ed app:id/secondLine}
+                                            androidx.appcompat.widget.AppCompatTextView{8685864 V.ED..... ......ID 702,0-702,15 #7f090277 app:id/permis}
+                                        android.view.View{b44acd I.ED..... ......I. 13,0-14,1 #7f090111 app:id/dummy_view}
+                                      android.widget.RelativeLayout{31c7f82 VFE...CL. ........ 0,100-821,159 #7f0902ec app:id/second}
+                                        android.widget.RelativeLayout{2881693 V.E...... ........ 13,0-59,59 #7f090183 app:id/icon_frame_grid}
+                                          android.widget.FrameLayout{38496d0 V.E...... ........ 0,13-33,46}
+                                            androidx.appcompat.widget.AppCompatImageView{a47c6c9 IFED..C.. ......I. 0,0-33,33 #7f090065 app:id/apk_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{79711ce IFED..C.. ......I. 0,0-33,33 #7f09027a app:id/picture_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{61388ef VFED..C.. ........ 0,0-33,33 #7f090169 app:id/generic_icon}
+                                            androidx.appcompat.widget.AppCompatTextView{1e44ffc V.ED..... ........ 0,0-33,33 #7f09016a app:id/generictext}
+                                          androidx.appcompat.widget.AppCompatImageView{77d0685 I.ED..... ......I. 22,35-38,51 #7f0900a3 app:id/check_icon}
+                                        androidx.appcompat.widget.AppCompatImageButton{8167cda VFED..C.. ........ 774,12-808,46 #7f090290 app:id/properties}
+                                        android.widget.RelativeLayout{639c50b V.E...... ........ 59,10-761,48}
+                                          com.amaze.filemanager.ui.views.ThemedTextView{2246fe8 V.ED..... ..S..... 0,0-48,19 #7f090154 app:id/firstline}
+                                          android.widget.RelativeLayout{90c8601 V.E...... ........ 0,23-702,38 #7f090333 app:id/summary}
+                                            androidx.appcompat.widget.AppCompatTextView{ef8ca6 V.ED..... ........ 0,0-77,15 #7f0900db app:id/date}
+                                            com.amaze.filemanager.ui.views.ThemedTextView{13da6e7 G.ED..... ......I. 0,0-0,0 #7f09006d app:id/appManagerPackageName}
+                                            androidx.appcompat.widget.AppCompatTextView{dc4a294 V.ED..... ......ID 85,0-85,15 #7f0902ed app:id/secondLine}
+                                            androidx.appcompat.widget.AppCompatTextView{8ba813d V.ED..... ......ID 702,0-702,15 #7f090277 app:id/permis}
+                                        android.view.View{cf7cd32 I.ED..... ......I. 13,0-14,1 #7f090111 app:id/dummy_view}
+                                      android.widget.RelativeLayout{cb3ca83 VFE...CL. ........ 0,160-821,219 #7f0902ec app:id/second}
+                                        android.widget.RelativeLayout{4935400 V.E...... ........ 13,0-59,59 #7f090183 app:id/icon_frame_grid}
+                                          android.widget.FrameLayout{e52f439 V.E...... ........ 0,13-33,46}
+                                            androidx.appcompat.widget.AppCompatImageView{cd18a7e IFED..C.. ......I. 0,0-33,33 #7f090065 app:id/apk_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{8de8bdf IFED..C.. ......I. 0,0-33,33 #7f09027a app:id/picture_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{2d9b02c VFED..C.. ........ 0,0-33,33 #7f090169 app:id/generic_icon}
+                                            androidx.appcompat.widget.AppCompatTextView{8659af5 V.ED..... ........ 0,0-33,33 #7f09016a app:id/generictext}
+                                          androidx.appcompat.widget.AppCompatImageView{6f7d08a I.ED..... ......I. 22,35-38,51 #7f0900a3 app:id/check_icon}
+                                        androidx.appcompat.widget.AppCompatImageButton{dca06fb VFED..C.. ........ 774,12-808,46 #7f090290 app:id/properties}
+                                        android.widget.RelativeLayout{e47a318 V.E...... ........ 59,10-761,48}
+                                          com.amaze.filemanager.ui.views.ThemedTextView{4c1f171 V.ED..... ..S..... 0,0-73,19 #7f090154 app:id/firstline}
+                                          android.widget.RelativeLayout{c8a6b56 V.E...... ........ 0,23-702,38 #7f090333 app:id/summary}
+                                            androidx.appcompat.widget.AppCompatTextView{e2817d7 V.ED..... ........ 0,0-77,15 #7f0900db app:id/date}
+                                            com.amaze.filemanager.ui.views.ThemedTextView{59fd8c4 G.ED..... ......I. 0,0-0,0 #7f09006d app:id/appManagerPackageName}
+                                            androidx.appcompat.widget.AppCompatTextView{4b333ad V.ED..... ......ID 85,0-85,15 #7f0902ed app:id/secondLine}
+                                            androidx.appcompat.widget.AppCompatTextView{ed9e6e2 V.ED..... ......ID 702,0-702,15 #7f090277 app:id/permis}
+                                        android.view.View{bec5a73 I.ED..... ......I. 13,0-14,1 #7f090111 app:id/dummy_view}
+                                      android.widget.RelativeLayout{f23bd30 VFE...CL. ........ 0,220-821,279 #7f0902ec app:id/second}
+                                        android.widget.RelativeLayout{8fc5da9 V.E...... ........ 13,0-59,59 #7f090183 app:id/icon_frame_grid}
+                                          android.widget.FrameLayout{1b38f2e V.E...... ........ 0,13-33,46}
+                                            androidx.appcompat.widget.AppCompatImageView{aa82acf IFED..C.. ......I. 0,0-33,33 #7f090065 app:id/apk_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{1bf7c5c IFED..C.. ......I. 0,0-33,33 #7f09027a app:id/picture_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{1942b65 VFED..C.. ........ 0,0-33,33 #7f090169 app:id/generic_icon}
+                                            androidx.appcompat.widget.AppCompatTextView{66d703a V.ED..... ........ 0,0-33,33 #7f09016a app:id/generictext}
+                                          androidx.appcompat.widget.AppCompatImageView{ba6a4eb I.ED..... ......I. 22,35-38,51 #7f0900a3 app:id/check_icon}
+                                        androidx.appcompat.widget.AppCompatImageButton{4f60248 VFED..C.. ........ 774,12-808,46 #7f090290 app:id/properties}
+                                        android.widget.RelativeLayout{d2118e1 V.E...... ........ 59,10-761,48}
+                                          com.amaze.filemanager.ui.views.ThemedTextView{bb25606 V.ED..... ..S..... 0,0-34,19 #7f090154 app:id/firstline}
+                                          android.widget.RelativeLayout{fc8a4c7 V.E...... ........ 0,23-702,38 #7f090333 app:id/summary}
+                                            androidx.appcompat.widget.AppCompatTextView{38cfaf4 V.ED..... ........ 0,0-77,15 #7f0900db app:id/date}
+                                            com.amaze.filemanager.ui.views.ThemedTextView{435621d G.ED..... ......I. 0,0-0,0 #7f09006d app:id/appManagerPackageName}
+                                            androidx.appcompat.widget.AppCompatTextView{e0dcc92 V.ED..... ......ID 85,0-85,15 #7f0902ed app:id/secondLine}
+                                            androidx.appcompat.widget.AppCompatTextView{b20c663 V.ED..... ......ID 702,0-702,15 #7f090277 app:id/permis}
+                                        android.view.View{cf8d260 I.ED..... ......I. 13,0-14,1 #7f090111 app:id/dummy_view}
+                                      android.widget.RelativeLayout{c4b0319 VFE...CL. ........ 0,280-821,339 #7f0902ec app:id/second}
+                                        android.widget.RelativeLayout{5381fde V.E...... ........ 13,0-59,59 #7f090183 app:id/icon_frame_grid}
+                                          android.widget.FrameLayout{64f65bf V.E...... ........ 0,13-33,46}
+                                            androidx.appcompat.widget.AppCompatImageView{188b48c IFED..C.. ......I. 0,0-33,33 #7f090065 app:id/apk_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{e7fb7d5 IFED..C.. ......I. 0,0-33,33 #7f09027a app:id/picture_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{a225bea VFED..C.. ........ 0,0-33,33 #7f090169 app:id/generic_icon}
+                                            androidx.appcompat.widget.AppCompatTextView{99e9edb V.ED..... ........ 0,0-33,33 #7f09016a app:id/generictext}
+                                          androidx.appcompat.widget.AppCompatImageView{5528d78 I.ED..... ......I. 22,35-38,51 #7f0900a3 app:id/check_icon}
+                                        androidx.appcompat.widget.AppCompatImageButton{e10fc51 VFED..C.. ........ 774,12-808,46 #7f090290 app:id/properties}
+                                        android.widget.RelativeLayout{1c24cb6 V.E...... ........ 59,10-761,48}
+                                          com.amaze.filemanager.ui.views.ThemedTextView{dde4db7 V.ED..... ..S..... 0,0-70,19 #7f090154 app:id/firstline}
+                                          android.widget.RelativeLayout{5df0924 V.E...... ........ 0,23-702,38 #7f090333 app:id/summary}
+                                            androidx.appcompat.widget.AppCompatTextView{a980c8d V.ED..... ........ 0,0-77,15 #7f0900db app:id/date}
+                                            com.amaze.filemanager.ui.views.ThemedTextView{89e7e42 G.ED..... ......I. 0,0-0,0 #7f09006d app:id/appManagerPackageName}
+                                            androidx.appcompat.widget.AppCompatTextView{f000e53 V.ED..... ......ID 85,0-85,15 #7f0902ed app:id/secondLine}
+                                            androidx.appcompat.widget.AppCompatTextView{e959390 V.ED..... ......ID 702,0-702,15 #7f090277 app:id/permis}
+                                        android.view.View{a05e489 I.ED..... ......I. 13,0-14,1 #7f090111 app:id/dummy_view}
+                                      android.widget.RelativeLayout{b1a3c8e VFE...CL. ........ 0,340-821,399 #7f0902ec app:id/second}
+                                        android.widget.RelativeLayout{c733caf V.E...... ........ 13,0-59,59 #7f090183 app:id/icon_frame_grid}
+                                          android.widget.FrameLayout{7e858bc V.E...... ........ 0,13-33,46}
+                                            androidx.appcompat.widget.AppCompatImageView{65f4045 IFED..C.. ......I. 0,0-33,33 #7f090065 app:id/apk_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{681939a IFED..C.. ......I. 0,0-33,33 #7f09027a app:id/picture_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{340f4cb VFED..C.. ........ 0,0-33,33 #7f090169 app:id/generic_icon}
+                                            androidx.appcompat.widget.AppCompatTextView{d4044a8 V.ED..... ........ 0,0-33,33 #7f09016a app:id/generictext}
+                                          androidx.appcompat.widget.AppCompatImageView{b389bc1 I.ED..... ......I. 22,35-38,51 #7f0900a3 app:id/check_icon}
+                                        androidx.appcompat.widget.AppCompatImageButton{ed54f66 VFED..C.. ........ 774,12-808,46 #7f090290 app:id/properties}
+                                        android.widget.RelativeLayout{de812a7 V.E...... ........ 59,10-761,48}
+                                          com.amaze.filemanager.ui.views.ThemedTextView{5a90354 V.ED..... ..S..... 0,0-62,19 #7f090154 app:id/firstline}
+                                          android.widget.RelativeLayout{ef232fd V.E...... ........ 0,23-702,38 #7f090333 app:id/summary}
+                                            androidx.appcompat.widget.AppCompatTextView{556fbf2 V.ED..... ........ 0,0-77,15 #7f0900db app:id/date}
+                                            com.amaze.filemanager.ui.views.ThemedTextView{5f93243 G.ED..... ......I. 0,0-0,0 #7f09006d app:id/appManagerPackageName}
+                                            androidx.appcompat.widget.AppCompatTextView{b3d00c0 V.ED..... ......ID 85,0-85,15 #7f0902ed app:id/secondLine}
+                                            androidx.appcompat.widget.AppCompatTextView{3b401f9 V.ED..... ......ID 702,0-702,15 #7f090277 app:id/permis}
+                                        android.view.View{bd4e53e I.ED..... ......I. 13,0-14,1 #7f090111 app:id/dummy_view}
+                                      android.widget.RelativeLayout{372af9f VFE...CL. ........ 0,400-821,459 #7f0902ec app:id/second}
+                                        android.widget.RelativeLayout{d5168ec V.E...... ........ 13,0-59,59 #7f090183 app:id/icon_frame_grid}
+                                          android.widget.FrameLayout{c29c4b5 V.E...... ........ 0,13-33,46}
+                                            androidx.appcompat.widget.AppCompatImageView{b6174a IFED..C.. ......I. 0,0-33,33 #7f090065 app:id/apk_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{5dca6bb IFED..C.. ......I. 0,0-33,33 #7f09027a app:id/picture_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{96227d8 VFED..C.. ........ 0,0-33,33 #7f090169 app:id/generic_icon}
+                                            androidx.appcompat.widget.AppCompatTextView{ffef731 V.ED..... ........ 0,0-33,33 #7f09016a app:id/generictext}
+                                          androidx.appcompat.widget.AppCompatImageView{fc65e16 I.ED..... ......I. 22,35-38,51 #7f0900a3 app:id/check_icon}
+                                        androidx.appcompat.widget.AppCompatImageButton{324f397 VFED..C.. ........ 774,12-808,46 #7f090290 app:id/properties}
+                                        android.widget.RelativeLayout{6bde984 V.E...... ........ 59,10-761,48}
+                                          com.amaze.filemanager.ui.views.ThemedTextView{c1ad56d V.ED..... ..S..... 0,0-43,19 #7f090154 app:id/firstline}
+                                          android.widget.RelativeLayout{3c245a2 V.E...... ........ 0,23-702,38 #7f090333 app:id/summary}
+                                            androidx.appcompat.widget.AppCompatTextView{83b3233 V.ED..... ........ 0,0-77,15 #7f0900db app:id/date}
+                                            com.amaze.filemanager.ui.views.ThemedTextView{f219f0 G.ED..... ......I. 0,0-0,0 #7f09006d app:id/appManagerPackageName}
+                                            androidx.appcompat.widget.AppCompatTextView{a9c5b69 V.ED..... ......ID 85,0-85,15 #7f0902ed app:id/secondLine}
+                                            androidx.appcompat.widget.AppCompatTextView{4a319ee V.ED..... ......ID 702,0-702,15 #7f090277 app:id/permis}
+                                        android.view.View{76cbe8f I.ED..... ......I. 13,0-14,1 #7f090111 app:id/dummy_view}
+                                    androidx.swiperefreshlayout.widget.CircleImageView{cf6e51c G.ED..... ......ID 394,-32-426,0}
+                                  com.amaze.filemanager.ui.views.FastScroller{e964525 I.E...... ......ID 813,0-821,447 #7f090144 app:id/fastscroll}
+                                    android.widget.FrameLayout{eaae6fa V.E...... ......ID 0,0-8,335}
+                                      android.view.View{80b4ab I.ED..... ........ 0,0-8,335 #7f0902bf app:id/scroll_bar}
+                                      androidx.appcompat.widget.AppCompatImageView{51b3708 V.ED..... ......ID 0,0-8,57 #7f0902c0 app:id/scroll_handle}
+                                  androidx.swiperefreshlayout.widget.SwipeRefreshLayout{f8b0ea1 G.ED..... ......I. 0,0-0,0 #7f090243 app:id/nofilelayout}
+                                    androidx.swiperefreshlayout.widget.CircleImageView{e3078c6 G.ED..... ......ID 0,-32-0,-32}
+                                    androidx.core.widget.NestedScrollView{e93f087 VFED..... ......I. 0,0-0,0}
+                                      android.widget.RelativeLayout{7b0bbb4 VFE...... ......I. 0,0-0,0 #7f090242 app:id/no_files_relative}
+                                        androidx.appcompat.widget.AppCompatImageView{a8f3dd V.ED..... ......ID 0,0-0,0 #7f09018a app:id/image}
+                                        androidx.appcompat.widget.AppCompatTextView{c2b5b52 V.ED..... ......ID 0,0-0,0 #7f090244 app:id/nofiletext}
+                              android.widget.FrameLayout{7b50e23 V.E...... ........ 0,0-821,447 #3}
+                                android.widget.FrameLayout{477df20 V.E...... ........ 0,0-821,447}
+                                  androidx.swiperefreshlayout.widget.SwipeRefreshLayout{fc5f0d9 V.ED..... ........ 0,0-821,447 #7f090052 app:id/activity_main_swipe_refresh_layout}
+                                    androidx.recyclerview.widget.RecyclerView{77fda9e VFED..... ........ 0,0-821,447 #7f0901c7 app:id/listView}
+                                      android.widget.RelativeLayout{a40697f V.E...... ........ 0,0-821,39 #7f0902ec app:id/second}
+                                        androidx.appcompat.widget.AppCompatTextView{4cbcd4c V.ED..... ........ 0,0-821,39 #7f090354 app:id/text}
+                                      android.widget.RelativeLayout{81bc195 VFE...CL. ........ 0,40-821,99 #7f0902ec app:id/second}
+                                        android.widget.RelativeLayout{70b02aa V.E...... ........ 13,0-59,59 #7f090183 app:id/icon_frame_grid}
+                                          android.widget.FrameLayout{3fc1e9b V.E...... ........ 0,13-33,46}
+                                            androidx.appcompat.widget.AppCompatImageView{a8e7238 IFED..C.. ......I. 0,0-33,33 #7f090065 app:id/apk_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{4c3e211 IFED..C.. ......I. 0,0-33,33 #7f09027a app:id/picture_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{6e9f76 VFED..C.. ........ 0,0-33,33 #7f090169 app:id/generic_icon}
+                                            androidx.appcompat.widget.AppCompatTextView{ef40977 V.ED..... ........ 0,0-33,33 #7f09016a app:id/generictext}
+                                          androidx.appcompat.widget.AppCompatImageView{1d479e4 I.ED..... ......I. 22,35-38,51 #7f0900a3 app:id/check_icon}
+                                        androidx.appcompat.widget.AppCompatImageButton{ef38e4d VFED..C.. ........ 774,12-808,46 #7f090290 app:id/properties}
+                                        android.widget.RelativeLayout{f9d3d02 V.E...... ........ 59,10-761,48}
+                                          com.amaze.filemanager.ui.views.ThemedTextView{15c613 V.ED..... ..S..... 0,0-43,19 #7f090154 app:id/firstline}
+                                          android.widget.RelativeLayout{1515050 V.E...... ........ 0,23-702,38 #7f090333 app:id/summary}
+                                            androidx.appcompat.widget.AppCompatTextView{3f7c249 V.ED..... ........ 0,0-77,15 #7f0900db app:id/date}
+                                            com.amaze.filemanager.ui.views.ThemedTextView{b26274e G.ED..... ......I. 0,0-0,0 #7f09006d app:id/appManagerPackageName}
+                                            androidx.appcompat.widget.AppCompatTextView{38cb06f V.ED..... ......ID 85,0-85,15 #7f0902ed app:id/secondLine}
+                                            androidx.appcompat.widget.AppCompatTextView{583217c V.ED..... ......ID 702,0-702,15 #7f090277 app:id/permis}
+                                        android.view.View{ef13a05 I.ED..... ......I. 13,0-14,1 #7f090111 app:id/dummy_view}
+                                      android.widget.RelativeLayout{1416a5a VFE...CL. ........ 0,100-821,159 #7f0902ec app:id/second}
+                                        android.widget.RelativeLayout{2dde48b V.E...... ........ 13,0-59,59 #7f090183 app:id/icon_frame_grid}
+                                          android.widget.FrameLayout{29ed968 V.E...... ........ 0,13-33,46}
+                                            androidx.appcompat.widget.AppCompatImageView{2507181 IFED..C.. ......I. 0,0-33,33 #7f090065 app:id/apk_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{99bd226 IFED..C.. ......I. 0,0-33,33 #7f09027a app:id/picture_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{c43e67 VFED..C.. ........ 0,0-33,33 #7f090169 app:id/generic_icon}
+                                            androidx.appcompat.widget.AppCompatTextView{93c2414 V.ED..... ........ 0,0-33,33 #7f09016a app:id/generictext}
+                                          androidx.appcompat.widget.AppCompatImageView{d11a4bd I.ED..... ......I. 22,35-38,51 #7f0900a3 app:id/check_icon}
+                                        androidx.appcompat.widget.AppCompatImageButton{7e2eab2 VFED..C.. ........ 774,12-808,46 #7f090290 app:id/properties}
+                                        android.widget.RelativeLayout{6cc5a03 V.E...... ........ 59,10-761,48}
+                                          com.amaze.filemanager.ui.views.ThemedTextView{9c16d80 V.ED..... ..S..... 0,0-48,19 #7f090154 app:id/firstline}
+                                          android.widget.RelativeLayout{7b8cfb9 V.E...... ........ 0,23-702,38 #7f090333 app:id/summary}
+                                            androidx.appcompat.widget.AppCompatTextView{b10fffe V.ED..... ........ 0,0-77,15 #7f0900db app:id/date}
+                                            com.amaze.filemanager.ui.views.ThemedTextView{b0935f G.ED..... ......I. 0,0-0,0 #7f09006d app:id/appManagerPackageName}
+                                            androidx.appcompat.widget.AppCompatTextView{28fe1ac V.ED..... ......ID 85,0-85,15 #7f0902ed app:id/secondLine}
+                                            androidx.appcompat.widget.AppCompatTextView{50dae75 V.ED..... ......ID 702,0-702,15 #7f090277 app:id/permis}
+                                        android.view.View{5791e0a I.ED..... ......I. 13,0-14,1 #7f090111 app:id/dummy_view}
+                                      android.widget.RelativeLayout{175067b VFE...CL. ........ 0,160-821,219 #7f0902ec app:id/second}
+                                        android.widget.RelativeLayout{4ef6c98 V.E...... ........ 13,0-59,59 #7f090183 app:id/icon_frame_grid}
+                                          android.widget.FrameLayout{297bcf1 V.E...... ........ 0,13-33,46}
+                                            androidx.appcompat.widget.AppCompatImageView{99310d6 IFED..C.. ......I. 0,0-33,33 #7f090065 app:id/apk_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{e438f57 IFED..C.. ......I. 0,0-33,33 #7f09027a app:id/picture_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{cbaba44 VFED..C.. ........ 0,0-33,33 #7f090169 app:id/generic_icon}
+                                            androidx.appcompat.widget.AppCompatTextView{4da372d V.ED..... ........ 0,0-33,33 #7f09016a app:id/generictext}
+                                          androidx.appcompat.widget.AppCompatImageView{7876462 I.ED..... ......I. 22,35-38,51 #7f0900a3 app:id/check_icon}
+                                        androidx.appcompat.widget.AppCompatImageButton{b07c9f3 VFED..C.. ........ 774,12-808,46 #7f090290 app:id/properties}
+                                        android.widget.RelativeLayout{6cb36b0 V.E...... ........ 59,10-761,48}
+                                          com.amaze.filemanager.ui.views.ThemedTextView{b501929 V.ED..... ..S..... 0,0-73,19 #7f090154 app:id/firstline}
+                                          android.widget.RelativeLayout{77b64ae V.E...... ........ 0,23-702,38 #7f090333 app:id/summary}
+                                            androidx.appcompat.widget.AppCompatTextView{4cb124f V.ED..... ........ 0,0-77,15 #7f0900db app:id/date}
+                                            com.amaze.filemanager.ui.views.ThemedTextView{2250ddc G.ED..... ......I. 0,0-0,0 #7f09006d app:id/appManagerPackageName}
+                                            androidx.appcompat.widget.AppCompatTextView{8281ee5 V.ED..... ......ID 85,0-85,15 #7f0902ed app:id/secondLine}
+                                            androidx.appcompat.widget.AppCompatTextView{c9d1dba V.ED..... ......ID 702,0-702,15 #7f090277 app:id/permis}
+                                        android.view.View{5d0846b I.ED..... ......I. 13,0-14,1 #7f090111 app:id/dummy_view}
+                                      android.widget.RelativeLayout{7e32bc8 VFE...CL. ........ 0,220-821,279 #7f0902ec app:id/second}
+                                        android.widget.RelativeLayout{7c0c461 V.E...... ........ 13,0-59,59 #7f090183 app:id/icon_frame_grid}
+                                          android.widget.FrameLayout{cef5b86 V.E...... ........ 0,13-33,46}
+                                            androidx.appcompat.widget.AppCompatImageView{f70fc47 IFED..C.. ......I. 0,0-33,33 #7f090065 app:id/apk_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{5e33c74 IFED..C.. ......I. 0,0-33,33 #7f09027a app:id/picture_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{3e4459d VFED..C.. ........ 0,0-33,33 #7f090169 app:id/generic_icon}
+                                            androidx.appcompat.widget.AppCompatTextView{9d5aa12 V.ED..... ........ 0,0-33,33 #7f09016a app:id/generictext}
+                                          androidx.appcompat.widget.AppCompatImageView{5b715e3 I.ED..... ......I. 22,35-38,51 #7f0900a3 app:id/check_icon}
+                                        androidx.appcompat.widget.AppCompatImageButton{831abe0 VFED..C.. ........ 774,12-808,46 #7f090290 app:id/properties}
+                                        android.widget.RelativeLayout{ec49e99 V.E...... ........ 59,10-761,48}
+                                          com.amaze.filemanager.ui.views.ThemedTextView{560555e V.ED..... ..S..... 0,0-34,19 #7f090154 app:id/firstline}
+                                          android.widget.RelativeLayout{8bb2d3f V.E...... ........ 0,23-702,38 #7f090333 app:id/summary}
+                                            androidx.appcompat.widget.AppCompatTextView{d35a60c V.ED..... ........ 0,0-77,15 #7f0900db app:id/date}
+                                            com.amaze.filemanager.ui.views.ThemedTextView{1b78b55 G.ED..... ......I. 0,0-0,0 #7f09006d app:id/appManagerPackageName}
+                                            androidx.appcompat.widget.AppCompatTextView{58696a V.ED..... ......ID 85,0-85,15 #7f0902ed app:id/secondLine}
+                                            androidx.appcompat.widget.AppCompatTextView{7bf5e5b V.ED..... ......ID 702,0-702,15 #7f090277 app:id/permis}
+                                        android.view.View{9d16f8 I.ED..... ......I. 13,0-14,1 #7f090111 app:id/dummy_view}
+                                      android.widget.RelativeLayout{bb287d1 VFE...CL. ........ 0,280-821,339 #7f0902ec app:id/second}
+                                        android.widget.RelativeLayout{d0bb236 V.E...... ........ 13,0-59,59 #7f090183 app:id/icon_frame_grid}
+                                          android.widget.FrameLayout{a0b8537 V.E...... ........ 0,13-33,46}
+                                            androidx.appcompat.widget.AppCompatImageView{908aaa4 IFED..C.. ......I. 0,0-33,33 #7f090065 app:id/apk_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{b86d00d IFED..C.. ......I. 0,0-33,33 #7f09027a app:id/picture_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{2d8bbc2 VFED..C.. ........ 0,0-33,33 #7f090169 app:id/generic_icon}
+                                            androidx.appcompat.widget.AppCompatTextView{9893dd3 V.ED..... ........ 0,0-33,33 #7f09016a app:id/generictext}
+                                          androidx.appcompat.widget.AppCompatImageView{477cd10 I.ED..... ......I. 22,35-38,51 #7f0900a3 app:id/check_icon}
+                                        androidx.appcompat.widget.AppCompatImageButton{1dd6009 VFED..C.. ........ 774,12-808,46 #7f090290 app:id/properties}
+                                        android.widget.RelativeLayout{e7ad20e V.E...... ........ 59,10-761,48}
+                                          com.amaze.filemanager.ui.views.ThemedTextView{b1fe42f V.ED..... ..S..... 0,0-70,19 #7f090154 app:id/firstline}
+                                          android.widget.RelativeLayout{f74aa3c V.E...... ........ 0,23-702,38 #7f090333 app:id/summary}
+                                            androidx.appcompat.widget.AppCompatTextView{6f2f3c5 V.ED..... ........ 0,0-77,15 #7f0900db app:id/date}
+                                            com.amaze.filemanager.ui.views.ThemedTextView{b16011a G.ED..... ......I. 0,0-0,0 #7f09006d app:id/appManagerPackageName}
+                                            androidx.appcompat.widget.AppCompatTextView{d0944b V.ED..... ......ID 85,0-85,15 #7f0902ed app:id/secondLine}
+                                            androidx.appcompat.widget.AppCompatTextView{3002e28 V.ED..... ......ID 702,0-702,15 #7f090277 app:id/permis}
+                                        android.view.View{140741 I.ED..... ......I. 13,0-14,1 #7f090111 app:id/dummy_view}
+                                      android.widget.RelativeLayout{314e6 VFE...CL. ........ 0,340-821,399 #7f0902ec app:id/second}
+                                        android.widget.RelativeLayout{1922a27 V.E...... ........ 13,0-59,59 #7f090183 app:id/icon_frame_grid}
+                                          android.widget.FrameLayout{53e04d4 V.E...... ........ 0,13-33,46}
+                                            androidx.appcompat.widget.AppCompatImageView{d8d67d IFED..C.. ......I. 0,0-33,33 #7f090065 app:id/apk_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{f5b9972 IFED..C.. ......I. 0,0-33,33 #7f09027a app:id/picture_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{2ed41c3 VFED..C.. ........ 0,0-33,33 #7f090169 app:id/generic_icon}
+                                            androidx.appcompat.widget.AppCompatTextView{8e09a40 V.ED..... ........ 0,0-33,33 #7f09016a app:id/generictext}
+                                          androidx.appcompat.widget.AppCompatImageView{4215d79 I.ED..... ......I. 22,35-38,51 #7f0900a3 app:id/check_icon}
+                                        androidx.appcompat.widget.AppCompatImageButton{145dabe VFED..C.. ........ 774,12-808,46 #7f090290 app:id/properties}
+                                        android.widget.RelativeLayout{58371f V.E...... ........ 59,10-761,48}
+                                          com.amaze.filemanager.ui.views.ThemedTextView{7551a6c V.ED..... ..S..... 0,0-62,19 #7f090154 app:id/firstline}
+                                          android.widget.RelativeLayout{8d15835 V.E...... ........ 0,23-702,38 #7f090333 app:id/summary}
+                                            androidx.appcompat.widget.AppCompatTextView{800e4ca V.ED..... ........ 0,0-77,15 #7f0900db app:id/date}
+                                            com.amaze.filemanager.ui.views.ThemedTextView{c53263b G.ED..... ......I. 0,0-0,0 #7f09006d app:id/appManagerPackageName}
+                                            androidx.appcompat.widget.AppCompatTextView{1af7158 V.ED..... ......ID 85,0-85,15 #7f0902ed app:id/secondLine}
+                                            androidx.appcompat.widget.AppCompatTextView{e4c42b1 V.ED..... ......ID 702,0-702,15 #7f090277 app:id/permis}
+                                        android.view.View{8b08396 I.ED..... ......I. 13,0-14,1 #7f090111 app:id/dummy_view}
+                                      android.widget.RelativeLayout{743eb17 VFE...CL. ........ 0,400-821,459 #7f0902ec app:id/second}
+                                        android.widget.RelativeLayout{4564b04 V.E...... ........ 13,0-59,59 #7f090183 app:id/icon_frame_grid}
+                                          android.widget.FrameLayout{cb158ed V.E...... ........ 0,13-33,46}
+                                            androidx.appcompat.widget.AppCompatImageView{4e94322 IFED..C.. ......I. 0,0-33,33 #7f090065 app:id/apk_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{81221b3 IFED..C.. ......I. 0,0-33,33 #7f09027a app:id/picture_icon}
+                                            androidx.appcompat.widget.AppCompatImageView{96f1370 VFED..C.. ........ 0,0-33,33 #7f090169 app:id/generic_icon}
+                                            androidx.appcompat.widget.AppCompatTextView{4d796e9 V.ED..... ........ 0,0-33,33 #7f09016a app:id/generictext}
+                                          androidx.appcompat.widget.AppCompatImageView{fc6f6e I.ED..... ......I. 22,35-38,51 #7f0900a3 app:id/check_icon}
+                                        androidx.appcompat.widget.AppCompatImageButton{283260f VFED..C.. ........ 774,12-808,46 #7f090290 app:id/properties}
+                                        android.widget.RelativeLayout{609f69c V.E...... ........ 59,10-761,48}
+                                          com.amaze.filemanager.ui.views.ThemedTextView{409b8a5 V.ED..... ..S..... 0,0-43,19 #7f090154 app:id/firstline}
+                                          android.widget.RelativeLayout{304147a V.E...... ........ 0,23-702,38 #7f090333 app:id/summary}
+                                            androidx.appcompat.widget.AppCompatTextView{756142b V.ED..... ........ 0,0-77,15 #7f0900db app:id/date}
+                                            com.amaze.filemanager.ui.views.ThemedTextView{e0de088 G.ED..... ......I. 0,0-0,0 #7f09006d app:id/appManagerPackageName}
+                                            androidx.appcompat.widget.AppCompatTextView{7823a21 V.ED..... ......ID 85,0-85,15 #7f0902ed app:id/secondLine}
+                                            androidx.appcompat.widget.AppCompatTextView{6aefe46 V.ED..... ......ID 702,0-702,15 #7f090277 app:id/permis}
+                                        android.view.View{a1fc807 I.ED..... ......I. 13,0-14,1 #7f090111 app:id/dummy_view}
+                                    androidx.swiperefreshlayout.widget.CircleImageView{ae47d34 G.ED..... ......ID 394,-32-426,0}
+                                  com.amaze.filemanager.ui.views.FastScroller{ba7575d I.E...... ......ID 813,0-821,447 #7f090144 app:id/fastscroll}
+                                    android.widget.FrameLayout{1ccb8d2 V.E...... ......ID 0,0-8,335}
+                                      android.view.View{8e6dda3 I.ED..... ........ 0,0-8,335 #7f0902bf app:id/scroll_bar}
+                                      androidx.appcompat.widget.AppCompatImageView{e638a0 V.ED..... ......ID 0,0-8,57 #7f0902c0 app:id/scroll_handle}
+                                  androidx.swiperefreshlayout.widget.SwipeRefreshLayout{3070c59 G.ED..... ......I. 0,0-0,0 #7f090243 app:id/nofilelayout}
+                                    androidx.swiperefreshlayout.widget.CircleImageView{599901e G.ED..... ......ID 0,-32-0,-32}
+                                    androidx.core.widget.NestedScrollView{17fb0ff VFED..... ......I. 0,0-0,0}
+                                      android.widget.RelativeLayout{f863ecc VFE...... ......I. 0,0-0,0 #7f090242 app:id/no_files_relative}
+                                        androidx.appcompat.widget.AppCompatImageView{1131515 V.ED..... ......ID 0,0-0,0 #7f09018a app:id/image}
+                                        androidx.appcompat.widget.AppCompatTextView{8ca902a V.ED..... ......ID 0,0-0,0 #7f090244 app:id/nofiletext}
+                          android.view.View{a85e1b G.ED..... ......I. 0,0-0,0 #7f09027d app:id/placeholder_drag_left}
+                          android.view.View{83e7bb8 G.ED..... ......I. 0,0-0,0 #7f09027e app:id/placeholder_drag_right}
+                          androidx.appcompat.widget.AppCompatImageView{49ced91 G.ED..... ......I. 0,0-0,0 #7f090280 app:id/placeholder_trash_bottom}
+                          androidx.constraintlayout.widget.ConstraintLayout{65984f6 I.E...... ......ID 0,506-117,623 #7f09010b app:id/drag_placeholder}
+                            androidx.constraintlayout.widget.ConstraintLayout{6e4c0f7 V.E...... ......ID 58,0-117,59}
+                              androidx.appcompat.widget.AppCompatImageView{83b9b64 V.ED..... ......ID 0,0-52,52 #7f090181 app:id/icon}
+                              android.widget.RelativeLayout{e11d1cd V.E...... ......ID 33,33-59,59 #7f09014a app:id/files_count_parent}
+                                androidx.appcompat.widget.AppCompatTextView{d10fa82 V.ED..... ......ID 3,3-23,23 #7f090149 app:id/files_count}
+                      com.google.android.material.appbar.AppBarLayout{6731e17 VFE...... ........ 0,0-821,111 #7f0901ba app:id/lin}
+                        androidx.appcompat.widget.Toolbar{f1a7593 V.E...... ........ 0,0-821,52 #7f09003f app:id/action_bar}
+                          androidx.appcompat.widget.ActionMenuView{c909d0 V.E...... ........ 625,0-814,52}
+                            androidx.appcompat.view.menu.ActionMenuItemView{d76bdc9 VFED..C.. ........ 0,6-39,45 #7f0902c7 app:id/search}
+                            androidx.appcompat.view.menu.ActionMenuItemView{bd83cce VFED..C.. ........ 39,6-78,45 #7f09017b app:id/home}
+                            androidx.appcompat.view.menu.ActionMenuItemView{2ecd7ef VFED..CL. ........ 78,6-117,45 #7f090317 app:id/sort}
+                            androidx.appcompat.view.menu.ActionMenuItemView{a7cf2fc VFED..C.. ........ 117,6-156,45 #7f09017a app:id/history}
+                            androidx.appcompat.widget.ActionMenuPresenter$OverflowMenuButton{4246d85 VFED..CL. ........ 156,6-189,45}
+                          androidx.appcompat.widget.AppCompatTextView{6bf57da V.ED..... ........ 58,15-108,37}
+                        android.widget.FrameLayout{8d9040b V.E...... ........ 0,52-821,111 #7f09008b app:id/buttonbarframe}
+                          android.widget.HorizontalScrollView{f2442e8 VFED..... ........ 0,0-808,0 #7f0902ba app:id/scroll}
+                            android.widget.LinearLayout{6435d01 G.E...... ......I. 0,0-0,0 #7f09008c app:id/buttons}
+                          android.widget.LinearLayout{cb17a6 V.E...... ........ 0,3-808,56 #7f090273 app:id/pathbar}
+                            android.widget.HorizontalScrollView{811d5e7 VFED..... ........ 0,0-808,25 #7f0902bb app:id/scroll1}
+                              android.widget.LinearLayout{66ea594 V.E...... ........ 59,4-194,25}
+                                androidx.appcompat.widget.AppCompatTextView{67c0497 V.ED..... ........ 0,0-135,21 #7f090166 app:id/fullpath}
+                                androidx.appcompat.widget.AppCompatTextView{ffe2684 G.ED..... ........ 0,0-135,21 #7f090167 app:id/fullpath_anim}
+                            androidx.appcompat.widget.AppCompatTextView{807c83d V.ED..... ........ 0,25-151,51 #7f090274 app:id/pathname}
+                      androidx.core.widget.NestedScrollView{ef90204 GFED..C.. ......I. 0,0-0,0 #7f0902dd app:id/search_view}
+                        androidx.constraintlayout.widget.ConstraintLayout{6810832 V.E...... ......I. 0,0-0,0}
+                          androidx.appcompat.widget.AppCompatImageView{e1be983 VFED..C.. ......ID 0,0-0,0 #7f090198 app:id/img_view_back}
+                          androidx.appcompat.widget.AppCompatEditText{15a8700 VFED..CL. ......I. 0,0-0,0 #7f0902d8 app:id/search_edit_text}
+                          androidx.appcompat.widget.AppCompatImageView{2adab39 VFED..C.. ......ID 0,0-0,0 #7f0902d6 app:id/search_close_btn}
+                          androidx.appcompat.widget.AppCompatTextView{533757e G.ED..... ......ID 0,0-0,0 #7f0902cb app:id/searchRecentHintTV}
+                          android.widget.HorizontalScrollView{2299adf VFED..... ......I. 0,0-0,0 #7f0902cd app:id/searchRecentItemsScrollView}
+                            com.google.android.material.chip.ChipGroup{61132c G.E...... ......I. 0,0-0,0 #7f0902cc app:id/searchRecentItemsChipGroup}
+                          android.widget.LinearLayout{d34c1f5 G.E...... ......I. 0,0-0,0 #7f0900e1 app:id/deepSearchContainer}
+                            androidx.appcompat.widget.AppCompatTextView{b0d6b8a V.ED..... ......ID 0,0-0,0 #7f090249 app:id/notFindingTextView}
+                            androidx.appcompat.widget.AppCompatButton{23705fb VFED..C.. ......I. 0,0-0,0 #7f0903e3 app:id/tryDeepSearchButton}
+                          androidx.appcompat.widget.AppCompatTextView{623618 G.ED..... ......I. 0,0-0,0 #7f0902cf app:id/searchResultsHintTV}
+                          androidx.appcompat.widget.AppCompatTextView{4dc8871 G.ED..... ......I. 0,0-0,0 #7f0902d1 app:id/searchResultsSortHintTV}
+                          androidx.appcompat.widget.AppCompatButton{bdeb656 GFED..C.. ......I. 0,0-0,0 #7f0902d0 app:id/searchResultsSortButton}
+                          androidx.recyclerview.widget.RecyclerView{5e606d7 VFED..... ......I. 0,0-0,0 #7f0902ce app:id/searchRecyclerView}
+                      android.widget.LinearLayout{1bb43ed V.E...... ........ 367,491-453,493 #7f09019d app:id/indicator_layout}
+                        androidx.appcompat.widget.AppCompatImageView{a509bc4 V.ED..... ........ 0,0-41,2 #7f090340 app:id/tab_indicator1}
+                        androidx.appcompat.widget.AppCompatImageView{1603aad V.ED..... ........ 45,0-86,2 #7f090341 app:id/tab_indicator2}
+                      com.leinardi.android.speeddial.SpeedDialOverlayLayout{1bc5222 GFE...C.. ......I. 0,0-0,0 #7f090140 app:id/fabs_overlay_layout}
+                      com.leinardi.android.speeddial.SpeedDialView{68184b3 VFE...C.. ........ 747,432-819,504 #7f09013f app:id/fabs_menu}
+                        com.leinardi.android.speeddial.FabWithLabelView{6a7e1e2 G.E...C.. ......I. 0,0-0,0 #7f090210 app:id/menu_new_folder}
+                          androidx.cardview.widget.CardView{31a3973 GFE...C.. ......I. 0,0-0,0 #7f0902c5 app:id/sd_label_container}
+                            androidx.appcompat.widget.AppCompatTextView{19db030 V.ED..... ......I. 0,0-0,0 #7f0902c4 app:id/sd_label}
+                          com.google.android.material.floatingactionbutton.FloatingActionButton{f2d4a9 GFED..C.. ......I. 0,0-0,0 #7f0902c2 app:id/sd_fab}
+                        com.leinardi.android.speeddial.FabWithLabelView{7e63a2e G.E...C.. ......I. 0,0-0,0 #7f09020f app:id/menu_new_file}
+                          androidx.cardview.widget.CardView{54f9cf GFE...C.. ......I. 0,0-0,0 #7f0902c5 app:id/sd_label_container}
+                            androidx.appcompat.widget.AppCompatTextView{d659f5c V.ED..... ......I. 0,0-0,0 #7f0902c4 app:id/sd_label}
+                          com.google.android.material.floatingactionbutton.FloatingActionButton{7fb1265 GFED..C.. ......I. 0,0-0,0 #7f0902c2 app:id/sd_fab}
+                        com.leinardi.android.speeddial.FabWithLabelView{49fcb3a G.E...C.. ......I. 0,0-0,0 #7f09020e app:id/menu_new_cloud}
+                          androidx.cardview.widget.CardView{d163eb GFE...C.. ......I. 0,0-0,0 #7f0902c5 app:id/sd_label_container}
+                            androidx.appcompat.widget.AppCompatTextView{85b5548 V.ED..... ......I. 0,0-0,0 #7f0902c4 app:id/sd_label}
+                          com.google.android.material.floatingactionbutton.FloatingActionButton{8f6fe1 GFED..C.. ......I. 0,0-0,0 #7f0902c2 app:id/sd_fab}
+                        com.google.android.material.floatingactionbutton.FloatingActionButton{564aabb VFED..C.. ........ 3,-2-69,74 #7f0902c6 app:id/sd_main_fab}
+                      com.leinardi.android.speeddial.SpeedDialView{1063a70 IFE...... ......I. 819,504-819,504 #7f09013e app:id/fabs_confirm_selection}
+                        com.google.android.material.floatingactionbutton.FloatingActionButton{82bd357 GFED..C.. ......I. 0,0-0,0 #7f0902c6 app:id/sd_main_fab}
+                      android.view.View{81531e9 G.ED..... ......I. 0,0-0,0 #7f09027c app:id/placeholder_drag_bottom}
+                    android.view.View{a2f6106 V.ED..... ........ 203,34-204,540}
+                    androidx.drawerlayout.widget.DrawerLayout{66053c7 VFE...... ........ 0,34-203,540 #7f09010e app:id/drawer_layout}
+                      com.amaze.filemanager.ui.views.drawer.CustomNavigationView{3747df4 V.E...... ........ 0,0-203,506 #7f090235 app:id/navigation}
+                        com.google.android.material.internal.NavigationMenuView{5b2291d VFED.V... ........ 0,0-203,506 #7f0900ef app:id/design_navigation_view}
+                          android.widget.LinearLayout{d4512bc V.E...... ........ 0,0-203,128 #7f09023c app:id/navigation_header_container}
+                            android.widget.FrameLayout{ed08792 V.E...... ........ 0,0-203,121}
+                              android.widget.RelativeLayout{5046563 V.E...... ........ 0,0-203,114 #7f09010d app:id/drawer_header_parent}
+                                android.view.View{7558560 V.ED..... ........ 0,0-203,114 #7f09010c app:id/drawer_header}
+                                androidx.appcompat.widget.AppCompatTextView{64d3a19 G.ED..... ......I. 0,0-0,0 #7f09006e app:id/app_version}
+                                androidx.appcompat.widget.AppCompatImageView{eeb8ade VFED..C.. ........ 169,80-203,114 #7f090101 app:id/donate}
+                                androidx.appcompat.widget.AppCompatImageView{44df4bf VFED..C.. ........ 135,80-169,114 #7f090352 app:id/telegram}
+                                androidx.appcompat.widget.AppCompatImageView{7d978c VFED..C.. ........ 101,80-135,114 #7f09019f app:id/instagram}
+                          com.google.android.material.internal.NavigationMenuItemView{8b61343 VFED..C.. ........ 0,128-203,167 #5}
+                            androidx.appcompat.widget.AppCompatCheckedTextView{bee5ed5 V.ED..... ........ 13,0-170,39 #7f0900ee app:id/design_menu_item_text}
+                            android.widget.FrameLayout{32176ea V.E...... ........ 170,0-190,39 #7f0900ec app:id/design_menu_item_action_area}
+                              androidx.appcompat.widget.AppCompatImageButton{a771ddb VFED..C.. ........ 0,0-20,39 #7f09018b app:id/imageButton}
+                          android.widget.FrameLayout{6f5e68e V.E...... ........ 0,167-203,180}
+                            android.view.View{232a078 V.ED..... ........ 0,6-203,7}
+                          com.google.android.material.internal.NavigationMenuItemView{566c0f2 VFED..C.. ........ 0,180-203,219 #1}
+                            androidx.appcompat.widget.AppCompatCheckedTextView{1431351 V.ED..... ........ 13,0-170,39 #7f0900ee app:id/design_menu_item_text}
+                            android.widget.FrameLayout{b1817b6 V.E...... ........ 170,0-190,39 #7f0900ec app:id/design_menu_item_action_area}
+                              androidx.appcompat.widget.AppCompatImageButton{d3fbcb7 VFED..C.. ........ 0,0-20,39 #7f09018b app:id/imageButton}
+                          com.google.android.material.internal.NavigationMenuItemView{c01ebfd VFED..C.. ........ 0,219-203,258 #2}
+                            androidx.appcompat.widget.AppCompatCheckedTextView{c2d4c24 V.ED..... ........ 13,0-170,39 #7f0900ee app:id/design_menu_item_text}
+                            android.widget.FrameLayout{454938d V.E...... ........ 170,0-190,39 #7f0900ec app:id/design_menu_item_action_area}
+                              androidx.appcompat.widget.AppCompatImageButton{905f942 VFED..C.. ........ 0,0-20,39 #7f09018b app:id/imageButton}
+                          com.google.android.material.internal.NavigationMenuItemView{cb00054 VFED..C.. ........ 0,258-203,297 #3}
+                            androidx.appcompat.widget.AppCompatCheckedTextView{4896d53 V.ED..... ........ 13,0-170,39 #7f0900ee app:id/design_menu_item_text}
+                            android.widget.FrameLayout{f050690 V.E...... ........ 170,0-190,39 #7f0900ec app:id/design_menu_item_action_area}
+                              androidx.appcompat.widget.AppCompatImageButton{83db89 VFED..C.. ........ 0,0-20,39 #7f09018b app:id/imageButton}
+                          com.google.android.material.internal.NavigationMenuItemView{2e8e3a7 VFED..C.. ........ 0,297-203,336 #4}
+                            androidx.appcompat.widget.AppCompatCheckedTextView{9fe678e V.ED..... ........ 13,0-170,39 #7f0900ee app:id/design_menu_item_text}
+                            android.widget.FrameLayout{ab38baf V.E...... ........ 170,0-190,39 #7f0900ec app:id/design_menu_item_action_area}
+                              androidx.appcompat.widget.AppCompatImageButton{b5bfbbc VFED..C.. ........ 0,0-20,39 #7f09018b app:id/imageButton}
+                          com.google.android.material.internal.NavigationMenuItemView{c45a745 VFED..C.. ........ 0,336-203,375 #5}
+                            androidx.appcompat.widget.AppCompatCheckedTextView{6fd6e9a V.ED..... ........ 13,0-170,39 #7f0900ee app:id/design_menu_item_text}
+                            android.widget.FrameLayout{6b733cb V.E...... ........ 170,0-190,39 #7f0900ec app:id/design_menu_item_action_area}
+                              androidx.appcompat.widget.AppCompatImageButton{7cb17a8 VFED..C.. ........ 0,0-20,39 #7f09018b app:id/imageButton}
+                          android.widget.FrameLayout{83ab6b6 V.E...... ........ 0,375-203,388}
+                            android.view.View{69e72c1 V.ED..... ........ 0,6-203,7}
+                          com.google.android.material.internal.NavigationMenuItemView{ab3da66 VFED..C.. ........ 0,388-203,427 #6}
+                            androidx.appcompat.widget.AppCompatCheckedTextView{c0341a7 V.ED..... ........ 13,0-190,39 #7f0900ee app:id/design_menu_item_text}
+                            android.view.ViewStub{98e0654 G.E...... ......I. 0,0-0,0 #7f0900ed app:id/design_menu_item_action_area_stub}
+                          com.google.android.material.internal.NavigationMenuItemView{5e79fd VFED..C.. ........ 0,427-203,466 #7}
+                            androidx.appcompat.widget.AppCompatCheckedTextView{81336f2 V.ED..... ........ 13,0-190,39 #7f0900ee app:id/design_menu_item_text}
+                            android.view.ViewStub{c185143 G.E...... ......I. 0,0-0,0 #7f0900ed app:id/design_menu_item_action_area_stub}
+                          com.google.android.material.internal.NavigationMenuItemView{bef33c0 VFED..C.. ........ 0,466-203,505 #8}
+                            androidx.appcompat.widget.AppCompatCheckedTextView{d1db8f9 V.ED..... ........ 13,0-190,39 #7f0900ee app:id/design_menu_item_text}
+                            android.view.ViewStub{d99d03e G.E...... ......I. 0,0-0,0 #7f0900ed app:id/design_menu_item_action_area_stub}
+                          com.google.android.material.internal.NavigationMenuItemView{5e4be9f VFED..C.. ........ 0,505-203,544 #9}
+                            androidx.appcompat.widget.AppCompatCheckedTextView{273cbec V.ED..... ........ 13,0-190,39 #7f0900ee app:id/design_menu_item_text}
+                            android.view.ViewStub{7f7ebb5 G.E...... ......I. 0,0-0,0 #7f0900ed app:id/design_menu_item_action_area_stub}
+                androidx.appcompat.widget.ViewStubCompat{15eb24a G.E...... ......I. 0,0-0,0 #7f09004d app:id/action_mode_bar_stub}
+          org.halk.fenetres.Titre$Barre{ee0a5bb V.ED..... ........ 0,0-1024,34 #1020222 android:id/caption}
+            org.halk.fenetres.Titre$Bouton{1c7bad8 V.ED..C.. ........ 980,0-1024,34 #102023f android:id/close_window}
+            org.halk.fenetres.Titre$Bouton{8088e31 V.ED..C.. ........ 936,0-980,34 #102036e android:id/maximize_window}
+            org.halk.fenetres.Titre$Bouton{1dda916 V.ED..C.. ........ 892,0-936,34 #1020388 android:id/minimize_window}
+            org.halk.fenetres.Titre$Muet{1e9e297 G.ED..... ......I. 0,0-0,0 #10201f9 android:id/back_window}
+            org.halk.fenetres.Titre$Muet{b69ac84 G.ED..... ......I. 0,0-0,0 #1020405 android:id/pip_window}
+    Looper (main, tid 2) {a6dc6d}
+      (Total messages: 0, polling=false, quitting=false)
+    AutofillManager:
+      sessionId: 2147483647
+      state: UNKNOWN
+      context: com.amaze.filemanager.ui.activities.MainActivity@9e3ad74
+      service client: null
+      client: com.amaze.filemanager.ui.activities.MainActivity@9e3ad74 (android.os.BinderProxy@df979ec)
+      enabled: false
+      enabledAugmentedOnly: false
+      hasService: true
+      hasCallback: false
+      onInvisibleCalled false
+      last autofilled data: null
+      id of last fill UI shown: null
+      tracked views: null
+      fillable ids: null
+      entered ids: null
+      save trigger id: null
+      save on finish(): false
+      options: logLvl=0, compatMode=false, augmented=false, appDisabledExpiration=0
+      compat mode enabled: false
+      debug: false verbose: false
+    Autofill Compat Mode: false
+    No ContentCaptureManager
+    No UiTranslationController
+    ResourcesManager:
+      total apks: 5
+      resources: 3
+      resource impls: 2
+    Local FragmentActivity 9e3ad74 State:
+      mCreated=true mResumed=true mStopped=false    Active Fragments:
+    TabFragment{a8176b5} (11909301-796f-4473-931c-aa0f5b20b4b6 id=0x7f0900c9)
+        mFragmentId=#7f0900c9 mContainerId=#7f0900c9 mTag=null
+        mState=7 mWho=11909301-796f-4473-931c-aa0f5b20b4b6 mBackStackNesting=1
+        mAdded=true mRemoving=false mFromLayout=false mInLayout=false
+        mHidden=false mDetached=false mMenuVisible=true mHasMenu=false
+        mRetainInstance=false mUserVisibleHint=true
+        mFragmentManager=FragmentManager{78340a2 in FragmentActivity$HostCallbacks{fe01133}}}
+        mHost=androidx.fragment.app.FragmentActivity$HostCallbacks@fe01133
+        mArguments=Bundle[{hideFab=false}]
+        mPopDirection=false
+        mContainer=android.widget.FrameLayout{520a296 V.E...... ........ 0,111-821,558 #7f0900c9 app:id/content_frame}
+        mView=androidx.constraintlayout.widget.ConstraintLayout{bbed39c V.E...... ........ 0,0-821,447}
+        Child FragmentManager{8170cf0 in TabFragment{a8176b5}}}:
+          Back Stack Index: 0
+          FragmentManager misc state:
+            mHost=androidx.fragment.app.FragmentActivity$HostCallbacks@fe01133
+            mContainer=androidx.fragment.app.Fragment$5@961d269
+            mParent=TabFragment{a8176b5} (11909301-796f-4473-931c-aa0f5b20b4b6 id=0x7f0900c9)
+            mCurState=7 mStateSaved=false mStopped=false mDestroyed=false
+    MainFragment{2f8c4ee} (9e95ffa7-37cf-4916-8200-40486de2efa4 tag=f1)
+        mFragmentId=#0 mContainerId=#0 mTag=f1
+        mState=7 mWho=9e95ffa7-37cf-4916-8200-40486de2efa4 mBackStackNesting=0
+        mAdded=true mRemoving=false mFromLayout=false mInLayout=false
+        mHidden=false mDetached=false mMenuVisible=true mHasMenu=false
+        mRetainInstance=false mUserVisibleHint=true
+        mFragmentManager=FragmentManager{78340a2 in FragmentActivity$HostCallbacks{fe01133}}}
+        mHost=androidx.fragment.app.FragmentActivity$HostCallbacks@fe01133
+        mArguments=Bundle[{lastpath=/storage/emulated/0, no=2, home=/storage/emulated/0, hideFab=false}]
+        mPopDirection=false
+        mView=android.widget.FrameLayout{477df20 V.E...... ........ 0,0-821,447}
+        Child FragmentManager{e008d8f in MainFragment{2f8c4ee}}}:
+          Back Stack Index: 0
+          FragmentManager misc state:
+            mHost=androidx.fragment.app.FragmentActivity$HostCallbacks@fe01133
+            mContainer=androidx.fragment.app.Fragment$5@cf8081c
+            mParent=MainFragment{2f8c4ee} (9e95ffa7-37cf-4916-8200-40486de2efa4 tag=f1)
+            mCurState=7 mStateSaved=false mStopped=false mDestroyed=false
+    MainFragment{9bc2c25} (cee78be1-5e28-4776-8d84-380e5a8fb78d tag=f0)
+        mFragmentId=#0 mContainerId=#0 mTag=f0
+        mState=5 mWho=cee78be1-5e28-4776-8d84-380e5a8fb78d mBackStackNesting=0
+        mAdded=true mRemoving=false mFromLayout=false mInLayout=false
+        mHidden=false mDetached=false mMenuVisible=false mHasMenu=false
+        mRetainInstance=false mUserVisibleHint=true
+        mFragmentManager=FragmentManager{78340a2 in FragmentActivity$HostCallbacks{fe01133}}}
+        mHost=androidx.fragment.app.FragmentActivity$HostCallbacks@fe01133
+        mArguments=Bundle[{lastpath=/storage/emulated/0, no=1, home=/storage/emulated/0, hideFab=false}]
+        mPopDirection=false
+        mView=android.widget.FrameLayout{6b38d88 V.E...... ........ 0,0-821,447}
+        Child FragmentManager{43041fa in MainFragment{9bc2c25}}}:
+          Back Stack Index: 0
+          FragmentManager misc state:
+            mHost=androidx.fragment.app.FragmentActivity$HostCallbacks@fe01133
+            mContainer=androidx.fragment.app.Fragment$5@e0273ab
+            mParent=MainFragment{9bc2c25} (cee78be1-5e28-4776-8d84-380e5a8fb78d tag=f0)
+            mCurState=5 mStateSaved=false mStopped=false mDestroyed=false
+    Added Fragments:
+      #0: TabFragment{a8176b5} (11909301-796f-4473-931c-aa0f5b20b4b6 id=0x7f0900c9)
+      #1: MainFragment{9bc2c25} (cee78be1-5e28-4776-8d84-380e5a8fb78d tag=f0)
+      #2: MainFragment{2f8c4ee} (9e95ffa7-37cf-4916-8200-40486de2efa4 tag=f1)
+    Back Stack:
+      #0: BackStackEntry{78b8a08 #0 tabt1}
+        mName=tabt1 mIndex=0 mCommitted=true
+        Operations:
+          Op #0: ADD TabFragment{a8176b5} (11909301-796f-4473-931c-aa0f5b20b4b6 id=0x7f0900c9)
+    Back Stack Index: 1
+    FragmentManager misc state:
+      mHost=androidx.fragment.app.FragmentActivity$HostCallbacks@fe01133
+      mContainer=androidx.fragment.app.FragmentActivity$HostCallbacks@fe01133
+      mCurState=7 mStateSaved=false mStopped=false mDestroyed=false
