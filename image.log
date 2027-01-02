@@ -1,0 +1,512 @@
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart docker.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart systemd-logind.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ runner @ user manager service: systemd[1107]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+'/'
+'/.disk'
+'/boot'
+'/efi'
+'/initrd.img'
+'/install.img'
+'/isolinux'
+'/kernel'
+'/system.sfs'
+3933	arbre
+retire eu.faircode.email
+retire at.bitfire.davdroid
+retire com.android.contacts
+retire com.android.dialer
+retire com.android.messaging
+retire com.android.camera2
+retire player.phonograph.plus
+retire com.android.talkback
+retire com.android.managedprovisioning
+retire com.android.cellbroadcastreceiver
+retire com.android.imsserviceentitlement
+retire com.android.statementservice
+retire com.google.android.settings.intelligence
+retire org.blissroms.aboutbliss
+retire com.farmerbb.taskbar
+retire cu.axel.smartdock
+retire com.android.bips
+retire com.android.printspooler
+retire com.android.printservice.recommendation
+retire com.android.wallpaper.livepicker
+retire com.android.dreams.basic
+retire com.android.egg
+retire com.android.nfc
+retire com.android.stk
+retire com.android.simappdialog
+retire com.android.carrierconfig
+retire com.android.carrierdefaultapp
+retire com.android.calllogbackup
+retire com.android.wallpaperbackup
+retire com.android.bookmarkprovider
+retire com.farmerbb.taskbar.support
+retire org.lineageos.etar
+retire io.chaldeaprjkt.gamespace
+retire com.google.android.gms
+retire com.google.android.gsf
+retire com.android.vending
+retire com.reecedunn.espeak
+retire yetzio.yetcalc
+retire com.android.dynsystem
+retire com.android.emergency
+retire com.android.se
+retire com.android.localtransport
+retire com.googlecode.eyesfree.setorientation
+retire com.android.onetimeinitializer
+arbre/system/etc/user_app/net.sourceforge.opencamera.apk
+arbre/system/etc/user_app/com.termux_118.apk
+arbre/system/etc/user_app/kernelsu.apk
+arbre/system/etc/user_app/xtmapper.apk
+amaze.apk: OK
+sons par defaut : Alarm_Classic.ogg|Argon.ogg|Hassium.ogg|OnTheHunt.ogg|Orion.ogg
+ringtones : 100 puis 4
+notifications : 77 puis 5
+alarms : 19 puis 4
+declarations retirees de arbre/system/vendor/etc/vintf/manifest.xml
+declarations retirees de arbre/system/vendor/etc/vintf/manifest/android.hardware.thermal@2.0-service.intel.xml
+arbre/system/vendor/etc/init/android.hardware.thermal@2.0-service.intel.rc
+226
+deja presents : 3270
+wifi cfg80211 : 2 sur 2
+wifi rtw88_8723d : 1 sur 1
+wifi rtw88_8821c : 1 sur 1
+wifi rtl8xxxu : 13 sur 14
+wifi rtl8723ae : 2 sur 2
+wifi rtl8188ee : 1 sur 1
+wifi rtl8192se : 1 sur 1
+wifi rtl8192ce : 3 sur 3
+wifi ath10k_pci : 15 sur 21
+wifi ath9k_htc : 2 sur 2
+wifi b43 : 0 sur 17
+wifi brcmfmac : 25 sur 33
+wifi brcmsmac : 2 sur 2
+wifi rt2800usb : 1 sur 1
+wifi rt2800pci : 1 sur 1
+wifi iwlwifi : 30 sur 61
+wifi iwl4965 : 1 sur 1
+wifi iwl3945 : 1 sur 1
+ajoutes : 467, introuvables : 93
+58	/home/runner/work/halk/halk/arbre/system/lib/firmware
+zygote 64 bits seul
+service zygote /system/bin/app_process64 -Xzygote /system/bin --zygote --start-system-server --socket-name=zygote
+    class main
+    priority -20
+    user root
+    group root readproc reserved_disk
+    socket zygote stream 660 root system
+    socket usap_pool_primary stream 660 root system
+    onrestart exec_background - system system -- /system/bin/vdc volume abort_fuse
+    onrestart write /sys/power/state on
+    onrestart restart audioserver
+    onrestart restart cameraserver
+    onrestart restart media
+    onrestart restart netd
+    onrestart restart wificond
+    task_profiles ProcessCapacityHigh MaxPerformance
+    critical window=${zygote.critical_window.minute:-off} target=zygote-fatal
+
+
+relances corrigees : 2
+      1 # use ro.product.cpu.abilist instead.
+      1 ro.odm.product.cpu.abilist32=
+      1 ro.odm.product.cpu.abilist64=x86_64,arm64-v8a
+      1 ro.odm.product.cpu.abilist=x86_64,arm64-v8a
+      1 ro.system.product.cpu.abilist32=
+      1 ro.system.product.cpu.abilist64=x86_64,arm64-v8a
+      1 ro.system.product.cpu.abilist=x86_64,arm64-v8a
+      1 ro.vendor.product.cpu.abilist32=
+      1 ro.vendor.product.cpu.abilist64=x86_64,arm64-v8a
+      1 ro.vendor.product.cpu.abilist=x86_64,arm64-v8a
+      1 ro.zygote=zygote64
+-rw-r--r-- 1 root root 8613 Jan  2 15:58 arbre/system/product/overlay/HalkDemarre.apk
+attributs changes : 2
+PARAMETRES SANS OPENGL
+/tmp/tmp.eoGItPbnoB/apktool.jar: OK
+controle ajoute
+ACCUEIL CORRIGE : 17870370 -> 10620065 octets
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from fwcutter.c:33:
+/usr/include/features.h:196:3: warning: #warning "_BSD_SOURCE and _SVID_SOURCE are deprecated, use _DEFAULT_SOURCE" [-Wcpp]
+  196 | # warning "_BSD_SOURCE and _SVID_SOURCE are deprecated, use _DEFAULT_SOURCE"
+      |   ^~~~~~~
+In file included from fwcutter.c:50:
+fwcutter.h:10: warning: "FWCUTTER_VERSION" redefined
+   10 | #define FWCUTTER_VERSION        fwcutter_stringify(FWCUTTER_VERSION_)
+      | 
+<command-line>: note: this is the location of the previous definition
+fwcutter.c: In function ‘print_file’:
+fwcutter.c:655:57: warning: ‘..’ directive output may be truncated writing 2 bytes into a region of size between 1 and 30 [-Wformat-truncation=]
+  655 |                 snprintf(filename, sizeof(filename), "%s..", shortname);
+      |                                                         ^~
+In file included from /usr/include/stdio.h:980,
+                 from fwcutter.c:36:
+In function ‘snprintf’,
+    inlined from ‘print_file’ at fwcutter.c:655:3:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 3 and 32 bytes into a destination of size 30
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In file included from /usr/include/memory.h:25,
+                 from md5.c:24:
+/usr/include/features.h:196:3: warning: #warning "_BSD_SOURCE and _SVID_SOURCE are deprecated, use _DEFAULT_SOURCE" [-Wcpp]
+  196 | # warning "_BSD_SOURCE and _SVID_SOURCE are deprecated, use _DEFAULT_SOURCE"
+      |   ^~~~~~~
+-rw-r--r-- 1 root root 8524 Jan  2 15:58 arbre/system/product/overlay/HalkCapot.apk
+CODE COMMUN : halk-fenetres.jar ajoute
+121:key 99    TV_TIMER_PROGRAMMING
+147:key 125   META_LEFT
+148:key 126   META_RIGHT
+INTERFACE POSEE
+garde : AndroidBlackTheme (com.android.system.theme.black)
+garde : IconPackCircularAndroid (com.android.theme.icon_pack.circular.android)
+garde : IconPackFilledAndroid (com.android.theme.icon_pack.filled.android)
+garde : IconPackRoundedAndroid (com.android.theme.icon_pack.rounded.android)
+garde : NavigationBarModeGestural (com.android.internal.systemui.navbar.gestural)
+garde : OneHandedModeGestural (com.android.internal.systemui.onehanded.gestural)
+158 paquets inutiles retires
+AndroidBlackTheme HalkCadre.apk HalkCapot.apk HalkDemarre.apk HalkFenetres.apk HalkTouches.apk IconPackCircularAndroid IconPackFilledAndroid IconPackRoundedAndroid NavigationBarMode2Button NavigationBarMode3Button NavigationBarModeGestural OneHandedModeGestural config org.halk.style.android.apk org.halk.style.com_amaze_filemanager.apk org.halk.style.com_android_calculator2.apk org.halk.style.com_android_documentsui.apk org.halk.style.com_android_gallery3d.apk org.halk.style.com_android_settings.apk org.halk.style.org_eu_droid_ng_jellyfish.apk arbre/system/vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl.minigbm_arcvm.so
+arbre/system/vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl.minigbm_gbm_mesa.so
+arbre/system/vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl.minigbm.so
+arbre/system/vendor/lib64/arm64/android.hardware.graphics.mapper@4.0-impl.minigbm_arcvm.so
+arbre/system/vendor/lib/hw/android.hardware.graphics.mapper@4.0-impl.minigbm_arcvm.so
+arbre/system/vendor/lib/hw/android.hardware.graphics.mapper@4.0-impl.minigbm_gbm_mesa.so
+arbre/system/vendor/lib/hw/android.hardware.graphics.mapper@4.0-impl.minigbm.so
+arbre/system/vendor/lib/arm/android.hardware.graphics.mapper@4.0-impl.minigbm_arcvm.so
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+ 36829 remplacees,     9 laissees au noyau,  1916 Ko : arbre/system/vendor/lib64/libavcodec.so
+ 13551 remplacees,    29 laissees au noyau,   859 Ko : arbre/system/lib64/libhwui.so
+ 12376 remplacees,    78 laissees au noyau,   685 Ko : arbre/system/vendor/lib64/dri/libgallium_dri.so
+ 12003 remplacees,     3 laissees au noyau,   565 Ko : arbre/system/lib64/libcodec2_soft_av1dec_gav1.so
+  9525 remplacees,   480 laissees au noyau,   494 Ko : arbre/system/lib64/libtxc_dxtn.so
+  8538 remplacees,    25 laissees au noyau,   459 Ko : arbre/system/vendor/lib64/dri/libgallium_drv_video.so
+  7804 remplacees,     0 laissees au noyau,   449 Ko : arbre/system/vendor/lib64/libswscale.so
+  7202 remplacees,    30 laissees au noyau,   520 Ko : arbre/system/bin/surfaceflinger
+  5763 remplacees,    34 laissees au noyau,   299 Ko : arbre/system/vendor/lib64/hw/vulkan.lvp.so
+  5714 remplacees,     1 laissees au noyau,   324 Ko : arbre/system/apex/com.android.neuralnetworks/lib64/libneuralnetworks.so
+  5488 remplacees,    39 laissees au noyau,   443 Ko : arbre/system/lib64/libLLVM17.so
+  5289 remplacees,    60 laissees au noyau,   223 Ko : arbre/system/vendor/lib64/hw/vulkan.intel.so
+LAISSE TEL QUEL arbre/system/vendor/bin/houdini64 : KeyError 'FDE_encoding'
+SANS SSE4 : 490 fichiers, 219972 instructions remplacees, 1362 laissees au noyau, 14714 Ko
+/tmp/tmp.UgxH25qlmc/apktool.jar: OK
+corrige : org/blissos/server/ethernet/BlissEthernetService$1$1
+corrige : com/android/server/usb/UsbService
+corrige : com/android/server/wm/ActivityRecord
+corrige : com/android/server/wm/WindowManagerService
+corrige : com/android/server/wm/WindowManagerService
+corrige : com/android/server/wm/WindowManagerService
+corrige : com/android/server/wm/DisplayContent
+corrige : com/android/server/wm/WindowManagerService protection au demarrage
+corrige : com/android/server/wm/DisplayPolicy
+corrige : com/android/server/wm/ClientLifecycleManager
+corrige : com/android/server/wm/ActivityTaskSupervisor
+corrige : com/android/server/policy/KeyCombinationManager
+corrige : com/android/server/wm/DisplayWindowSettings
+corrige : com/android/server/wm/ActivityTaskManagerService
+corrige : com/android/server/wm/TaskLaunchParamsModifier
+corrige : com/android/server/wm/TaskLaunchParamsModifier
+corrige : com/android/server/wm/Task
+corrige : com/android/server/wm/Task
+corrige : com/android/server/wm/TaskLaunchParamsModifier
+corrige : com/android/server/wm/TaskLaunchParamsModifier
+corrige : com/android/server/wm/TaskLaunchParamsModifier
+    ['smali_classes2']
+    classes2.dex b'dex\n039\x00' -> b'dex\n039\x00' 10351336 -> 10360712
+arbre/system/framework/oat/x86_64/services.odex
+arbre/system/framework/oat/x86_64/services.vdex
+arbre/system/framework/oat/x86_64/services.art
+services.jar : corrige
+corrige : com/android/systemui/volume/VolumeDialogImpl
+corrige : com/android/systemui/globalactions/GlobalActionsImpl
+decoupe : /smali_classes2/com/android/wm/shell/freeform/FreeformTaskListener.smali ond_1
+    return v1
+.end method
+
+.method private static synthetic lambda$onTaskAppeared$0(Landroid/app/ActivityManager$RunningTaskInfo;Landroid/view/SurfaceControl;Landroid/graphics/Rect;Landroid/view/SurfaceControl$Transaction;)V
+    .locals 1
+
+    .line 72
+    iget-object p0, p0, Landroid/app/ActivityManager$RunningTaskInfo;->positionInParent:Landroid/graphics/Point;
+
+    .line 73
+    iget v0, p0, Landroid/graphics/Point;->x:I
+
+    int-to-float v0, v0
+
+    iget p0, p0, Landroid/graphics/Point;->y:I
+
+    int-to-float p0, p0
+
+    invoke-virtual {p3, p1, v0, p0}, Landroid/view/SurfaceControl$Transaction;->setPosition(Landroid/view/SurfaceControl;FF)Landroid/view/SurfaceControl$Transaction;
+
+    move-result-object p0
+
+    .line 74
+    invoke-virtual {p2}, Landroid/graphics/Rect;->width()I
+
+    move-result p3
+
+    invoke-virtual {p2}, Landroid/graphics/Rect;->height()I
+
+    move-result p2
+
+    invoke-virtual {p0, p1, p3, p2}, Landroid/view/SurfaceControl$Transaction;->setWindowCrop(Landroid/view/SurfaceControl;II)Landroid/view/SurfaceControl$Transaction;
+
+    move-result-object p0
+
+    .line 75
+    invoke-virtual {p0, p1}, Landroid/view/SurfaceControl$Transaction;->show(Landroid/view/SurfaceControl;)Landroid/view/SurfaceControl$Transaction;
+
+    return-void
+.end method
+
+.method private static synthetic lambda$onTaskInfoChanged$1(Landroid/app/ActivityManager$RunningTaskInfo;Landroid/view/SurfaceControl;Land
+decoupe : /smali_classes2/com/android/wm/shell/freeform/FreeformTaskListener.smali   return-void
+.end method
+
+.method private static synthetic lambda$onTaskInfoChanged$1(Landroid/app/ActivityManager$RunningTaskInfo;Landroid/view/SurfaceControl;Landroid/graphics/Rect;Landroid/view/SurfaceControl$Transaction;)V
+    .locals 1
+
+    .line 105
+    iget-object p0, p0, Landroid/app/ActivityManager$RunningTaskInfo;->positionInParent:Landroid/graphics/Point;
+
+    .line 106
+    iget v0, p0, Landroid/graphics/Point;->x:I
+
+    int-to-float v0, v0
+
+    iget p0, p0, Landroid/graphics/Point;->y:I
+
+    int-to-float p0, p0
+
+    invoke-virtual {p3, p1, v0, p0}, Landroid/view/SurfaceControl$Transaction;->setPosition(Landroid/view/SurfaceControl;FF)Landroid/view/SurfaceControl$Transaction;
+
+    move-result-object p0
+
+    .line 107
+    invoke-virtual {p2}, Landroid/graphics/Rect;->width()I
+
+    move-result p3
+
+    invoke-virtual {p2}, Landroid/graphics/Rect;->height()I
+
+    move-result p2
+
+    invoke-virtual {p0, p1, p3, p2}, Landroid/view/SurfaceControl$Transaction;->setWindowCrop(Landroid/view/SurfaceControl;II)Landroid/view/SurfaceControl$Transaction;
+
+    move-result-object p0
+
+    .line 108
+    invoke-virtual {p0, p1}, Landroid/view/SurfaceControl$Transaction;->show(Landroid/view/SurfaceControl;)Landroid/view/SurfaceControl$Transaction;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public dump(Ljava/io/PrintWriter;Ljava/lang/String;)V
+    .locals 2
+
+    .line 114
+    new-instance v0, Ljava/
+    ['smali', 'smali_classes2']
+    classes.dex b'dex\n039\x00' -> b'dex\n039\x00' 9318844 -> 9429736
+    classes2.dex b'dex\n039\x00' -> b'dex\n039\x00' 7824696 -> 7891220
+SystemUI.apk : corrige
+corrige : com/android/documentsui/HorizontalBreadcrumb
+corrige : androidx/recyclerview/selection/GridModel
+corrige : com/android/documentsui/sidebar/RootsFragment
+corrige : com/android/documentsui/MenuManager$DirectoryDetails
+    ['ressources', 'smali']
+    classes.dex b'dex\n039\x00' -> b'dex\n039\x00' 3742408 -> 3791284
+DocumentsUI.apk : corrige
+corrige : com/google/android/settings/fuelgauge/DatabaseUtils
+corrige : com/android/settings/fuelgauge/PowerUsageAdvanced
+corrige : com/android/settings/fuelgauge/BatteryChartPreferenceController
+corrige : com/android/settingslib/emergencynumber/EmergencyNumberUtils
+corrige : com/android/settingslib/emergencynumber/EmergencyNumberUtils
+corrige : com/android/settingslib/emergencynumber/EmergencyNumberUtils
+corrige : com/android/settingslib/emergencynumber/EmergencyNumberUtils
+corrige : com/android/settingslib/emergencynumber/EmergencyNumberUtils
+corrige : com/android/settingslib/emergencynumber/EmergencyNumberUtils
+corrige : com/android/settings/emergency/EmergencyGestureNumberOverridePreferenceController
+    ['smali_classes20', 'smali_classes21', 'smali_classes24']
+    classes20.dex b'dex\n039\x00' -> b'dex\n039\x00' 4598952 -> 4644032
+    classes21.dex b'dex\n039\x00' -> b'dex\n039\x00' 1741988 -> 1744832
+    classes24.dex b'dex\n039\x00' -> b'dex\n039\x00' 3057152 -> 3082016
+Settings.apk : corrige
+corrige : com/android/gallery3d/ui/GLRootView
+corrige : com/android/gallery3d/ui/GLRootView
+corrige : com/android/gallery3d/ui/GLRootView
+corrige : com/android/gallery3d/app/PhotoPage
+    ['ressources', 'smali']
+    classes.dex b'dex\n039\x00' -> b'dex\n039\x00' 1759000 -> 1771976
+Gallery2.apk : corrige
+corrige : androidx/swiperefreshlayout/widget/SwipeRefreshLayout
+    ['smali']
+    classes.dex b'dex\n035\x00' -> b'dex\n039\x00' 3612520 -> 3628612
+Jellyfish.apk : corrige
+corrige : com/android/deskclock/ringtone/RingtonePickerActivity
+    ['smali']
+    classes.dex b'dex\n039\x00' -> b'dex\n039\x00' 2854648 -> 2886392
+DeskClock.apk : corrige
+ANDROID CORRIGE
+arbre/init.bliss_x86_64.rc:12:    exec - root root system audio wifi bluetooth input graphics log -- /system/bin/halk-materiel eglsetup
+arbre/init.bliss_x86_64.rc:36:    exec - root root system audio wifi bluetooth input graphics log -- /system/bin/halk-materiel
+arbre/init.bliss_x86_64.rc:152:    exec - root root system audio wifi bluetooth input graphics log -- /system/bin/halk-materiel bootcomplete
+arbre/init.bliss_x86_64.rc:155:    exec - root root system audio wifi bluetooth input graphics log -- /system/bin/halk-materiel netconsole
+3
+verrou deplace : arbre/system/bin/alsa_ctl
+arbre/init.bliss_x86_64.rc:service btattach /system/vendor/bin/btattach
+arbre/init.bliss_x86_64.rc-    class main
+arbre/init.bliss_x86_64.rc-    disabled
+arbre/init.bliss_x86_64.rc-    oneshot
+arbre/init.bliss_x86_64.rc-
+arbre/init.bliss_x86_64.rc-service wacom-input /system/bin/wacom-input
+      2 connectivity
+      8 garde
+      6 media
+      2 networkstack
+      1 osulogin
+     50 platform
+      4 shared
+     26 testkey
+      1 wifi
+garde arbre/system/app/com.aurora.store/com.aurora.store.apk ancienne-signature
+garde arbre/system/app/com.machiav3lli.fdroid/com.machiav3lli.fdroid.apk 6d8fa0e2d8f4c1d811b85cc733e87d5dac666740c5d73238e2375b81a11761b5
+garde arbre/system/app/de.marmaro.krt.ffupdater/de.marmaro.krt.ffupdater.apk 194370c0f729e44ec16c9f7308df645a6b086a071a770e431db5d2eb567be7be
+garde arbre/system/app/org.fdroid.fdroid.privileged/org.fdroid.fdroid.privileged.apk 43238d512c1e5eb2d6569f4a3afbf5523418b82e0a3ed1552770abb9a9c9ccab
+garde arbre/system/app/org.fitchfamily.android.gsmlocation/org.fitchfamily.android.gsmlocation.apk 7a8a916d204e93da705dd517b91ad19060fc0be01b491d476b13fd8818384fb1
+garde arbre/system/etc/user_app/amaze.apk aff656d7ca84d71254d272c55fb420edf172b2549de14f5ccefd5a82528df554
+garde arbre/system/product/overlay/HalkCapot.apk 07d2462cfadecdd87a61d692c231b67b9e671ab249df51a677a78e34868fbff9
+garde arbre/system/product/overlay/HalkDemarre.apk d8610dc31469a3d1de6054e62b62947413bc564dad6bfd45a9452a97ee125984
+arbre/system/vendor/etc/selinux/vendor_mac_permissions.xml : 1 signature(s) remplacee(s)
+arbre/system/system_ext/etc/selinux/system_ext_mac_permissions.xml : 0 signature(s) remplacee(s)
+arbre/system/etc/selinux/plat_mac_permissions.xml : 3 signature(s) remplacee(s)
+SYSTEME SIGNE AVEC DES CLES PRIVEES, DETRUITES
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart docker.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart systemd-logind.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ runner @ user manager service: systemd[1107]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+(class system (ipc_info syslog_read syslog_mod syslog_console module_request module_load firmware_load))
+14
+*                                         u:object_r:halk_service:s0
+-rw-r--r-- 1 root root 579858 Jan  2 16:04 arbre/system/vendor/etc/selinux/precompiled_sepolicy
+REGLES SELINUX COMPILEES
+total 1860260
+drwxr-xr-x  2 runner runner       4096 Jan  2 16:04 .
+drwxr-xr-x 17 runner runner       4096 Jan  2 16:03 ..
+-rw-r--r--  1 root   root   1904893952 Jan  2 16:06 system.img
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart docker.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart systemd-logind.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ runner @ user manager service: systemd[1107]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Installing for i386-pc platform.
+Installation finished. No error reported.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop0p1    197M   40M  158M  21% /home/runner/work/halk/halk/b
+/dev/loop0p2    2.7G   68K  2.6G   1% /home/runner/work/halk/halk/d
+total 1971080
+drwxr-xr-x  2 runner runner       4096 Jan  2 16:06 .
+drwxr-xr-x 21 runner runner       4096 Jan  2 16:06 ..
+-rw-r--r--  1 runner runner 5368709120 Jan  2 16:06 halk.img
+ignore x86_64/apex@com.android.appsearch@javalib@service-appsearch.jar@classes.dex
+ignore x86_64/apex@com.android.appsearch@javalib@service-appsearch.jar@classes.vdex
+ignore x86_64/apex@com.android.extservices@priv-app@ExtServices@ExtServices.apk@classes.dex
+ignore x86_64/apex@com.android.extservices@priv-app@ExtServices@ExtServices.apk@classes.vdex
+ignore x86_64/apex@com.android.media@javalib@service-media-s.jar@classes.dex
+ignore x86_64/apex@com.android.media@javalib@service-media-s.jar@classes.vdex
+ignore x86_64/apex@com.android.mediaprovider@priv-app@MediaProvider@MediaProvider.apk@classes.dex
+ignore x86_64/apex@com.android.mediaprovider@priv-app@MediaProvider@MediaProvider.apk@classes.vdex
+ignore x86_64/apex@com.android.permission@javalib@service-permission.jar@classes.dex
+ignore x86_64/apex@com.android.permission@javalib@service-permission.jar@classes.vdex
+ignore x86_64/apex@com.android.permission@priv-app@PermissionController@PermissionController.apk@classes.dex
+ignore x86_64/apex@com.android.permission@priv-app@PermissionController@PermissionController.apk@classes.vdex
+ignore x86_64/apex@com.android.tethering@priv-app@InProcessTethering@InProcessTethering.apk@classes.dex
+ignore x86_64/apex@com.android.tethering@priv-app@InProcessTethering@InProcessTethering.apk@classes.vdex
+ignore x86_64/apex@com.android.wifi@app@OsuLogin@OsuLogin.apk@classes.dex
+ignore x86_64/apex@com.android.wifi@app@OsuLogin@OsuLogin.apk@classes.vdex
+COEUR D'ANDROID COMPILE : 26353352 octets
+34 fichiers prepares
+183	cache
+-rw-r--r-- 1 root root 1998712832 Jan  2 16:10 img/system.img
+476+1 records in
+476+1 records out
+1998712832 bytes (2.0 GB, 1.9 GiB) copied, 5.82811 s, 343 MB/s
+d/HALK/data
+d/HALK/data/system
+d/HALK/data/system/package_cache
+d/HALK/data/system/package_cache/17c1b6495bc222d4ae88b5b8e681e2c5b4f4801e
+d/HALK/data/dalvik-cache
+d/HALK/data/dalvik-cache/x86_64
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.media@javalib@service-media-s.jar@classes.vdex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.mediaprovider@priv-app@MediaProvider@MediaProvider.apk@classes.vdex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.wifi@app@OsuLogin@OsuLogin.apk@classes.dex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.tethering@priv-app@InProcessTethering@InProcessTethering.apk@classes.dex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.media@javalib@service-media-s.jar@classes.dex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.appsearch@javalib@service-appsearch.jar@classes.vdex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.extservices@priv-app@ExtServices@ExtServices.apk@classes.vdex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.tethering@priv-app@InProcessTethering@InProcessTethering.apk@classes.vdex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.permission@priv-app@PermissionController@PermissionController.apk@classes.dex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.extservices@priv-app@ExtServices@ExtServices.apk@classes.dex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.permission@javalib@service-permission.jar@classes.dex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.wifi@app@OsuLogin@OsuLogin.apk@classes.vdex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.appsearch@javalib@service-appsearch.jar@classes.dex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.permission@javalib@service-permission.jar@classes.vdex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.mediaprovider@priv-app@MediaProvider@MediaProvider.apk@classes.dex
+d/HALK/data/dalvik-cache/x86_64/apex@com.android.permission@priv-app@PermissionController@PermissionController.apk@classes.vdex
+d/HALK/data/dalvik-cache/x86
+17	d/HALK/data
+verrouillage : [('migrated', 0, 4), ('migrated_user_specific', 0, 4), ('lockscreen.password_type_alternate', 0, 1), ('migrated_biometric_weak', 0, 4), ('migrated_lockscreen_disabled', 0, 4), ('migrated_keystore_namespace', 0, 4), ('migrated_frp', 0, 1), ('lockscreen.enabledtrustagents', 0, 0), ('lockscreen.disabled', 0, 1)]
+52	e/HALK/data
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+HALK: 1631/182160 files (2.1% non-contiguous), 43118/727808 blocks
+PREMIER DEMARRAGE FAIT D'AVANCE

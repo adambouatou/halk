@@ -1,0 +1,1174 @@
+[    0.000000] Linux version 6.18.71+ (halk@halk) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 2026-12-24
+[    0.000000] Command line: BOOT_IMAGE=/halk/kernel root=/dev/ram0 SRC=HALK console=ttyS0 console=tty0 androidboot.enable_console=1 ignore_loglevel androidboot.selinux=enforcing audit=1 audit_backlog_limit=8192 sysctl.kernel.printk_ratelimit=0 quiet HWACCEL=0 nomodeset SLEEP_STATE=freeze
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000003ffdefff] usable
+[    0.000000] BIOS-e820: [mem 0x000000003ffdf000-0x000000003fffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff] reserved
+[    0.000000] printk: debug: ignoring loglevel setting.
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] SMBIOS 3.0.0 present.
+[    0.000000] DMI: QEMU HALK-ESSAI-VEILLE-SECOURS, BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000000] kvm-clock: using sched offset of 6471506656 cycles
+[    0.000002] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000004] tsc: Detected 2445.428 MHz processor
+[    0.001118] e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+[    0.001121] e820: remove [mem 0x000a0000-0x000fffff] usable
+[    0.001124] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
+[    0.001418] MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+[    0.001429] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.003400] found SMP MP-table at [mem 0x000f5460-0x000f546f]
+[    0.003483] RAMDISK: [mem 0x3580b000-0x36bfcfff]
+[    0.003487] ACPI: Early table checksum verification disabled
+[    0.003490] ACPI: RSDP 0x00000000000F5280 000014 (v00 BOCHS )
+[    0.003495] ACPI: RSDT 0x000000003FFE1CBF 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003500] ACPI: FACP 0x000000003FFE1B6B 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003503] ACPI: DSDT 0x000000003FFE0040 001B2B (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003505] ACPI: FACS 0x000000003FFE0000 000040
+[    0.003507] ACPI: APIC 0x000000003FFE1BDF 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003508] ACPI: HPET 0x000000003FFE1C5F 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003510] ACPI: WAET 0x000000003FFE1C97 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003511] ACPI: Reserving FACP table memory at [mem 0x3ffe1b6b-0x3ffe1bde]
+[    0.003512] ACPI: Reserving DSDT table memory at [mem 0x3ffe0040-0x3ffe1b6a]
+[    0.003512] ACPI: Reserving FACS table memory at [mem 0x3ffe0000-0x3ffe003f]
+[    0.003513] ACPI: Reserving APIC table memory at [mem 0x3ffe1bdf-0x3ffe1c5e]
+[    0.003513] ACPI: Reserving HPET table memory at [mem 0x3ffe1c5f-0x3ffe1c96]
+[    0.003514] ACPI: Reserving WAET table memory at [mem 0x3ffe1c97-0x3ffe1cbe]
+[    0.003592] Zone ranges:
+[    0.003592]   DMA32    [mem 0x0000000000001000-0x000000003ffdefff]
+[    0.003594]   Normal   empty
+[    0.003595] Movable zone start for each node
+[    0.003595] Early memory node ranges
+[    0.003595]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.003597]   node   0: [mem 0x0000000000100000-0x000000003ffdefff]
+[    0.003598] Initmem setup node 0 [mem 0x0000000000001000-0x000000003ffdefff]
+[    0.003604] On node 0, zone DMA32: 1 pages in unavailable ranges
+[    0.004650] On node 0, zone DMA32: 97 pages in unavailable ranges
+[    0.004651] On node 0, zone DMA32: 33 pages in unavailable ranges
+[    0.005751] ACPI: PM-Timer IO Port: 0x608
+[    0.005773] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.005851] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.005853] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.005855] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.005856] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.005856] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.005857] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.005859] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.005860] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.005865] CPU topo: Max. logical packages:   1
+[    0.005866] CPU topo: Max. logical dies:       1
+[    0.005866] CPU topo: Max. dies per package:   1
+[    0.005870] CPU topo: Max. threads per core:   1
+[    0.005870] CPU topo: Num. cores per package:     2
+[    0.005871] CPU topo: Num. threads per package:   2
+[    0.005871] CPU topo: Allowing 2 present CPUs plus 0 hotplug CPUs
+[    0.005899] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.005923] [mem 0x40000000-0xfeffbfff] available for PCI devices
+[    0.005924] Booting paravirtualized kernel on KVM
+[    0.005926] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.010262] setup_percpu: NR_CPUS:8 nr_cpumask_bits:2 nr_cpu_ids:2 nr_node_ids:1
+[    0.010381] percpu: Embedded 53 pages/cpu s178392 r8192 d30504 u1048576
+[    0.010384] pcpu-alloc: s178392 r8192 d30504 u1048576 alloc=1*2097152
+[    0.010386] pcpu-alloc: [0] 0 1 
+[    0.010422] Kernel command line: BOOT_IMAGE=/halk/kernel root=/dev/ram0 SRC=HALK console=ttyS0 console=tty0 androidboot.enable_console=1 ignore_loglevel androidboot.selinux=enforcing audit=1 audit_backlog_limit=8192 sysctl.kernel.printk_ratelimit=0 quiet HWACCEL=0 nomodeset SLEEP_STATE=freeze
+[    0.010493] audit: enabled (after initialization)
+[    0.010501] audit: audit_backlog_limit: 8192
+[    0.010532] Booted with the nomodeset parameter. Only the system framebuffer will be available
+[    0.010540] Unknown kernel command line parameters "SRC=HALK HWACCEL=0 SLEEP_STATE=freeze", will be passed to user space.
+[    0.010544] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.010600] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.010629] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.010672] Built 1 zonelists, mobility grouping on.  Total pages: 262013
+[    0.010674] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.014874] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.015091] rcu: Preemptible hierarchical RCU implementation.
+[    0.015092] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=2.
+[    0.015093] 	Trampoline variant of Tasks RCU enabled.
+[    0.015094] 	Tracing variant of Tasks RCU enabled.
+[    0.015094] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.015095] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.015101] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.015102] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.016574] NR_IRQS: 4352, nr_irqs: 440, preallocated irqs: 16
+[    0.016861] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.016872] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.016922] Console: colour dummy device 80x25
+[    0.016924] printk: legacy console [tty0] enabled
+[    0.017185] printk: legacy console [ttyS0] enabled
+[    0.213101] ACPI: Core revision 20250807
+[    0.214622] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.217317] APIC: Switch to symmetric I/O mode setup
+[    0.219348] x2apic enabled
+[    0.220908] APIC: Switched APIC routing to: physical x2apic
+[    0.225850] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.227662] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x233fd98c0cf, max_idle_ns: 440795209930 ns
+[    0.230655] Calibrating delay loop (skipped) preset value.. 4890.85 BogoMIPS (lpj=9781712)
+[    0.235025] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.237143] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.238656] mitigations: Enabled attack vectors: user_kernel, user_user, SMT mitigations: auto
+[    0.241022] Speculative Store Bypass: Vulnerable
+[    0.242315] Spectre V2 : Mitigation: Retpolines
+[    0.242653] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.244960] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[    0.246663] x86/fpu: x87 FPU will use FXSAVE
+[    0.266176] Freeing SMP alternatives memory: 44K
+[    0.266655] pid_max: default: 32768 minimum: 301
+[    0.268221] LSM: initializing lsm=capability,landlock,lockdown,yama,selinux
+[    0.271116] landlock: Up and running.
+[    0.272135] Yama: becoming mindful.
+[    0.273115] SELinux:  Initializing.
+[    0.275088] VFS: Disk quotas dquot_6.6.0
+[    0.276202] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.278117] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.278654] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.391372] smpboot: CPU0: AMD Intel Core i7 9xx (Nehalem Class Core i7) (family: 0x6, model: 0x1a, stepping: 0x3)
+[    0.394442] Performance Events: PMU not available due to virtualization, using software events only.
+[    0.394738] signal: max sigframe size: 1440
+[    0.398680] rcu: Hierarchical SRCU implementation.
+[    0.400206] rcu: 	Max phase no-delay instances is 1000.
+[    0.402079] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.402854] smp: Bringing up secondary CPUs ...
+[    0.404260] smpboot: x86: Booting SMP configuration:
+[    0.406658] .... node  #0, CPUs:      #1
+[    0.420652] smp: Brought up 1 node, 2 CPUs
+[    0.426658] smpboot: Total of 2 processors activated (9781.71 BogoMIPS)
+[    0.429060] Memory: 972196K/1048052K available (15070K kernel code, 1774K rwdata, 6068K rodata, 2416K init, 1320K bss, 72248K reserved, 0K cma-reserved)
+[    0.430776] devtmpfs: initialized
+[    0.434774] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.436713] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.439499] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.441252] audit: initializing netlink subsys (enabled)
+[    0.442685] audit: type=2000 audit(1798908860.968:1): state=initialized audit_enabled=1 res=1
+[    0.442721] thermal_sys: Registered thermal governor 'step_wise'
+[    0.445271] cpuidle: using governor menu
+[    0.448190] PCI: Using configuration type 1 for base access
+[    0.450747] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.458694] ACPI: Added _OSI(Module Device)
+[    0.458694] ACPI: Added _OSI(Processor Device)
+[    0.458694] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.462653] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.469602] ACPI: Interpreter enabled
+[    0.469602] ACPI: PM: (supports S0 S3 S5)
+[    0.469602] ACPI: Using IOAPIC for interrupt routing
+[    0.470357] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.474653] PCI: Using E820 reservations for host bridge windows
+[    0.474710] ACPI: Enabled 2 GPEs in block 00 to 0F
+[    0.478356] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.482658] acpi PNP0A03:00: _OSC: OS supports [ASPM ClockPM Segments MSI HPX-Type3]
+[    0.484771] acpi PNP0A03:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+[    0.486658] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    0.490751] PCI host bridge to bus 0000:00
+[    0.491904] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.491904] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.492503] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.494654] pci_bus 0000:00: root bus resource [mem 0x40000000-0xfebfffff window]
+[    0.496693] pci_bus 0000:00: root bus resource [mem 0x100000000-0x17fffffff window]
+[    0.498652] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.500237] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+[    0.503784] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100 conventional PCI endpoint
+[    0.507477] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180 conventional PCI endpoint
+[    0.511007] pci 0000:00:01.1: BAR 4 [io  0xc560-0xc56f]
+[    0.512552] pci 0000:00:01.1: BAR 0 [io  0x01f0-0x01f7]: legacy IDE quirk
+[    0.514416] pci 0000:00:01.1: BAR 1 [io  0x03f6]: legacy IDE quirk
+[    0.518653] pci 0000:00:01.1: BAR 2 [io  0x0170-0x0177]: legacy IDE quirk
+[    0.520527] pci 0000:00:01.1: BAR 3 [io  0x0376]: legacy IDE quirk
+[    0.522992] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+[    0.523355] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    0.525393] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    0.527257] pci 0000:00:02.0: [1234:1111] type 00 class 0x030000 conventional PCI endpoint
+[    0.533311] pci 0000:00:02.0: BAR 0 [mem 0xfd000000-0xfdffffff pref]
+[    0.534705] pci 0000:00:02.0: BAR 2 [mem 0xfebb0000-0xfebb0fff]
+[    0.537091] pci 0000:00:02.0: ROM [mem 0xfeba0000-0xfebaffff pref]
+[    0.542824] pci 0000:00:02.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.543074] pci 0000:00:03.0: [8086:100e] type 00 class 0x020000 conventional PCI endpoint
+[    0.547515] pci 0000:00:03.0: BAR 0 [mem 0xfeb80000-0xfeb9ffff]
+[    0.549162] pci 0000:00:03.0: BAR 1 [io  0xc500-0xc53f]
+[    0.550691] pci 0000:00:03.0: ROM [mem 0xfeb00000-0xfeb7ffff pref]
+[    0.553614] pci 0000:00:04.0: [1af4:1052] type 00 class 0x098000 conventional PCI endpoint
+[    0.560182] pci 0000:00:04.0: BAR 1 [mem 0xfebb1000-0xfebb1fff]
+[    0.560182] pci 0000:00:04.0: BAR 4 [mem 0xfe000000-0xfe003fff 64bit pref]
+[    0.563138] pci 0000:00:05.0: [8086:2415] type 00 class 0x040100 conventional PCI endpoint
+[    0.566543] pci 0000:00:05.0: BAR 0 [io  0xc000-0xc3ff]
+[    0.570674] pci 0000:00:05.0: BAR 1 [io  0xc400-0xc4ff]
+[    0.573131] pci 0000:00:06.0: [8086:2922] type 00 class 0x010601 conventional PCI endpoint
+[    0.575894] pci 0000:00:06.0: BAR 4 [io  0xc540-0xc55f]
+[    0.575894] pci 0000:00:06.0: BAR 5 [mem 0xfebb2000-0xfebb2fff]
+[    0.578797] pci_bus 0000:00: on NUMA node 0
+[    0.583325] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    0.585143] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    0.586809] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    0.588621] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    0.590355] ACPI: PCI: Interrupt link LNKS configured for IRQ 9
+[    0.594997] SCSI subsystem initialized
+[    0.595855] libata version 3.00 loaded.
+[    0.595855] ACPI: bus type USB registered
+[    0.598674] usbcore: registered new interface driver usbfs
+[    0.599979] usbcore: registered new interface driver hub
+[    0.601206] usbcore: registered new device driver usb
+[    0.602405] pps_core: LinuxPPS API ver. 1 registered
+[    0.602652] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.604750] PTP clock support registered
+[    0.606729] Advanced Linux Sound Architecture Driver Initialized.
+[    0.608251] PCI: Using ACPI for IRQ routing
+[    0.608251] PCI: pci_cache_line_size set to 64 bytes
+[    0.610775] e820: reserve RAM buffer [mem 0x0009fc00-0x0009ffff]
+[    0.612124] e820: reserve RAM buffer [mem 0x3ffdf000-0x3fffffff]
+[    0.613492] pci 0000:00:02.0: vgaarb: setting as boot VGA device
+[    0.613492] pci 0000:00:02.0: vgaarb: bridge control possible
+[    0.613492] pci 0000:00:02.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    0.614654] vgaarb: loaded
+[    0.618730] hpet: 3 channels of 0 reserved for per-cpu timers
+[    0.620073] clocksource: Switched to clocksource kvm-clock
+[    0.621650] pnp: PnP ACPI init
+[    0.621650] pnp 00:02: [dma 2]
+[    0.622180] pnp: PnP ACPI: found 5 devices
+[    0.630035] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    0.632124] NET: Registered PF_INET protocol family
+[    0.633294] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.635652] tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    0.637578] TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.639369] TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+[    0.641026] TCP: Hash tables configured (established 8192 bind 8192)
+[    0.642524] UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.644016] UDP-Lite hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.645650] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.646980] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    0.648384] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    0.649824] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    0.651416] pci_bus 0000:00: resource 7 [mem 0x40000000-0xfebfffff window]
+[    0.652953] pci_bus 0000:00: resource 8 [mem 0x100000000-0x17fffffff window]
+[    0.654630] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    0.655993] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    0.657531] PCI: CLS 0 bytes, default 64
+[    0.658630] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x233fd98c0cf, max_idle_ns: 440795209930 ns
+[    0.658639] Unpacking initramfs...
+[    0.662267] Initialise system trusted keyrings
+[    0.665884] workingset: timestamp_bits=46 max_order=18 bucket_order=0
+[    0.668309] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.669882] fuse: init (API version 7.45)
+[    0.679295] Key type asymmetric registered
+[    0.680292] Asymmetric key parser 'x509' registered
+[    0.681433] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[    0.683139] io scheduler mq-deadline registered
+[    0.684185] io scheduler kyber registered
+[    0.685121] io scheduler bfq registered
+[    0.686146] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    0.687831] ACPI: button: Power Button [PWRF]
+[    0.708519] ACPI: \_SB_.LNKD: Enabled at IRQ 11
+[    0.722707] input: QEMU Virtio Tablet as /devices/pci0000:00/0000:00:04.0/virtio0/input/input1
+[    0.730789] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.732527] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.734712] ACPI: bus type drm_connector registered
+[    0.736556] loop: module loaded
+[    0.737416] zram: Added device: zram0
+[    0.752672] ACPI: \_SB_.LNKB: Enabled at IRQ 10
+[    0.755075] ahci 0000:00:06.0: AHCI vers 0001.0000, 32 command slots, 1.5 Gbps, SATA mode
+[    0.756958] ahci 0000:00:06.0: 6/6 ports implemented (port mask 0x3f)
+[    0.758472] ahci 0000:00:06.0: flags: 64bit ncq only 
+[    0.760857] scsi host0: ahci
+[    0.765903] scsi host1: ahci
+[    0.766864] scsi host2: ahci
+[    0.770002] scsi host3: ahci
+[    0.774159] scsi host4: ahci
+[    0.777936] scsi host5: ahci
+[    0.778693] ata1: SATA max UDMA/133 abar m4096@0xfebb2000 port 0xfebb2100 irq 26 lpm-pol 1
+[    0.780603] ata2: SATA max UDMA/133 abar m4096@0xfebb2000 port 0xfebb2180 irq 26 lpm-pol 1
+[    0.782565] ata3: SATA max UDMA/133 abar m4096@0xfebb2000 port 0xfebb2200 irq 26 lpm-pol 1
+[    0.784463] ata4: SATA max UDMA/133 abar m4096@0xfebb2000 port 0xfebb2280 irq 26 lpm-pol 1
+[    0.786387] ata5: SATA max UDMA/133 abar m4096@0xfebb2000 port 0xfebb2300 irq 26 lpm-pol 1
+[    0.788274] ata6: SATA max UDMA/133 abar m4096@0xfebb2000 port 0xfebb2380 irq 26 lpm-pol 1
+[    0.792981] scsi host6: ata_piix
+[    0.797894] scsi host7: ata_piix
+[    0.798827] ata7: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc560 irq 14 lpm-pol 0
+[    0.800575] ata8: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc568 irq 15 lpm-pol 0
+[    0.802530] tun: Universal TUN/TAP device driver, 1.6
+[    0.803779] e1000: Intel(R) PRO/1000 Network Driver
+[    0.804938] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    0.817140] ACPI: \_SB_.LNKC: Enabled at IRQ 11
+[    0.853223] Freeing initrd memory: 20424K
+[    1.101937] ata2: SATA link down (SStatus 0 SControl 300)
+[    1.105744] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[    1.107873] ata3: SATA link down (SStatus 0 SControl 300)
+[    1.109729] ata6: SATA link down (SStatus 0 SControl 300)
+[    1.111608] ata5: SATA link down (SStatus 0 SControl 300)
+[    1.113438] ata4: SATA link down (SStatus 0 SControl 300)
+[    1.115112] ata1.00: Model 'QEMU HARDDISK', rev '2.5+', applying quirks: bridgeok
+[    1.117179] ata1.00: ATA-7: QEMU HARDDISK, 2.5+, max UDMA/100
+[    1.118810] ata1.00: 10485760 sectors, multi 16: LBA48 NCQ (depth 32)
+[    1.120790] ata1.00: configured for UDMA/100
+[    1.132322] scsi 0:0:0:0: Direct-Access     ATA      QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+[    1.134876] sd 0:0:0:0: [sda] 10485760 512-byte logical blocks: (5.37 GB/5.00 GiB)
+[    1.137008] sd 0:0:0:0: [sda] Write Protect is off
+[    1.138408] sd 0:0:0:0: [sda] Mode Sense: 00 3a 00 00
+[    1.139823] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[    1.142381] sd 0:0:0:0: [sda] Preferred minimum I/O size 512 bytes
+[    1.162297]  sda: sda1 sda2 sda3
+[    1.163555] sd 0:0:0:0: [sda] Attached SCSI disk
+[    1.195994] e1000 0000:00:03.0 eth0: (PCI:33MHz:32-bit) 52:54:00:12:34:56
+[    1.197936] e1000 0000:00:03.0 eth0: Intel(R) PRO/1000 Network Connection
+[    1.199873] PPP generic driver version 2.4.2
+[    1.201182] PPP BSD Compression module registered
+[    1.202589] PPP Deflate Compression module registered
+[    1.204018] PPP MPPE Compression module registered
+[    1.205360] NET: Registered PF_PPPOX protocol family
+[    1.206804] PPTP driver version 0.8.5
+[    1.207927] usbcore: registered new interface driver usb-storage
+[    1.209633] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    1.213347] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    1.214847] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    1.216480] mousedev: PS/2 mouse device common for all mice
+[    1.218730] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input2
+[    1.221343] usbcore: registered new interface driver xpad
+[    1.223122] rtc_cmos PNP0B00:00: RTC can wake from S4
+[    1.225696] rtc_cmos PNP0B00:00: registered as rtc0
+[    1.227690] rtc_cmos PNP0B00:00: setting system clock to 2027-01-02T16:54:21 UTC (1798908861)
+[    1.230496] rtc_cmos PNP0B00:00: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    1.233136] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    1.235933] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    1.238288] sdhci: Secure Digital Host Controller Interface driver
+[    1.240091] sdhci: Copyright(c) Pierre Ossman
+[    1.242024] [drm] Initialized simpledrm 1.0.0 for simple-framebuffer.0 on minor 0
+[    1.255048] Console: switching to colour frame buffer device 128x48
+[    1.257388] simple-framebuffer simple-framebuffer.0: [drm] fb0: simpledrmdrmfb frame buffer device
+[    1.260294] hid: raw HID events driver (C) Jiri Kosina
+[    1.261923] usbcore: registered new interface driver usbhid
+[    1.263501] usbhid: USB HID core driver
+[    1.264691] ashmem: initialized
+[    1.265637] rust_binder: Loaded Rust Binder.
+[    1.265662] u32 classifier
+[    1.267763]     input device check on
+[    1.268796]     Actions configured
+[    1.270168] xt_time: kernel timezone is -0000
+[    1.271472] gre: GRE over IPv4 demultiplexer driver
+[    1.272833] IPv4 over IPsec tunneling driver
+[    1.274412] Initializing XFRM netlink socket
+[    1.275662] IPsec XFRM device driver
+[    1.276790] NET: Registered PF_INET6 protocol family
+[    1.278861] Segment Routing with IPv6
+[    1.279953] In-situ OAM (IOAM) with IPv6
+[    1.281099] mip6: Mobile IPv6
+[    1.282157] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.283943] NET: Registered PF_PACKET protocol family
+[    1.285373] NET: Registered PF_KEY protocol family
+[    1.286786] l2tp_core: L2TP core driver, V2.0
+[    1.288074] l2tp_ppp: PPPoL2TP kernel driver, V2.0
+[    1.289974] IPI shorthand broadcast: enabled
+[    1.292795] sched_clock: Marking stable (1088042148, 201779191)->(1290805873, -984534)
+[    1.295709] registered taskstats version 1
+[    1.297310] Loading compiled-in X.509 certificates
+[    1.299996] Loaded X.509 cert 'Build time autogenerated kernel key: a80f204256db3134d9a256262a3f0a38a97be50d'
+[    1.304721] Key type .fscrypt registered
+[    1.306150] Key type fscrypt-provisioning registered
+[    1.308182] ALSA device list:
+[    1.309456]   No soundcards found.
+[    1.311317] Freeing unused kernel image (initmem) memory: 2416K
+[    1.313393] Write protecting the kernel read-only data: 22528k
+[    1.315734] Freeing unused kernel image (text/rodata gap) memory: 1312K
+[    1.318202] Freeing unused kernel image (rodata/data gap) memory: 76K
+[    1.333884] Run /init as init process
+[    1.335208]   with arguments:
+[    1.336205]     /init
+[    1.336978]   with environment:
+[    1.338368]     HOME=/
+[    1.339443]     TERM=linux
+[    1.340596]     SRC=HALK
+[    1.341698]     HWACCEL=0
+[    1.342944]     SLEEP_STATE=freeze
+[    1.417683] EXT4-fs (sda2): mounted filesystem abc3b425-ce05-4b74-894d-53cb03c40feb ro with ordered data mode. Quota mode: journalled.
+[    1.431785] EXT4-fs (sda2): re-mounted abc3b425-ce05-4b74-894d-53cb03c40feb r/w.
+[    1.436945] erofs (device sda3): mounted with root inode @ nid 67.
+[    1.485874] EXT4-fs (sda2): re-mounted abc3b425-ce05-4b74-894d-53cb03c40feb.
+[    1.538604] init: init first stage started!
+[    1.557742] init: [libfs_mgr]ReadFstabFromDt(): failed to read fstab from dt
+[    1.560427] init: [libfs_mgr]ReadDefaultFstab(): failed to find device default fstab
+[    1.562815] init: failed to read default fstab for first stage mount
+[    1.564750] init: Using Android DT directory /proc/device-tree/firmware/android/
+[    1.567161] init: [libfs_mgr]ReadDefaultFstab(): failed to find device default fstab
+[    1.569511] init: First stage mount skipped (missing/incompatible/empty fstab in device tree)
+[    1.572137] init: Skipped setting INIT_AVB_VERSION (not in recovery mode)
+[    1.660942] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input4
+[    2.493840] random: crng init done
+[    2.505616] init: [libfs_mgr]ReadDefaultFstab(): failed to find device default fstab
+[    2.507968] init: Could not read default fstab
+[    2.509604] init: Could not find mount entry for /system
+[    2.511342] init: Opening SELinux policy
+[    2.515846] init: Loading SELinux policy
+[    2.520432] SELinux:  Permission kexec_image_load in class system not defined in policy.
+[    2.522830] SELinux:  Permission kexec_initramfs_load in class system not defined in policy.
+[    2.525272] SELinux:  Permission policy_load in class system not defined in policy.
+[    2.527540] SELinux:  Permission x509_certificate_load in class system not defined in policy.
+[    2.530067] SELinux:  Permission watch_mountns in class file not defined in policy.
+[    2.532302] SELinux:  Permission watch_mountns in class dir not defined in policy.
+[    2.535271] SELinux:  Permission watch_mountns in class lnk_file not defined in policy.
+[    2.537608] SELinux:  Permission watch_mountns in class chr_file not defined in policy.
+[    2.539990] SELinux:  Permission watch_mountns in class blk_file not defined in policy.
+[    2.542378] SELinux:  Permission watch_mountns in class sock_file not defined in policy.
+[    2.544675] SELinux:  Permission watch_mountns in class fifo_file not defined in policy.
+[    2.546972] SELinux:  Permission nlmsg in class netlink_route_socket not defined in policy.
+[    2.549126] SELinux:  Permission nlmsg in class netlink_tcpdiag_socket not defined in policy.
+[    2.551253] SELinux:  Permission nlmsg in class netlink_xfrm_socket not defined in policy.
+[    2.553274] SELinux:  Permission nlmsg in class netlink_audit_socket not defined in policy.
+[    2.555346] SELinux:  Permission bpf in class capability2 not defined in policy.
+[    2.557170] SELinux:  Permission checkpoint_restore in class capability2 not defined in policy.
+[    2.559342] SELinux:  Permission bpf in class cap2_userns not defined in policy.
+[    2.561230] SELinux:  Permission checkpoint_restore in class cap2_userns not defined in policy.
+[    2.563864] SELinux:  Class mctp_socket not defined in policy.
+[    2.565676] SELinux:  Permission watch_mountns in class anon_inode not defined in policy.
+[    2.568350] SELinux:  Class io_uring not defined in policy.
+[    2.570067] SELinux:  Class user_namespace not defined in policy.
+[    2.571894] SELinux: the above unknown classes and permissions will be denied
+[    2.574938] SELinux:  policy capability network_peer_controls=1
+[    2.576775] SELinux:  policy capability open_perms=1
+[    2.578363] SELinux:  policy capability extended_socket_class=1
+[    2.580146] SELinux:  policy capability always_check_network=0
+[    2.581941] SELinux:  policy capability cgroup_seclabel=0
+[    2.583406] SELinux:  policy capability nnp_nosuid_transition=1
+[    2.584914] SELinux:  policy capability genfs_seclabel_symlinks=0
+[    2.586749] SELinux:  policy capability ioctl_skip_cloexec=0
+[    2.588182] SELinux:  policy capability userspace_initial_context=0
+[    2.589725] SELinux:  policy capability netlink_xperm=0
+[    2.591095] SELinux:  policy capability netif_wildcard=0
+[    2.592427] SELinux:  policy capability genfs_seclabel_wildcard=0
+[    2.593965] SELinux:  policy capability functionfs_seclabel=0
+[    2.613904] audit: type=1403 audit(1798908862.784:2): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[    2.626514] audit: type=1404 audit(1798908862.884:3): enforcing=1 old_enforcing=0 auid=4294967295 ses=4294967295 enabled=1 old-enabled=1 lsm=selinux res=1
+[    2.630104] SELinux: init (1) wrote to checkreqprot. This is no longer supported.
+[    2.634189] selinux: SELinux: Loaded file_contexts
+[    2.641120] selinux: 
+[    2.656653] init: init second stage started!
+[    2.666967] init: Using Android DT directory /proc/device-tree/firmware/android/
+[    2.670525] init: Couldn't load property file '/vendor/default.prop': open() failed: No such file or directory: No such file or directory
+[    2.674559] init: Overriding previous property 'dalvik.vm.heapsize':'256m' with new value '512m'
+[    2.677292] init: Do not have permissions to set 'bluetooth.rfkill' to '1' in property file '/vendor/build.prop': SELinux permission check failed
+[    2.681891] init: Do not have permissions to set 'audio.safemedia.bypass' to 'true' in property file '/vendor/build.prop': SELinux permission check failed
+[    2.686105] init: Do not have permissions to set 'persist.device_config.mglru_native.lru_gen_config' to 'all' in property file '/vendor/build.prop': SELinux permission check failed
+[    2.691033] init: Do not have permissions to set 'persist.sys.debug.multi_window' to 'true' in property file '/vendor/build.prop': SELinux permission check failed
+[    2.695432] init: Do not have permissions to set 'persist.sys.usb.config' to 'adb' in property file '/vendor/build.prop': SELinux permission check failed
+[    2.700624] init: Do not have permissions to set 'persist.sys.usb.config' to 'adb' in property file '/vendor_dlkm/etc/build.prop': SELinux permission check failed
+[    2.821982] ueventd: ueventd started!
+[    2.824024] selinux: SELinux: Loaded file_contexts
+[    2.825399] selinux: 
+[    2.826545] ueventd: Parsing file /system/etc/ueventd.rc...
+[    2.828262] ueventd: Added '/vendor/etc/ueventd.rc' to import list
+[    2.830296] ueventd: Added '/odm/etc/ueventd.rc' to import list
+[    2.832302] ueventd: Parsing file /vendor/etc/ueventd.rc...
+[    2.834468] ueventd: Parsing file /odm/etc/ueventd.rc...
+[    2.836200] ueventd: Unable to read config file '/odm/etc/ueventd.rc': open() failed: No such file or directory
+[    2.847324] ueventd: multiple options lines present for module btusb
+[    2.903991] ACPI: \_SB_.LNKA: Enabled at IRQ 10
+[    2.905658] snd_intel8x0 0000:00:05.0: enable KVM optimization
+[    2.939514] audit: type=1701 audit(1798908863.208:4): auid=4294967295 uid=1000 gid=1003 ses=4294967295 subj=u:r:hal_graphics_composer_default:s0 pid=183 comm="android.hardwar" exe="/system/vendor/bin/hw/android.hardware.graphics.composer@2.1-service" sig=6 res=1
+[    3.015083] audit: type=1701 audit(1798908863.284:5): auid=4294967295 uid=0 gid=1003 ses=4294967295 subj=u:r:surfaceflinger:s0 pid=192 comm="surfaceflinger" exe="/system/bin/surfaceflinger" sig=6 res=1
+[    3.738322] input: Android Power Button as /devices/virtual/input/input5
+[    3.868341] apexd: This device does not support updatable APEX. Exiting
+[    3.870957] apexd: Marking APEXd as activated
+[    3.902592] vdc: Waited 0ms for vold
+[    3.949552] apexd: This device does not support updatable APEX. Exiting
+[    3.951875] apexd: Marking APEXd as ready
+[    4.000416] zram0: detected capacity change from 0 to 1500048
+[    4.019261] Adding 750020k swap on /dev/block/zram0.  Priority:-2 extents:1 across:750020k SS
+[    4.056653] logd: logd reinit
+[    4.058601] logd: FrameworkListener: read() failed (Connection reset by peer)
+[    4.235217] healthd: No battery devices found
+[    4.251931] HealthLoop: StartLoop called...
+[    4.253927] HealthLoop: InitInternal called...
+[    4.256935] healthd: battery none chg=
+[    4.563836] audit: type=1400 audit(1798908864.582:34): avc:  denied  { read } for  pid=395 comm="android.hardwar" name="u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_light_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=0
+[    4.587395] audit: type=1400 audit(1798908864.582:35): avc:  denied  { read } for  pid=395 comm="android.hardwar" name="u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_light_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=0
+[    5.040137] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    5.040261] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    5.040361] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    9.162026] init: starting service 'vendor.audio-hal'...
+[    9.265721] init: starting service 'audioserver'...
+[    9.274204] init: processing action (init.svc.audioserver=running) from (/system/etc/init/audioserver.rc:38)
+[    9.276966] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:40) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[    9.281724] init: Command 'start audio_proxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:41) took 0ms and failed: service audio_proxy_service not found
+[    9.286251] init: Command 'start vendor.audio-hal-2-0' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:43) took 0ms and failed: service vendor.audio-hal-2-0 not found
+[    9.290944] init: Command 'start audio-hal-2-0' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:44) took 0ms and failed: service audio-hal-2-0 not found
+[    9.907564] init: starting service 'cameraserver'...
+[    9.920568] init: starting service 'media'...
+[    9.927903] init: processing action (init.svc.media=*) from (/system/etc/init/mediaserver.rc:1)
+[   10.029849] selinux: SELinux: Could not get canonical path for /sys/devices/virtual/net/ipsec_test/queues/tx-0 restorecon: No such file or directory.
+[   10.040279] selinux: 
+[   10.041910] ueventd: selinux_android_restorecon(/sys/devices/virtual/net/ipsec_test/queues/tx-0) failed: No such file or directory
+[   12.375097] healthd: battery none chg=
+[   13.074528] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[   13.312408] audit: type=1400 audit(1798908873.578:186): avc:  denied  { read } for  pid=392 comm="gnss@1.0-servic" name="u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_gnss_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=0
+[   14.269011] init: starting service 'audioserver'...
+[   14.294411] init: processing action (init.svc.audioserver=running) from (/system/etc/init/audioserver.rc:38)
+[   14.297218] init: starting service 'vendor.audio-hal'...
+[   14.304033] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:40) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[   14.311418] init: Command 'start audio_proxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:41) took 0ms and failed: service audio_proxy_service not found
+[   14.319105] init: Command 'start vendor.audio-hal-2-0' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:43) took 0ms and failed: service vendor.audio-hal-2-0 not found
+[   14.323997] init: Command 'start audio-hal-2-0' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:44) took 0ms and failed: service audio-hal-2-0 not found
+[   16.706466] init: processing action (sys.boot_completed=1) from (/system/etc/init/hw/init.rc:1194)
+[   16.708877] init: starting service 'exec 26 (/bin/rm -rf /data/per_boot)'...
+[   16.738167] init: SVC_EXEC service 'exec 26 (/bin/rm -rf /data/per_boot)' pid 991 (uid 1000 gid 1000+0 context default) started; waiting...
+[   16.960885] Bluetooth: Core ver 2.22
+[   16.962865] NET: Registered PF_BLUETOOTH protocol family
+[   16.964127] Bluetooth: HCI device and connection manager initialized
+[   16.965581] Bluetooth: HCI socket layer initialized
+[   16.968923] Bluetooth: L2CAP socket layer initialized
+[   16.971159] Bluetooth: SCO socket layer initialized
+[   17.720525] audit: audit_lost=1 audit_rate_limit=5 audit_backlog_limit=8192
+[   17.722615] audit: type=1400 audit(1798908877.986:190): avc:  denied  { ioctl } for  pid=1146 comm="blkid" path="/dev/block/vold" dev="tmpfs" ino=942 ioctlcmd=0x1272 scontext=u:r:halk:s0 tcontext=u:object_r:block_device:s0 tclass=dir permissive=0
+[   17.728437] audit: rate limit exceeded
+[   17.748965] audit: type=1400 audit(1798908877.986:191): avc:  denied  { ioctl } for  pid=1146 comm="blkid" path="/dev/block/vold" dev="tmpfs" ino=942 ioctlcmd=0x1260 scontext=u:r:halk:s0 tcontext=u:object_r:block_device:s0 tclass=dir permissive=0
+[   25.340755] init: Sending signal 9 to service 'idmap2d' (pid 464) process group...
+[   25.350538] libprocessgroup: Successfully killed process cgroup uid 1000 pid 464 in 6ms
+[   25.352966] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 563 (system_server)
+[   25.355529] init: Service 'idmap2d' (pid 464) received signal 9
+[   64.010981] audit: audit_lost=7 audit_rate_limit=5 audit_backlog_limit=8192
+[   64.010984] audit: type=1400 audit(1798908924.278:193): avc:  denied  { ioctl } for  pid=1396 comm="blkid" path="/dev/block/vold" dev="tmpfs" ino=942 ioctlcmd=0x1272 scontext=u:r:halk:s0 tcontext=u:object_r:block_device:s0 tclass=dir permissive=0
+[   64.013014] audit: rate limit exceeded
+[   64.034745] audit: type=1400 audit(1798908924.278:194): avc:  denied  { ioctl } for  pid=1396 comm="blkid" path="/dev/block/vold" dev="tmpfs" ino=942 ioctlcmd=0x1260 scontext=u:r:halk:s0 tcontext=u:object_r:block_device:s0 tclass=dir permissive=0
+[   64.119883] logd: logdr: UID=0 GID=0 PID=1419 n tail=0 logMask=4 pid=0 start=0ns deadline=0ns
+[   64.418802] logd: logdr: UID=0 GID=0 PID=1494 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   64.616733] logd: logdr: UID=0 GID=0 PID=1498 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   64.693105] logd: logdr: UID=0 GID=0 PID=1506 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   64.708906] logd: logdr: UID=0 GID=0 PID=1512 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[   64.714035] logd: logdr: UID=0 GID=0 PID=1515 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   93.571544] init: Service 'adbd' (pid 1150) exited with status 1
+[   93.573444] init: Sending signal 9 to service 'adbd' (pid 1150) process group...
+[   93.575741] libprocessgroup: Successfully killed process cgroup uid 0 pid 1150 in 0ms
+[   93.578399] init: starting service 'adbd'...
+[   93.579843] init: Created socket '/dev/socket/adbd', mode 660, user 1000, group 1000
+[  100.574739] logd: logdr: UID=0 GID=0 PID=1588 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  100.640066] logd: logdr: UID=0 GID=0 PID=1593 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  100.691818] logd: logdr: UID=0 GID=0 PID=1596 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  100.740300] logd: logdr: UID=0 GID=0 PID=1599 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  106.132722] logd: logdr: UID=0 GID=0 PID=1611 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  106.187056] logd: logdr: UID=0 GID=0 PID=1614 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  106.252791] logd: logdr: UID=0 GID=0 PID=1619 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  122.110686] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[  122.113730] init: starting service 'exec 34 (/system/bin/halk-veille eteint)'...
+[  122.320971] smpboot: CPU 1 is now offline
+[  122.325386] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  122.364960] PM: suspend entry (s2idle)
+[  122.366470] ueventd: 
+[  122.375100] Filesystems sync: 0.007 seconds
+[  122.376336] Freezing user space processes
+[  122.384787] Freezing user space processes completed (elapsed 0.001 seconds)
+[  122.386796] OOM killer disabled.
+[  122.387704] Freezing remaining freezable tasks
+[  122.389869] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[  122.391915] printk: Suspending console(s) (use no_console_suspend to debug)
+[  122.409878] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  122.410299] ata1.00: Entering standby power mode
+[  132.239736] OOM killer enabled.
+[  132.240655] Restarting tasks: Starting
+[  132.251337] Restarting tasks: Done
+[  132.252370] random: crng reseeded on system resumption
+[  132.261841] PM: suspend exit
+[  132.517691] ata2: SATA link down (SStatus 0 SControl 300)
+[  132.519687] ata5: SATA link down (SStatus 0 SControl 300)
+[  132.521615] ata4: SATA link down (SStatus 0 SControl 300)
+[  132.523582] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  132.525739] ata3: SATA link down (SStatus 0 SControl 300)
+[  132.527667] ata6: SATA link down (SStatus 0 SControl 300)
+[  132.529486] sd 0:0:0:0: [sda] Starting disk
+[  132.530824] ata1.00: configured for UDMA/100
+[  132.553774] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[  132.559623] init: starting service 'exec 35 (/system/bin/halk-veille allume)'...
+[  132.578794] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  132.619490] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  132.623334] init: Service 'exec 35 (/system/bin/halk-veille allume)' (pid 1704) exited with status 0 oneshot service took 0.054000 seconds in background
+[  132.632614] init: Sending signal 9 to service 'exec 35 (/system/bin/halk-veille allume)' (pid 1704) process group...
+[  132.636066] libprocessgroup: Successfully killed process cgroup uid 0 pid 1704 in 0ms
+[  132.636083] ueventd: 
+[  132.810614] audit: audit_lost=18 audit_rate_limit=5 audit_backlog_limit=8192
+[  132.822781] audit: rate limit exceeded
+[  134.266745] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  136.297407] audit: audit_lost=21 audit_rate_limit=5 audit_backlog_limit=8192
+[  136.315973] audit: rate limit exceeded
+[  137.750953] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  137.750959] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  137.752939] rust_binder: 563:613 reply to 1757 failed: BR_DEAD_REPLY
+[  139.275971] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[  139.281380] init: starting service 'exec 36 (/system/bin/halk-veille eteint)'...
+[  139.356744] smpboot: CPU 1 is now offline
+[  139.358531] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  139.371942] PM: suspend entry (s2idle)
+[  139.378961] Filesystems sync: 0.005 seconds
+[  139.380187] Freezing user space processes
+[  139.383361] Freezing user space processes completed (elapsed 0.002 seconds)
+[  139.385306] OOM killer disabled.
+[  139.386245] Freezing remaining freezable tasks
+[  139.388767] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  139.390852] printk: Suspending console(s) (use no_console_suspend to debug)
+[  139.417854] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  139.418345] ata1.00: Entering standby power mode
+[  149.412889] OOM killer enabled.
+[  149.413758] Restarting tasks: Starting
+[  149.416385] ueventd: 
+[  149.418007] Restarting tasks: Done
+[  149.418988] random: crng reseeded on system resumption
+[  149.420406] PM: suspend exit
+[  149.681315] ata2: SATA link down (SStatus 0 SControl 300)
+[  149.683182] ata5: SATA link down (SStatus 0 SControl 300)
+[  149.684989] ata4: SATA link down (SStatus 0 SControl 300)
+[  149.686838] ata6: SATA link down (SStatus 0 SControl 300)
+[  149.688631] ata3: SATA link down (SStatus 0 SControl 300)
+[  149.692498] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  149.699008] ata1.00: configured for UDMA/100
+[  149.700328] sd 0:0:0:0: [sda] Starting disk
+[  149.740322] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[  149.745522] init: starting service 'exec 37 (/system/bin/halk-veille allume)'...
+[  149.791292] init: Service 'exec 37 (/system/bin/halk-veille allume)' (pid 1777) exited with status 0 oneshot service took 0.039000 seconds in background
+[  149.799731] init: Sending signal 9 to service 'exec 37 (/system/bin/halk-veille allume)' (pid 1777) process group...
+[  149.805670] libprocessgroup: Successfully killed process cgroup uid 0 pid 1777 in 0ms
+[  149.808224] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  149.844189] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  149.854319] ueventd: 
+[  149.955526] audit: audit_lost=24 audit_rate_limit=5 audit_backlog_limit=8192
+[  149.972355] audit: rate limit exceeded
+[  151.418463] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  153.446511] audit: audit_lost=27 audit_rate_limit=5 audit_backlog_limit=8192
+[  153.448122] audit: rate limit exceeded
+[  155.497330] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  155.497336] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  155.500151] rust_binder: 563:621 reply to 1806 failed: BR_DEAD_REPLY
+[  157.016748] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[  157.021766] init: starting service 'exec 38 (/system/bin/halk-veille eteint)'...
+[  157.079976] smpboot: CPU 1 is now offline
+[  157.082016] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  157.099740] PM: suspend entry (s2idle)
+[  157.101782] Filesystems sync: 0.000 seconds
+[  157.103016] Freezing user space processes
+[  157.105876] Freezing user space processes completed (elapsed 0.001 seconds)
+[  157.107796] OOM killer disabled.
+[  157.108719] Freezing remaining freezable tasks
+[  157.111072] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  157.113134] printk: Suspending console(s) (use no_console_suspend to debug)
+[  157.133849] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  157.134296] ata1.00: Entering standby power mode
+[  167.151845] OOM killer enabled.
+[  167.152769] Restarting tasks: Starting
+[  167.161915] ueventd: 
+[  167.163573] Restarting tasks: Done
+[  167.164571] random: crng reseeded on system resumption
+[  167.174463] PM: suspend exit
+[  167.426649] ata5: SATA link down (SStatus 0 SControl 300)
+[  167.428590] ata3: SATA link down (SStatus 0 SControl 300)
+[  167.430458] ata4: SATA link down (SStatus 0 SControl 300)
+[  167.432286] ata6: SATA link down (SStatus 0 SControl 300)
+[  167.434190] ata2: SATA link down (SStatus 0 SControl 300)
+[  167.436030] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  167.437998] sd 0:0:0:0: [sda] Starting disk
+[  167.439257] ata1.00: configured for UDMA/100
+[  167.457405] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[  167.462771] init: starting service 'exec 39 (/system/bin/halk-veille allume)'...
+[  167.500006] init: Service 'exec 39 (/system/bin/halk-veille allume)' (pid 1826) exited with status 0 oneshot service took 0.025000 seconds in background
+[  167.504044] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  167.520757] init: Sending signal 9 to service 'exec 39 (/system/bin/halk-veille allume)' (pid 1826) process group...
+[  167.528176] libprocessgroup: Successfully killed process cgroup uid 0 pid 1826 in 0ms
+[  167.542392] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  167.556627] ueventd: 
+[  167.627867] audit: audit_lost=30 audit_rate_limit=5 audit_backlog_limit=8192
+[  167.630580] audit: rate limit exceeded
+[  169.178546] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  171.201986] audit: audit_lost=33 audit_rate_limit=5 audit_backlog_limit=8192
+[  171.204494] audit: rate limit exceeded
+[  172.615578] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  172.615584] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  172.618128] rust_binder: 563:613 reply to 1855 failed: BR_DEAD_REPLY
+[  174.141680] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[  174.148041] init: starting service 'exec 40 (/system/bin/halk-veille eteint)'...
+[  174.183800] smpboot: CPU 1 is now offline
+[  174.185566] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  174.200716] PM: suspend entry (s2idle)
+[  174.212067] Filesystems sync: 0.010 seconds
+[  174.213292] Freezing user space processes
+[  174.215977] ueventd: 
+[  174.220182] Freezing user space processes completed (elapsed 0.003 seconds)
+[  174.222223] OOM killer disabled.
+[  174.223154] Freezing remaining freezable tasks
+[  174.225562] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  174.227799] printk: Suspending console(s) (use no_console_suspend to debug)
+[  174.245852] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  174.246229] ata1.00: Entering standby power mode
+[  184.267619] OOM killer enabled.
+[  184.268495] Restarting tasks: Starting
+[  184.283485] Restarting tasks: Done
+[  184.284509] random: crng reseeded on system resumption
+[  184.289979] PM: suspend exit
+[  184.293053] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[  184.306556] init: starting service 'exec 41 (/system/bin/halk-veille allume)'...
+[  184.346430] init: Service 'exec 41 (/system/bin/halk-veille allume)' (pid 1877) exited with status 0 oneshot service took 0.027000 seconds in background
+[  184.350229] init: Sending signal 9 to service 'exec 41 (/system/bin/halk-veille allume)' (pid 1877) process group...
+[  184.353133] libprocessgroup: Successfully killed process cgroup uid 0 pid 1877 in 0ms
+[  184.546270] ata4: SATA link down (SStatus 0 SControl 300)
+[  184.548762] ata5: SATA link down (SStatus 0 SControl 300)
+[  184.550763] ata6: SATA link down (SStatus 0 SControl 300)
+[  184.552579] ata2: SATA link down (SStatus 0 SControl 300)
+[  184.559035] ata3: SATA link down (SStatus 0 SControl 300)
+[  184.560902] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  184.567223] ata1.00: configured for UDMA/100
+[  184.568684] sd 0:0:0:0: [sda] Starting disk
+[  184.581937] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  184.618889] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  184.633863] ueventd: 
+[  184.675924] audit: audit_lost=36 audit_rate_limit=5 audit_backlog_limit=8192
+[  184.677653] audit: rate limit exceeded
+[  184.868095] logd: logdr: UID=0 GID=0 PID=1922 n tail=0 logMask=4 pid=0 start=0ns deadline=0ns
+[  185.291378] logd: logdr: UID=0 GID=0 PID=2006 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  185.625413] logd: logdr: UID=0 GID=0 PID=2017 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  185.764737] logd: logdr: UID=0 GID=0 PID=2025 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  185.808477] logd: logdr: UID=0 GID=0 PID=2031 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[  185.817353] logd: logdr: UID=0 GID=0 PID=2034 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  185.848033] audit: type=1400 audit(1798909046.114:214): avc:  denied  { ioctl } for  pid=2038 comm="umount" path="/dev/block/sda1" dev="tmpfs" ino=300 ioctlcmd=0x4c01 scontext=u:r:halk:s0 tcontext=u:object_r:halk_disque:s0 tclass=blk_file permissive=0
+[  186.302493] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  187.286379] init: Service 'exec 34 (/system/bin/halk-veille eteint)' (pid 1678) exited with status 0 oneshot service took 65.164001 seconds in background
+[  187.289552] init: Sending signal 9 to service 'exec 34 (/system/bin/halk-veille eteint)' (pid 1678) process group...
+[  187.292130] libprocessgroup: Successfully killed process cgroup uid 0 pid 1678 in 0ms
+[  188.397264] audit: audit_lost=51 audit_rate_limit=5 audit_backlog_limit=8192
+[  188.402804] audit: rate limit exceeded
+[  189.822422] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  189.822427] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  189.824337] rust_binder: 563:621 reply to 2111 failed: BR_DEAD_REPLY
+[  191.404974] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[  191.411892] init: starting service 'exec 42 (/system/bin/halk-veille eteint)'...
+[  192.041157] smpboot: CPU 1 is now offline
+[  192.044670] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  192.061849] PM: suspend entry (s2idle)
+[  192.071273] Filesystems sync: 0.008 seconds
+[  192.072502] Freezing user space processes
+[  192.074074] ueventd: 
+[  192.081381] Freezing user space processes completed (elapsed 0.001 seconds)
+[  192.083319] OOM killer disabled.
+[  192.084204] Freezing remaining freezable tasks
+[  192.086509] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  192.088527] printk: Suspending console(s) (use no_console_suspend to debug)
+[  192.113839] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  192.114234] ata1.00: Entering standby power mode
+[  201.451605] OOM killer enabled.
+[  201.452475] Restarting tasks: Starting
+[  201.459189] Restarting tasks: Done
+[  201.460170] random: crng reseeded on system resumption
+[  201.461593] PM: suspend exit
+[  201.729384] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  201.731137] ata4: SATA link down (SStatus 0 SControl 300)
+[  201.732552] sd 0:0:0:0: [sda] Starting disk
+[  201.733592] ata1.00: configured for UDMA/100
+[  201.741906] ata3: SATA link down (SStatus 0 SControl 300)
+[  201.744692] ata2: SATA link down (SStatus 0 SControl 300)
+[  201.750958] ata5: SATA link down (SStatus 0 SControl 300)
+[  201.752641] ata6: SATA link down (SStatus 0 SControl 300)
+[  201.791420] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[  201.793628] init: starting service 'exec 43 (/system/bin/halk-veille allume)'...
+[  201.838042] init: Service 'exec 43 (/system/bin/halk-veille allume)' (pid 2133) exited with status 0 oneshot service took 0.040000 seconds in background
+[  201.842141] init: Sending signal 9 to service 'exec 43 (/system/bin/halk-veille allume)' (pid 2133) process group...
+[  201.844725] libprocessgroup: Successfully killed process cgroup uid 0 pid 2133 in 0ms
+[  201.881966] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  201.899759] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  201.909535] ueventd: 
+[  202.571501] audit: audit_lost=53 audit_rate_limit=5 audit_backlog_limit=8192
+[  202.591719] audit: rate limit exceeded
+[  203.228230] init: Service 'exec 36 (/system/bin/halk-veille eteint)' (pid 1765) exited with status 0 oneshot service took 63.941002 seconds in background
+[  203.232088] init: Sending signal 9 to service 'exec 36 (/system/bin/halk-veille eteint)' (pid 1765) process group...
+[  203.235109] libprocessgroup: Successfully killed process cgroup uid 0 pid 1765 in 0ms
+[  203.482562] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  205.529867] audit: audit_lost=56 audit_rate_limit=5 audit_backlog_limit=8192
+[  205.536996] audit: rate limit exceeded
+[  206.955520] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  206.955526] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  206.957124] rust_binder: 563:1220 reply to 2222 failed: BR_DEAD_REPLY
+[  208.480039] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[  208.491163] init: starting service 'exec 44 (/system/bin/halk-veille eteint)'...
+[  208.615638] smpboot: CPU 1 is now offline
+[  208.617891] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  208.631607] PM: suspend entry (s2idle)
+[  208.638947] ueventd: 
+[  208.645897] Filesystems sync: 0.013 seconds
+[  208.648049] Freezing user space processes
+[  208.652189] Freezing user space processes completed (elapsed 0.001 seconds)
+[  208.654229] OOM killer disabled.
+[  208.655132] Freezing remaining freezable tasks
+[  208.657474] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  208.659552] printk: Suspending console(s) (use no_console_suspend to debug)
+[  208.685842] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  208.686287] ata1.00: Entering standby power mode
+[  218.607391] OOM killer enabled.
+[  218.608249] Restarting tasks: Starting
+[  218.613016] Restarting tasks: Done
+[  218.614031] random: crng reseeded on system resumption
+[  218.615656] PM: suspend exit
+[  218.885209] ata6: SATA link down (SStatus 0 SControl 300)
+[  218.887135] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  218.889183] ata2: SATA link down (SStatus 0 SControl 300)
+[  218.891020] ata5: SATA link down (SStatus 0 SControl 300)
+[  218.892820] ata4: SATA link down (SStatus 0 SControl 300)
+[  218.894643] ata3: SATA link down (SStatus 0 SControl 300)
+[  218.896408] ata1.00: configured for UDMA/100
+[  218.899004] sd 0:0:0:0: [sda] Starting disk
+[  218.958562] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[  218.961244] init: starting service 'exec 45 (/system/bin/halk-veille allume)'...
+[  219.013818] init: Service 'exec 45 (/system/bin/halk-veille allume)' (pid 2242) exited with status 0 oneshot service took 0.044000 seconds in background
+[  219.017534] init: Sending signal 9 to service 'exec 45 (/system/bin/halk-veille allume)' (pid 2242) process group...
+[  219.027494] libprocessgroup: Successfully killed process cgroup uid 0 pid 2242 in 0ms
+[  219.063633] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  219.091040] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  219.103289] ueventd: 
+[  219.412250] audit: audit_lost=59 audit_rate_limit=5 audit_backlog_limit=8192
+[  219.429823] audit: rate limit exceeded
+[  220.634640] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  222.666667] audit: audit_lost=62 audit_rate_limit=5 audit_backlog_limit=8192
+[  222.678933] audit: rate limit exceeded
+[  224.196667] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  224.196672] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  224.198285] rust_binder: 563:702 reply to 2273 failed: BR_DEAD_REPLY
+[  225.712425] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[  225.720530] init: starting service 'exec 46 (/system/bin/halk-veille eteint)'...
+[  225.788428] smpboot: CPU 1 is now offline
+[  225.790774] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  225.802065] PM: suspend entry (s2idle)
+[  225.805883] Filesystems sync: 0.002 seconds
+[  225.807100] Freezing user space processes
+[  225.809919] Freezing user space processes completed (elapsed 0.001 seconds)
+[  225.811876] OOM killer disabled.
+[  225.812808] Freezing remaining freezable tasks
+[  225.815289] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  225.817409] printk: Suspending console(s) (use no_console_suspend to debug)
+[  225.837863] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  225.838254] ata1.00: Entering standby power mode
+[  235.851646] OOM killer enabled.
+[  235.852568] Restarting tasks: Starting
+[  235.868759] ueventd: 
+[  235.869526] Restarting tasks: Done
+[  235.876687] random: crng reseeded on system resumption
+[  235.879723] PM: suspend exit
+[  236.125654] ata3: SATA link down (SStatus 0 SControl 300)
+[  236.131086] ata6: SATA link down (SStatus 0 SControl 300)
+[  236.132676] ata2: SATA link down (SStatus 0 SControl 300)
+[  236.135028] ata5: SATA link down (SStatus 0 SControl 300)
+[  236.136624] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  236.138488] ata4: SATA link down (SStatus 0 SControl 300)
+[  236.139963] sd 0:0:0:0: [sda] Starting disk
+[  236.141057] ata1.00: configured for UDMA/100
+[  236.157722] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[  236.160643] init: starting service 'exec 47 (/system/bin/halk-veille allume)'...
+[  236.205917] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  236.229883] init: Service 'exec 47 (/system/bin/halk-veille allume)' (pid 2296) exited with status 0 oneshot service took 0.061000 seconds in background
+[  236.233172] init: Sending signal 9 to service 'exec 47 (/system/bin/halk-veille allume)' (pid 2296) process group...
+[  236.250010] libprocessgroup: Successfully killed process cgroup uid 0 pid 2296 in 0ms
+[  236.257177] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  236.268082] ueventd: 
+[  236.293192] audit: audit_lost=65 audit_rate_limit=5 audit_backlog_limit=8192
+[  236.309896] audit: rate limit exceeded
+[  236.795600] init: Service 'exec 38 (/system/bin/halk-veille eteint)' (pid 1814) exited with status 0 oneshot service took 79.769997 seconds in background
+[  236.799433] init: Sending signal 9 to service 'exec 38 (/system/bin/halk-veille eteint)' (pid 1814) process group...
+[  236.802407] libprocessgroup: Successfully killed process cgroup uid 0 pid 1814 in 0ms
+[  237.882515] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  239.906073] audit: audit_lost=68 audit_rate_limit=5 audit_backlog_limit=8192
+[  239.909612] audit: rate limit exceeded
+[  241.428017] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  241.428023] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  241.430050] rust_binder: 563:702 reply to 2385 failed: BR_DEAD_REPLY
+[  242.950555] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[  242.957187] init: starting service 'exec 48 (/system/bin/halk-veille eteint)'...
+[  243.007745] smpboot: CPU 1 is now offline
+[  243.009623] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  243.024326] PM: suspend entry (s2idle)
+[  243.027266] Filesystems sync: 0.001 seconds
+[  243.028505] Freezing user space processes
+[  243.031688] Freezing user space processes completed (elapsed 0.002 seconds)
+[  243.033652] OOM killer disabled.
+[  243.034614] Freezing remaining freezable tasks
+[  243.037030] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  243.039129] printk: Suspending console(s) (use no_console_suspend to debug)
+[  243.057878] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  243.058316] ata1.00: Entering standby power mode
+[  253.079279] OOM killer enabled.
+[  253.080157] Restarting tasks: Starting
+[  253.097417] ueventd: 
+[  253.100278] Restarting tasks: Done
+[  253.101266] random: crng reseeded on system resumption
+[  253.116294] PM: suspend exit
+[  253.123315] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[  253.131807] init: starting service 'exec 49 (/system/bin/halk-veille allume)'...
+[  253.174863] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  253.193310] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  253.207729] ueventd: 
+[  253.218110] init: Command 'exec_background - root root -- /system/bin/halk-veille allume' action=debug.tracing.screen_state=2 (/system/etc/init/halk.rc:40) took 86ms and succeeded
+[  253.222652] init: Service 'exec 49 (/system/bin/halk-veille allume)' (pid 2409) exited with status 0 oneshot service took 0.084000 seconds in background
+[  253.226440] init: Sending signal 9 to service 'exec 49 (/system/bin/halk-veille allume)' (pid 2409) process group...
+[  253.229318] libprocessgroup: Successfully killed process cgroup uid 0 pid 2409 in 0ms
+[  253.358241] ata5: SATA link down (SStatus 0 SControl 300)
+[  253.360263] ata6: SATA link down (SStatus 0 SControl 300)
+[  253.361889] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  253.367468] ata4: SATA link down (SStatus 0 SControl 300)
+[  253.370201] ata3: SATA link down (SStatus 0 SControl 300)
+[  253.373903] sd 0:0:0:0: [sda] Starting disk
+[  253.375995] ata2: SATA link down (SStatus 0 SControl 300)
+[  253.377707] ata1.00: configured for UDMA/100
+[  253.437501] audit: audit_lost=71 audit_rate_limit=5 audit_backlog_limit=8192
+[  253.448225] audit: rate limit exceeded
+[  254.036707] init: Service 'exec 40 (/system/bin/halk-veille eteint)' (pid 1863) exited with status 0 oneshot service took 79.886002 seconds in background
+[  254.040655] init: Sending signal 9 to service 'exec 40 (/system/bin/halk-veille eteint)' (pid 1863) process group...
+[  254.043675] libprocessgroup: Successfully killed process cgroup uid 0 pid 1863 in 0ms
+[  254.059695] init: Service 'exec 42 (/system/bin/halk-veille eteint)' (pid 2118) exited with status 0 oneshot service took 62.643002 seconds in background
+[  255.098541] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  257.122032] audit: audit_lost=74 audit_rate_limit=5 audit_backlog_limit=8192
+[  257.131763] audit: rate limit exceeded
+[  258.896554] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  258.896559] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  258.898585] rust_binder: 563:1710 reply to 2548 failed: BR_DEAD_REPLY
+[  260.416688] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[  260.421851] init: starting service 'exec 50 (/system/bin/halk-veille eteint)'...
+[  260.471982] smpboot: CPU 1 is now offline
+[  260.473686] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  260.489504] PM: suspend entry (s2idle)
+[  260.491007] Filesystems sync: 0.000 seconds
+[  260.492460] Freezing user space processes
+[  260.495552] Freezing user space processes completed (elapsed 0.001 seconds)
+[  260.497505] OOM killer disabled.
+[  260.498450] Freezing remaining freezable tasks
+[  260.500765] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  260.502836] printk: Suspending console(s) (use no_console_suspend to debug)
+[  260.521841] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  260.522221] ata1.00: Entering standby power mode
+[  270.547601] OOM killer enabled.
+[  270.548519] Restarting tasks: Starting
+[  270.560948] ueventd: 
+[  270.562069] Restarting tasks: Done
+[  270.563091] random: crng reseeded on system resumption
+[  270.564578] PM: suspend exit
+[  270.575820] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[  270.585699] init: starting service 'exec 51 (/system/bin/halk-veille allume)'...
+[  270.606700] init: Service 'exec 51 (/system/bin/halk-veille allume)' (pid 2571) exited with status 0 oneshot service took 0.017000 seconds in background
+[  270.610771] init: Sending signal 9 to service 'exec 51 (/system/bin/halk-veille allume)' (pid 2571) process group...
+[  270.613968] libprocessgroup: Successfully killed process cgroup uid 0 pid 2571 in 0ms
+[  270.823106] ata4: SATA link down (SStatus 0 SControl 300)
+[  270.825026] ata3: SATA link down (SStatus 0 SControl 300)
+[  270.827012] ata2: SATA link down (SStatus 0 SControl 300)
+[  270.828888] ata5: SATA link down (SStatus 0 SControl 300)
+[  270.835149] ata6: SATA link down (SStatus 0 SControl 300)
+[  270.838546] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  270.840705] ata1.00: configured for UDMA/100
+[  270.841984] sd 0:0:0:0: [sda] Starting disk
+[  270.871146] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  270.908724] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  270.921826] ueventd: 
+[  270.972024] audit: audit_lost=77 audit_rate_limit=5 audit_backlog_limit=8192
+[  270.974593] audit: rate limit exceeded
+[  271.149505] init: Service 'exec 44 (/system/bin/halk-veille eteint)' (pid 2230) exited with status 0 oneshot service took 62.653999 seconds in background
+[  271.153346] init: Sending signal 9 to service 'exec 44 (/system/bin/halk-veille eteint)' (pid 2230) process group...
+[  271.156356] libprocessgroup: Successfully killed process cgroup uid 0 pid 2230 in 0ms
+[  272.570572] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  274.598024] audit: audit_lost=80 audit_rate_limit=5 audit_backlog_limit=8192
+[  274.608291] audit: rate limit exceeded
+[  276.871762] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  276.871768] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  276.873672] rust_binder: 563:576 reply to 2658 failed: BR_DEAD_REPLY
+[  278.388711] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[  278.395570] init: starting service 'exec 52 (/system/bin/halk-veille eteint)'...
+[  278.455708] smpboot: CPU 1 is now offline
+[  278.457190] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  278.466085] PM: suspend entry (s2idle)
+[  278.467059] ueventd: 
+[  278.467751] Filesystems sync: 0.000 seconds
+[  278.468737] Freezing user space processes
+[  278.471724] Freezing user space processes completed (elapsed 0.001 seconds)
+[  278.473310] OOM killer disabled.
+[  278.474107] Freezing remaining freezable tasks
+[  278.476203] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  278.477924] printk: Suspending console(s) (use no_console_suspend to debug)
+[  278.493841] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  278.494234] ata1.00: Entering standby power mode
+[  288.520093] OOM killer enabled.
+[  288.520929] Restarting tasks: Starting
+[  288.528212] Restarting tasks: Done
+[  288.529066] random: crng reseeded on system resumption
+[  288.533343] PM: suspend exit
+[  288.536349] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[  288.543114] init: starting service 'exec 53 (/system/bin/halk-veille allume)'...
+[  288.569945] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  288.600557] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  288.610848] init: Service 'exec 53 (/system/bin/halk-veille allume)' (pid 2678) exited with status 0 oneshot service took 0.056000 seconds in background
+[  288.614644] init: Sending signal 9 to service 'exec 53 (/system/bin/halk-veille allume)' (pid 2678) process group...
+[  288.614692] libprocessgroup: Successfully killed process cgroup uid 0 pid 2678 in 0ms
+[  288.617859] ueventd: 
+[  288.793510] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  288.795503] sd 0:0:0:0: [sda] Starting disk
+[  288.795866] ata5: SATA link down (SStatus 0 SControl 300)
+[  288.798463] ata4: SATA link down (SStatus 0 SControl 300)
+[  288.799979] ata2: SATA link down (SStatus 0 SControl 300)
+[  288.802758] ata6: SATA link down (SStatus 0 SControl 300)
+[  288.804937] ata3: SATA link down (SStatus 0 SControl 300)
+[  288.806720] ata1.00: configured for UDMA/100
+[  288.849462] audit: audit_lost=83 audit_rate_limit=5 audit_backlog_limit=8192
+[  288.859905] audit: rate limit exceeded
+[  290.554578] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  292.573997] audit: audit_lost=86 audit_rate_limit=5 audit_backlog_limit=8192
+[  292.579426] audit: rate limit exceeded
+[  294.259804] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  294.259811] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  294.261750] rust_binder: 563:1119 reply to 2706 failed: BR_DEAD_REPLY
+[  295.897769] init: Service 'exec 46 (/system/bin/halk-veille eteint)' (pid 2281) exited with status 0 oneshot service took 70.171997 seconds in background
+[  295.902478] init: Sending signal 9 to service 'exec 46 (/system/bin/halk-veille eteint)' (pid 2281) process group...
+[  295.904889] libprocessgroup: Successfully killed process cgroup uid 0 pid 2281 in 0ms
+[  302.093589] logd: logdr: UID=0 GID=0 PID=2735 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  302.137542] logd: logdr: UID=0 GID=0 PID=2740 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  302.279748] logd: logdr: UID=0 GID=0 PID=2745 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  302.651147] input: Capot essai as /devices/virtual/input/input6
+[  302.654166] ueventd: LoadWithAliases was unable to load input:b0003v0001p0001e0001-e0,5,kramlsfw0,
+[  303.338312] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  303.338318] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  303.340367] rust_binder: 563:576 reply to 2764 failed: BR_DEAD_REPLY
+[  306.660147] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[  306.664724] init: starting service 'exec 54 (/system/bin/halk-veille eteint)'...
+[  306.707637] smpboot: CPU 1 is now offline
+[  306.709448] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  306.721834] PM: suspend entry (s2idle)
+[  306.724465] Filesystems sync: 0.001 seconds
+[  306.725737] Freezing user space processes
+[  306.728789] Freezing user space processes completed (elapsed 0.001 seconds)
+[  306.730758] OOM killer disabled.
+[  306.731689] Freezing remaining freezable tasks
+[  306.733844] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[  306.735899] printk: Suspending console(s) (use no_console_suspend to debug)
+[  306.761854] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  306.762346] ata1.00: Entering standby power mode
+[  315.493072] OOM killer enabled.
+[  315.493979] Restarting tasks: Starting
+[  315.512278] ueventd: 
+[  315.513056] Restarting tasks: Done
+[  315.517900] random: crng reseeded on system resumption
+[  315.519361] PM: suspend exit
+[  315.529849] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[  315.532486] init: starting service 'exec 55 (/system/bin/halk-veille allume)'...
+[  315.566006] init: Service 'exec 55 (/system/bin/halk-veille allume)' (pid 2781) exited with status 0 oneshot service took 0.022000 seconds in background
+[  315.570155] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  315.583553] init: Sending signal 9 to service 'exec 55 (/system/bin/halk-veille allume)' (pid 2781) process group...
+[  315.586667] libprocessgroup: Successfully killed process cgroup uid 0 pid 2781 in 0ms
+[  315.593454] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  315.606577] ueventd: 
+[  315.765666] ata2: SATA link down (SStatus 0 SControl 300)
+[  315.767568] ata5: SATA link down (SStatus 0 SControl 300)
+[  315.769414] ata3: SATA link down (SStatus 0 SControl 300)
+[  315.771547] ata4: SATA link down (SStatus 0 SControl 300)
+[  315.773334] ata6: SATA link down (SStatus 0 SControl 300)
+[  315.775200] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  315.777197] sd 0:0:0:0: [sda] Starting disk
+[  315.778572] ata1.00: configured for UDMA/100
+[  316.070052] ueventd: LoadWithAliases was unable to load input:b0003v0001p0001e0001-e0,5,kramlsfw0,
+[  316.093419] audit: audit_lost=89 audit_rate_limit=5 audit_backlog_limit=8192
+[  316.096308] audit: rate limit exceeded
+[  316.133316] init: Service 'exec 48 (/system/bin/halk-veille eteint)' (pid 2393) exited with status 0 oneshot service took 73.170998 seconds in background
+[  316.136545] init: Sending signal 9 to service 'exec 48 (/system/bin/halk-veille eteint)' (pid 2393) process group...
+[  316.138996] libprocessgroup: Successfully killed process cgroup uid 0 pid 2393 in 0ms
+[  317.498486] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  319.518026] audit: audit_lost=92 audit_rate_limit=5 audit_backlog_limit=8192
+[  319.520728] audit: rate limit exceeded
+[  326.007477] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  326.007484] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  326.009398] rust_binder: 563:1220 reply to 2874 failed: BR_DEAD_REPLY
+[  330.575285] init: Service 'exec 50 (/system/bin/halk-veille eteint)' (pid 2556) exited with status 0 oneshot service took 70.150002 seconds in background
+[  330.581035] init: Sending signal 9 to service 'exec 50 (/system/bin/halk-veille eteint)' (pid 2556) process group...
+[  330.584048] libprocessgroup: Successfully killed process cgroup uid 0 pid 2556 in 0ms
+[  337.717417] PM: suspend entry (s2idle)
+[  337.721104] Filesystems sync: 0.002 seconds
+[  337.722427] Freezing user space processes
+[  337.725420] Freezing user space processes completed (elapsed 0.001 seconds)
+[  337.727423] OOM killer disabled.
+[  337.728358] Freezing remaining freezable tasks
+[  337.730731] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  337.732881] printk: Suspending console(s) (use no_console_suspend to debug)
+[  337.761897] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  337.762380] ata1.00: Entering standby power mode
+[  349.559800] hpet: Lost 756 RTC interrupts
+[  349.610665] e1000 0000:00:03.0 eth0: Reset adapter
+[  349.612209] OOM killer enabled.
+[  349.613159] Restarting tasks: Starting
+[  349.617525] Restarting tasks: Done
+[  349.619971] random: crng reseeded on system resumption
+[  349.621512] PM: suspend exit
+[  349.629871] init: Service 'exec 52 (/system/bin/halk-veille eteint)' (pid 2666) exited with status 0 oneshot service took 71.230003 seconds in background
+[  349.634844] init: Sending signal 9 to service 'exec 52 (/system/bin/halk-veille eteint)' (pid 2666) process group...
+[  349.634895] son : veille freeze code 0, horloge 
+[  349.639293] libprocessgroup: Successfully killed process cgroup uid 0 pid 2666 in 1ms
+[  349.674019] e1000 0000:00:03.0 eth0: Reset adapter
+[  349.874833] ata5: SATA link down (SStatus 0 SControl 300)
+[  349.876809] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  349.879041] ata3: SATA link down (SStatus 0 SControl 300)
+[  349.881041] ata6: SATA link down (SStatus 0 SControl 300)
+[  349.883092] ata2: SATA link down (SStatus 0 SControl 300)
+[  349.885058] ata4: SATA link down (SStatus 0 SControl 300)
+[  349.887000] ata1.00: configured for UDMA/100
+[  349.888895] sd 0:0:0:0: [sda] Starting disk
+[  350.151760] audit: audit_lost=95 audit_rate_limit=5 audit_backlog_limit=8192
+[  350.157559] audit: rate limit exceeded
+[  351.770508] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  353.798027] audit: audit_lost=98 audit_rate_limit=5 audit_backlog_limit=8192
+[  353.800044] audit: rate limit exceeded
+[  363.891887] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[  363.891893] rust_binder: Failure in copy_transaction_data: BR_DEAD_REPLY
+[  363.914913] rust_binder: 528:1366 reply to 2915 failed: BR_DEAD_REPLY
+[  375.542391] init: Service 'exec 54 (/system/bin/halk-veille eteint)' (pid 2767) exited with status 0 oneshot service took 68.874001 seconds in background
+[  375.549883] init: Sending signal 9 to service 'exec 54 (/system/bin/halk-veille eteint)' (pid 2767) process group...
+[  375.553857] libprocessgroup: Successfully killed process cgroup uid 0 pid 2767 in 0ms
+[  385.819378] init: processing action (halk.alarme=*) from (/system/etc/init/halk.rc:42)
+[  385.821888] init: starting service 'exec 56 (/system/bin/halk-veille alarme)'...
+[  385.855375] init: Service 'exec 56 (/system/bin/halk-veille alarme)' (pid 3120) exited with status 0 oneshot service took 0.029000 seconds in background
+[  385.859454] init: Sending signal 9 to service 'exec 56 (/system/bin/halk-veille alarme)' (pid 3120) process group...
+[  385.862563] libprocessgroup: Successfully killed process cgroup uid 0 pid 3120 in 0ms
+[  397.546844] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[  397.549633] init: starting service 'exec 57 (/system/bin/halk-veille eteint)'...
+[  397.600359] smpboot: CPU 1 is now offline
+[  397.605550] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  397.617264] PM: suspend entry (s2idle)
+[  397.622076] Filesystems sync: 0.003 seconds
+[  397.623356] Freezing user space processes
+[  397.625869] Freezing user space processes completed (elapsed 0.001 seconds)
+[  397.628209] OOM killer disabled.
+[  397.629164] Freezing remaining freezable tasks
+[  397.631602] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  397.633638] printk: Suspending console(s) (use no_console_suspend to debug)
+[  397.649841] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  397.650237] ata1.00: Entering standby power mode
+[  500.552670] hpet: Lost 1088 RTC interrupts
+[  500.598805] OOM killer enabled.
+[  500.599566] Restarting tasks: Starting
+[  500.611745] ueventd: 
+[  500.613157] Restarting tasks: Done
+[  500.614322] random: crng reseeded on system resumption
+[  500.615599] PM: suspend exit
+[  500.873882] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[  500.876048] ata4: SATA link down (SStatus 0 SControl 300)
+[  500.877922] ata1.00: configured for UDMA/100
+[  500.879892] sd 0:0:0:0: [sda] Starting disk
+[  500.881845] ata2: SATA link down (SStatus 0 SControl 300)
+[  500.885629] ata3: SATA link down (SStatus 0 SControl 300)
+[  500.888558] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[  500.892560] ata5: SATA link down (SStatus 0 SControl 300)
+[  500.895831] init: starting service 'exec 58 (/system/bin/halk-veille allume)'...
+[  500.900553] ata6: SATA link down (SStatus 0 SControl 300)
+[  500.925975] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[  500.959213] init: Service 'exec 58 (/system/bin/halk-veille allume)' (pid 3158) exited with status 0 oneshot service took 0.054000 seconds in background
+[  500.967934] init: Sending signal 9 to service 'exec 58 (/system/bin/halk-veille allume)' (pid 3158) process group...
+[  500.974174] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[  500.986779] libprocessgroup: Successfully killed process cgroup uid 0 pid 3158 in 0ms
+[  500.989312] ueventd: 
+[  501.169359] audit: audit_lost=101 audit_rate_limit=5 audit_backlog_limit=8192
+[  501.172263] audit: rate limit exceeded
+[  502.618627] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[  504.641959] audit: audit_lost=104 audit_rate_limit=5 audit_backlog_limit=8192
+[  504.647609] audit: rate limit exceeded
+[  519.971417] init: processing action (halk.alarme=*) from (/system/etc/init/halk.rc:42)
+[  519.973739] init: starting service 'exec 59 (/system/bin/halk-veille alarme)'...
+[  520.013845] init: Service 'exec 59 (/system/bin/halk-veille alarme)' (pid 3217) exited with status 0 oneshot service took 0.037000 seconds in background
+[  520.021851] init: Sending signal 9 to service 'exec 59 (/system/bin/halk-veille alarme)' (pid 3217) process group...
+[  520.024469] libprocessgroup: Successfully killed process cgroup uid 0 pid 3217 in 0ms
+[  560.624290] init: Service 'exec 57 (/system/bin/halk-veille eteint)' (pid 3146) exited with status 0 oneshot service took 163.067001 seconds in background
+[  560.628751] init: Sending signal 9 to service 'exec 57 (/system/bin/halk-veille eteint)' (pid 3146) process group...
+[  560.639296] libprocessgroup: Successfully killed process cgroup uid 0 pid 3146 in 0ms
+[  584.651866] logd: logdr: UID=0 GID=0 PID=3360 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

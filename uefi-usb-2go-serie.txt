@@ -1,0 +1,1109 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:06.0-1" from PciRoot(0x0)/Pci(0x6,0x0)/USB(0x0,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:06.0-1" from PciRoot(0x0)/Pci(0x6,0x0)/USB(0x0,0x0)
+[0m[30m[40m[2J[01;01H[0m[37m[40m[02;40HGNU GRUB  version 2.12
+
+[04;02H┌────────────────────────────────────────────────────────────────────────────────────────────────┐[05;02H│[05;99H│[06;02H│[06;99H│[07;02H│[07;99H│[08;02H│[08;99H│[09;02H│[09;99H│[10;02H│[10;99H│[11;02H│[11;99H│[12;02H│[12;99H│[13;02H│[13;99H│[14;02H│[14;99H│[15;02H│[15;99H│[16;02H│[16;99H│[17;02H│[17;99H│[18;02H│[18;99H│[19;02H│[19;99H│[20;02H│[20;99H│[21;02H│[21;99H│[22;02H│[22;99H│[23;02H│[23;99H│[24;02H└────────────────────────────────────────────────────────────────────────────────────────────────┘[25;02H[26;02H     Use the ▲ and ▼ keys to select which entry is highlighted.                              
+      Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for 
+      a command-line. ESC to return previous menu.                                            [05;:0H [0m[30m[47m[05;03H*HALK - Android 12L (conseille)                                                                 [0m[37m[40m[05;98H[06;03H HALK - avec acceleration graphique                                                             [06;98H[07;03H HALK - affichage de secours                                                                    [07;98H[08;03H HALK - reactiver la mise en veille                                                             [08;98H[09;03H HALK - messages detailles (depannage)                                                          [09;98H[10;03H HALK - SELinux sans blocage (depannage)                                                        [10;98H[11;03H                                                                                                [11;98H[12;03H                                                                                                [12;98H[13;03H                                                                                                [13;98H[14;03H                                                                                                [14;98H[15;03H                                                                                                [15;98H[16;03H                                                                                                [16;98H[17;03H                                                                                                [17;98H[18;03H                                                                                                [18;98H[19;03H                                                                                                [19;98H[20;03H                                                                                                [20;98H[21;03H                                                                                                [21;98H[22;03H                                                                                                [22;98H[23;03H                                                                                                [23;98H[23;:0H [05;98H[29;01H   The highlighted entry will be executed automatically in 5s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 4s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 3s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 2s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 1s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 0s.                                     [05;98H[0m[30m[40m[2J[01;01H[0m[37m[40m[0m[30m[40m[2J[01;01H[0m[37m[40m[    0.000000] Linux version 6.18.71+ (halk@halk) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 2026-12-24
+[    0.000000] Command line: BOOT_IMAGE=/halk/kernel root=/dev/ram0 SRC=HALK console=ttyS0 console=tty0 androidboot.enable_console=1 ignore_loglevel halk.veille=non androidboot.selinux=enforcing audit=1 audit_backlog_limit=8192 sysctl.kernel.printk_ratelimit=0 quiet HWACCEL=0
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009ffff] usable
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x00000000007fffff] usable
+[    0.000000] BIOS-e820: [mem 0x0000000000800000-0x0000000000807fff] ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x0000000000808000-0x000000000080afff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000080b000-0x000000000080bfff] ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x000000000080c000-0x000000000080ffff] usable
+[    0.000000] BIOS-e820: [mem 0x0000000000810000-0x00000000008fffff] ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x0000000000900000-0x000000007e93efff] usable
+[    0.000000] BIOS-e820: [mem 0x000000007e93f000-0x000000007e9fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x000000007ea00000-0x000000007f4ecfff] usable
+[    0.000000] BIOS-e820: [mem 0x000000007f4ed000-0x000000007f76cfff] reserved
+[    0.000000] BIOS-e820: [mem 0x000000007f76d000-0x000000007f77efff] ACPI data
+[    0.000000] BIOS-e820: [mem 0x000000007f77f000-0x000000007f7fefff] ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x000000007f7ff000-0x000000007feebfff] usable
+[    0.000000] BIOS-e820: [mem 0x000000007feec000-0x000000007ff6ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x000000007ff70000-0x000000007fffffff] ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000ffc00000-0x00000000ffffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff] reserved
+[    0.000000] printk: debug: ignoring loglevel setting.
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] efi: EFI v2.7 by Ubuntu distribution of EDK II
+[    0.000000] efi: SMBIOS=0x7f588000 SMBIOS 3.0=0x7f586000 ACPI=0x7f77e000 ACPI 2.0=0x7f77e014 MEMATTR=0x7e567018 INITRD=0x7e568e18 
+[    0.000000] efi: Remove mem129: MMIO range=[0xffc00000-0xffffffff] (4MB) from e820 map
+[    0.000000] e820: remove [mem 0xffc00000-0xffffffff] reserved
+[    0.000000] SMBIOS 3.0.0 present.
+[    0.000000] DMI: QEMU HALK-ESSAI, BIOS 2024.02-2ubuntu0.10 09/23/2026
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x7feec max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000000] kvm-clock: using sched offset of 7809856979 cycles
+[    0.000002] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000004] tsc: Detected 2445.428 MHz processor
+[    0.000407] e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+[    0.000409] e820: remove [mem 0x000a0000-0x000fffff] usable
+[    0.000414] last_pfn = 0x7feec max_arch_pfn = 0x400000000
+[    0.000569] MTRR map: 4 entries (2 fixed + 2 variable; max 18), built from 8 variable MTRRs
+[    0.000575] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.004529] Secure boot disabled
+[    0.004530] RAMDISK: [mem 0x7877b000-0x79b6cfff]
+[    0.004534] ACPI: Early table checksum verification disabled
+[    0.004537] ACPI: RSDP 0x000000007F77E014 000024 (v02 BOCHS )
+[    0.004540] ACPI: XSDT 0x000000007F77D0E8 00004C (v01 BOCHS  BXPC     00000001      01000013)
+[    0.004544] ACPI: FACP 0x000000007F77A000 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.004548] ACPI: DSDT 0x000000007F77B000 001B2B (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.004550] ACPI: FACS 0x000000007F7DD000 000040
+[    0.004551] ACPI: APIC 0x000000007F779000 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.004553] ACPI: HPET 0x000000007F778000 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.004554] ACPI: WAET 0x000000007F777000 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.004556] ACPI: BGRT 0x000000007F776000 000038 (v01 INTEL  EDK2     00000002      01000013)
+[    0.004557] ACPI: Reserving FACP table memory at [mem 0x7f77a000-0x7f77a073]
+[    0.004558] ACPI: Reserving DSDT table memory at [mem 0x7f77b000-0x7f77cb2a]
+[    0.004558] ACPI: Reserving FACS table memory at [mem 0x7f7dd000-0x7f7dd03f]
+[    0.004559] ACPI: Reserving APIC table memory at [mem 0x7f779000-0x7f77907f]
+[    0.004559] ACPI: Reserving HPET table memory at [mem 0x7f778000-0x7f778037]
+[    0.004560] ACPI: Reserving WAET table memory at [mem 0x7f777000-0x7f777027]
+[    0.004560] ACPI: Reserving BGRT table memory at [mem 0x7f776000-0x7f776037]
+[    0.004627] Zone ranges:
+[    0.004628]   DMA32    [mem 0x0000000000001000-0x000000007feebfff]
+[    0.004630]   Normal   empty
+[    0.004630] Movable zone start for each node
+[    0.004631] Early memory node ranges
+[    0.004631]   node   0: [mem 0x0000000000001000-0x000000000009ffff]
+[    0.004632]   node   0: [mem 0x0000000000100000-0x00000000007fffff]
+[    0.004633]   node   0: [mem 0x0000000000808000-0x000000000080afff]
+[    0.004633]   node   0: [mem 0x000000000080c000-0x000000000080ffff]
+[    0.004634]   node   0: [mem 0x0000000000900000-0x000000007e93efff]
+[    0.004634]   node   0: [mem 0x000000007ea00000-0x000000007f4ecfff]
+[    0.004635]   node   0: [mem 0x000000007f7ff000-0x000000007feebfff]
+[    0.004636] Initmem setup node 0 [mem 0x0000000000001000-0x000000007feebfff]
+[    0.004781] On node 0, zone DMA32: 1 pages in unavailable ranges
+[    0.004789] On node 0, zone DMA32: 96 pages in unavailable ranges
+[    0.004790] On node 0, zone DMA32: 8 pages in unavailable ranges
+[    0.004791] On node 0, zone DMA32: 1 pages in unavailable ranges
+[    0.007091] On node 0, zone DMA32: 240 pages in unavailable ranges
+[    0.007105] On node 0, zone DMA32: 193 pages in unavailable ranges
+[    0.007116] On node 0, zone DMA32: 786 pages in unavailable ranges
+[    0.007117] On node 0, zone DMA32: 276 pages in unavailable ranges
+[    0.008209] ACPI: PM-Timer IO Port: 0xb008
+[    0.008232] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.008309] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.008312] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.008313] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.008314] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.008315] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.008315] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.008318] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.008318] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.008325] CPU topo: Max. logical packages:   1
+[    0.008325] CPU topo: Max. logical dies:       1
+[    0.008326] CPU topo: Max. dies per package:   1
+[    0.008329] CPU topo: Max. threads per core:   1
+[    0.008330] CPU topo: Num. cores per package:     2
+[    0.008330] CPU topo: Num. threads per package:   2
+[    0.008331] CPU topo: Allowing 2 present CPUs plus 0 hotplug CPUs
+[    0.008358] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.008383] [mem 0x80000000-0xfeffbfff] available for PCI devices
+[    0.008385] Booting paravirtualized kernel on KVM
+[    0.008386] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.012717] setup_percpu: NR_CPUS:8 nr_cpumask_bits:2 nr_cpu_ids:2 nr_node_ids:1
+[    0.012846] percpu: Embedded 53 pages/cpu s178392 r8192 d30504 u1048576
+[    0.012849] pcpu-alloc: s178392 r8192 d30504 u1048576 alloc=1*2097152
+[    0.012851] pcpu-alloc: [0] 0 1 
+[    0.012887] Kernel command line: BOOT_IMAGE=/halk/kernel root=/dev/ram0 SRC=HALK console=ttyS0 console=tty0 androidboot.enable_console=1 ignore_loglevel halk.veille=non androidboot.selinux=enforcing audit=1 audit_backlog_limit=8192 sysctl.kernel.printk_ratelimit=0 quiet HWACCEL=0
+[    0.012968] audit: enabled (after initialization)
+[    0.012975] audit: audit_backlog_limit: 8192
+[    0.013000] Unknown kernel command line parameters "SRC=HALK HWACCEL=0", will be passed to user space.
+[    0.013003] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.013087] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.013142] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.013186] Built 1 zonelists, mobility grouping on.  Total pages: 522687
+[    0.013187] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.019084] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.019983] rcu: Preemptible hierarchical RCU implementation.
+[    0.019984] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=2.
+[    0.019986] 	Trampoline variant of Tasks RCU enabled.
+[    0.019986] 	Tracing variant of Tasks RCU enabled.
+[    0.019987] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.019988] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.020009] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.020011] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.022075] NR_IRQS: 4352, nr_irqs: 440, preallocated irqs: 16
+[    0.022426] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.022436] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.022486] Console: colour dummy device 80x25
+[    0.022489] printk: legacy console [tty0] enabled
+[    0.022767] printk: legacy console [ttyS0] enabled
+[    0.259889] ACPI: Core revision 20250807
+[    0.261493] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.264268] APIC: Switch to symmetric I/O mode setup
+[    0.266312] x2apic enabled
+[    0.267820] APIC: Switched APIC routing to: physical x2apic
+[    0.272558] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.274300] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x233fd98c0cf, max_idle_ns: 440795209930 ns
+[    0.277237] Calibrating delay loop (skipped) preset value.. 4890.85 BogoMIPS (lpj=9781712)
+[    0.279867] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.281235] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.282865] mitigations: Enabled attack vectors: user_kernel, user_user, SMT mitigations: auto
+[    0.285236] Speculative Store Bypass: Vulnerable
+[    0.286500] Spectre V2 : Mitigation: Retpolines
+[    0.287779] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.289235] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[    0.293245] x86/fpu: x87 FPU will use FXSAVE
+[    0.316037] Freeing SMP alternatives memory: 44K
+[    0.317238] pid_max: default: 32768 minimum: 301
+[    0.318858] LSM: initializing lsm=capability,landlock,lockdown,yama,selinux
+[    0.321431] landlock: Up and running.
+[    0.322470] Yama: becoming mindful.
+[    0.323442] SELinux:  Initializing.
+[    0.324921] VFS: Disk quotas dquot_6.6.0
+[    0.325254] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.327186] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.329237] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.441459] smpboot: CPU0: AMD Intel Core i7 9xx (Nehalem Class Core i7) (family: 0x6, model: 0x1a, stepping: 0x3)
+[    0.444515] Performance Events: PMU not available due to virtualization, using software events only.
+[    0.445336] signal: max sigframe size: 1440
+[    0.446857] rcu: Hierarchical SRCU implementation.
+[    0.449235] rcu: 	Max phase no-delay instances is 1000.
+[    0.450866] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.453433] smp: Bringing up secondary CPUs ...
+[    0.454812] smpboot: x86: Booting SMP configuration:
+[    0.457240] .... node  #0, CPUs:      #1
+[    0.469279] smp: Brought up 1 node, 2 CPUs
+[    0.473240] smpboot: Total of 2 processors activated (9781.71 BogoMIPS)
+[    0.475610] Memory: 1959916K/2090748K available (15070K kernel code, 1774K rwdata, 6068K rodata, 2416K init, 1320K bss, 127188K reserved, 0K cma-reserved)
+[    0.477394] devtmpfs: initialized
+[    0.481246] ACPI: PM: Registering ACPI NVS region [mem 0x00800000-0x00807fff] (32768 bytes)
+[    0.483516] ACPI: PM: Registering ACPI NVS region [mem 0x0080b000-0x0080bfff] (4096 bytes)
+[    0.485240] ACPI: PM: Registering ACPI NVS region [mem 0x00810000-0x008fffff] (983040 bytes)
+[    0.487525] ACPI: PM: Registering ACPI NVS region [mem 0x7f77f000-0x7f7fefff] (524288 bytes)
+[    0.489241] ACPI: PM: Registering ACPI NVS region [mem 0x7ff70000-0x7fffffff] (589824 bytes)
+[    0.491583] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.493238] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.497912] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.499646] audit: initializing netlink subsys (enabled)
+[    0.501125] audit: type=2000 audit(1798907818.327:1): state=initialized audit_enabled=1 res=1
+[    0.501242] thermal_sys: Registered thermal governor 'step_wise'
+[    0.503732] cpuidle: using governor menu
+[    0.507150] efi: Freeing EFI boot services memory: 36772K
+[    0.508830] PCI: Using configuration type 1 for base access
+[    0.509323] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.518132] ACPI: Added _OSI(Module Device)
+[    0.518132] ACPI: Added _OSI(Processor Device)
+[    0.518463] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.521331] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.525665] ACPI: Interpreter enabled
+[    0.526391] ACPI: PM: (supports S0 S3 S5)
+[    0.526391] ACPI: Using IOAPIC for interrupt routing
+[    0.526600] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.529235] PCI: Ignoring E820 reservations for host bridge windows
+[    0.531042] ACPI: Enabled 2 GPEs in block 00 to 0F
+[    0.535276] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.536976] acpi PNP0A03:00: _OSC: OS supports [ASPM ClockPM Segments MSI HPX-Type3]
+[    0.537236] acpi PNP0A03:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+[    0.541242] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    0.544094] PCI host bridge to bus 0000:00
+[    0.545238] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.546774] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.548291] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.549235] pci_bus 0000:00: root bus resource [mem 0x80000000-0xfebfffff window]
+[    0.550922] pci_bus 0000:00: root bus resource [mem 0xc000000000-0xc07fffffff window]
+[    0.553235] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.554541] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+[    0.557862] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100 conventional PCI endpoint
+[    0.560977] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180 conventional PCI endpoint
+[    0.562501] pci 0000:00:01.1: BAR 4 [io  0xc040-0xc04f]
+[    0.565331] pci 0000:00:01.1: BAR 0 [io  0x01f0-0x01f7]: legacy IDE quirk
+[    0.567175] pci 0000:00:01.1: BAR 1 [io  0x03f6]: legacy IDE quirk
+[    0.569235] pci 0000:00:01.1: BAR 2 [io  0x0170-0x0177]: legacy IDE quirk
+[    0.571070] pci 0000:00:01.1: BAR 3 [io  0x0376]: legacy IDE quirk
+[    0.573487] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+[    0.576661] pci 0000:00:01.3: quirk: [io  0xb000-0xb03f] claimed by PIIX4 ACPI
+[    0.577256] pci 0000:00:01.3: quirk: [io  0xb100-0xb10f] claimed by PIIX4 SMB
+[    0.579658] pci 0000:00:02.0: [1234:1111] type 00 class 0x030000 conventional PCI endpoint
+[    0.585308] pci 0000:00:02.0: BAR 0 [mem 0x80000000-0x80ffffff pref]
+[    0.587164] pci 0000:00:02.0: BAR 2 [mem 0x810a5000-0x810a5fff]
+[    0.589313] pci 0000:00:02.0: ROM [mem 0xffff0000-0xffffffff pref]
+[    0.591134] pci 0000:00:02.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.593643] pci 0000:00:03.0: [8086:100e] type 00 class 0x020000 conventional PCI endpoint
+[    0.598313] pci 0000:00:03.0: BAR 0 [mem 0x81080000-0x8109ffff]
+[    0.599981] pci 0000:00:03.0: BAR 1 [io  0xc000-0xc03f]
+[    0.601332] pci 0000:00:03.0: ROM [mem 0xfff80000-0xffffffff pref]
+[    0.604209] pci 0000:00:04.0: [1af4:1052] type 00 class 0x098000 conventional PCI endpoint
+[    0.606770] pci 0000:00:04.0: BAR 1 [mem 0x810a4000-0x810a4fff]
+[    0.609312] pci 0000:00:04.0: BAR 4 [mem 0xc000000000-0xc000003fff 64bit pref]
+[    0.613764] pci 0000:00:05.0: [8086:2668] type 00 class 0x040300 conventional PCI endpoint
+[    0.617173] pci 0000:00:05.0: BAR 0 [mem 0x810a0000-0x810a3fff]
+[    0.618529] pci 0000:00:06.0: [1b36:000d] type 00 class 0x0c0330 conventional PCI endpoint
+[    0.622151] pci 0000:00:06.0: BAR 0 [mem 0xc000004000-0xc000007fff 64bit]
+[    0.626715] pci_bus 0000:00: on NUMA node 0
+[    0.631183] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    0.632990] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    0.633391] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    0.635180] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    0.637321] ACPI: PCI: Interrupt link LNKS configured for IRQ 9
+[    0.641341] SCSI subsystem initialized
+[    0.641341] libata version 3.00 loaded.
+[    0.642348] ACPI: bus type USB registered
+[    0.645253] usbcore: registered new interface driver usbfs
+[    0.646748] usbcore: registered new interface driver hub
+[    0.648209] usbcore: registered new device driver usb
+[    0.649251] pps_core: LinuxPPS API ver. 1 registered
+[    0.650611] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.653237] PTP clock support registered
+[    0.654366] efivars: Registered efivars operations
+[    0.654587] Advanced Linux Sound Architecture Driver Initialized.
+[    0.657383] PCI: Using ACPI for IRQ routing
+[    0.658427] PCI: pci_cache_line_size set to 64 bytes
+[    0.661528] e820: reserve RAM buffer [mem 0x0080b000-0x008fffff]
+[    0.663161] e820: reserve RAM buffer [mem 0x00810000-0x008fffff]
+[    0.664799] e820: reserve RAM buffer [mem 0x7e93f000-0x7fffffff]
+[    0.665235] e820: reserve RAM buffer [mem 0x7f4ed000-0x7fffffff]
+[    0.666871] e820: reserve RAM buffer [mem 0x7feec000-0x7fffffff]
+[    0.669266] pci 0000:00:02.0: vgaarb: setting as boot VGA device
+[    0.670924] pci 0000:00:02.0: vgaarb: bridge control possible
+[    0.672489] pci 0000:00:02.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    0.673236] vgaarb: loaded
+[    0.674075] hpet: 3 channels of 0 reserved for per-cpu timers
+[    0.677296] clocksource: Switched to clocksource kvm-clock
+[    0.679160] pnp: PnP ACPI init
+[    0.680127] pnp 00:02: [dma 2]
+[    0.681400] pnp: PnP ACPI: found 5 devices
+[    0.689435] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    0.691957] NET: Registered PF_INET protocol family
+[    0.693350] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.696080] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.698433] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.700620] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.702628] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.704444] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.706265] UDP-Lite hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.708264] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.709811] pci 0000:00:03.0: ROM [mem 0xfff80000-0xffffffff pref]: can't claim; no compatible bridge window
+[    0.712488] pci 0000:00:03.0: ROM [mem 0x81000000-0x8107ffff pref]: assigned
+[    0.714397] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    0.716104] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    0.717791] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    0.719676] pci_bus 0000:00: resource 7 [mem 0x80000000-0xfebfffff window]
+[    0.721535] pci_bus 0000:00: resource 8 [mem 0xc000000000-0xc07fffffff window]
+[    0.723558] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    0.725151] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    0.737520] ACPI: \_SB_.LNKB: Enabled at IRQ 10
+[    0.749549] pci 0000:00:06.0: quirk_usb_early_handoff+0x0/0x6f0 took 22061 usecs
+[    0.751734] PCI: CLS 0 bytes, default 64
+[    0.753034] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x233fd98c0cf, max_idle_ns: 440795209930 ns
+[    0.753042] Unpacking initramfs...
+[    0.759133] Initialise system trusted keyrings
+[    0.762846] workingset: timestamp_bits=46 max_order=19 bucket_order=0
+[    0.767572] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.769379] fuse: init (API version 7.45)
+[    0.787168] Key type asymmetric registered
+[    0.788445] Asymmetric key parser 'x509' registered
+[    0.789874] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[    0.791905] io scheduler mq-deadline registered
+[    0.793141] io scheduler kyber registered
+[    0.794267] io scheduler bfq registered
+[    0.795486] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    0.797509] ACPI: button: Power Button [PWRF]
+[    0.809488] ACPI: \_SB_.LNKD: Enabled at IRQ 11
+[    0.815254] input: QEMU Virtio Tablet as /devices/pci0000:00/0000:00:04.0/virtio0/input/input1
+[    0.822357] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.824408] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.826940] ACPI: bus type drm_connector registered
+[    0.828475] bochs-drm 0000:00:02.0: vgaarb: deactivate vga console
+[    0.830266] [drm] Found bochs VGA, ID 0xb0c5.
+[    0.831494] [drm] Framebuffer size 16384 kB @ 0x80000000, mmio @ 0x810a5000.
+[    0.833511] [drm] Initialized bochs-drm 1.0.0 for 0000:00:02.0 on minor 0
+[    0.839502] fbcon: bochs-drmdrmfb (fb0) is primary device
+[    0.852248] Console: switching to colour frame buffer device 160x50
+[    0.857969] bochs-drm 0000:00:02.0: [drm] fb0: bochs-drmdrmfb frame buffer device
+[    0.861198] loop: module loaded
+[    0.862237] zram: Added device: zram0
+[    0.871772] scsi host0: ata_piix
+[    0.874900] scsi host1: ata_piix
+[    0.875916] ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc040 irq 14 lpm-pol 0
+[    0.878091] ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc048 irq 15 lpm-pol 0
+[    0.880401] tun: Universal TUN/TAP device driver, 1.6
+[    0.882040] e1000: Intel(R) PRO/1000 Network Driver
+[    0.883503] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    0.896224] ACPI: \_SB_.LNKC: Enabled at IRQ 11
+[    0.945756] Freeing initrd memory: 20424K
+[    1.284590] e1000 0000:00:03.0 eth0: (PCI:33MHz:32-bit) 52:54:00:12:34:56
+[    1.286569] e1000 0000:00:03.0 eth0: Intel(R) PRO/1000 Network Connection
+[    1.288504] PPP generic driver version 2.4.2
+[    1.289804] PPP BSD Compression module registered
+[    1.291197] PPP Deflate Compression module registered
+[    1.292642] PPP MPPE Compression module registered
+[    1.294049] NET: Registered PF_PPPOX protocol family
+[    1.295493] PPTP driver version 0.8.5
+[    1.307456] xhci_hcd 0000:00:06.0: xHCI Host Controller
+[    1.309003] xhci_hcd 0000:00:06.0: new USB bus registered, assigned bus number 1
+[    1.311605] xhci_hcd 0000:00:06.0: hcc params 0x00087001 hci version 0x100 quirks 0x0000000000000010
+[    1.315182] xhci_hcd 0000:00:06.0: xHCI Host Controller
+[    1.317157] xhci_hcd 0000:00:06.0: new USB bus registered, assigned bus number 2
+[    1.319777] xhci_hcd 0000:00:06.0: Host supports USB 3.0 SuperSpeed
+[    1.322260] hub 1-0:1.0: USB hub found
+[    1.323580] hub 1-0:1.0: 4 ports detected
+[    1.325216] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    1.328132] hub 2-0:1.0: USB hub found
+[    1.329734] hub 2-0:1.0: 4 ports detected
+[    1.331659] usbcore: registered new interface driver usb-storage
+[    1.333808] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    1.337574] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    1.339488] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    1.341467] mousedev: PS/2 mouse device common for all mice
+[    1.343608] usbcore: registered new interface driver xpad
+[    1.345753] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input2
+[    1.348380] rtc_cmos PNP0B00:00: RTC can wake from S4
+[    1.351139] rtc_cmos PNP0B00:00: registered as rtc0
+[    1.353064] rtc_cmos PNP0B00:00: setting system clock to 2027-01-02T16:36:59 UTC (1798907819)
+[    1.356416] rtc_cmos PNP0B00:00: alarms up to one day, y3k, 242 bytes nvram
+[    1.358941] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    1.361922] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    1.364647] sdhci: Secure Digital Host Controller Interface driver
+[    1.366823] sdhci: Copyright(c) Pierre Ossman
+[    1.368196] pstore: Using crash dump compression: deflate
+[    1.369815] pstore: Registered efi_pstore as persistent store backend
+[    1.372087] hid: raw HID events driver (C) Jiri Kosina
+[    1.374067] usbcore: registered new interface driver usbhid
+[    1.376153] usbhid: USB HID core driver
+[    1.378238] ashmem: initialized
+[    1.379453] rust_binder: Loaded Rust Binder.
+[    1.379512] u32 classifier
+[    1.382468]     input device check on
+[    1.383735]     Actions configured
+[    1.385572] xt_time: kernel timezone is -0000
+[    1.387418] gre: GRE over IPv4 demultiplexer driver
+[    1.389233] IPv4 over IPsec tunneling driver
+[    1.391115] Initializing XFRM netlink socket
+[    1.392472] IPsec XFRM device driver
+[    1.393740] NET: Registered PF_INET6 protocol family
+[    1.396151] Segment Routing with IPv6
+[    1.397364] In-situ OAM (IOAM) with IPv6
+[    1.398603] mip6: Mobile IPv6
+[    1.400087] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.402300] NET: Registered PF_PACKET protocol family
+[    1.404196] NET: Registered PF_KEY protocol family
+[    1.405962] l2tp_core: L2TP core driver, V2.0
+[    1.407628] l2tp_ppp: PPPoL2TP kernel driver, V2.0
+[    1.409512] IPI shorthand broadcast: enabled
+[    1.412322] sched_clock: Marking stable (1168062855, 242797289)->(1410854977, 5167)
+[    1.415085] registered taskstats version 1
+[    1.416706] Loading compiled-in X.509 certificates
+[    1.419283] Loaded X.509 cert 'Build time autogenerated kernel key: a80f204256db3134d9a256262a3f0a38a97be50d'
+[    1.424026] Key type .fscrypt registered
+[    1.425566] Key type fscrypt-provisioning registered
+[    1.427895] ALSA device list:
+[    1.429217]   No soundcards found.
+[    1.431047] Freeing unused kernel image (initmem) memory: 2416K
+[    1.433141] Write protecting the kernel read-only data: 22528k
+[    1.435739] Freeing unused kernel image (text/rodata gap) memory: 1312K
+[    1.438122] Freeing unused kernel image (rodata/data gap) memory: 76K
+[    1.454900] Run /init as init process
+[    1.456323]   with arguments:
+[    1.457298]     /init
+[    1.458087]   with environment:
+[    1.459448]     HOME=/
+[    1.460574]     TERM=linux
+[    1.461778]     SRC=HALK
+[    1.462880]     HWACCEL=0
+[    1.659123] usb 2-1: new SuperSpeed USB device number 2 using xhci_hcd
+[    1.677196] usb-storage 2-1:1.0: USB Mass Storage device detected
+[    1.679603] scsi host2: usb-storage 2-1:1.0
+[    1.765119] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input4
+[    2.695812] scsi 2:0:0:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+[    2.700081] sd 2:0:0:0: [sda] 10485760 512-byte logical blocks: (5.37 GB/5.00 GiB)
+[    2.703217] sd 2:0:0:0: [sda] Write Protect is off
+[    2.705105] sd 2:0:0:0: [sda] Mode Sense: 63 00 00 08
+[    2.707407] sd 2:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[    2.735620]  sda: sda1 sda2 sda3
+[    2.737199] sd 2:0:0:0: [sda] Attached SCSI disk
+[    3.554666] EXT4-fs (sda2): mounted filesystem abc3b425-ce05-4b74-894d-53cb03c40feb ro with ordered data mode. Quota mode: journalled.
+[    3.574590] EXT4-fs (sda2): re-mounted abc3b425-ce05-4b74-894d-53cb03c40feb r/w.
+[    3.580127] erofs (device sda3): mounted with root inode @ nid 67.
+[    3.622961] EXT4-fs (sda2): re-mounted abc3b425-ce05-4b74-894d-53cb03c40feb.
+[    3.700744] init: init first stage started!
+[    3.722370] init: [libfs_mgr]ReadFstabFromDt(): failed to read fstab from dt
+[    3.725053] init: [libfs_mgr]ReadDefaultFstab(): failed to find device default fstab
+[    3.727451] init: failed to read default fstab for first stage mount
+[    3.729419] init: Using Android DT directory /proc/device-tree/firmware/android/
+[    3.732094] init: [libfs_mgr]ReadDefaultFstab(): failed to find device default fstab
+[    3.734518] init: First stage mount skipped (missing/incompatible/empty fstab in device tree)
+[    3.737127] init: Skipped setting INIT_AVB_VERSION (not in recovery mode)
+[    4.606840] random: crng init done
+[    4.618207] init: [libfs_mgr]ReadDefaultFstab(): failed to find device default fstab
+[    4.620962] init: Could not read default fstab
+[    4.623175] init: Could not find mount entry for /system
+[    4.624938] init: Opening SELinux policy
+[    4.631508] init: Loading SELinux policy
+[    4.636217] SELinux:  Permission kexec_image_load in class system not defined in policy.
+[    4.638577] SELinux:  Permission kexec_initramfs_load in class system not defined in policy.
+[    4.641162] SELinux:  Permission policy_load in class system not defined in policy.
+[    4.643447] SELinux:  Permission x509_certificate_load in class system not defined in policy.
+[    4.645919] SELinux:  Permission watch_mountns in class file not defined in policy.
+[    4.648183] SELinux:  Permission watch_mountns in class dir not defined in policy.
+[    4.650452] SELinux:  Permission watch_mountns in class lnk_file not defined in policy.
+[    4.652521] SELinux:  Permission watch_mountns in class chr_file not defined in policy.
+[    4.654498] SELinux:  Permission watch_mountns in class blk_file not defined in policy.
+[    4.656768] SELinux:  Permission watch_mountns in class sock_file not defined in policy.
+[    4.658750] SELinux:  Permission watch_mountns in class fifo_file not defined in policy.
+[    4.660762] SELinux:  Permission nlmsg in class netlink_route_socket not defined in policy.
+[    4.662878] SELinux:  Permission nlmsg in class netlink_tcpdiag_socket not defined in policy.
+[    4.664940] SELinux:  Permission nlmsg in class netlink_xfrm_socket not defined in policy.
+[    4.666966] SELinux:  Permission nlmsg in class netlink_audit_socket not defined in policy.
+[    4.669033] SELinux:  Permission bpf in class capability2 not defined in policy.
+[    4.671277] SELinux:  Permission checkpoint_restore in class capability2 not defined in policy.
+[    4.673818] SELinux:  Permission bpf in class cap2_userns not defined in policy.
+[    4.676268] SELinux:  Permission checkpoint_restore in class cap2_userns not defined in policy.
+[    4.678836] SELinux:  Class mctp_socket not defined in policy.
+[    4.680555] SELinux:  Permission watch_mountns in class anon_inode not defined in policy.
+[    4.682947] SELinux:  Class io_uring not defined in policy.
+[    4.684597] SELinux:  Class user_namespace not defined in policy.
+[    4.686394] SELinux: the above unknown classes and permissions will be denied
+[    4.689466] SELinux:  policy capability network_peer_controls=1
+[    4.691268] SELinux:  policy capability open_perms=1
+[    4.692557] SELinux:  policy capability extended_socket_class=1
+[    4.694042] SELinux:  policy capability always_check_network=0
+[    4.695559] SELinux:  policy capability cgroup_seclabel=0
+[    4.697007] SELinux:  policy capability nnp_nosuid_transition=1
+[    4.698483] SELinux:  policy capability genfs_seclabel_symlinks=0
+[    4.700037] SELinux:  policy capability ioctl_skip_cloexec=0
+[    4.701445] SELinux:  policy capability userspace_initial_context=0
+[    4.703035] SELinux:  policy capability netlink_xperm=0
+[    4.704353] SELinux:  policy capability netif_wildcard=0
+[    4.705681] SELinux:  policy capability genfs_seclabel_wildcard=0
+[    4.707229] SELinux:  policy capability functionfs_seclabel=0
+[    4.726913] audit: type=1403 audit(1798907822.776:2): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[    4.741135] audit: type=1404 audit(1798907822.872:3): enforcing=1 old_enforcing=0 auid=4294967295 ses=4294967295 enabled=1 old-enabled=1 lsm=selinux res=1
+[    4.744775] SELinux: init (1) wrote to checkreqprot. This is no longer supported.
+[    4.747922] selinux: SELinux: Loaded file_contexts
+[    4.759301] selinux: 
+[    4.771016] init: init second stage started!
+[    4.781189] init: Using Android DT directory /proc/device-tree/firmware/android/
+[    4.784995] init: Couldn't load property file '/vendor/default.prop': open() failed: No such file or directory: No such file or directory
+[    4.789050] init: Overriding previous property 'dalvik.vm.heapsize':'256m' with new value '512m'
+[    4.792098] init: Do not have permissions to set 'bluetooth.rfkill' to '1' in property file '/vendor/build.prop': SELinux permission check failed
+[    4.796188] init: Do not have permissions to set 'audio.safemedia.bypass' to 'true' in property file '/vendor/build.prop': SELinux permission check failed
+[    4.800224] init: Do not have permissions to set 'persist.device_config.mglru_native.lru_gen_config' to 'all' in property file '/vendor/build.prop': SELinux permission check failed
+[    4.804592] init: Do not have permissions to set 'persist.sys.debug.multi_window' to 'true' in property file '/vendor/build.prop': SELinux permission check failed
+[    4.808593] init: Do not have permissions to set 'persist.sys.usb.config' to 'adb' in property file '/vendor/build.prop': SELinux permission check failed
+[    4.813245] init: Do not have permissions to set 'persist.sys.usb.config' to 'adb' in property file '/vendor_dlkm/etc/build.prop': SELinux permission check failed
+[    4.915621] ueventd: ueventd started!
+[    4.918001] selinux: SELinux: Loaded file_contexts
+[    4.919619] selinux: 
+[    4.921075] ueventd: Parsing file /system/etc/ueventd.rc...
+[    4.923286] ueventd: Added '/vendor/etc/ueventd.rc' to import list
+[    4.925310] ueventd: Added '/odm/etc/ueventd.rc' to import list
+[    4.928299] ueventd: Parsing file /vendor/etc/ueventd.rc...
+[    4.930537] ueventd: Parsing file /odm/etc/ueventd.rc...
+[    4.932344] ueventd: Unable to read config file '/odm/etc/ueventd.rc': open() failed: No such file or directory
+[    4.945825] ueventd: multiple options lines present for module btusb
+[    4.992771] usbcore: registered new interface driver uas
+[    5.017363] ACPI: \_SB_.LNKA: Enabled at IRQ 10
+[    5.082995] snd_hda_codec_generic hdaudioC0D0: autoconfig for Generic: line_outs=1 (0x3/0x0/0x0/0x0/0x0) type:line
+[    5.086714] audit: type=1701 audit(1798907823.228:4): auid=4294967295 uid=1000 gid=1003 ses=4294967295 subj=u:r:hal_graphics_composer_default:s0 pid=176 comm="android.hardwar" exe="/system/vendor/bin/hw/android.hardware.graphics.composer@2.1-service" sig=6 res=1
+[    5.086834] snd_hda_codec_generic hdaudioC0D0:    speaker_outs=0 (0x0/0x0/0x0/0x0/0x0)
+[    5.096925] snd_hda_codec_generic hdaudioC0D0:    hp_outs=0 (0x0/0x0/0x0/0x0/0x0)
+[    5.099639] snd_hda_codec_generic hdaudioC0D0:    mono: mono_out=0x0
+[    5.101922] snd_hda_codec_generic hdaudioC0D0:    inputs:
+[    5.104018] snd_hda_codec_generic hdaudioC0D0:      Line=0x5
+[    5.870518] input: Android Power Button as /devices/virtual/input/input5
+[    6.022102] apexd: This device does not support updatable APEX. Exiting
+[    6.024053] apexd: Marking APEXd as activated
+[    6.106233] vdc: Waited 0ms for vold
+[    6.188028] apexd: This device does not support updatable APEX. Exiting
+[    6.189926] apexd: Marking APEXd as ready
+[    6.236395] zram0: detected capacity change from 0 to 3036840
+[    6.253892] logd: logdr: UID=0 GID=0 PID=382 b tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[    6.259418] journal: --------- beginning of main
+[    6.260820] journal: E/cutils-trace(  193): Error opening trace file: No such file or directory (2)
+[    6.264452] Adding 1518416k swap on /dev/block/zram0.  Priority:-2 extents:1 across:1518416k SS
+[    6.270864] journal: E/cutils-trace(  208): Error opening trace file: No such file or directory (2)
+[    6.273352] journal: E/SurfaceFlinger(  188): ro.sf.lcd_density must be defined as a build property
+[    6.277652] journal: E/cutils-trace(  227): Error opening trace file: No such file or directory (2)
+[    6.281919] journal: E/cutils-trace(  236): Error opening trace file: No such file or directory (2)
+[    6.284588] journal: E/HWComposer(  188): getDisplayConnectionType: getDisplayConnectionType failed for display 0: Unsupported (8)
+[    6.288160] journal: E/cutils-trace(  270): Error opening trace file: No such file or directory (2)
+[    6.290659] journal: E/android.system.suspend@1.0-service(  333): SystemSuspend: Error opening /sys/kernel/wakeup_reasons/last_resume_reason: No such file or directory
+[    6.294949] journal: E/android.system.suspend@1.0-service(  333): SystemSuspend: Error opening /sys/kernel/wakeup_reasons/last_suspend_time: No such file or directory
+[    6.299554] journal: --------- beginning of system
+[    6.301230] journal: E/incfs   (  197): IncFs_Features: failed to open features dir, assuming v1/none.: No such file or directory
+[    6.304790] journal: E/keystore2(  334): keystore2::maintenance: Call to earlyBootEnded failed for security level STRONGBOX: In call_with_watchdog: getting keymint device.
+[    6.309172] journal: E/keystore2(  334): keystore2::error: In call_with_watchdog: getting keymint device
+[    6.311877] journal: E/keystore2(  334):
+[    6.313223] journal: E/keystore2(  334): Caused by:
+[    6.314767] journal: E/keystore2(  334):     0: In get_keymint_device.
+[    6.316618] journal: E/keystore2(  334):     1: In connect_keymint: Trying to get Legacy wrapper.
+[    6.317895] logd: logd reinit
+[    6.319206] journal: E/keystore2(  334):     2: Error::Km(ErrorCode(-68))
+[    6.320709] logd: FrameworkListener: read() failed (Connection reset by peer)
+[    6.322874] journal: E/vold    (  197): keystore2 Keystore earlyBootEnded returned service specific error: -68
+[    6.328111] journal: E/recovery-persist(  404): Failed to unlink /cache/recovery/last_install: No such file or directory
+[    6.588040] healthd: No battery devices found
+[    6.590514] HealthLoop: StartLoop called...
+[    6.591787] HealthLoop: InitInternal called...
+[    6.603639] healthd: battery none chg=
+[    6.785767] audit: type=1400 audit(1798907824.735:33): avc:  denied  { read } for  pid=419 comm="android.hardwar" name="u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_light_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=0
+[    6.806434] journal: E/lights  (  419): Unable to detect max_brightness. Try to set backlight.max_brightness_file
+[    6.811135] journal: E/light   (  419): Light passthrough failed to load legacy HAL.
+[    6.813681] journal: E/light   (  419): Light passthrough failed to load legacy HAL.
+[    6.816285] audit: type=1400 audit(1798907824.735:34): avc:  denied  { read } for  pid=419 comm="android.hardwar" name="u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_light_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=0
+[    6.824768] journal: E/light   (  419): Light passthrough failed to load legacy HAL.
+[    6.827398] journal: E/light   (  419): Light passthrough failed to load legacy HAL.
+[    6.829883] journal: E/light   (  419): Light passthrough failed to load legacy HAL.
+[    6.832847] journal: E/light   (  419): Light passthrough failed to load legacy HAL.
+[    6.848405] journal: E/light   (  419): Light passthrough failed to load legacy HAL.
+[    6.854714] journal: E/light   (  419): Light passthrough failed to load legacy HAL.
+[    6.995889] journal: E/bootstat(  435): Failed to read /metadata/bootstat/persist.sys.boot.reason: No such file or directory
+[    7.029935] journal: E/bootstat(  435): Failed to unlink /metadata/bootstat/persist.sys.boot.reason: No such file or directory
+[    7.731583] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    7.736931] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    7.738970] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    8.145130] journal: E/LegacySupport(  413): Could not get passthrough implementation for android.hardware.audio@7.0::IDevicesFactory/default.
+[    8.250251] journal: E/LegacySupport(  413): Could not get passthrough implementation for android.hardware.audio.effect@7.0::IEffectsFactory/default.
+[    8.339431] journal: E/SoundTriggerHw(  413): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+[    8.352585] journal: E/audio_hw_primary(  413): Failed to open /system/etc/mixer_paths.xml
+[    8.390505] journal: E/ashmem  (  413): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[    8.395506] journal: E/LegacySupport(  413): Could not get passthrough implementation for android.hardware.bluetooth.a2dp@1.0::IBluetoothAudioOffload/default.
+[    8.505533] journal: E/audio_hw_primary(  413): reset_mixer_state: invalid audio_route
+[    8.508886] journal: E/audio_hw_primary(  413): audio_route_apply_path: invalid audio_route
+[    8.514321] journal: E/audio_hw_primary(  413): update_mixer_state: invalid audio_route
+[    8.516972] journal: E/ashmem  (  424): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[    8.520957] journal: E/DevicesFactoryHalLocal(  424): load_audio_interface couldn't load audio hw module audio.a2dp (No such file or directory)
+[    8.525660] journal: E/AudioFlinger(  424): loadHwModule() error -2 loading module a2dp
+[    9.042925] journal: E/ActivityRecognitionHardware(  411): activity_recognition HAL is deprecated. class_init is effectively a no-op
+[    9.975793] journal: E/system_server(  530): Not starting debugger since process cannot load the jdwp agent.
+[   10.210435] journal: E/UsbAlsaJackDetectorJNI(  530): Can't register UsbAlsaJackDetector native methods
+[   10.593832] journal: E/servicemanager(  192): Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest.
+[   10.599416] journal: E/PowerStatsService(  530): Unable to get power.stats HAL service.
+[   10.602904] journal: E/PowerStatsService(  530): nativeInit failed to connect to power.stats HAL
+[   10.606877] journal: E/servicemanager(  192): Could not find android.hardware.memtrack.IMemtrack/default in the VINTF manifest.
+[   10.633835] journal: E/libpsi  (  530): /proc/pressure/memory write failed for psi stall type 'some'; errno=22
+[   10.636706] journal: E/LowMemDetector(  530): Failed to register psi trigger
+[   10.655077] journal: E/KernelSingleProcCpuThreadRdr(  530): Failed to start tracking process CPU times for 530
+[   10.659006] journal: E/BatteryStatsService(  530): Unable to load Power.Stats.HAL. Setting rail availability to false
+[   10.662861] journal: E/BluetoothAdapter(  530): Bluetooth binder is null
+[   10.664937] journal: E/KernelCpuUidFreqTimeReader(  530): Failed to read /proc/uid_time_in_state: java.nio.file.NoSuchFileException: /proc/uid_time_in_state
+[   10.669799] journal: E/KernelCpuSpeedReader(  530): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+[   10.674465] journal: E/system_server(  530): Cannot obtain CPU frequency count
+[   10.676543] journal: E/system_server(  530): Cannot obtain CPU frequency count
+[   10.680766] journal: E/system_server(  530): Cannot obtain CPU frequency count
+[   10.683370] journal: E/system_server(  530): Cannot read thread CPU times for PID 530
+[   10.739147] journal: E/servicemanager(  192): Could not find android.hardware.power.IPower/default in the VINTF manifest.
+[   10.751902] journal: E/servicemanager(  192): Could not find android.hardware.light.ILights/default in the VINTF manifest.
+[   10.763162] journal: E/ashmem  (  188): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   10.766415] journal: E/HWComposer(  188): getSupportedContentTypes: getSupportedContentTypes failed for display 0: Unsupported (8)
+[   11.103327] init: Control message: Processed ctl.start for 'idmap2d' from pid: 530 (system_server)
+[   11.212358] journal: E/BatteryService(  530): mothealth: cannot get service. (no supported health HAL service)
+[   11.223390] healthd: battery none chg=
+[   11.303865] journal: E/ashmem  (  530): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   11.310875] journal: E/servicemanager(  192): Could not find android.hardware.vibrator.IVibratorManager/default in the VINTF manifest.
+[   11.313788] journal: E/servicemanager(  192): Could not find android.hardware.vibrator.IVibrator/default in the VINTF manifest.
+[   11.386717] journal: E/EventHub(  530): Could not get device name for /dev/input/mice: Inappropriate ioctl for device
+[   11.389770] journal: E/EventHub(  530): could not get driver version for /dev/input/mice, Inappropriate ioctl for device
+[   11.395985] journal: E/IntegrityFileManager(  530): Error creating staging and rules directory
+[   11.419153] journal: E/EventHub(  530): Could not get device name for /dev/input/mouse0: Inappropriate ioctl for device
+[   11.421771] journal: E/EventHub(  530): could not get driver version for /dev/input/mouse0, Inappropriate ioctl for device
+[   11.451358] journal: E/EventHub(  530): Could not get device name for /dev/input/mouse1: Inappropriate ioctl for device
+[   11.453932] journal: E/EventHub(  530): could not get driver version for /dev/input/mouse1, Inappropriate ioctl for device
+[   11.478936] journal: E/InputReader(  530): Still can't find a viable viewport to update cursor input mapper. Skip setting it to PointerController.
+[   11.495179] init: processing action (sys.sysctl.extra_free_kbytes=*) from (/system/etc/init/hw/init.rc:1203)
+[   11.667548] journal: E/ScanMetrics(  530): Can't get GMS uid
+[   11.804542] journal: E/system_server(  530): Could not write anonymous vdex /apex/com.android.wifi/javalib/oat/x86_64/service-wifi.vdex: Could not create directory /apex/com.android.wifi/javalib/oat
+[   11.837191] init: processing action (sys.audio.restart.hal=1) from (/system/etc/init/audioserver.rc:46)
+[   11.839960] init: Sending signal 9 to service 'vendor.audio-hal' (pid 413) process group...
+[   11.840456] journal: E/SoundTriggerHw2Enforcer(  530): Exception caught from HAL, rebooting HAL
+[   11.845199] journal: E/system_server(  530): Could not write anonymous vdex /apex/com.android.tethering/javalib/oat/x86_64/service-connectivity.vdex: Could not create directory /apex/com.android.tethering/javalib/oat
+[   11.847489] libprocessgroup: Successfully killed process cgroup uid 1041 pid 413 in 5ms
+[   11.853643] init: Service 'vendor.audio-hal' (pid 413) received signal 9
+[   11.853852] journal: E/HalDeathHandler(  424): HAL server crashed, audio server is restarting
+[   11.858242] init: Service 'audioserver' (pid 424) exited with status 1
+[   11.858352] journal: E/SoundTriggerMiddlewareImpl(  530): Failed to add a SoundTriggerModule instance
+[   11.860546] init: Sending signal 9 to service 'audioserver' (pid 424) process group...
+[   11.862793] journal: E/SoundTriggerMiddlewareImpl(  530): com.android.server.soundtrigger_middleware.HalException: getProperties_2_3 (code -19)
+[   11.865802] libprocessgroup: Successfully killed process cgroup uid 1041 pid 424 in 0ms
+[   11.868715] journal: E/SoundTriggerMiddlewareImpl(  530): 	at com.android.server.soundtrigger_middleware.SoundTriggerHw2Compat.handleHalStatus(SoundTriggerHw2Compat.java:110)
+[   11.871040] init: starting service 'vendor.audio-hal'...
+[   11.875179] journal: E/SoundTriggerMiddlewareImpl(  530): 	at com.android.server.soundtrigger_middleware.SoundTriggerHw2Compat.getProperties(SoundTriggerHw2Compat.java:131)
+[   11.880891] journal: E/SoundTriggerMiddlewareImpl(  530): 	at com.android.server.soundtrigger_middleware.SoundTriggerHw2Watchdog.getProperties(SoundTriggerHw2Watchdog.java:50)
+[   11.885474] journal: E/SoundTriggerMiddlewareImpl(  530): 	at com.android.server.soundtrigger_middleware.SoundTriggerHw2Enforcer.getProperties(SoundTriggerHw2Enforcer.java:55)
+[   11.889275] journal: E/SoundTriggerMiddlewareImpl(  530): 	at com.android.server.soundtrigger_middleware.SoundTriggerModule.<init>(SoundTriggerModule.java:113)
+[   11.893582] journal: E/SoundTriggerMiddlewareImpl(  530): 	at com.android.server.soundtrigger_middleware.SoundTriggerMiddlewareImpl.<init>(SoundTriggerMiddlewareImpl.java:89)
+[   11.897914] journal: E/SoundTriggerMiddlewareImpl(  530): 	at com.android.server.soundtrigger_middleware.SoundTriggerMiddlewareService$Lifecycle.onStart(SoundTriggerMiddlewareService.java:244)
+[   11.903198] journal: E/SoundTriggerMiddlewareImpl(  530): 	at com.android.server.SystemServiceManager.startService(SystemServiceManager.java:205)
+[   11.906309] journal: E/SoundTriggerMiddlewareImpl(  530): 	at com.android.server.SystemServiceManager.startService(SystemServiceManager.java:192)
+[   11.909767] journal: E/SoundTriggerMiddlewareImpl(  530): 	at com.android.server.SystemServer.startOtherServices(SystemServer.java:2090)
+[   11.913241] journal: E/SoundTriggerMiddlewareImpl(  530): 	at com.android.server.SystemServer.run(SystemServer.java:896)
+[   11.916046] journal: E/SoundTriggerMiddlewareImpl(  530): 	at com.android.server.SystemServer.main(SystemServer.java:627)
+[   11.919140] journal: E/SoundTriggerMiddlewareImpl(  530): 	at java.lang.reflect.Method.invoke(Native Method)
+[   11.923393] journal: E/SoundTriggerMiddlewareImpl(  530): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+[   11.928253] journal: E/SoundTriggerMiddlewareImpl(  530): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:981)
+[   11.931793] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_initStreamVolume: -32
+[   11.936559] journal: E/AS.AudioService(  530): VSS() stream:7 initStreamVolume=100
+[   11.939435] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_error_callback: -32
+[   11.942520] journal: E/WiredAccessoryManager(  530): file /sys/devices/platform/soc/soc:qcom,msm-ext-disp/extcon/extcon3/name not found
+[   11.946095] journal: E/WiredAccessoryManager(  530): file /sys/devices/platform/soc/soc:qcom,msm-ext-disp/extcon/extcon2/name not found
+[   11.950316] journal: E/WiredAccessoryManager(  530): file /sys/devices/platform/soc/soc:qcom,msm-ext-disp/extcon/extcon1/name not found
+[   11.954055] journal: E/WiredAccessoryManager(  530): file /sys/devices/platform/soc/soc:qcom,msm-ext-disp/extcon/extcon0/name not found
+[   11.957735] journal: E/HardwarePropertiesManagerService-JNI(  530): Unable to get Thermal service.
+[   11.960450] journal: E/LegacySupport(  654): Could not get passthrough implementation for android.hardware.audio@7.0::IDevicesFactory/default.
+[   11.964291] journal: E/android.hardware.usb@1.0-service(  423): Failed to open /sys/class/dual_role_usb
+[   11.967060] journal: E/android.hardware.usb@1.0-service(  423): creating thread
+[   11.969244] journal: E/LegacySupport(  654): Could not get passthrough implementation for android.hardware.audio.effect@7.0::IEffectsFactory/default.
+[   11.973013] journal: E/SoundTriggerHw(  654): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+[   11.976672] journal: E/ashmem  (  654): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   11.979712] journal: E/JHwRemoteBinder(  530): Uncaught exception returned from death notification.
+[   11.982431] journal: E/LegacySupport(  654): Could not get passthrough implementation for android.hardware.bluetooth.a2dp@1.0::IBluetoothAudioOffload/default.
+[   12.008068] journal: E/audio_hw_primary(  654): Failed to open /system/etc/mixer_paths.xml
+[   12.021837] journal: E/FingerprintService(  530): mSensorProps is empty
+[   12.038985] journal: E/system_server(  530): Could not write anonymous vdex /apex/com.android.os.statsd/javalib/oat/x86_64/service-statsd.vdex: Could not create directory /apex/com.android.os.statsd/javalib/oat
+[   12.059843] journal: E/system_server(  530): Could not write anonymous vdex /apex/com.android.scheduling/javalib/oat/x86_64/service-scheduling.vdex: Could not create directory /apex/com.android.scheduling/javalib/oat
+[   12.077713] journal: E/StatsPullAtomCallbackImpl(  530): Failed to start PowerStatsService statsd pullers
+[   12.080445] journal: E/BatteryStatsService(  530): Could not register PowerStatsInternal
+[   12.087141] journal: E/TestHarnessModeService(  530): Failed to start Test Harness Mode; no implementation of PersistentDataBlockManagerInternal was bound!
+[   12.091630] journal: E/audio_hw_primary(  654): reset_mixer_state: invalid audio_route
+[   12.094181] journal: E/audio_hw_primary(  654): audio_route_apply_path: invalid audio_route
+[   12.096987] journal: E/audio_hw_primary(  654): update_mixer_state: invalid audio_route
+[   12.100018] journal: E/WifiSettingsConfigStore(  530): No settings data to migrate
+[   12.102326] journal: E/SupplicantStaIfaceHal(  530): Can't call setDebugParams, ISupplicant is null
+[   12.104920] journal: E/HostapdHal(  530): Can't call setDebugParams, IHostapd is null
+[   12.107318] journal: E/ashmem  (  656): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   12.110561] journal: E/IpConfigStore(  530): Error opening configuration file: java.io.FileNotFoundException: /data/misc/ethernet/ipconfig.txt: open failed: ENOENT (No such file or directory)
+[   12.115972] e1000: eth0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[   12.125895] journal: E/DevicesFactoryHalLocal(  656): load_audio_interface couldn't load audio hw module audio.a2dp (No such file or directory)
+[   12.130041] journal: E/AudioFlinger(  656): loadHwModule() error -2 loading module a2dp
+[   12.137678] journal: E/KernelCpuThreadReader(  530): Failed to initialize KernelCpuThreadReader
+[   12.140164] journal: E/KernelCpuThreadReader(  530): java.nio.file.NoSuchFileException: /proc/self/time_in_state
+[   12.143945] journal: E/KernelCpuThreadReader(  530): 	at sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:214)
+[   12.147475] journal: E/KernelCpuThreadReader(  530): 	at java.nio.file.Files.newByteChannel(Files.java:361)
+[   12.150600] journal: E/KernelCpuThreadReader(  530): 	at java.nio.file.Files.newByteChannel(Files.java:407)
+[   12.153933] journal: E/KernelCpuThreadReader(  530): 	at java.nio.file.Files.readAllBytes(Files.java:3152)
+[   12.157509] journal: E/KernelCpuThreadReader(  530): 	at com.android.internal.os.ProcTimeInStateReader.initializeTimeInStateFormat(ProcTimeInStateReader.java:159)
+[   12.161684] journal: E/KernelCpuThreadReader(  530): 	at com.android.internal.os.ProcTimeInStateReader.<init>(ProcTimeInStateReader.java:106)
+[   12.165807] journal: E/KernelCpuThreadReader(  530): 	at com.android.internal.os.KernelCpuThreadReader.<init>(KernelCpuThreadReader.java:138)
+[   12.170190] journal: E/KernelCpuThreadReader(  530): 	at com.android.internal.os.KernelCpuThreadReader.create(KernelCpuThreadReader.java:151)
+[   12.175106] journal: E/KernelCpuThreadReader(  530): 	at com.android.internal.os.KernelCpuThreadReaderSettingsObserver.<init>(KernelCpuThreadReaderSettingsObserver.java:95)
+[   12.181434] journal: E/KernelCpuThreadReader(  530): 	at com.android.internal.os.KernelCpuThreadReaderSettingsObserver.getSettingsModifiedReader(KernelCpuThreadReaderSettingsObserver.java:80)
+[   12.187801] journal: E/KernelCpuThreadReader(  530): 	at com.android.server.stats.pull.StatsPullAtomService.initializePullersState(StatsPullAtomService.java:809)
+[   12.192048] journal: E/KernelCpuThreadReader(  530): 	at com.android.server.stats.pull.StatsPullAtomService.lambda$onBootPhase$0$StatsPullAtomService(StatsPullAtomService.java:768)
+[   12.200015] journal: E/KernelCpuThreadReader(  530): 	at com.android.server.stats.pull.StatsPullAtomService$$ExternalSyntheticLambda14.run(Unknown Source:2)
+[   12.204044] journal: E/KernelCpuThreadReader(  530): 	at android.os.Handler.handleCallback(Handler.java:938)
+[   12.204179] journal: E/KernelCpuThreadReader(  530): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+[   12.204368] journal: E/KernelCpuThreadReader(  530): 	at android.os.Looper.loopOnce(Looper.java:201)
+[   12.204499] journal: E/KernelCpuThreadReader(  530): 	at android.os.Looper.loop(Looper.java:288)
+[   12.204997] journal: E/KernelCpuThreadReader(  530): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+[   12.218468] journal: E/wificond(  446): Can't get wlan0 index: No such device
+[   12.218487] journal: E/wificond(  446): Failed to get wiphy index
+[   12.218506] journal: E/WifiNl80211Manager(  530): Could not get IClientInterface instance from wificond
+[   12.218621] journal: E/WifiNative(  530): Failed to setup iface in wificond=wlan0
+[   12.227370] journal: E/WifiNative(  530): Failed to unregister network observer on Iface:{Name=wlan0,Id=0,Type=STA_SCAN}
+[   12.230532] journal: E/WifiNl80211Manager(  530): No valid wificond client interface handler for iface=wlan0
+[   12.233473] journal: E/WifiNative(  530): Failed to teardown iface in wificond on Iface:{Name=wlan0,Id=0,Type=STA_SCAN}
+[   12.237691] journal: E/WifiClientModeManager[unknown](  530): Failed to create ClientInterface. Sit in Idle
+[   12.240778] journal: E/WifiActiveModeWarden(  530): ClientModeManager start failed!ConcreteClientModeManager{id=11878 iface=null role=null}
+[   12.244603] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x40000000
+[   12.248188] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.251443] journal: E/DisplayPowerController[0](  530): failed to set up display white-balance: java.lang.IllegalStateException: cannot find light sensor
+[   12.255524] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 13 device 0x40000000
+[   12.258954] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.262134] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 11 device 0x40000000
+[   12.265649] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.268860] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 10 device 0x40000000
+[   12.272406] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.275472] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x40000000
+[   12.278937] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.282055] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 2 device 0x40000000
+[   12.285522] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.288788] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 7 device 0x40000000
+[   12.292292] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.295534] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 3 device 0x40000000
+[   12.299223] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.302504] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 5 device 0x40000000
+[   12.306011] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.309245] journal: E/KernelCpuUidFreqTimeReader(  530): Failed to read /proc/uid_time_in_state: java.nio.file.NoSuchFileException: /proc/uid_time_in_state
+[   12.313221] journal: E/KernelCpuSpeedReader(  530): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+[   12.317907] journal: E/system_server(  530): Cannot obtain CPU frequency count
+[   12.320053] journal: E/system_server(  530): Cannot obtain CPU frequency count
+[   12.322163] journal: E/system_server(  530): Cannot obtain CPU frequency count
+[   12.324385] journal: E/system_server(  530): Cannot read thread CPU times for PID 530
+[   12.326856] journal: E/AS.AudioService(  530): Audioserver died.
+[   12.328708] journal: E/DisplayDeviceConfig(  530): requesting nits when no mapping exists.
+[   12.331216] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x2
+[   12.334700] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.337762] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x40000000
+[   12.341182] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.344345] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x2
+[   12.347679] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.350936] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x40000000
+[   12.354428] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.357600] journal: E/DisplayDeviceConfig(  530): requesting nits when no mapping exists.
+[   12.361094] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x2
+[   12.363988] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.366675] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x40000000
+[   12.369610] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.372169] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x2
+[   12.375067] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.377573] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x40000000
+[   12.380543] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.383337] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x2
+[   12.386103] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.388874] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x40000000
+[   12.391888] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.394583] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x2
+[   12.397501] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.400039] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x40000000
+[   12.403262] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.405824] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x2
+[   12.408719] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.411435] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x40000000
+[   12.414421] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.416975] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x2
+[   12.419738] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.422353] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x40000000
+[   12.425475] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.428115] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x2
+[   12.430893] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.433376] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x40000000
+[   12.436394] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.439005] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x2
+[   12.441846] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.444389] journal: E/APM_AudioPolicyManager(  656): setVolumeIndexForAttributes failed to set curve index for group 6 device 0x40000000
+[   12.447291] journal: E/AudioSystem-JNI(  530): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+[   12.475809] journal: E/ThermalHalWrapper(  530): Thermal HAL 2.0 service not connected.
+[   12.478331] journal: E/ThermalHalWrapper(  530): Thermal HAL 1.1 service not connected.
+[   12.482550] journal: E/ThermalHalWrapper(  530): Thermal HAL 1.0 service not connected.
+[   12.485506] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   12.492007] journal: E/BluetoothA2dp(  530): Could not bind to Bluetooth Service with Intent { act=android.bluetooth.IBluetoothA2dp }
+[   12.496518] journal: E/BluetoothManagerService(  530): Fail to bind to: Intent { act=android.bluetooth.IBluetooth }
+[   12.546715] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   12.555910] journal: E/android.hardware.usb@1.0-service(  423): Failed to open /sys/class/dual_role_usb
+[   12.558359] journal: E/UsbPortManager(  530): port status enquiry failed
+[   12.565158] journal: E/BluetoothA2dp(  530): Could not bind to Bluetooth Service with Intent { act=android.bluetooth.IBluetoothA2dp }
+[   12.571696] journal: E/ndroid.systemu(  712): Not starting debugger since process cannot load the jdwp agent.
+[   12.585215] journal: E/WebViewLoader-(  726): Not starting debugger since process cannot load the jdwp agent.
+[   12.591796] journal: E/ashmem  (  712): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   12.662856] journal: E/servicemanager(  192): Could not find android.hardware.gnss.IGnss/default in the VINTF manifest.
+[   12.666372] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   12.678794] journal: E/GnssHAL_GnssInterface(  417): getExtensionAGnss: AGnss interface not implemented by HAL
+[   12.679238] audit: type=1400 audit(1798907830.819:91): avc:  denied  { read } for  pid=417 comm="gnss@1.0-servic" name="u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_gnss_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=0
+[   12.682887] journal: E/GnssHAL_GnssInterface(  417): getExtensionGnssMeasurement: GnssMeasurement interface not implemented by HAL
+[   12.693094] journal: E/GnssHAL_GnssInterface(  417): getExtensionGnssConfiguration: GnssConfiguration interface not implemented by HAL
+[   12.705651] journal: E/GnssHAL_GnssInterface(  417): getExtensionGnssGeofencing: GnssGeofencing interface not implemented by HAL
+[   12.708707] journal: E/GnssHAL_GnssInterface(  417): gnss flp hw_get_module failed: -2
+[   12.713675] journal: E/GnssHAL_GnssInterface(  417): getExtensionGnssBatching: GnssBatching interface is not implemented by HAL
+[   12.724363] journal: E/GnssUtilsJni(  530): IGnss setCallback() failed.
+[   12.727409] journal: E/GnssManager(  530): gnss hal initialization failed
+[   12.729037] journal: E/GnssLocationProviderJni(  530): android_location_gnss_hal_GnssNative_start_antenna_info_listening: IGnssAntennaInfo interface not available.
+[   12.735507] journal: E/LocationManagerService(  530): no geocoder provider found
+[   12.737989] journal: E/ActivityRecognitionHardware(  530): activity_recognition HAL is deprecated. is_supported is effectively a no-op
+[   12.743366] journal: E/LocationManagerService(  530): unable to bind ActivityRecognitionProxy
+[   12.748050] journal: E/LocationManagerService(  530): unable to bind to GeofenceProxy
+[   12.751063] journal: E/GnssLocationProviderJni(  530): android_location_gnss_hal_GnssNative_set_agps_server: IAGnss interface not available.
+[   12.755561] journal: E/GnssUtilsJni(  530): IGnss setCallback() failed.
+[   12.758292] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   12.761922] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   12.770606] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   12.774033] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   12.778639] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   12.784384] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   12.790467] journal: E/org.halk.shell(  751): Not starting debugger since process cannot load the jdwp agent.
+[   12.805177] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   12.809778] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   12.813920] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   12.819553] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   12.826927] journal: E/ashmem  (  751): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   12.849653] journal: E/m.android.phon(  765): Not starting debugger since process cannot load the jdwp agent.
+[   12.858693] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   12.868195] journal: E/OmxInfoBuilder(  444): Cannot find an IOmxStore service.
+[   12.870049] journal: E/ashmem  (  765): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   12.891453] journal: E/id.ext.service(  778): Not starting debugger since process cannot load the jdwp agent.
+[   12.911918] journal: E/ashmem  (  778): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   12.924582] journal: E/CountryDetector(  530): Could not instantiate the custom country detector class
+[   13.096734] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   13.167082] journal: E/ashmem  (  236): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   13.282611] journal: E/Tethering(  530): [api31.BpfCoordinatorShimImpl] ERROR Could not clear mBpfDownstream4Map: android.system.ErrnoException: getNextMapKey failed: EBADF (Bad file descriptor)
+[   13.287410] journal: E/Tethering(  530): [api31.BpfCoordinatorShimImpl] ERROR Could not clear mBpfUpstream4Map: android.system.ErrnoException: getNextMapKey failed: EBADF (Bad file descriptor)
+[   13.291930] journal: E/Tethering(  530): [api31.BpfCoordinatorShimImpl] ERROR Could not clear mBpfDownstream6Map: android.system.ErrnoException: getNextMapKey failed: EBADF (Bad file descriptor)
+[   13.296187] journal: E/Tethering(  530): [api31.BpfCoordinatorShimImpl] ERROR Could not clear mBpfUpstream6Map: android.system.ErrnoException: getNextMapKey failed: EBADF (Bad file descriptor)
+[   13.303412] journal: E/Tethering(  530): [api31.BpfCoordinatorShimImpl] ERROR Could not clear mBpfStatsMap: android.system.ErrnoException: getNextMapKey failed: EBADF (Bad file descriptor)
+[   13.317167] journal: E/Tethering(  530): [api31.BpfCoordinatorShimImpl] ERROR Could not clear mBpfLimitMap: android.system.ErrnoException: getNextMapKey failed: EBADF (Bad file descriptor)
+[   13.321271] journal: E/Tethering(  530): [api31.BpfCoordinatorShimImpl] ERROR Could not clear mBpfDevMap: android.system.ErrnoException: getNextMapKey failed: EBADF (Bad file descriptor)
+[   13.326045] journal: E/WiredAccessoryManager(  530): No state change.
+[   13.327888] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.aac.decoder
+[   13.330627] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   13.333393] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.aac.encoder
+[   13.336350] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.amrnb.decoder
+[   13.339590] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.amrnb.encoder
+[   13.342643] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.amrwb.decoder
+[   13.346295] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.amrwb.encoder
+[   13.349199] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.av1.decoder
+[   13.353281] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.avc.decoder
+[   13.356282] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.avc.encoder
+[   13.359075] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.flac.decoder
+[   13.362088] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.flac.encoder
+[   13.364923] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.g711.alaw.decoder
+[   13.368231] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.g711.mlaw.decoder
+[   13.371228] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.gsm.decoder
+[   13.374174] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.h263.decoder
+[   13.377479] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.h263.encoder
+[   13.381123] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.hevc.decoder
+[   13.384098] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.hevc.encoder
+[   13.387017] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.mp3.decoder
+[   13.389818] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.mpeg2.decoder
+[   13.392695] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.mpeg4.decoder
+[   13.395502] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.mpeg4.encoder
+[   13.398858] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.opus.decoder
+[   13.401736] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.opus.encoder
+[   13.404524] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.raw.decoder
+[   13.407713] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.vorbis.decoder
+[   13.410669] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.vp8.decoder
+[   13.413427] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.vp8.encoder
+[   13.416171] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.vp9.decoder
+[   13.419104] journal: E/android.hardware.media.c2@1.2-service(  420): createInterface: unknown component = c2.android.vp9.encoder
+[   13.483822] journal: E/CarrierIdProvider(  765): read carrier list from ota pb failure: java.io.FileNotFoundException: /data/misc/carrierid/carrier_list.pb: open failed: ENOENT (No such file or directory)
+[   13.490073] journal: E/ashmem  (  448): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   13.598109] journal: E/KernelCpuUidFreqTimeReader(  530): Failed to read /proc/uid_time_in_state: java.nio.file.NoSuchFileException: /proc/uid_time_in_state
+[   13.602467] journal: E/KernelCpuSpeedReader(  530): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+[   13.607237] journal: E/system_server(  530): Cannot obtain CPU frequency count
+[   13.609404] journal: E/system_server(  530): Cannot obtain CPU frequency count
+[   13.611924] journal: E/system_server(  530): Cannot obtain CPU frequency count
+[   13.614068] journal: E/system_server(  530): Cannot read thread CPU times for PID 530
+[   13.750885] journal: E/IpClient.eth0(  530): Failed to set accept_ra to 2
+[   13.823251] journal: E/IpClient.eth0(  530): Failed to set accept_ra to 2
+[   13.842072] journal: E/DhcpClient(  530): Error retrieving network attributes: ILLEGAL ARGUMENT
+[   14.197115] journal: E/RenderScript(  712): Failed to find hal setup entry points: undefined symbol: rsdHalAbort
+[   14.199740] journal: E/RenderScript(  712): Failed to load runtime , loading default
+[   14.308526] journal: E/HWComposer(  188): getSupportedContentTypes: getSupportedContentTypes failed for display 0: Unsupported (8)
+[   14.332995] journal: E/BluetoothA2dp(  530): Could not bind to Bluetooth Service with Intent { act=android.bluetooth.IBluetoothA2dp }
+[   14.367204] journal: E/PanelView(  712): maxPanelHeight is invalid. mOverExpansion: 0.0, calculatePanelHeightQsExpanded: 0, calculatePanelHeightShade: 0, mStatusBarMinHeight = 0, mQsMinExpansionHeight = 0
+[   14.428575] journal: E/PanelView(  712): maxPanelHeight is invalid. mOverExpansion: 0.0, calculatePanelHeightQsExpanded: 0, calculatePanelHeightShade: 0, mStatusBarMinHeight = 0, mQsMinExpansionHeight = 0
+[   14.587020] journal: E/PowerStatsService(  530): Failed to start PowerStatsService loggers
+[   14.590286] journal: E/TestHarnessModeService(  530): Failed to start Test Harness Mode; no implementation of PersistentDataBlockManagerInternal was bound!
+[   14.610945] journal: E/OverviewProxyService(  712): Failed to get overview proxy for screen turned on event.
+[   14.613282] journal: E/servicemanager(  192): Could not find android.hardware.power.IPower/default in the VINTF manifest.
+[   14.620935] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   14.628067] journal: E/AppOps  (  530): attributionTag twilight not declared in manifest of android
+[   14.640609] journal: E/putmethod.lati(  942): Not starting debugger since process cannot load the jdwp agent.
+[   14.656660] journal: E/ashmem  (  942): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   14.666534] journal: E/AppHibernationService(  530): Attempt to call isHibernatingForUser on stopped or nonexistent user 0
+[   14.704410] journal: E/droid.deskcloc(  968): Not starting debugger since process cannot load the jdwp agent.
+[   14.740724] journal: E/ashmem  (  968): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   14.787433] journal: E/FingerprintService(  530): No providers found
+[   14.802294] journal: E/ashmem  (  197): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   14.821216] Bluetooth: Core ver 2.22
+[   14.821658] journal: E/BackupPasswordManager(  530): Unable to read backup pw version
+[   14.822352] NET: Registered PF_BLUETOOTH protocol family
+[   14.827214] Bluetooth: HCI device and connection manager initialized
+[   14.829351] Bluetooth: HCI socket layer initialized
+[   14.830733] Bluetooth: L2CAP socket layer initialized
+[   14.831546] journal: E/BackupPasswordManager(  530): Unable to read saved backup pw hash
+[   14.842944] Bluetooth: SCO socket layer initialized
+[   14.894563] journal: E/rs.media.modul( 1002): Not starting debugger since process cannot load the jdwp agent.
+[   14.902405] journal: E/ashmem  ( 1002): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   14.916117] journal: E/ndroid.keychai( 1015): Not starting debugger since process cannot load the jdwp agent.
+[   14.947668] journal: E/ashmem  ( 1015): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   14.971946] journal: E/JniUtils(  942): Could not load native library jni_latinimegoogle
+[   14.974211] journal: E/JniUtils(  942): java.lang.UnsatisfiedLinkError: dlopen failed: library "libjni_latinimegoogle.so" not found
+[   14.994133] journal: E/JniUtils(  942): 	at java.lang.Runtime.loadLibrary0(Runtime.java:1077)
+[   15.000196] journal: E/JniUtils(  942): 	at java.lang.Runtime.loadLibrary0(Runtime.java:998)
+[   15.002615] journal: E/JniUtils(  942): 	at java.lang.System.loadLibrary(System.java:1656)
+[   15.012113] journal: E/JniUtils(  942): 	at com.android.inputmethod.latin.utils.JniUtils.<clinit>(JniUtils.java:29)
+[   15.015055] journal: E/JniUtils(  942): 	at com.android.inputmethod.latin.LatinIME.<clinit>(LatinIME.java:583)
+[   15.018246] journal: E/JniUtils(  942): 	at java.lang.Class.newInstance(Native Method)
+[   15.022459] journal: E/JniUtils(  942): 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:129)
+[   15.026214] journal: E/JniUtils(  942): 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:75)
+[   15.029738] journal: E/JniUtils(  942): 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:4536)
+[   15.035968] journal: E/JniUtils(  942): 	at android.app.ActivityThread.access$1700(ActivityThread.java:256)
+[   15.038655] journal: E/JniUtils(  942): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2110)
+[   15.041705] journal: E/JniUtils(  942): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+[   15.044500] journal: E/JniUtils(  942): 	at android.os.Looper.loopOnce(Looper.java:201)
+[   15.047208] journal: E/JniUtils(  942): 	at android.os.Looper.loop(Looper.java:288)
+[   15.050213] journal: E/JniUtils(  942): 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+[   15.054893] journal: E/JniUtils(  942): 	at java.lang.reflect.Method.invoke(Native Method)
+[   15.057981] journal: E/JniUtils(  942): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+[   15.061708] journal: E/JniUtils(  942): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
+[   15.065018] journal: E/system_server(  530): No package ID 7f found for ID 0x7f080135.
+[   15.067688] journal: E/system_server(  530): No package ID 7f found for ID 0x7f120d16.
+[   15.071064] journal: E/system_server(  530): No package ID 7f found for ID 0x7f120d16.
+[   15.074385] journal: E/system_server(  530): No package ID 7f found for ID 0x7f080134.
+[   15.077208] journal: E/system_server(  530): No package ID 7f found for ID 0x7f120d1b.
+[   15.080136] journal: E/system_server(  530): No package ID 7f found for ID 0x7f120d1b.
+[   15.083243] journal: E/system_server(  530): No package ID 7f found for ID 0x7f080132.
+[   15.085504] journal: E/system_server(  530): No package ID 7f found for ID 0x7f12003c.
+[   15.088555] journal: E/system_server(  530): No package ID 7f found for ID 0x7f12003c.
+[   15.091461] journal: E/system_server(  530): No package ID 7f found for ID 0x7f080133.
+[   15.093687] journal: E/system_server(  530): No package ID 7f found for ID 0x7f12026d.
+[   15.096134] journal: E/system_server(  530): No package ID 7f found for ID 0x7f12026d.
+[   15.310900] journal: E/d.process.acor( 1082): Not starting debugger since process cannot load the jdwp agent.
+[   15.317720] journal: E/ashmem  ( 1082): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   15.362992] journal: E/d.process.medi( 1111): Not starting debugger since process cannot load the jdwp agent.
+[   15.387108] journal: E/TaskPersister(  530): File error accessing recents directory (directory doesn't exist?).
+[   15.391231] journal: E/bootstat( 1126): Failed to read /data/misc/bootstat/post_decrypt_time_elapsed: No such file or directory
+[   15.399676] journal: E/bootstat( 1126): Failed to parse boot time record: /data/misc/bootstat/post_decrypt_time_elapsed
+[   15.416282] journal: E/ashmem  ( 1111): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   15.464193] journal: E/AdbDebuggingManager(  530): Caught an exception opening the socket: java.io.IOException: Connection refused
+[   15.592909] audit: audit_lost=1 audit_rate_limit=5 audit_backlog_limit=8192
+[   15.594942] audit: type=1400 audit(1798907833.735:95): avc:  denied  { ioctl } for  pid=1162 comm="blkid" path="/dev/block/vold" dev="tmpfs" ino=948 ioctlcmd=0x1272 scontext=u:r:halk:s0 tcontext=u:object_r:block_device:s0 tclass=dir permissive=0
+[   15.601046] audit: rate limit exceeded
+[   15.611446] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 330
+[   15.614332] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10085
+[   15.620079] audit: type=1400 audit(1798907833.735:96): avc:  denied  { ioctl } for  pid=1162 comm="blkid" path="/dev/block/vold" dev="tmpfs" ino=948 ioctlcmd=0x1260 scontext=u:r:halk:s0 tcontext=u:object_r:block_device:s0 tclass=dir permissive=0
+[   15.737599] journal: E/ackageinstalle( 1207): Not starting debugger since process cannot load the jdwp agent.
+[   15.741411] journal: E/ashmem  ( 1207): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   15.797598] journal: E/ssioncontrolle( 1220): Not starting debugger since process cannot load the jdwp agent.
+[   15.801920] journal: E/ashmem  ( 1220): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   15.915095] journal: E/TelephonyManager(  530): Error calling #isDataEnabled, returning default (false).
+[   15.917860] journal: E/TelephonyManager(  530): java.lang.IllegalStateException: telephony service is null.
+[   15.921200] journal: E/TelephonyManager(  530): 	at android.telephony.TelephonyManager.isDataEnabledForReason(TelephonyManager.java:12429)
+[   15.924833] journal: E/TelephonyManager(  530): 	at android.telephony.TelephonyManager.isDataEnabledForReason(TelephonyManager.java:12420)
+[   15.928829] journal: E/TelephonyManager(  530): 	at android.telephony.TelephonyManager.isDataEnabled(TelephonyManager.java:9984)
+[   15.932614] journal: E/TelephonyManager(  530): 	at android.telephony.TelephonyManager.getDataEnabled(TelephonyManager.java:9958)
+[   15.936274] journal: E/TelephonyManager(  530): 	at com.android.server.location.gnss.GnssNetworkConnectivityHandler.handleUpdateNetworkState(GnssNetworkConnectivityHandler.java:438)
+[   15.942535] journal: E/TelephonyManager(  530): 	at com.android.server.location.gnss.GnssNetworkConnectivityHandler.access$700(GnssNetworkConnectivityHandler.java:54)
+[   15.946851] journal: E/TelephonyManager(  530): 	at com.android.server.location.gnss.GnssNetworkConnectivityHandler$2.onCapabilitiesChanged(GnssNetworkConnectivityHandler.java:371)
+[   15.960511] journal: E/TelephonyManager(  530): 	at android.net.ConnectivityManager$NetworkCallback.onAvailable(ConnectivityManager.java:3612)
+[   15.969088] journal: E/TelephonyManager(  530): 	at android.net.ConnectivityManager$NetworkCallback.onAvailable(ConnectivityManager.java:3589)
+[   15.972674] journal: E/TelephonyManager(  530): 	at android.net.ConnectivityManager$CallbackHandler.handleMessage(ConnectivityManager.java:3913)
+[   15.976284] journal: E/TelephonyManager(  530): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+[   15.978952] journal: E/TelephonyManager(  530): 	at android.os.Looper.loopOnce(Looper.java:201)
+[   15.981489] journal: E/TelephonyManager(  530): 	at android.os.Looper.loop(Looper.java:288)
+[   15.983905] journal: E/TelephonyManager(  530): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+[   15.986911] journal: E/TelephonyManager(  530): 	at com.android.server.ServiceThread.run(ServiceThread.java:44)
+[   15.993637] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10091
+[   15.996628] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10090
+[   15.999503] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10078
+[   16.002275] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10079
+[   16.005448] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10077
+[   16.009458] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10076
+[   16.012308] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10086
+[   16.015463] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10087
+[   16.018629] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10088
+[   16.021988] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10089
+[   16.024738] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10094
+[   16.027949] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10093
+[   16.030958] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10115
+[   16.033888] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10133
+[   16.036885] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10134
+[   16.040083] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10135
+[   16.043276] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10136
+[   16.046192] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10137
+[   16.049445] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10138
+[   16.053372] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10139
+[   16.056564] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10140
+[   16.059365] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10141
+[   16.062212] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10142
+[   16.065396] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10143
+[   16.068327] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10144
+[   16.071642] journal: E/StatsManagerService(  530): Failed to access statsd to register puller for atom 10145
+[   16.168316] journal: E/MmTelFeatureConn [0](  765): ImsRegistrationCallbackAdapter: ImsRegistration is null
+[   16.214966] journal: E/viders.calenda( 1260): Not starting debugger since process cannot load the jdwp agent.
+[   16.217943] journal: E/ashmem  ( 1260): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   16.314244] journal: E/ndroid.setting( 1288): Not starting debugger since process cannot load the jdwp agent.
+[   16.320117] journal: E/ashmem  ( 1288): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   16.725497] journal: E/StatsManagerService(  530): Failed to setBroadcastSubscriber with statsd
+[   16.755059] EXT4-fs: Ignoring removed nomblk_io_submit option
+[   16.769492] audit: type=1400 audit(1798907834.911:98): avc:  denied  { read } for  pid=1312 comm="e2fsck" name="public:8,2" dev="tmpfs" ino=973 scontext=u:r:fsck:s0 tcontext=u:object_r:vold_device:s0 tclass=blk_file permissive=0
+[   16.776457] journal: E/vold    (  197): Process exited with code: 8
+[   16.778274] journal: E/vold    (  197): public:8,2 failed filesystem check
+[   16.780509] journal: E/StorageManagerService(  530): android.os.ServiceSpecificException:  (code -5)
+[   16.791625] journal: E/StorageManagerService(  530): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2440)
+[   16.798938] journal: E/StorageManagerService(  530): 	at android.os.Parcel.createException(Parcel.java:2410)
+[   16.806579] journal: E/StorageManagerService(  530): 	at android.os.Parcel.readException(Parcel.java:2393)
+[   16.811249] journal: E/StorageManagerService(  530): 	at android.os.Parcel.readException(Parcel.java:2335)
+[   16.814087] journal: E/StorageManagerService(  530): 	at android.os.IVold$Stub$Proxy.mount(IVold.java:1995)
+[   16.821608] journal: E/StorageManagerService(  530): 	at com.android.server.StorageManagerService.mount(StorageManagerService.java:2343)
+[   16.827850] journal: E/StorageManagerService(  530): 	at com.android.server.StorageManagerService.access$2000(StorageManagerService.java:208)
+[   16.831867] journal: E/StorageManagerService(  530): 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:832)
+[   16.836417] journal: E/StorageManagerService(  530): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+[   16.839835] journal: E/StorageManagerService(  530): 	at android.os.Looper.loopOnce(Looper.java:201)
+[   16.842836] journal: E/StorageManagerService(  530): 	at android.os.Looper.loop(Looper.java:288)
+[   16.845799] journal: E/StorageManagerService(  530): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+[   16.848685] journal: E/vold    (  197): Process exited with code: 2
+[   16.857148] journal: E/vold    (  197): public:8,3 failed to mount /dev/block/vold/public:8,3: No such device
+[   16.865337] journal: E/StorageManagerService(  530): android.os.ServiceSpecificException:  (code -5)
+[   16.870911] journal: E/StorageManagerService(  530): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2440)
+[   16.876307] journal: E/StorageManagerService(  530): 	at android.os.Parcel.createException(Parcel.java:2410)
+[   16.879407] journal: E/StorageManagerService(  530): 	at android.os.Parcel.readException(Parcel.java:2393)
+[   16.882132] journal: E/StorageManagerService(  530): 	at android.os.Parcel.readException(Parcel.java:2335)
+[   16.885024] journal: E/StorageManagerService(  530): 	at android.os.IVold$Stub$Proxy.mount(IVold.java:1995)
+[   16.887940] journal: E/StorageManagerService(  530): 	at com.android.server.StorageManagerService.mount(StorageManagerService.java:2343)
+[   16.891580] journal: E/StorageManagerService(  530): 	at com.android.server.StorageManagerService.access$2000(StorageManagerService.java:208)
+[   16.896239] journal: E/StorageManagerService(  530): 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:832)
+[   16.900502] journal: E/StorageManagerService(  530): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+[   16.903323] journal: E/StorageManagerService(  530): 	at android.os.Looper.loopOnce(Looper.java:201)
+[   16.905840] journal: E/StorageManagerService(  530): 	at android.os.Looper.loop(Looper.java:288)
+[   16.908288] journal: E/StorageManagerService(  530): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+[   16.911040] journal: E/externalstorag( 1318): Not starting debugger since process cannot load the jdwp agent.
+[   16.922360] journal: E/ashmem  ( 1318): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   16.972548] journal: E/ashmem  (  444): memfd: ro.vndk.version not defined or invalid (), this is mandated since P.
+[   17.200350] journal: E/SettingsProvider(  530): mutateSystemSetting for setting: ringtone_set URI: 1 ignored: failure to find mimeType (no access from this context?)
+[   17.394032] journal: E/THERMALD( 1124): Thermal DTS or hwmon: No Zones present Need to configure manually
+[   17.396788] journal: E/THERMALD( 1124): No thermal sensors found
+[   17.398454] journal: E/THERMALD( 1124): THD engine init failed
+[   20.417266] journal: E/IPCThreadState(  426): attemptIncStrongHandle(1): Not supported
+[   20.419600] journal: E/system_server(  530): unlinkToDeath: removed reference to death recipient but unlink failed.
+[   24.326681] init: Sending signal 9 to service 'idmap2d' (pid 439) process group...
+[   24.334271] libprocessgroup: Successfully killed process cgroup uid 1000 pid 439 in 5ms
+[   24.336433] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 530 (system_server)
+[   24.338518] init: Service 'idmap2d' (pid 439) received signal 9
+[   25.112882] journal: E/RemotePrintSpooler(  530): Error pruning approved print services.
+[   25.114837] journal: E/RemotePrintSpooler(  530): java.util.concurrent.TimeoutException: Cannot get spooler!
+[   25.117079] journal: E/RemotePrintSpooler(  530): 	at com.android.server.print.RemotePrintSpooler.bindLocked(RemotePrintSpooler.java:634)
+[   25.119951] journal: E/RemotePrintSpooler(  530): 	at com.android.server.print.RemotePrintSpooler.getRemoteInstanceLazy(RemotePrintSpooler.java:594)
+[   25.122987] journal: E/RemotePrintSpooler(  530): 	at com.android.server.print.RemotePrintSpooler.pruneApprovedPrintServices(RemotePrintSpooler.java:509)
+[   25.126088] journal: E/RemotePrintSpooler(  530): 	at com.android.server.print.UserState.prunePrintServices(UserState.java:1031)
+[   25.128727] journal: E/RemotePrintSpooler(  530): 	at com.android.server.print.UserState.<init>(UserState.java:178)
+[   25.131128] journal: E/RemotePrintSpooler(  530): 	at com.android.server.print.PrintManagerService$PrintManagerImpl.getOrCreateUserStateLocked(PrintManagerService.java:1007)
+[   25.134582] journal: E/RemotePrintSpooler(  530): 	at com.android.server.print.PrintManagerService$PrintManagerImpl.access$600(PrintManagerService.java:114)
+[   25.137760] journal: E/RemotePrintSpooler(  530): 	at com.android.server.print.PrintManagerService$PrintManagerImpl$3.run(PrintManagerService.java:1028)
+[   25.140868] journal: E/RemotePrintSpooler(  530): 	at android.os.Handler.handleCallback(Handler.java:938)
+[   25.143069] journal: E/RemotePrintSpooler(  530): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+[   25.145241] journal: E/RemotePrintSpooler(  530): 	at android.os.Looper.loopOnce(Looper.java:201)
+[   25.147342] journal: E/RemotePrintSpooler(  530): 	at android.os.Looper.loop(Looper.java:288)
+[   25.149289] journal: E/RemotePrintSpooler(  530): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+[   35.123615] journal: E/RemotePrintSpooler(  530): Error removing obsolete print jobs .
+[   35.125699] journal: E/RemotePrintSpooler(  530): java.util.concurrent.TimeoutException: Cannot get spooler!
+[   35.128157] journal: E/RemotePrintSpooler(  530): 	at com.android.server.print.RemotePrintSpooler.bindLocked(RemotePrintSpooler.java:634)
+[   35.131162] journal: E/RemotePrintSpooler(  530): 	at com.android.server.print.RemotePrintSpooler.getRemoteInstanceLazy(RemotePrintSpooler.java:594)
+[   35.134751] journal: E/RemotePrintSpooler(  530): 	at com.android.server.print.RemotePrintSpooler.removeObsoletePrintJobs(RemotePrintSpooler.java:531)
+[   35.138238] journal: E/RemotePrintSpooler(  530): 	at com.android.server.print.UserState.removeObsoletePrintJobs(UserState.java:218)
+[   35.141447] journal: E/RemotePrintSpooler(  530): 	at com.android.server.print.PrintManagerService$PrintManagerImpl$3.run(PrintManagerService.java:1035)
+[   35.144815] journal: E/RemotePrintSpooler(  530): 	at android.os.Handler.handleCallback(Handler.java:938)
+[   35.147188] journal: E/RemotePrintSpooler(  530): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+[   35.149500] journal: E/RemotePrintSpooler(  530): 	at android.os.Looper.loopOnce(Looper.java:201)
+[   35.151670] journal: E/RemotePrintSpooler(  530): 	at android.os.Looper.loop(Looper.java:288)
+[   35.153747] journal: E/RemotePrintSpooler(  530): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+[   66.318391] audit: type=1400 audit(1798907884.459:99): avc:  denied  { ioctl } for  pid=1368 comm="blkid" path="/dev/block/vold" dev="tmpfs" ino=948 ioctlcmd=0x1272 scontext=u:r:halk:s0 tcontext=u:object_r:block_device:s0 tclass=dir permissive=0
+[   66.318394] audit: audit_lost=7 audit_rate_limit=5 audit_backlog_limit=8192
+[   66.318396] audit: rate limit exceeded
+[   66.346113] audit: type=1400 audit(1798907884.459:100): avc:  denied  { ioctl } for  pid=1368 comm="blkid" path="/dev/block/vold" dev="tmpfs" ino=948 ioctlcmd=0x1260 scontext=u:r:halk:s0 tcontext=u:object_r:block_device:s0 tclass=dir permissive=0
+[   66.415705] logd: logdr: UID=0 GID=0 PID=1391 n tail=0 logMask=4 pid=0 start=0ns deadline=0ns
+[   66.741262] logd: logdr: UID=0 GID=0 PID=1472 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   66.934633] logd: logdr: UID=0 GID=0 PID=1476 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   66.995751] journal: E/SELinux (  192): avc:  denied  { find } for pid=1482 uid=0 name=SurfaceFlinger scontext=u:r:halk:s0 tcontext=u:object_r:surfaceflinger_service:s0 tclass=service_manager permissive=0
+[   67.003441] logd: logdr: UID=0 GID=0 PID=1484 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   67.013603] journal: E/SELinux (  192): avc:  denied  { find } for pid=1488 uid=0 name=meminfo scontext=u:r:halk:s0 tcontext=u:object_r:meminfo_service:s0 tclass=service_manager permissive=0
+[   67.021506] logd: logdr: UID=0 GID=0 PID=1490 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[   67.026685] logd: logdr: UID=0 GID=0 PID=1493 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   92.229129] init: Service 'adbd' (pid 1157) exited with status 1
+[   92.229291] journal: E/AdbDebuggingManager(  530): Caught an exception opening the socket: java.io.IOException: Connection refused
+[   92.231430] init: Sending signal 9 to service 'adbd' (pid 1157) process group...
+[   92.231512] libprocessgroup: Successfully killed process cgroup uid 0 pid 1157 in 0ms
+[   92.231768] init: starting service 'adbd'...
+[   92.241476] init: Created socket '/dev/socket/adbd', mode 660, user 1000, group 1000
+[   98.733868] journal: E/system_server(  530): Can't open file: /sys/kernel/ion/total_heaps_kb
+[   98.737224] journal: E/system_server(  530): Can't open file: /sys/kernel/ion/total_pools_kb
+[   98.776537] journal: E/system_server(  530): Unable to access: /sys/kernel/dmabuf/buffers: No such file or directory
+[   98.780862] journal: E/system_server(  530): Unable to access: /sys/kernel/dmabuf/buffers: No such file or directory
+[   98.784488] journal: E/system_server(  530): Unable to read DMA-BUF heap total pool size, read ION total pool size instead.
+[   98.787742] journal: E/system_server(  530): Can't open file: /sys/kernel/ion/total_pools_kb
+[   98.790180] journal: E/system_server(  530): Invalid file format: /sys/fs/bpf/map_gpu_mem_gpu_mem_total_map
+[   98.899855] logd: logdr: UID=0 GID=0 PID=1565 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   98.953988] logd: logdr: UID=0 GID=0 PID=1570 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   99.057151] logd: logdr: UID=0 GID=0 PID=1573 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   99.116235] logd: logdr: UID=0 GID=0 PID=1576 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  104.508998] logd: logdr: UID=0 GID=0 PID=1588 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  104.570246] logd: logdr: UID=0 GID=0 PID=1591 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[  104.634650] logd: logdr: UID=0 GID=0 PID=1596 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

@@ -1,0 +1,1100 @@
+[    0.000000] Linux version 6.18.71+ (halk@halk) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 2026-12-24
+[    0.000000] Command line: BOOT_IMAGE=/halk/kernel root=/dev/ram0 SRC=HALK console=ttyS0 console=tty0 androidboot.enable_console=1 ignore_loglevel halk.veille=non androidboot.selinux=permissive audit=1 audit_backlog_limit=8192 sysctl.kernel.printk_ratelimit=0 quiet HWACCEL=0
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x00000000bffdcfff] usable
+[    0.000000] BIOS-e820: [mem 0x00000000bffdd000-0x00000000bfffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff] reserved
+[    0.000000] printk: debug: ignoring loglevel setting.
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] SMBIOS 3.0.0 present.
+[    0.000000] DMI: QEMU HALK-ESSAI-PREPARATION, BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0xbffdd max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 11538074388 cycles
+[    0.000003] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000005] tsc: Detected 2445.428 MHz processor
+[    0.000625] e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+[    0.000627] e820: remove [mem 0x000a0000-0x000fffff] usable
+[    0.000630] last_pfn = 0xbffdd max_arch_pfn = 0x400000000
+[    0.000810] MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+[    0.000817] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.002736] found SMP MP-table at [mem 0x000f5470-0x000f547f]
+[    0.002842] RAMDISK: [mem 0x3580b000-0x36bfcfff]
+[    0.002854] ACPI: Early table checksum verification disabled
+[    0.002856] ACPI: RSDP 0x00000000000F52A0 000014 (v00 BOCHS )
+[    0.002860] ACPI: RSDT 0x00000000BFFE1D4E 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.002863] ACPI: FACP 0x00000000BFFE1BEA 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.002867] ACPI: DSDT 0x00000000BFFE0040 001BAA (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.002868] ACPI: FACS 0x00000000BFFE0000 000040
+[    0.002870] ACPI: APIC 0x00000000BFFE1C5E 000090 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.002871] ACPI: HPET 0x00000000BFFE1CEE 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.002873] ACPI: WAET 0x00000000BFFE1D26 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.002874] ACPI: Reserving FACP table memory at [mem 0xbffe1bea-0xbffe1c5d]
+[    0.002875] ACPI: Reserving DSDT table memory at [mem 0xbffe0040-0xbffe1be9]
+[    0.002875] ACPI: Reserving FACS table memory at [mem 0xbffe0000-0xbffe003f]
+[    0.002876] ACPI: Reserving APIC table memory at [mem 0xbffe1c5e-0xbffe1ced]
+[    0.002876] ACPI: Reserving HPET table memory at [mem 0xbffe1cee-0xbffe1d25]
+[    0.002877] ACPI: Reserving WAET table memory at [mem 0xbffe1d26-0xbffe1d4d]
+[    0.002951] Zone ranges:
+[    0.002951]   DMA32    [mem 0x0000000000001000-0x00000000bffdcfff]
+[    0.002953]   Normal   empty
+[    0.002954] Movable zone start for each node
+[    0.002954] Early memory node ranges
+[    0.002954]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.002956]   node   0: [mem 0x0000000000100000-0x00000000bffdcfff]
+[    0.002957] Initmem setup node 0 [mem 0x0000000000001000-0x00000000bffdcfff]
+[    0.003089] On node 0, zone DMA32: 1 pages in unavailable ranges
+[    0.007063] On node 0, zone DMA32: 97 pages in unavailable ranges
+[    0.007065] On node 0, zone DMA32: 35 pages in unavailable ranges
+[    0.007796] ACPI: PM-Timer IO Port: 0x608
+[    0.007818] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.007891] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.007893] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.007894] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.007895] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.007896] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.007896] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.007899] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.007899] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.007904] CPU topo: Max. logical packages:   1
+[    0.007905] CPU topo: Max. logical dies:       1
+[    0.007905] CPU topo: Max. dies per package:   1
+[    0.007908] CPU topo: Max. threads per core:   1
+[    0.007909] CPU topo: Num. cores per package:     4
+[    0.007910] CPU topo: Num. threads per package:   4
+[    0.007910] CPU topo: Allowing 4 present CPUs plus 0 hotplug CPUs
+[    0.007934] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.007957] [mem 0xc0000000-0xfeffbfff] available for PCI devices
+[    0.007958] Booting paravirtualized kernel on KVM
+[    0.007959] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.012243] setup_percpu: NR_CPUS:8 nr_cpumask_bits:4 nr_cpu_ids:4 nr_node_ids:1
+[    0.012456] percpu: Embedded 53 pages/cpu s178392 r8192 d30504 u524288
+[    0.012458] pcpu-alloc: s178392 r8192 d30504 u524288 alloc=1*2097152
+[    0.012460] pcpu-alloc: [0] 0 1 2 3 
+[    0.012494] Kernel command line: BOOT_IMAGE=/halk/kernel root=/dev/ram0 SRC=HALK console=ttyS0 console=tty0 androidboot.enable_console=1 ignore_loglevel halk.veille=non androidboot.selinux=permissive audit=1 audit_backlog_limit=8192 sysctl.kernel.printk_ratelimit=0 quiet HWACCEL=0
+[    0.012570] audit: enabled (after initialization)
+[    0.012577] audit: audit_backlog_limit: 8192
+[    0.012601] Unknown kernel command line parameters "SRC=HALK HWACCEL=0", will be passed to user space.
+[    0.012604] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.012946] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.013109] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.013159] Built 1 zonelists, mobility grouping on.  Total pages: 786299
+[    0.013161] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.019238] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.019472] rcu: Preemptible hierarchical RCU implementation.
+[    0.019472] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+[    0.019473] 	Trampoline variant of Tasks RCU enabled.
+[    0.019474] 	Tracing variant of Tasks RCU enabled.
+[    0.019474] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.019475] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.019481] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.019483] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.020987] NR_IRQS: 4352, nr_irqs: 456, preallocated irqs: 16
+[    0.021257] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.021269] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.021335] Console: colour dummy device 80x25
+[    0.021338] printk: legacy console [tty0] enabled
+[    0.021555] printk: legacy console [ttyS0] enabled
+[    0.178445] ACPI: Core revision 20250807
+[    0.179733] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.181986] APIC: Switch to symmetric I/O mode setup
+[    0.183817] x2apic enabled
+[    0.185225] APIC: Switched APIC routing to: physical x2apic
+[    0.189713] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.191193] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x233fd98c0cf, max_idle_ns: 440795209930 ns
+[    0.193562] Calibrating delay loop (skipped) preset value.. 4890.85 BogoMIPS (lpj=9781712)
+[    0.197960] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.199168] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.201563] mitigations: Enabled attack vectors: user_kernel, user_user, SMT mitigations: auto
+[    0.203504] Speculative Store Bypass: Vulnerable
+[    0.204551] Spectre V2 : Mitigation: Retpolines
+[    0.205560] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.207482] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[    0.209569] x86/fpu: x87 FPU will use FXSAVE
+[    0.226661] Freeing SMP alternatives memory: 44K
+[    0.227731] pid_max: default: 32768 minimum: 301
+[    0.229106] LSM: initializing lsm=capability,landlock,lockdown,yama,selinux
+[    0.229996] landlock: Up and running.
+[    0.230847] Yama: becoming mindful.
+[    0.231659] SELinux:  Initializing.
+[    0.234060] VFS: Disk quotas dquot_6.6.0
+[    0.234996] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.236581] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.237564] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.349308] smpboot: CPU0: AMD Intel Core i7 9xx (Nehalem Class Core i7) (family: 0x6, model: 0x1a, stepping: 0x3)
+[    0.349558] Performance Events: PMU not available due to virtualization, using software events only.
+[    0.349644] signal: max sigframe size: 1440
+[    0.350641] rcu: Hierarchical SRCU implementation.
+[    0.351767] rcu: 	Max phase no-delay instances is 1000.
+[    0.353605] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.355627] smp: Bringing up secondary CPUs ...
+[    0.356803] smpboot: x86: Booting SMP configuration:
+[    0.357566] .... node  #0, CPUs:      #1 #2 #3
+[    0.399559] smp: Brought up 1 node, 4 CPUs
+[    0.402696] smpboot: Total of 4 processors activated (19563.42 BogoMIPS)
+[    0.406693] Memory: 3030392K/3145196K available (15070K kernel code, 1774K rwdata, 6068K rodata, 2416K init, 1320K bss, 110068K reserved, 0K cma-reserved)
+[    0.409731] devtmpfs: initialized
+[    0.410718] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.413568] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    0.418329] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.420111] audit: initializing netlink subsys (enabled)
+[    0.421576] audit: type=2000 audit(1798906018.857:1): state=initialized audit_enabled=1 res=1
+[    0.421625] thermal_sys: Registered thermal governor 'step_wise'
+[    0.424115] cpuidle: using governor menu
+[    0.427130] PCI: Using configuration type 1 for base access
+[    0.428758] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.435008] ACPI: Added _OSI(Module Device)
+[    0.437562] ACPI: Added _OSI(Processor Device)
+[    0.438804] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.440894] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.442547] ACPI: Interpreter enabled
+[    0.445572] ACPI: PM: (supports S0 S3 S5)
+[    0.446688] ACPI: Using IOAPIC for interrupt routing
+[    0.448053] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.449560] PCI: Using E820 reservations for host bridge windows
+[    0.451310] ACPI: Enabled 2 GPEs in block 00 to 0F
+[    0.455787] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.457565] acpi PNP0A03:00: _OSC: OS supports [ASPM ClockPM Segments MSI HPX-Type3]
+[    0.459677] acpi PNP0A03:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+[    0.461569] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    0.465666] PCI host bridge to bus 0000:00
+[    0.466809] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.468660] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.469561] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.471599] pci_bus 0000:00: root bus resource [mem 0xc0000000-0xfebfffff window]
+[    0.473561] pci_bus 0000:00: root bus resource [mem 0x100000000-0x17fffffff window]
+[    0.475641] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.477655] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+[    0.482284] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100 conventional PCI endpoint
+[    0.485826] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180 conventional PCI endpoint
+[    0.489273] pci 0000:00:01.1: BAR 4 [io  0xc080-0xc08f]
+[    0.489656] pci 0000:00:01.1: BAR 0 [io  0x01f0-0x01f7]: legacy IDE quirk
+[    0.491505] pci 0000:00:01.1: BAR 1 [io  0x03f6]: legacy IDE quirk
+[    0.493561] pci 0000:00:01.1: BAR 2 [io  0x0170-0x0177]: legacy IDE quirk
+[    0.495432] pci 0000:00:01.1: BAR 3 [io  0x0376]: legacy IDE quirk
+[    0.497899] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+[    0.501812] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    0.503801] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    0.506300] pci 0000:00:02.0: [1af4:1050] type 00 class 0x030000 conventional PCI endpoint
+[    0.510901] pci 0000:00:02.0: BAR 0 [mem 0xfe000000-0xfe7fffff pref]
+[    0.512774] pci 0000:00:02.0: BAR 2 [mem 0xfe800000-0xfe803fff 64bit pref]
+[    0.513583] pci 0000:00:02.0: BAR 4 [mem 0xfebf0000-0xfebf0fff]
+[    0.515264] pci 0000:00:02.0: ROM [mem 0xfebe0000-0xfebeffff pref]
+[    0.517707] pci 0000:00:02.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.522890] pci 0000:00:03.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.530750] pci 0000:00:03.0: BAR 0 [io  0xc000-0xc07f]
+[    0.532224] pci 0000:00:03.0: BAR 1 [mem 0xfebf1000-0xfebf1fff]
+[    0.533638] pci 0000:00:03.0: BAR 4 [mem 0xfe804000-0xfe807fff 64bit pref]
+[    0.538459] pci_bus 0000:00: on NUMA node 0
+[    0.542102] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    0.543969] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    0.545713] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    0.547558] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    0.549279] ACPI: PCI: Interrupt link LNKS configured for IRQ 9
+[    0.549975] SCSI subsystem initialized
+[    0.550726] libata version 3.00 loaded.
+[    0.553562] ACPI: bus type USB registered
+[    0.554759] usbcore: registered new interface driver usbfs
+[    0.556306] usbcore: registered new interface driver hub
+[    0.557567] usbcore: registered new device driver usb
+[    0.558990] pps_core: LinuxPPS API ver. 1 registered
+[    0.560346] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.561564] PTP clock support registered
+[    0.562692] Advanced Linux Sound Architecture Driver Initialized.
+[    0.565739] PCI: Using ACPI for IRQ routing
+[    0.566757] PCI: pci_cache_line_size set to 64 bytes
+[    0.569650] e820: reserve RAM buffer [mem 0x0009fc00-0x0009ffff]
+[    0.571328] e820: reserve RAM buffer [mem 0xbffdd000-0xbfffffff]
+[    0.573007] pci 0000:00:02.0: vgaarb: setting as boot VGA device
+[    0.573007] pci 0000:00:02.0: vgaarb: bridge control possible
+[    0.573007] pci 0000:00:02.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    0.573561] vgaarb: loaded
+[    0.574377] hpet: 3 channels of 0 reserved for per-cpu timers
+[    0.576035] clocksource: Switched to clocksource kvm-clock
+[    0.576035] pnp: PnP ACPI init
+[    0.576733] pnp 00:02: [dma 2]
+[    0.577974] pnp: PnP ACPI: found 5 devices
+[    0.586058] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    0.588960] NET: Registered PF_INET protocol family
+[    0.590392] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.593258] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.595681] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.597955] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    0.600041] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.601857] UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.603723] UDP-Lite hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.605772] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.607338] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    0.609061] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    0.610745] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    0.612645] pci_bus 0000:00: resource 7 [mem 0xc0000000-0xfebfffff window]
+[    0.614530] pci_bus 0000:00: resource 8 [mem 0x100000000-0x17fffffff window]
+[    0.616523] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    0.618118] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    0.619847] PCI: CLS 0 bytes, default 64
+[    0.621151] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x233fd98c0cf, max_idle_ns: 440795209930 ns
+[    0.621165] Unpacking initramfs...
+[    0.625795] Initialise system trusted keyrings
+[    0.627268] workingset: timestamp_bits=46 max_order=20 bucket_order=0
+[    0.630136] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.631964] fuse: init (API version 7.45)
+[    0.641896] Key type asymmetric registered
+[    0.643079] Asymmetric key parser 'x509' registered
+[    0.644514] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[    0.646576] io scheduler mq-deadline registered
+[    0.647832] io scheduler kyber registered
+[    0.649088] io scheduler bfq registered
+[    0.650377] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    0.652502] ACPI: button: Power Button [PWRF]
+[    0.664852] ACPI: \_SB_.LNKB: Enabled at IRQ 10
+[    0.679234] ACPI: \_SB_.LNKC: Enabled at IRQ 11
+[    0.698040] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.700115] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.702830] ACPI: bus type drm_connector registered
+[    0.704534] [drm] pci: virtio-vga detected at 0000:00:02.0
+[    0.706100] virtio-pci 0000:00:02.0: vgaarb: deactivate vga console
+[    0.708187] [drm] features: -virgl +edid -resource_blob -host_visible
+[    0.708189] [drm] features: -context_init
+[    0.712567] [drm] number of scanouts: 1
+[    0.713710] [drm] number of cap sets: 0
+[    0.715107] [drm] Initialized virtio_gpu 0.1.0 for 0000:00:02.0 on minor 0
+[    0.718475] fbcon: virtio_gpudrmfb (fb0) is primary device
+[    0.718568] Console: switching to colour frame buffer device 160x50
+[    0.725214] virtio-pci 0000:00:02.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+[    0.729087] loop: module loaded
+[    0.730407] virtio_blk virtio1: 4/0/0 default/read/poll queues
+[    0.734525] virtio_blk virtio1: [vda] 3072000 512-byte logical blocks (1.57 GB/1.46 GiB)
+[    0.738098] zram: Added device: zram0
+[    0.740894] scsi host0: ata_piix
+[    0.742249] scsi host1: ata_piix
+[    0.743257] ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc080 irq 14 lpm-pol 0
+[    0.745787] ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc088 irq 15 lpm-pol 0
+[    0.748488] tun: Universal TUN/TAP device driver, 1.6
+[    0.751273] e1000: Intel(R) PRO/1000 Network Driver
+[    0.752860] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    0.754773] PPP generic driver version 2.4.2
+[    0.756327] PPP BSD Compression module registered
+[    0.757904] PPP Deflate Compression module registered
+[    0.759563] PPP MPPE Compression module registered
+[    0.761027] NET: Registered PF_PPPOX protocol family
+[    0.762697] PPTP driver version 0.8.5
+[    0.764175] usbcore: registered new interface driver usb-storage
+[    0.766169] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    0.771509] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    0.773450] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    0.775260] mousedev: PS/2 mouse device common for all mice
+[    0.777579] usbcore: registered new interface driver xpad
+[    0.779125] rtc_cmos PNP0B00:00: RTC can wake from S4
+[    0.781715] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    0.785289] rtc_cmos PNP0B00:00: registered as rtc0
+[    0.787287] rtc_cmos PNP0B00:00: setting system clock to 2027-01-02T16:06:59 UTC (1798906019)
+[    0.790471] rtc_cmos PNP0B00:00: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    0.793602] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    0.797939] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    0.801176] sdhci: Secure Digital Host Controller Interface driver
+[    0.804447] sdhci: Copyright(c) Pierre Ossman
+[    0.806935] hid: raw HID events driver (C) Jiri Kosina
+[    0.809101] usbcore: registered new interface driver usbhid
+[    0.810634] usbhid: USB HID core driver
+[    0.812051] ashmem: initialized
+[    0.813169] rust_binder: Loaded Rust Binder.
+[    0.813200] u32 classifier
+[    0.815387]     input device check on
+[    0.816675]     Actions configured
+[    0.818608] xt_time: kernel timezone is -0000
+[    0.819301] Freeing initrd memory: 20424K
+[    0.820537] gre: GRE over IPv4 demultiplexer driver
+[    0.823156] IPv4 over IPsec tunneling driver
+[    0.824848] Initializing XFRM netlink socket
+[    0.826330] IPsec XFRM device driver
+[    0.827939] NET: Registered PF_INET6 protocol family
+[    0.830299] Segment Routing with IPv6
+[    0.831556] In-situ OAM (IOAM) with IPv6
+[    0.833173] mip6: Mobile IPv6
+[    0.834723] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.837124] NET: Registered PF_PACKET protocol family
+[    0.838813] NET: Registered PF_KEY protocol family
+[    0.840741] l2tp_core: L2TP core driver, V2.0
+[    0.842380] l2tp_ppp: PPPoL2TP kernel driver, V2.0
+[    0.844103] IPI shorthand broadcast: enabled
+[    0.846859] sched_clock: Marking stable (681163830, 164289883)->(853297387, -7843674)
+[    0.849605] registered taskstats version 1
+[    0.851003] Loading compiled-in X.509 certificates
+[    0.853728] Loaded X.509 cert 'Build time autogenerated kernel key: a80f204256db3134d9a256262a3f0a38a97be50d'
+[    0.857655] Key type .fscrypt registered
+[    0.858749] Key type fscrypt-provisioning registered
+[    0.860871] ALSA device list:
+[    0.861793]   No soundcards found.
+[    0.905142] ata2: found unknown device (class 0)
+[    0.907793] ata2.00: Model 'QEMU HARDDISK', rev '2.5+', applying quirks: bridgeok
+[    0.909793] ata2.00: ATA-7: QEMU HARDDISK, 2.5+, max UDMA/100
+[    0.911285] ata2.00: 10485760 sectors, multi 16: LBA48 
+[    0.913885] scsi 1:0:0:0: Direct-Access     ATA      QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+[    0.916722] sd 1:0:0:0: [sda] 10485760 512-byte logical blocks: (5.37 GB/5.00 GiB)
+[    0.919237] sd 1:0:0:0: [sda] Write Protect is off
+[    0.921046] sd 1:0:0:0: [sda] Mode Sense: 00 3a 00 00
+[    0.922823] sd 1:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[    0.925799] sd 1:0:0:0: [sda] Preferred minimum I/O size 512 bytes
+[    0.952998]  sda: sda1 sda2 sda3
+[    0.954534] sd 1:0:0:0: [sda] Attached SCSI disk
+[    0.956530] Freeing unused kernel image (initmem) memory: 2416K
+[    0.958370] Write protecting the kernel read-only data: 22528k
+[    0.960950] Freeing unused kernel image (text/rodata gap) memory: 1312K
+[    0.963400] Freeing unused kernel image (rodata/data gap) memory: 76K
+[    0.972414] Run /init as init process
+[    0.973980]   with arguments:
+[    0.975115]     /init
+[    0.976054]   with environment:
+[    0.977339]     HOME=/
+[    0.978311]     TERM=linux
+[    0.979384]     SRC=HALK
+[    0.980454]     HWACCEL=0
+[    1.064534] EXT4-fs (sda2): mounted filesystem abc3b425-ce05-4b74-894d-53cb03c40feb ro with ordered data mode. Quota mode: journalled.
+[    1.086823] EXT4-fs (sda2): re-mounted abc3b425-ce05-4b74-894d-53cb03c40feb r/w.
+[    1.091536] erofs (device sda3): mounted with root inode @ nid 67.
+[    1.148391] EXT4-fs (sda2): re-mounted abc3b425-ce05-4b74-894d-53cb03c40feb.
+[    1.218668] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
+[    1.222356] init: init first stage started!
+[    1.243148] init: [libfs_mgr]ReadFstabFromDt(): failed to read fstab from dt
+[    1.245522] init: [libfs_mgr]ReadDefaultFstab(): failed to find device default fstab
+[    1.247974] init: failed to read default fstab for first stage mount
+[    1.250040] init: Using Android DT directory /proc/device-tree/firmware/android/
+[    1.252961] init: [libfs_mgr]ReadDefaultFstab(): failed to find device default fstab
+[    1.255512] init: First stage mount skipped (missing/incompatible/empty fstab in device tree)
+[    1.258245] init: Skipped setting INIT_AVB_VERSION (not in recovery mode)
+[    2.164356] random: crng init done
+[    2.176846] init: [libfs_mgr]ReadDefaultFstab(): failed to find device default fstab
+[    2.178911] init: Could not read default fstab
+[    2.181213] init: Could not find mount entry for /system
+[    2.182642] init: Opening SELinux policy
+[    2.190660] init: Loading SELinux policy
+[    2.195298] SELinux:  Permission kexec_image_load in class system not defined in policy.
+[    2.197747] SELinux:  Permission kexec_initramfs_load in class system not defined in policy.
+[    2.201518] SELinux:  Permission policy_load in class system not defined in policy.
+[    2.203780] SELinux:  Permission x509_certificate_load in class system not defined in policy.
+[    2.206446] SELinux:  Permission watch_mountns in class file not defined in policy.
+[    2.210004] SELinux:  Permission watch_mountns in class dir not defined in policy.
+[    2.212240] SELinux:  Permission watch_mountns in class lnk_file not defined in policy.
+[    2.214694] SELinux:  Permission watch_mountns in class chr_file not defined in policy.
+[    2.217337] SELinux:  Permission watch_mountns in class blk_file not defined in policy.
+[    2.219816] SELinux:  Permission watch_mountns in class sock_file not defined in policy.
+[    2.222413] SELinux:  Permission watch_mountns in class fifo_file not defined in policy.
+[    2.225245] SELinux:  Permission nlmsg in class netlink_route_socket not defined in policy.
+[    2.227838] SELinux:  Permission nlmsg in class netlink_tcpdiag_socket not defined in policy.
+[    2.230466] SELinux:  Permission nlmsg in class netlink_xfrm_socket not defined in policy.
+[    2.233275] SELinux:  Permission nlmsg in class netlink_audit_socket not defined in policy.
+[    2.235866] SELinux:  Permission bpf in class capability2 not defined in policy.
+[    2.238252] SELinux:  Permission checkpoint_restore in class capability2 not defined in policy.
+[    2.240821] SELinux:  Permission bpf in class cap2_userns not defined in policy.
+[    2.243093] SELinux:  Permission checkpoint_restore in class cap2_userns not defined in policy.
+[    2.246331] SELinux:  Class mctp_socket not defined in policy.
+[    2.248656] SELinux:  Permission watch_mountns in class anon_inode not defined in policy.
+[    2.251251] SELinux:  Class io_uring not defined in policy.
+[    2.253184] SELinux:  Class user_namespace not defined in policy.
+[    2.255075] SELinux: the above unknown classes and permissions will be denied
+[    2.257978] SELinux:  policy capability network_peer_controls=1
+[    2.259792] SELinux:  policy capability open_perms=1
+[    2.261512] SELinux:  policy capability extended_socket_class=1
+[    2.263450] SELinux:  policy capability always_check_network=0
+[    2.265408] SELinux:  policy capability cgroup_seclabel=0
+[    2.267262] SELinux:  policy capability nnp_nosuid_transition=1
+[    2.269250] SELinux:  policy capability genfs_seclabel_symlinks=0
+[    2.271096] SELinux:  policy capability ioctl_skip_cloexec=0
+[    2.272630] SELinux:  policy capability userspace_initial_context=0
+[    2.274419] SELinux:  policy capability netlink_xperm=0
+[    2.275773] SELinux:  policy capability netif_wildcard=0
+[    2.277236] SELinux:  policy capability genfs_seclabel_wildcard=0
+[    2.279003] SELinux:  policy capability functionfs_seclabel=0
+[    2.300483] audit: type=1403 audit(1798906020.900:2): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[    2.300614] SELinux: init (1) wrote to checkreqprot. This is no longer supported.
+[    2.300755] audit: type=1300 audit(1798906020.900:2): arch=c000003e syscall=1 success=yes exit=579858 a0=4 a1=7f99b7c28a40 a2=8d912 a3=0 items=0 ppid=0 pid=1 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="init" exe="/system/bin/init" subj=u:r:kernel:s0 key=(null)
+[    2.303804] selinux: SELinux: Loaded file_contexts
+[    2.304073] audit: type=1327 audit(1798906020.900:2): proctitle=2F73797374656D2F62696E2F696E69740073656C696E75785F7365747570
+[    2.304250] selinux: 
+[    2.332763] init: init second stage started!
+[    2.343771] init: Using Android DT directory /proc/device-tree/firmware/android/
+[    2.348165] init: Couldn't load property file '/vendor/default.prop': open() failed: No such file or directory: No such file or directory
+[    2.352127] init: Overriding previous property 'dalvik.vm.heapsize':'256m' with new value '512m'
+[    2.356768] init: Couldn't load property file '/odm_dlkm/etc/build.prop': open() failed: No such file or directory: No such file or directory
+[    2.362271] init: Overriding previous property 'ro.config.notification_sound':'OnTheHunt.ogg' with new value 'Argon.ogg'
+[    2.365088] init: Overriding previous property 'ro.config.alarm_alert':'Alarm_Classic.ogg' with new value 'Hassium.ogg'
+[    2.368294] init: Could not set 'ro.build.tags' to 'test-keys' while loading .prop filesRead-only property was already set
+[    2.371098] init: Could not set 'ro.build.type' to 'userdebug' while loading .prop filesRead-only property was already set
+[    2.373884] init: Could not set 'ro.debuggable' to '1' while loading .prop filesRead-only property was already set
+[    2.485370] ueventd: ueventd started!
+[    2.487347] selinux: SELinux: Loaded file_contexts
+[    2.489208] selinux: 
+[    2.491289] ueventd: Parsing file /system/etc/ueventd.rc...
+[    2.493253] ueventd: Added '/vendor/etc/ueventd.rc' to import list
+[    2.496088] ueventd: Added '/odm/etc/ueventd.rc' to import list
+[    2.501156] ueventd: Parsing file /vendor/etc/ueventd.rc...
+[    2.503801] ueventd: Parsing file /odm/etc/ueventd.rc...
+[    2.506630] ueventd: Unable to read config file '/odm/etc/ueventd.rc': open() failed: No such file or directory
+[    2.521387] audit: type=1400 audit(1798906021.232:3): avc:  denied  { search } for  pid=164 comm="ueventd" name="data" dev="sda2" ino=14 scontext=u:r:ueventd:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+[    2.522618] ueventd: multiple options lines present for module btusb
+[    2.528356] audit: type=1300 audit(1798906021.232:3): arch=c000003e syscall=257 success=no exit=-2 a0=ffffff9c a1=7f61016318c0 a2=a0000 a3=0 items=0 ppid=1 pid=164 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ueventd" exe="/system/bin/init" subj=u:r:ueventd:s0 key=(null)
+[    2.545820] audit: type=1327 audit(1798906021.232:3): proctitle="/system/bin/ueventd"
+[    2.627182] audit: type=1701 audit(1798906021.336:4): auid=4294967295 uid=1000 gid=1003 ses=4294967295 subj=u:r:hal_graphics_composer_default:s0 pid=181 comm="android.hardwar" exe="/system/vendor/bin/hw/android.hardware.graphics.composer@2.1-service" sig=6 res=1
+[    2.792540] audit: type=1400 audit(1798906021.501:5): avc:  denied  { search } for  pid=192 comm="modprobe" name="data" dev="sda2" ino=14 scontext=u:r:halk_pilotes:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+[    2.801540] audit: type=1300 audit(1798906021.501:5): arch=c000003e syscall=257 success=no exit=-2 a0=ffffff9c a1=79a758e090a0 a2=a0000 a3=0 items=0 ppid=66 pid=192 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="modprobe" exe="/system/bin/toolbox" subj=u:r:halk_pilotes:s0 key=(null)
+[    2.814146] audit: type=1327 audit(1798906021.501:5): proctitle=2F73797374656D2F62696E2F6D6F6470726F6265002D71002D2D006270665F7072656C6F6164
+[    2.847658] audit: type=1400 audit(1798906021.553:6): avc:  denied  { search } for  pid=193 comm="logd" name="data" dev="sda2" ino=14 scontext=u:r:logd:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+[    2.858760] audit: type=1300 audit(1798906021.553:6): arch=c000003e syscall=257 success=no exit=-2 a0=ffffff9c a1=714cc2226e60 a2=a0000 a3=0 items=0 ppid=1 pid=193 auid=4294967295 uid=1036 gid=1036 euid=1036 suid=1036 fsuid=1036 egid=1036 sgid=1036 fsgid=1036 tty=(none) ses=4294967295 comm="logd" exe="/system/bin/logd" subj=u:r:logd:s0 key=(null)
+[    2.877036] audit: type=1327 audit(1798906021.553:6): proctitle="/system/bin/logd"
+[    2.969544] audit: type=1400 audit(1798906021.677:7): avc:  denied  { search } for  pid=224 comm="lsusb" name="data" dev="sda2" ino=14 scontext=u:r:halk:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+[    2.979037] audit: type=1300 audit(1798906021.677:7): arch=c000003e syscall=262 success=no exit=-2 a0=ffffff9c a1=7c8bbbe00068 a2=7fffcdb84300 a3=0 items=0 ppid=216 pid=224 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="lsusb" exe="/system/bin/toybox" subj=u:r:halk:s0 key=(null)
+[    2.991988] audit: type=1327 audit(1798906021.677:7): proctitle="lsusb"
+[    3.003803] audit: type=1400 audit(1798906021.709:8): avc:  denied  { search } for  pid=233 comm="modprobe" name="data" dev="sda2" ino=14 scontext=u:r:halk:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+[    3.010651] audit: type=1300 audit(1798906021.709:8): arch=c000003e syscall=257 success=no exit=-2 a0=ffffff9c a1=7ae8128090a0 a2=a0000 a3=0 items=0 ppid=216 pid=233 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="modprobe" exe="/system/bin/toolbox" subj=u:r:halk:s0 key=(null)
+[    3.010655] audit: type=1327 audit(1798906021.709:8): proctitle=6D6F6470726F626500616370692D63707566726571
+[    3.028708] audit: type=1400 audit(1798906021.725:9): avc:  denied  { getattr } for  pid=239 comm="mount" path="/data" dev="sda2" ino=14 scontext=u:r:halk:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+[    3.028712] audit: type=1300 audit(1798906021.725:9): arch=c000003e syscall=262 success=yes exit=0 a0=ffffff9c a1=7f5e005078b0 a2=7f5dff813310 a3=0 items=0 ppid=216 pid=239 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="mount" exe="/system/bin/toybox" subj=u:r:halk:s0 key=(null)
+[    3.028714] audit: type=1327 audit(1798906021.725:9): proctitle="mount"
+[    3.409184] input: Android Power Button as /devices/virtual/input/input4
+[    3.495216] apexd: This device does not support updatable APEX. Exiting
+[    3.498231] apexd: Marking APEXd as activated
+[    3.531621] vdc: Waited 0ms for vold
+[    3.631234] apexd: This device does not support updatable APEX. Exiting
+[    3.633218] apexd: Marking APEXd as ready
+[    3.672748] zram0: detected capacity change from 0 to 4589040
+[    3.685506] Adding 2294516k swap on /dev/block/zram0.  Priority:-2 extents:1 across:2294516k SS
+[    3.742648] logd: logd reinit
+[    3.744438] logd: FrameworkListener: read() failed (Connection reset by peer)
+[    3.781616] audit: type=1334 audit(1798906022.489:10): prog-id=1 op=LOAD
+[    3.783465] audit: type=1300 audit(1798906022.489:10): arch=c000003e syscall=321 success=yes exit=15 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.792338] audit: type=1327 audit(1798906022.489:10): proctitle="/system/bin/bpfloader"
+[    3.794574] audit: type=1334 audit(1798906022.489:11): prog-id=2 op=LOAD
+[    3.796781] audit: type=1300 audit(1798906022.489:11): arch=c000003e syscall=321 success=yes exit=16 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.807616] audit: type=1327 audit(1798906022.489:11): proctitle="/system/bin/bpfloader"
+[    3.810971] audit: type=1334 audit(1798906022.489:12): prog-id=3 op=LOAD
+[    3.813753] audit: type=1300 audit(1798906022.489:12): arch=c000003e syscall=321 success=yes exit=17 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.827653] audit: type=1327 audit(1798906022.489:12): proctitle="/system/bin/bpfloader"
+[    3.831197] audit: type=1334 audit(1798906022.489:13): prog-id=4 op=LOAD
+[    3.834210] audit: type=1300 audit(1798906022.489:13): arch=c000003e syscall=321 success=yes exit=18 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.849207] audit: type=1327 audit(1798906022.489:13): proctitle="/system/bin/bpfloader"
+[    3.853128] audit: type=1334 audit(1798906022.489:14): prog-id=5 op=LOAD
+[    3.856127] audit: type=1300 audit(1798906022.489:14): arch=c000003e syscall=321 success=yes exit=19 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.869496] audit: type=1327 audit(1798906022.489:14): proctitle="/system/bin/bpfloader"
+[    3.872877] audit: type=1334 audit(1798906022.489:15): prog-id=6 op=LOAD
+[    3.875317] audit: type=1300 audit(1798906022.489:15): arch=c000003e syscall=321 success=yes exit=20 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.886845] audit: type=1327 audit(1798906022.489:15): proctitle="/system/bin/bpfloader"
+[    3.890707] audit: type=1334 audit(1798906022.489:16): prog-id=7 op=LOAD
+[    3.893841] audit: type=1300 audit(1798906022.489:16): arch=c000003e syscall=321 success=yes exit=21 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.908169] audit: type=1327 audit(1798906022.489:16): proctitle="/system/bin/bpfloader"
+[    3.910746] audit: type=1334 audit(1798906022.489:17): prog-id=8 op=LOAD
+[    3.912944] audit: type=1300 audit(1798906022.489:17): arch=c000003e syscall=321 success=yes exit=22 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.922828] audit: type=1327 audit(1798906022.489:17): proctitle="/system/bin/bpfloader"
+[    3.925665] audit: type=1334 audit(1798906022.489:18): prog-id=9 op=LOAD
+[    3.928711] audit: type=1300 audit(1798906022.489:18): arch=c000003e syscall=321 success=yes exit=23 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.939744] audit: type=1327 audit(1798906022.489:18): proctitle="/system/bin/bpfloader"
+[    3.942598] audit: type=1334 audit(1798906022.489:19): prog-id=10 op=LOAD
+[    3.945335] audit: type=1300 audit(1798906022.489:19): arch=c000003e syscall=321 success=yes exit=24 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.956617] audit: type=1327 audit(1798906022.489:19): proctitle="/system/bin/bpfloader"
+[    3.958541] healthd: No battery devices found
+[    3.959482] audit: type=1334 audit(1798906022.489:20): prog-id=11 op=LOAD
+[    3.959485] audit: type=1300 audit(1798906022.489:20): arch=c000003e syscall=321 success=yes exit=25 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.959488] audit: type=1327 audit(1798906022.489:20): proctitle="/system/bin/bpfloader"
+[    3.959489] audit: type=1334 audit(1798906022.489:21): prog-id=12 op=LOAD
+[    3.959491] audit: type=1300 audit(1798906022.489:21): arch=c000003e syscall=321 success=yes exit=26 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.959493] audit: type=1327 audit(1798906022.489:21): proctitle="/system/bin/bpfloader"
+[    3.961638] HealthLoop: StartLoop called...
+[    3.964029] audit: type=1334 audit(1798906022.489:22): prog-id=13 op=LOAD
+[    3.964032] audit: type=1300 audit(1798906022.489:22): arch=c000003e syscall=321 success=yes exit=7 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.964035] audit: type=1327 audit(1798906022.489:22): proctitle="/system/bin/bpfloader"
+[    3.964036] audit: type=1334 audit(1798906022.489:23): prog-id=14 op=LOAD
+[    3.964037] audit: type=1300 audit(1798906022.489:23): arch=c000003e syscall=321 success=yes exit=8 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.964040] audit: type=1327 audit(1798906022.489:23): proctitle="/system/bin/bpfloader"
+[    3.964042] audit: type=1334 audit(1798906022.489:24): prog-id=15 op=LOAD
+[    3.976412] HealthLoop: InitInternal called...
+[    3.979528] audit: type=1300 audit(1798906022.489:24): arch=c000003e syscall=321 success=yes exit=9 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.979532] audit: type=1327 audit(1798906022.489:24): proctitle="/system/bin/bpfloader"
+[    3.979534] audit: type=1334 audit(1798906022.489:25): prog-id=16 op=LOAD
+[    3.979535] audit: type=1300 audit(1798906022.489:25): arch=c000003e syscall=321 success=yes exit=10 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    3.979538] audit: type=1327 audit(1798906022.489:25): proctitle="/system/bin/bpfloader"
+[    3.980713] healthd: battery none chg=
+[    3.982027] audit: type=1334 audit(1798906022.489:26): prog-id=17 op=LOAD
+[    4.071317] audit: type=1300 audit(1798906022.489:26): arch=c000003e syscall=321 success=yes exit=11 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    4.084245] audit: type=1327 audit(1798906022.489:26): proctitle="/system/bin/bpfloader"
+[    4.088519] audit: type=1334 audit(1798906022.497:27): prog-id=18 op=LOAD
+[    4.091146] audit: type=1300 audit(1798906022.497:27): arch=c000003e syscall=321 success=yes exit=7 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    4.103542] audit: type=1327 audit(1798906022.497:27): proctitle="/system/bin/bpfloader"
+[    4.107265] audit: type=1334 audit(1798906022.501:28): prog-id=19 op=LOAD
+[    4.110440] audit: type=1300 audit(1798906022.501:28): arch=c000003e syscall=321 success=yes exit=16 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    4.121450] audit: type=1327 audit(1798906022.501:28): proctitle="/system/bin/bpfloader"
+[    4.125038] audit: type=1334 audit(1798906022.501:29): prog-id=20 op=LOAD
+[    4.128265] audit: type=1300 audit(1798906022.501:29): arch=c000003e syscall=321 success=yes exit=17 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    4.142271] audit: type=1327 audit(1798906022.501:29): proctitle="/system/bin/bpfloader"
+[    4.146135] audit: type=1334 audit(1798906022.501:30): prog-id=21 op=LOAD
+[    4.149889] audit: type=1300 audit(1798906022.501:30): arch=c000003e syscall=321 success=yes exit=18 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    4.160392] audit: type=1327 audit(1798906022.501:30): proctitle="/system/bin/bpfloader"
+[    4.164408] audit: type=1334 audit(1798906022.501:31): prog-id=22 op=LOAD
+[    4.167182] audit: type=1300 audit(1798906022.501:31): arch=c000003e syscall=321 success=yes exit=19 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    4.178278] audit: type=1327 audit(1798906022.501:31): proctitle="/system/bin/bpfloader"
+[    4.181667] audit: type=1334 audit(1798906022.501:32): prog-id=23 op=LOAD
+[    4.184527] audit: type=1300 audit(1798906022.501:32): arch=c000003e syscall=321 success=yes exit=20 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    4.199077] audit: type=1327 audit(1798906022.501:32): proctitle="/system/bin/bpfloader"
+[    4.202407] audit: type=1334 audit(1798906022.501:33): prog-id=24 op=LOAD
+[    4.205176] audit: type=1300 audit(1798906022.501:33): arch=c000003e syscall=321 success=yes exit=21 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    4.216533] audit: type=1327 audit(1798906022.501:33): proctitle="/system/bin/bpfloader"
+[    4.219946] audit: type=1334 audit(1798906022.501:34): prog-id=25 op=LOAD
+[    4.223156] audit: type=1300 audit(1798906022.501:34): arch=c000003e syscall=321 success=yes exit=22 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    4.235247] audit: type=1327 audit(1798906022.501:34): proctitle="/system/bin/bpfloader"
+[    4.238953] audit: type=1334 audit(1798906022.505:35): prog-id=26 op=LOAD
+[    4.242066] audit: type=1300 audit(1798906022.505:35): arch=c000003e syscall=321 success=yes exit=20 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    4.255407] audit: type=1327 audit(1798906022.505:35): proctitle="/system/bin/bpfloader"
+[    4.258623] audit: type=1334 audit(1798906022.505:36): prog-id=27 op=LOAD
+[    4.261987] audit: type=1300 audit(1798906022.505:36): arch=c000003e syscall=321 success=yes exit=21 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    4.272135] audit: type=1327 audit(1798906022.505:36): proctitle="/system/bin/bpfloader"
+[    4.275303] audit: type=1334 audit(1798906022.505:37): prog-id=28 op=LOAD
+[    4.277997] audit: type=1300 audit(1798906022.505:37): arch=c000003e syscall=321 success=yes exit=22 a0=5 a1=7ffed50d26b0 a2=78 a3=48 items=0 ppid=1 pid=404 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="bpfloader" exe="/system/bin/bpfloader" subj=u:r:bpfloader:s0 key=(null)
+[    4.286948] audit: type=1327 audit(1798906022.505:37): proctitle="/system/bin/bpfloader"
+[    4.289574] audit: type=1400 audit(1798906022.605:38): avc:  denied  { read } for  pid=416 comm="android.hardwar" name="u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_light_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
+[    4.295365] audit: type=1400 audit(1798906022.605:38): avc:  denied  { open } for  pid=416 comm="android.hardwar" path="/dev/__properties__/u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_light_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
+[    4.301845] audit: type=1300 audit(1798906022.605:38): arch=c000003e syscall=257 success=yes exit=5 a0=ffffff9c a1=7ffd0ad92770 a2=a0000 a3=0 items=0 ppid=1 pid=416 auid=4294967295 uid=1000 gid=1000 euid=1000 suid=1000 fsuid=1000 egid=1000 sgid=1000 fsgid=1000 tty=(none) ses=4294967295 comm="android.hardwar" exe="/system/vendor/bin/hw/android.hardware.light@2.0-service" subj=u:r:hal_light_default:s0 key=(null)
+[    4.310648] audit: type=1327 audit(1798906022.605:38): proctitle="/vendor/bin/hw/android.hardware.light@2.0-service"
+[    4.313625] audit: type=1400 audit(1798906022.605:39): avc:  denied  { getattr } for  pid=416 comm="android.hardwar" path="/dev/__properties__/u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_light_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
+[    4.320558] audit: type=1300 audit(1798906022.605:39): arch=c000003e syscall=5 success=yes exit=0 a0=5 a1=7ffd0ad92680 a2=a0000 a3=0 items=0 ppid=1 pid=416 auid=4294967295 uid=1000 gid=1000 euid=1000 suid=1000 fsuid=1000 egid=1000 sgid=1000 fsgid=1000 tty=(none) ses=4294967295 comm="android.hardwar" exe="/system/vendor/bin/hw/android.hardware.light@2.0-service" subj=u:r:hal_light_default:s0 key=(null)
+[    4.329027] audit: type=1327 audit(1798906022.605:39): proctitle="/vendor/bin/hw/android.hardware.light@2.0-service"
+[    4.331740] audit: type=1400 audit(1798906022.605:40): avc:  denied  { map } for  pid=416 comm="android.hardwar" path="/dev/__properties__/u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_light_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
+[    4.337884] audit: type=1300 audit(1798906022.605:40): arch=c000003e syscall=9 success=yes exit=128741618180096 a0=0 a1=20000 a2=1 a3=1 items=0 ppid=1 pid=416 auid=4294967295 uid=1000 gid=1000 euid=1000 suid=1000 fsuid=1000 egid=1000 sgid=1000 fsgid=1000 tty=(none) ses=4294967295 comm="android.hardwar" exe="/system/vendor/bin/hw/android.hardware.light@2.0-service" subj=u:r:hal_light_default:s0 key=(null)
+[    4.346433] audit: type=1327 audit(1798906022.605:40): proctitle="/vendor/bin/hw/android.hardware.light@2.0-service"
+[    4.349300] audit: type=1325 audit(1798906022.913:41): table=filter family=2 entries=4 op=xt_register pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.352848] audit: type=1300 audit(1798906022.913:41): arch=c000003e syscall=55 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ffe7861e060 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.360011] audit: type=1327 audit(1798906022.913:41): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.363883] audit: type=1325 audit(1798906022.929:42): table=filter family=2 entries=4 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.367367] audit: type=1300 audit(1798906022.929:42): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c981c000 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.374475] audit: type=1327 audit(1798906022.929:42): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.378063] audit: type=1325 audit(1798906022.929:43): table=filter family=10 entries=4 op=xt_register pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.381591] audit: type=1300 audit(1798906022.929:43): arch=c000003e syscall=55 success=yes exit=0 a0=4 a1=29 a2=40 a3=7fffcb93d780 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.388434] audit: type=1327 audit(1798906022.929:43): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.391562] audit: type=1325 audit(1798906022.945:44): table=filter family=10 entries=4 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.394996] audit: type=1300 audit(1798906022.945:44): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6217000 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.402145] audit: type=1327 audit(1798906022.945:44): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.405795] audit: type=1325 audit(1798906022.945:45): table=filter family=2 entries=10 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.409282] audit: type=1300 audit(1798906022.945:45): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c981f000 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.416390] audit: type=1327 audit(1798906022.945:45): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.419839] audit: type=1325 audit(1798906022.945:46): table=filter family=10 entries=10 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.423335] audit: type=1300 audit(1798906022.945:46): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6204400 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.430548] audit: type=1327 audit(1798906022.945:46): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.434420] audit: type=1325 audit(1798906022.945:47): table=raw family=2 entries=3 op=xt_register pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.437869] audit: type=1300 audit(1798906022.945:47): arch=c000003e syscall=55 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ffe7861e060 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.445001] audit: type=1327 audit(1798906022.945:47): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.448584] audit: type=1325 audit(1798906022.961:48): table=raw family=2 entries=3 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.451794] audit: type=1300 audit(1798906022.961:48): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c981f000 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.463269] audit: type=1327 audit(1798906022.961:48): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.467843] audit: type=1325 audit(1798906022.961:49): table=raw family=10 entries=3 op=xt_register pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.472043] audit: type=1300 audit(1798906022.961:49): arch=c000003e syscall=55 success=yes exit=0 a0=4 a1=29 a2=40 a3=7fffcb93d780 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.480941] audit: type=1327 audit(1798906022.961:49): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.486269] audit: type=1325 audit(1798906022.961:50): table=raw family=10 entries=3 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.490581] audit: type=1300 audit(1798906022.961:50): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6214000 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.499143] audit: type=1327 audit(1798906022.961:50): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.503734] audit: type=1325 audit(1798906022.961:51): table=mangle family=2 entries=6 op=xt_register pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.508005] audit: type=1300 audit(1798906022.961:51): arch=c000003e syscall=55 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ffe7861e060 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.517161] audit: type=1327 audit(1798906022.961:51): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.521414] audit: type=1325 audit(1798906022.961:52): table=mangle family=2 entries=6 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.525657] audit: type=1300 audit(1798906022.961:52): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c981a000 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.534274] audit: type=1327 audit(1798906022.961:52): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.539349] audit: type=1325 audit(1798906022.961:53): table=mangle family=10 entries=6 op=xt_register pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.543711] audit: type=1300 audit(1798906022.961:53): arch=c000003e syscall=55 success=yes exit=0 a0=4 a1=29 a2=40 a3=7fffcb93d780 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.552581] audit: type=1327 audit(1798906022.961:53): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.556910] audit: type=1325 audit(1798906022.961:54): table=mangle family=10 entries=6 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.561246] audit: type=1300 audit(1798906022.961:54): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6214000 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.569759] audit: type=1327 audit(1798906022.961:54): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.574242] audit: type=1325 audit(1798906022.961:55): table=mangle family=2 entries=9 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.578428] audit: type=1300 audit(1798906022.961:55): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c981b000 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.586981] audit: type=1327 audit(1798906022.961:55): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.591256] audit: type=1325 audit(1798906022.961:56): table=mangle family=10 entries=9 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.595413] audit: type=1300 audit(1798906022.961:56): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6217000 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.603876] audit: type=1327 audit(1798906022.961:56): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.608285] audit: type=1325 audit(1798906022.961:57): table=nat family=2 entries=5 op=xt_register pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.613022] audit: type=1300 audit(1798906022.961:57): arch=c000003e syscall=55 success=yes exit=0 a0=4 a1=0 a2=40 a3=7ffe7861e060 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.621612] audit: type=1327 audit(1798906022.961:57): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.626437] audit: type=1325 audit(1798906022.961:58): table=nat family=2 entries=5 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.630533] audit: type=1300 audit(1798906022.961:58): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c9821000 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.639055] audit: type=1327 audit(1798906022.961:58): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.643354] audit: type=1325 audit(1798906022.961:59): table=nat family=2 entries=8 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.647468] audit: type=1300 audit(1798906022.961:59): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c981b000 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.656164] audit: type=1327 audit(1798906022.961:59): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.660824] audit: type=1325 audit(1798906022.965:60): table=filter family=2 entries=22 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.665099] audit: type=1300 audit(1798906022.965:60): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c981f000 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.674284] audit: type=1327 audit(1798906022.965:60): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.678730] audit: type=1325 audit(1798906022.965:61): table=filter family=10 entries=22 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.683083] audit: type=1300 audit(1798906022.965:61): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6216000 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.691676] audit: type=1327 audit(1798906022.965:61): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.696181] audit: type=1325 audit(1798906022.965:62): table=mangle family=2 entries=15 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.702398] audit: type=1300 audit(1798906022.965:62): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c981d000 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.711320] audit: type=1327 audit(1798906022.965:62): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.715703] audit: type=1325 audit(1798906022.965:63): table=mangle family=10 entries=15 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.720004] audit: type=1300 audit(1798906022.965:63): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b621d000 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.728576] audit: type=1327 audit(1798906022.965:63): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.732891] audit: type=1325 audit(1798906022.965:64): table=filter family=2 entries=34 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.737132] audit: type=1300 audit(1798906022.965:64): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c9811800 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.745689] audit: type=1327 audit(1798906022.965:64): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.750110] audit: type=1325 audit(1798906022.965:65): table=filter family=10 entries=34 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.754637] audit: type=1300 audit(1798906022.965:65): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6218000 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.763275] audit: type=1327 audit(1798906022.965:65): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.767659] audit: type=1325 audit(1798906022.965:66): table=filter family=2 entries=34 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.771946] audit: type=1300 audit(1798906022.965:66): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c9811800 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.780991] audit: type=1327 audit(1798906022.965:66): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.785376] audit: type=1325 audit(1798906022.965:67): table=nat family=2 entries=11 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.789613] audit: type=1300 audit(1798906022.965:67): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c981f000 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.798602] audit: type=1327 audit(1798906022.965:67): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.802978] audit: type=1325 audit(1798906022.965:68): table=filter family=10 entries=35 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.807445] audit: type=1300 audit(1798906022.965:68): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6218000 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.816451] audit: type=1327 audit(1798906022.965:68): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.820237] audit: type=1325 audit(1798906022.965:69): table=raw family=10 entries=15 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.824225] audit: type=1300 audit(1798906022.965:69): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6210e00 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.832831] audit: type=1327 audit(1798906022.965:69): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.838546] audit: type=1325 audit(1798906022.965:70): table=mangle family=2 entries=24 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.842813] audit: type=1300 audit(1798906022.965:70): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c9804400 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.851327] audit: type=1327 audit(1798906022.965:70): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.855622] audit: type=1325 audit(1798906022.965:71): table=filter family=2 entries=35 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.860037] audit: type=1300 audit(1798906022.965:71): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c9811800 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.868722] audit: type=1327 audit(1798906022.965:71): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.873403] audit: type=1325 audit(1798906022.965:72): table=filter family=10 entries=35 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.877764] audit: type=1300 audit(1798906022.965:72): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6218000 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.886444] audit: type=1327 audit(1798906022.965:72): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.890945] audit: type=1325 audit(1798906022.965:73): table=filter family=2 entries=37 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.895131] audit: type=1300 audit(1798906022.965:73): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c981b000 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.903659] audit: type=1327 audit(1798906022.965:73): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.908104] audit: type=1325 audit(1798906022.965:74): table=raw family=2 entries=15 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.913380] audit: type=1300 audit(1798906022.965:74): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c9810a00 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.923632] audit: type=1327 audit(1798906022.965:74): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.927953] audit: type=1325 audit(1798906022.965:75): table=mangle family=2 entries=25 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    4.932215] audit: type=1300 audit(1798906022.965:75): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c9804400 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.940837] audit: type=1327 audit(1798906022.965:75): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.945149] audit: type=1325 audit(1798906022.965:76): table=filter family=10 entries=37 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.949335] audit: type=1300 audit(1798906022.965:76): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6218000 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.957885] audit: type=1327 audit(1798906022.965:76): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.962280] audit: type=1325 audit(1798906022.965:77): table=raw family=10 entries=15 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.966517] audit: type=1300 audit(1798906022.965:77): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6210e00 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.975250] audit: type=1327 audit(1798906022.965:77): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.979594] audit: type=1325 audit(1798906022.965:78): table=mangle family=10 entries=24 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    4.983801] audit: type=1300 audit(1798906022.965:78): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6211800 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    4.992476] audit: type=1327 audit(1798906022.965:78): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    4.996794] audit: type=1325 audit(1798906022.965:79): table=filter family=2 entries=47 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.000808] audit: type=1300 audit(1798906022.965:79): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c981a000 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.009266] audit: type=1327 audit(1798906022.965:79): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.013717] audit: type=1325 audit(1798906022.965:80): table=filter family=10 entries=47 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.019713] audit: type=1300 audit(1798906022.965:80): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b621b000 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.028482] audit: type=1327 audit(1798906022.965:80): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.032789] audit: type=1325 audit(1798906022.965:81): table=filter family=2 entries=55 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.036947] audit: type=1300 audit(1798906022.965:81): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c9824d40 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.045424] audit: type=1327 audit(1798906022.965:81): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.049626] audit: type=1325 audit(1798906022.965:82): table=filter family=10 entries=55 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.053944] audit: type=1300 audit(1798906022.965:82): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6229900 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.062430] audit: type=1327 audit(1798906022.965:82): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.066869] audit: type=1325 audit(1798906022.969:83): table=filter family=2 entries=67 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.071097] audit: type=1300 audit(1798906022.969:83): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c9828540 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.079613] audit: type=1327 audit(1798906022.969:83): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.083947] audit: type=1325 audit(1798906022.969:84): table=raw family=2 entries=15 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.088020] audit: type=1300 audit(1798906022.969:84): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c9810a00 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.096619] audit: type=1327 audit(1798906022.969:84): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.100849] audit: type=1325 audit(1798906022.969:85): table=mangle family=2 entries=25 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.105032] audit: type=1300 audit(1798906022.969:85): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c9804400 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.113642] audit: type=1327 audit(1798906022.969:85): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.117977] audit: type=1325 audit(1798906022.969:86): table=filter family=10 entries=67 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.122474] audit: type=1300 audit(1798906022.969:86): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6225dc0 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.131010] audit: type=1327 audit(1798906022.969:86): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.135304] audit: type=1325 audit(1798906022.969:87): table=raw family=10 entries=15 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.139416] audit: type=1300 audit(1798906022.969:87): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6210e00 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.147847] audit: type=1327 audit(1798906022.969:87): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.152155] audit: type=1325 audit(1798906022.969:88): table=mangle family=10 entries=24 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.156139] audit: type=1300 audit(1798906022.969:88): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6211800 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.165153] audit: type=1327 audit(1798906022.969:88): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.169654] audit: type=1325 audit(1798906022.969:89): table=filter family=2 entries=67 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.173896] audit: type=1300 audit(1798906022.969:89): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c9828100 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.182587] audit: type=1327 audit(1798906022.969:89): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.186909] audit: type=1325 audit(1798906022.969:90): table=raw family=2 entries=15 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.191181] audit: type=1300 audit(1798906022.969:90): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c981d000 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.199750] audit: type=1327 audit(1798906022.969:90): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.204086] audit: type=1325 audit(1798906022.969:91): table=mangle family=2 entries=25 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[    5.208484] audit: type=1300 audit(1798906022.969:91): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c981e000 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.217181] audit: type=1327 audit(1798906022.969:91): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.221488] audit: type=1325 audit(1798906022.969:92): table=filter family=10 entries=67 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.225825] audit: type=1300 audit(1798906022.969:92): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6225d80 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.234424] audit: type=1327 audit(1798906022.969:92): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.238825] audit: type=1325 audit(1798906022.969:93): table=raw family=10 entries=15 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.243094] audit: type=1300 audit(1798906022.969:93): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6204400 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.251672] audit: type=1327 audit(1798906022.969:93): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.256126] audit: type=1325 audit(1798906022.969:94): table=mangle family=10 entries=24 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[    5.260486] audit: type=1300 audit(1798906022.969:94): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b6219000 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[    5.269536] audit: type=1327 audit(1798906022.969:94): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[    5.519190] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    5.522397] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    5.524343] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[   10.725850] init: Control message: Processed ctl.start for 'idmap2d' from pid: 524 (system_server)
+[   10.808865] healthd: battery none chg=
+[   11.229894] init: processing action (sys.sysctl.extra_free_kbytes=*) from (/system/etc/init/hw/init.rc:1203)
+[   18.936998] init: processing action (sys.audio.restart.hal=1) from (/system/etc/init/audioserver.rc:46)
+[   18.941982] init: Sending signal 9 to service 'vendor.audio-hal' (pid 410) process group...
+[   18.951188] libprocessgroup: Successfully killed process cgroup uid 1041 pid 410 in 5ms
+[   18.955795] init: Service 'vendor.audio-hal' (pid 410) received signal 9
+[   18.960696] init: Service 'audioserver' (pid 421) exited with status 1
+[   18.962562] init: Sending signal 9 to service 'audioserver' (pid 421) process group...
+[   18.964905] libprocessgroup: Successfully killed process cgroup uid 1041 pid 421 in 0ms
+[   18.968697] init: starting service 'vendor.audio-hal'...
+[   18.988751] init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[   18.995564] init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service audio_proxy_service not found
+[   19.745691] audit: type=1325 audit(1798906038.453:95): table=filter family=2 entries=78 op=xt_replace pid=431 subj=u:r:netd:s0 comm="iptables-restor"
+[   19.752599] audit: type=1300 audit(1798906038.453:95): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=0 a2=40 a3=7531c982f080 items=0 ppid=407 pid=431 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="iptables-restor" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[   19.766691] audit: type=1327 audit(1798906038.453:95): proctitle=2F73797374656D2F62696E2F69707461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[   19.773078] audit: type=1325 audit(1798906038.453:96): table=filter family=10 entries=78 op=xt_replace pid=432 subj=u:r:netd:s0 comm="ip6tables-resto"
+[   19.779837] audit: type=1300 audit(1798906038.453:96): arch=c000003e syscall=54 success=yes exit=0 a0=4 a1=29 a2=40 a3=7319b622c680 items=0 ppid=407 pid=432 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="ip6tables-resto" exe="/system/bin/iptables" subj=u:r:netd:s0 key=(null)
+[   19.793108] audit: type=1327 audit(1798906038.453:96): proctitle=2F73797374656D2F62696E2F6970367461626C65732D726573746F7265002D2D6E6F666C757368002D77002D76
+[   19.879495] audit: type=1400 audit(1798906038.585:97): avc:  denied  { read } for  pid=414 comm="gnss@1.0-servic" name="u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_gnss_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
+[   19.894387] audit: type=1400 audit(1798906038.585:97): avc:  denied  { open } for  pid=414 comm="gnss@1.0-servic" path="/dev/__properties__/u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_gnss_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
+[   19.905216] audit: type=1300 audit(1798906038.585:97): arch=c000003e syscall=257 success=yes exit=7 a0=ffffff9c a1=7fffbbec20a0 a2=a0000 a3=0 items=0 ppid=1 pid=414 auid=4294967295 uid=1021 gid=1000 euid=1021 suid=1021 fsuid=1021 egid=1000 sgid=1000 fsgid=1000 tty=(none) ses=4294967295 comm="gnss@1.0-servic" exe="/system/vendor/bin/hw/android.hardware.gnss@1.0-service" subj=u:r:hal_gnss_default:s0 key=(null)
+[   19.923095] audit: type=1327 audit(1798906038.585:97): proctitle="/vendor/bin/hw/android.hardware.gnss@1.0-service"
+[   19.928867] audit: type=1400 audit(1798906038.597:98): avc:  denied  { getattr } for  pid=414 comm="gnss@1.0-servic" path="/dev/__properties__/u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_gnss_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
+[   19.941719] audit: type=1300 audit(1798906038.597:98): arch=c000003e syscall=5 success=yes exit=0 a0=7 a1=7fffbbec1fb0 a2=a0000 a3=0 items=0 ppid=1 pid=414 auid=4294967295 uid=1021 gid=1000 euid=1021 suid=1021 fsuid=1021 egid=1000 sgid=1000 fsgid=1000 tty=(none) ses=4294967295 comm="gnss@1.0-servic" exe="/system/vendor/bin/hw/android.hardware.gnss@1.0-service" subj=u:r:hal_gnss_default:s0 key=(null)
+[   19.959693] audit: type=1327 audit(1798906038.597:98): proctitle="/vendor/bin/hw/android.hardware.gnss@1.0-service"
+[   19.964374] audit: type=1400 audit(1798906038.597:99): avc:  denied  { map } for  pid=414 comm="gnss@1.0-servic" path="/dev/__properties__/u:object_r:default_prop:s0" dev="tmpfs" ino=86 scontext=u:r:hal_gnss_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
+[   19.975654] audit: type=1300 audit(1798906038.597:99): arch=c000003e syscall=9 success=yes exit=135920680677376 a0=0 a1=20000 a2=1 a3=1 items=0 ppid=1 pid=414 auid=4294967295 uid=1021 gid=1000 euid=1021 suid=1021 fsuid=1021 egid=1000 sgid=1000 fsgid=1000 tty=(none) ses=4294967295 comm="gnss@1.0-servic" exe="/system/vendor/bin/hw/android.hardware.gnss@1.0-service" subj=u:r:hal_gnss_default:s0 key=(null)
+[   19.988691] audit: type=1327 audit(1798906038.597:99): proctitle="/vendor/bin/hw/android.hardware.gnss@1.0-service"
+[   22.321236] audit: type=1400 audit(1798906041.029:100): avc:  denied  { open } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:keyguard_config_prop:s0" dev="tmpfs" ino=143 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:keyguard_config_prop:s0 tclass=file permissive=1
+[   22.332562] audit: type=1300 audit(1798906041.029:100): arch=c000003e syscall=257 success=yes exit=11 a0=ffffff9c a1=7271a4611b80 a2=80000 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.343807] audit: type=1327 audit(1798906041.029:100): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.346311] audit: type=1400 audit(1798906041.029:101): avc:  denied  { getattr } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:keyguard_config_prop:s0" dev="tmpfs" ino=143 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:keyguard_config_prop:s0 tclass=file permissive=1
+[   22.354175] audit: type=1300 audit(1798906041.029:101): arch=c000003e syscall=5 success=yes exit=0 a0=b a1=7ffd5d1e44c0 a2=3007ffd5d1e44b8 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.367959] audit: type=1327 audit(1798906041.029:101): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.371177] audit: type=1400 audit(1798906041.029:102): avc:  denied  { map } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:keyguard_config_prop:s0" dev="tmpfs" ino=143 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:keyguard_config_prop:s0 tclass=file permissive=1
+[   22.379294] audit: type=1300 audit(1798906041.029:102): arch=c000003e syscall=9 success=yes exit=125830163779584 a0=0 a1=20000 a2=1 a3=2 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.388958] audit: type=1327 audit(1798906041.029:102): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.392035] audit: type=1400 audit(1798906041.029:103): avc:  denied  { open } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=239 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=1
+[   22.404347] audit: type=1300 audit(1798906041.029:103): arch=c000003e syscall=257 success=yes exit=11 a0=ffffff9c a1=7271a4611dc0 a2=80000 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.415795] audit: type=1327 audit(1798906041.029:103): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.419468] audit: type=1400 audit(1798906041.029:104): avc:  denied  { getattr } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=239 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=1
+[   22.422019] rust_binder: Failed to allocate buffer. len:104, is_oneway:true
+[   22.429692] rust_binder: Failed to allocate buffer. len:448, is_oneway:false
+[   22.429886] audit: type=1300 audit(1798906041.029:104): arch=c000003e syscall=5 success=yes exit=0 a0=b a1=7ffd5d1e44c0 a2=3007ffd5d1e44b8 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.450272] audit: type=1327 audit(1798906041.029:104): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.455011] audit: type=1400 audit(1798906041.029:105): avc:  denied  { map } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=239 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=1
+[   22.465013] audit: type=1300 audit(1798906041.029:105): arch=c000003e syscall=9 success=yes exit=125830163779584 a0=0 a1=20000 a2=1 a3=2 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.476266] audit: type=1327 audit(1798906041.029:105): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.479488] audit: type=1400 audit(1798906041.037:106): avc:  denied  { open } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:codec2_config_prop:s0" dev="tmpfs" ino=53 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:codec2_config_prop:s0 tclass=file permissive=1
+[   22.488118] audit: type=1300 audit(1798906041.037:106): arch=c000003e syscall=257 success=yes exit=11 a0=ffffff9c a1=7271a4611f00 a2=80000 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.498839] audit: type=1327 audit(1798906041.037:106): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.502021] audit: type=1400 audit(1798906041.037:107): avc:  denied  { getattr } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:codec2_config_prop:s0" dev="tmpfs" ino=53 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:codec2_config_prop:s0 tclass=file permissive=1
+[   22.509889] audit: type=1300 audit(1798906041.037:107): arch=c000003e syscall=5 success=yes exit=0 a0=b a1=7ffd5d1e44c0 a2=3007ffd5d1e44b8 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.520656] audit: type=1327 audit(1798906041.037:107): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.524259] audit: type=1400 audit(1798906041.037:108): avc:  denied  { map } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:codec2_config_prop:s0" dev="tmpfs" ino=53 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:codec2_config_prop:s0 tclass=file permissive=1
+[   22.531776] audit: type=1300 audit(1798906041.037:108): arch=c000003e syscall=9 success=yes exit=125830163779584 a0=0 a1=20000 a2=1 a3=2 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.542517] audit: type=1327 audit(1798906041.037:108): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.545801] audit: type=1400 audit(1798906041.037:109): avc:  denied  { open } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:packagemanager_config_prop:s0" dev="tmpfs" ino=177 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:packagemanager_config_prop:s0 tclass=file permissive=1
+[   22.552914] audit: type=1300 audit(1798906041.037:109): arch=c000003e syscall=257 success=yes exit=11 a0=ffffff9c a1=7271a461b180 a2=80000 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.566711] audit: type=1327 audit(1798906041.037:109): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.571003] audit: type=1400 audit(1798906041.037:110): avc:  denied  { getattr } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:packagemanager_config_prop:s0" dev="tmpfs" ino=177 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:packagemanager_config_prop:s0 tclass=file permissive=1
+[   22.579171] audit: type=1300 audit(1798906041.037:110): arch=c000003e syscall=5 success=yes exit=0 a0=b a1=7ffd5d1e44c0 a2=3007ffd5d1e44b8 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.589402] audit: type=1327 audit(1798906041.037:110): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.593832] audit: type=1400 audit(1798906041.037:111): avc:  denied  { map } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:packagemanager_config_prop:s0" dev="tmpfs" ino=177 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:packagemanager_config_prop:s0 tclass=file permissive=1
+[   22.593835] audit: type=1300 audit(1798906041.037:111): arch=c000003e syscall=9 success=yes exit=125830163779584 a0=0 a1=20000 a2=1 a3=2 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.593837] audit: type=1327 audit(1798906041.037:111): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.593839] audit: type=1400 audit(1798906041.037:112): avc:  denied  { open } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:hwservicemanager_prop:s0" dev="tmpfs" ino=136 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:hwservicemanager_prop:s0 tclass=file permissive=1
+[   22.593840] audit: type=1300 audit(1798906041.037:112): arch=c000003e syscall=257 success=yes exit=11 a0=ffffff9c a1=7271a461b280 a2=80000 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.593842] audit: type=1327 audit(1798906041.037:112): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.593843] audit: type=1400 audit(1798906041.037:113): avc:  denied  { getattr } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:hwservicemanager_prop:s0" dev="tmpfs" ino=136 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:hwservicemanager_prop:s0 tclass=file permissive=1
+[   22.593845] audit: type=1300 audit(1798906041.037:113): arch=c000003e syscall=5 success=yes exit=0 a0=b a1=7ffd5d1e44c0 a2=3007ffd5d1e44b8 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.593847] audit: type=1327 audit(1798906041.037:113): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.593848] audit: type=1400 audit(1798906041.037:114): avc:  denied  { map } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:hwservicemanager_prop:s0" dev="tmpfs" ino=136 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:hwservicemanager_prop:s0 tclass=file permissive=1
+[   22.593850] audit: type=1300 audit(1798906041.037:114): arch=c000003e syscall=9 success=yes exit=125830163779584 a0=0 a1=20000 a2=1 a3=2 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.593852] audit: type=1327 audit(1798906041.037:114): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.593853] audit: type=1400 audit(1798906041.037:115): avc:  denied  { open } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:test_harness_prop:s0" dev="tmpfs" ino=223 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:test_harness_prop:s0 tclass=file permissive=1
+[   22.609110] rust_binder: Failed to allocate buffer. len:96, is_oneway:true
+[   22.616282] audit: type=1300 audit(1798906041.037:115): arch=c000003e syscall=257 success=yes exit=11 a0=ffffff9c a1=7271a461b2c0 a2=80000 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.717593] audit: type=1327 audit(1798906041.037:115): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.720544] audit: type=1400 audit(1798906041.037:116): avc:  denied  { getattr } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:test_harness_prop:s0" dev="tmpfs" ino=223 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:test_harness_prop:s0 tclass=file permissive=1
+[   22.720547] audit: type=1300 audit(1798906041.037:116): arch=c000003e syscall=5 success=yes exit=0 a0=b a1=7ffd5d1e44c0 a2=3007ffd5d1e44b8 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.720549] audit: type=1327 audit(1798906041.037:116): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.720550] audit: type=1400 audit(1798906041.037:117): avc:  denied  { map } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:test_harness_prop:s0" dev="tmpfs" ino=223 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:test_harness_prop:s0 tclass=file permissive=1
+[   22.720552] audit: type=1300 audit(1798906041.037:117): arch=c000003e syscall=9 success=yes exit=125830163779584 a0=0 a1=20000 a2=1 a3=2 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.720554] audit: type=1327 audit(1798906041.037:117): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.720555] audit: type=1400 audit(1798906041.037:118): avc:  denied  { open } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:qemu_hw_prop:s0" dev="tmpfs" ino=189 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:qemu_hw_prop:s0 tclass=file permissive=1
+[   22.720556] audit: type=1300 audit(1798906041.037:118): arch=c000003e syscall=257 success=yes exit=11 a0=ffffff9c a1=7271a462ef20 a2=80000 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.720558] audit: type=1327 audit(1798906041.037:118): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.720559] audit: type=1400 audit(1798906041.037:119): avc:  denied  { getattr } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:qemu_hw_prop:s0" dev="tmpfs" ino=189 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:qemu_hw_prop:s0 tclass=file permissive=1
+[   22.720560] audit: type=1300 audit(1798906041.037:119): arch=c000003e syscall=5 success=yes exit=0 a0=b a1=7ffd5d1e44c0 a2=3007ffd5d1e44b8 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.720562] audit: type=1327 audit(1798906041.037:119): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.720563] audit: type=1400 audit(1798906041.037:120): avc:  denied  { map } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:qemu_hw_prop:s0" dev="tmpfs" ino=189 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:qemu_hw_prop:s0 tclass=file permissive=1
+[   22.720564] audit: type=1300 audit(1798906041.037:120): arch=c000003e syscall=9 success=yes exit=125830163779584 a0=0 a1=20000 a2=1 a3=2 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.818279] audit: type=1327 audit(1798906041.037:120): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.821872] audit: type=1400 audit(1798906041.041:121): avc:  denied  { open } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:media_variant_prop:s0" dev="tmpfs" ino=160 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:media_variant_prop:s0 tclass=file permissive=1
+[   22.833173] audit: type=1300 audit(1798906041.041:121): arch=c000003e syscall=257 success=yes exit=11 a0=ffffff9c a1=7271a461b6c0 a2=80000 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.846558] audit: type=1327 audit(1798906041.041:121): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.850262] audit: type=1400 audit(1798906041.041:122): avc:  denied  { getattr } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:media_variant_prop:s0" dev="tmpfs" ino=160 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:media_variant_prop:s0 tclass=file permissive=1
+[   22.860227] audit: type=1300 audit(1798906041.041:122): arch=c000003e syscall=5 success=yes exit=0 a0=b a1=7ffd5d1e44c0 a2=3007ffd5d1e44b8 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.870852] audit: type=1327 audit(1798906041.041:122): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.873333] audit: type=1400 audit(1798906041.041:123): avc:  denied  { map } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:media_variant_prop:s0" dev="tmpfs" ino=160 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:media_variant_prop:s0 tclass=file permissive=1
+[   22.881694] audit: type=1300 audit(1798906041.041:123): arch=c000003e syscall=9 success=yes exit=125830163779584 a0=0 a1=20000 a2=1 a3=2 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.890685] audit: type=1327 audit(1798906041.041:123): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.893101] audit: type=1400 audit(1798906041.041:124): avc:  denied  { open } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=190 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=1
+[   22.899685] audit: type=1300 audit(1798906041.041:124): arch=c000003e syscall=257 success=yes exit=11 a0=ffffff9c a1=7271a461b880 a2=80000 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.908105] audit: type=1327 audit(1798906041.041:124): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.910484] audit: type=1400 audit(1798906041.041:125): avc:  denied  { getattr } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=190 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=1
+[   22.916886] audit: type=1300 audit(1798906041.041:125): arch=c000003e syscall=5 success=yes exit=0 a0=b a1=7ffd5d1e44c0 a2=3007ffd5d1e44b8 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.925383] audit: type=1327 audit(1798906041.041:125): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.927720] audit: type=1400 audit(1798906041.041:126): avc:  denied  { map } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=190 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=1
+[   22.934055] audit: type=1300 audit(1798906041.041:126): arch=c000003e syscall=9 success=yes exit=125830163779584 a0=0 a1=20000 a2=1 a3=2 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.942170] audit: type=1327 audit(1798906041.041:126): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.944526] audit: type=1400 audit(1798906041.065:127): avc:  denied  { read } for  pid=1250 comm="crash_dump64" name="data@resource-cache@com.android.systemui-accent-HyBR.frro@idmap" dev="sda2" ino=1329 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:resourcecache_data_file:s0 tclass=file permissive=1
+[   22.950827] audit: type=1400 audit(1798906041.065:127): avc:  denied  { open } for  pid=1250 comm="crash_dump64" path="/data/resource-cache/data@resource-cache@com.android.systemui-accent-HyBR.frro@idmap" dev="sda2" ino=1329 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:resourcecache_data_file:s0 tclass=file permissive=1
+[   22.957565] audit: type=1300 audit(1798906041.065:127): arch=c000003e syscall=257 success=yes exit=11 a0=ffffff9c a1=7271a4617960 a2=80000 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.967403] audit: type=1327 audit(1798906041.065:127): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.970315] audit: type=1400 audit(1798906041.065:128): avc:  denied  { getattr } for  pid=1250 comm="crash_dump64" path="/data/resource-cache/data@resource-cache@com.android.systemui-accent-HyBR.frro@idmap" dev="sda2" ino=1329 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:resourcecache_data_file:s0 tclass=file permissive=1
+[   22.978117] audit: type=1300 audit(1798906041.065:128): arch=c000003e syscall=5 success=yes exit=0 a0=b a1=7ffd5d1e44c0 a2=3007ffd5d1e44b8 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   22.986521] audit: type=1327 audit(1798906041.065:128): proctitle=63726173685F64756D7036340039363200313234380034
+[   22.988925] audit: type=1400 audit(1798906041.065:129): avc:  denied  { map } for  pid=1250 comm="crash_dump64" path="/data/resource-cache/data@resource-cache@com.android.systemui-accent-HyBR.frro@idmap" dev="sda2" ino=1329 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:resourcecache_data_file:s0 tclass=file permissive=1
+[   22.996244] audit: type=1300 audit(1798906041.065:129): arch=c000003e syscall=9 success=yes exit=125832555642880 a0=0 a1=49c a2=1 a3=2 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   23.005210] audit: type=1327 audit(1798906041.065:129): proctitle=63726173685F64756D7036340039363200313234380034
+[   23.009002] audit: type=1400 audit(1798906041.081:130): avc:  denied  { open } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:device_config_runtime_native_prop:s0" dev="tmpfs" ino=99 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:device_config_runtime_native_prop:s0 tclass=file permissive=1
+[   23.016206] audit: type=1300 audit(1798906041.081:130): arch=c000003e syscall=257 success=yes exit=11 a0=ffffff9c a1=7271a46d55f0 a2=80000 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   23.026961] audit: type=1327 audit(1798906041.081:130): proctitle=63726173685F64756D7036340039363200313234380034
+[   23.029625] audit: type=1400 audit(1798906041.081:131): avc:  denied  { getattr } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:device_config_runtime_native_prop:s0" dev="tmpfs" ino=99 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:device_config_runtime_native_prop:s0 tclass=file permissive=1
+[   23.036909] audit: type=1300 audit(1798906041.081:131): arch=c000003e syscall=5 success=yes exit=0 a0=b a1=7ffd5d1e44c0 a2=3007ffd5d1e44b8 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   23.048957] audit: type=1327 audit(1798906041.081:131): proctitle=63726173685F64756D7036340039363200313234380034
+[   23.051529] rust_binder: Failed to allocate buffer. len:8, is_oneway:false
+[   23.052129] audit: type=1400 audit(1798906041.081:132): avc:  denied  { map } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:device_config_runtime_native_prop:s0" dev="tmpfs" ino=99 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:device_config_runtime_native_prop:s0 tclass=file permissive=1
+[   23.065178] audit: type=1300 audit(1798906041.081:132): arch=c000003e syscall=9 success=yes exit=125830163779584 a0=0 a1=20000 a2=1 a3=2 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   23.075737] audit: type=1327 audit(1798906041.081:132): proctitle=63726173685F64756D7036340039363200313234380034
+[   23.078546] audit: type=1400 audit(1798906041.081:133): avc:  denied  { open } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:odsign_prop:s0" dev="tmpfs" ino=173 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:odsign_prop:s0 tclass=file permissive=1
+[   23.084482] audit: type=1300 audit(1798906041.081:133): arch=c000003e syscall=257 success=yes exit=11 a0=ffffff9c a1=7271a4674020 a2=80000 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   23.093463] audit: type=1327 audit(1798906041.081:133): proctitle=63726173685F64756D7036340039363200313234380034
+[   23.096059] audit: type=1400 audit(1798906041.081:134): avc:  denied  { getattr } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:odsign_prop:s0" dev="tmpfs" ino=173 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:odsign_prop:s0 tclass=file permissive=1
+[   23.103834] audit: type=1300 audit(1798906041.081:134): arch=c000003e syscall=5 success=yes exit=0 a0=b a1=7ffd5d1e44c0 a2=3007ffd5d1e44b8 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   23.115794] audit: type=1327 audit(1798906041.081:134): proctitle=63726173685F64756D7036340039363200313234380034
+[   23.119184] audit: type=1400 audit(1798906041.081:135): avc:  denied  { map } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:odsign_prop:s0" dev="tmpfs" ino=173 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:odsign_prop:s0 tclass=file permissive=1
+[   23.127426] audit: type=1300 audit(1798906041.081:135): arch=c000003e syscall=9 success=yes exit=125830163779584 a0=0 a1=20000 a2=1 a3=2 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   23.140340] audit: type=1327 audit(1798906041.081:135): proctitle=63726173685F64756D7036340039363200313234380034
+[   23.145380] audit: type=1400 audit(1798906041.081:136): avc:  denied  { open } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=98 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=1
+[   23.156372] audit: type=1300 audit(1798906041.081:136): arch=c000003e syscall=257 success=yes exit=11 a0=ffffff9c a1=7271a46d5d70 a2=80000 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   23.168050] audit: type=1327 audit(1798906041.081:136): proctitle=63726173685F64756D7036340039363200313234380034
+[   23.171338] audit: type=1400 audit(1798906041.081:137): avc:  denied  { getattr } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=98 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=1
+[   23.180780] audit: type=1300 audit(1798906041.081:137): arch=c000003e syscall=5 success=yes exit=0 a0=b a1=7ffd5d1e44c0 a2=3007ffd5d1e44b8 a3=0 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   23.192406] audit: type=1327 audit(1798906041.081:137): proctitle=63726173685F64756D7036340039363200313234380034
+[   23.196066] audit: type=1400 audit(1798906041.081:138): avc:  denied  { map } for  pid=1250 comm="crash_dump64" path="/dev/__properties__/u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=98 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=1
+[   23.205747] audit: type=1300 audit(1798906041.081:138): arch=c000003e syscall=9 success=yes exit=125830163779584 a0=0 a1=20000 a2=1 a3=2 items=0 ppid=1 pid=1250 auid=4294967295 uid=10062 gid=10062 euid=10062 suid=10062 fsuid=10062 egid=10062 sgid=10062 fsgid=10062 tty=(none) ses=4294967295 comm="crash_dump64" exe="/apex/com.android.runtime/bin/crash_dump64" subj=u:r:crash_dump:s0:c512,c768 key=(null)
+[   23.216536] audit: type=1327 audit(1798906041.081:138): proctitle=63726173685F64756D7036340039363200313234380034
+[   23.220538] audit: type=1701 audit(1798906041.101:139): auid=4294967295 uid=10062 gid=10062 ses=4294967295 subj=u:r:platform_app:s0:c512,c768 pid=904 comm="RenderThread" exe="/system/bin/app_process64" sig=6 res=1
+[   29.621737] init: processing action (sys.boot_completed=1) from (/system/etc/init/hw/init.rc:1194)
+[   29.624188] init: starting service 'exec 24 (/bin/rm -rf /data/per_boot)'...
+[   29.647031] init: SVC_EXEC service 'exec 24 (/bin/rm -rf /data/per_boot)' pid 1384 (uid 1000 gid 1000+0 context default) started; waiting...
+[   29.653637] init: Service 'exec 24 (/bin/rm -rf /data/per_boot)' (pid 1384) exited with status 0 waiting took 0.026000 seconds
+[   29.657773] init: Sending signal 9 to service 'exec 24 (/bin/rm -rf /data/per_boot)' (pid 1384) process group...
+[   29.661515] libprocessgroup: Successfully killed process cgroup uid 1000 pid 1384 in 0ms
+[   29.663884] init: processing action (sys.boot_completed=1) from (/init.bliss_x86_64.rc:149)
+[   29.666638] init: starting service 'exec 25 (/system/bin/halk-materiel bootcomplete)'...
+[   29.671110] init: SVC_EXEC service 'exec 25 (/system/bin/halk-materiel bootcomplete)' pid 1417 (uid 0 gid 0+7 context default) started; waiting...
+[   29.768895] Bluetooth: Core ver 2.22
+[   29.770625] NET: Registered PF_BLUETOOTH protocol family
+[   29.772542] Bluetooth: HCI device and connection manager initialized
+[   29.774715] Bluetooth: HCI socket layer initialized
+[   29.776799] Bluetooth: L2CAP socket layer initialized
+[   29.778471] Bluetooth: SCO socket layer initialized
+[   31.908848] init: Service 'exec 25 (/system/bin/halk-materiel bootcomplete)' (pid 1417) exited with status 0 waiting took 2.238000 seconds
+[   31.993887] audit: type=1305 audit(1798906050.701:140): op=set audit_rate_limit=5 old=0 auid=4294967295 ses=4294967295 subj=u:r:auditctl:s0 res=1
+[   32.001081] audit: type=1300 audit(1798906050.701:140): arch=c000003e syscall=44 success=yes exit=60 a0=3 a1=7ffc41cd8e58 a2=3c a3=0 items=0 ppid=1 pid=1736 auid=4294967295 uid=1036 gid=1036 euid=1036 suid=1036 fsuid=1036 egid=1036 sgid=1036 fsgid=1036 tty=(none) ses=4294967295 comm="auditctl" exe="/system/bin/auditctl" subj=u:r:auditctl:s0 key=(null)
+[   32.026917] audit: type=1327 audit(1798906050.701:140): proctitle=2F73797374656D2F62696E2F617564697463746C002D720035
+[   32.039199] audit: audit_lost=1 audit_rate_limit=5 audit_backlog_limit=8192
+[   32.039281] audit: type=1400 audit(1798906050.745:141): avc:  denied  { open } for  pid=1466 comm="droid.gallery3d" path="/dev/__properties__/u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=239 scontext=u:r:untrusted_app_29:s0:c50,c256,c512,c768 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=1
+[   32.048246] audit: rate limit exceeded
+[   32.052626] audit: type=1300 audit(1798906050.745:141): arch=c000003e syscall=257 success=yes exit=59 a0=ffffff9c a1=7ffeaa9f73f0 a2=a0000 a3=0 items=0 ppid=408 pid=1466 auid=4294967295 uid=10050 gid=10050 euid=10050 suid=10050 fsuid=10050 egid=10050 sgid=10050 fsgid=10050 tty=(none) ses=4294967295 comm="droid.gallery3d" exe="/system/bin/app_process64" subj=u:r:untrusted_app_29:s0:c50,c256,c512,c768 key=(null)
+[   32.075662] audit: type=1327 audit(1798906050.745:141): proctitle="com.android.gallery3d"
+[   32.079082] audit: type=1400 audit(1798906050.745:142): avc:  denied  { getattr } for  pid=1466 comm="droid.gallery3d" path="/dev/__properties__/u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=239 scontext=u:r:untrusted_app_29:s0:c50,c256,c512,c768 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=1
+[   32.091877] audit: type=1300 audit(1798906050.745:142): arch=c000003e syscall=5 success=yes exit=0 a0=3b a1=7ffeaa9f7300 a2=a0000 a3=0 items=0 ppid=408 pid=1466 auid=4294967295 uid=10050 gid=10050 euid=10050 suid=10050 fsuid=10050 egid=10050 sgid=10050 fsgid=10050 tty=(none) ses=4294967295 comm="droid.gallery3d" exe="/system/bin/app_process64" subj=u:r:untrusted_app_29:s0:c50,c256,c512,c768 key=(null)
+[   32.333207] EXT4-fs (vda): mounted filesystem 0bfe8da8-eb7c-4631-b54f-1011fa9882a4 r/w with ordered data mode. Quota mode: none.
+[   39.601469] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[   39.605884] init: starting service 'exec 32 (/system/bin/halk-veille eteint)'...
+[   39.659556] smpboot: CPU 1 is now offline
+[   39.661480] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   39.670220] ueventd: 
+[   39.682977] smpboot: CPU 2 is now offline
+[   39.685169] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   39.693938] ueventd: 
+[   39.703169] smpboot: CPU 3 is now offline
+[   39.705302] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   39.720391] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[   39.723049] init: starting service 'exec 33 (/system/bin/halk-veille allume)'...
+[   39.726833] ueventd: 
+[   39.732450] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[   39.765507] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   39.780339] ueventd: 
+[   39.796786] smpboot: Booting Node 0 Processor 2 APIC 0x2
+[   39.814463] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   39.825101] ueventd: 
+[   39.828549] smpboot: Booting Node 0 Processor 3 APIC 0x3
+[   39.828564] init: Command 'exec_background - root root -- /system/bin/halk-veille allume' action=debug.tracing.screen_state=2 (/system/etc/init/halk.rc:40) took 105ms and succeeded
+[   39.834608] init: Service 'exec 33 (/system/bin/halk-veille allume)' (pid 1943) exited with status 0 oneshot service took 0.088000 seconds in background
+[   39.838517] init: Sending signal 9 to service 'exec 33 (/system/bin/halk-veille allume)' (pid 1943) process group...
+[   39.844515] libprocessgroup: Successfully killed process cgroup uid 0 pid 1943 in 0ms
+[   49.719754] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[   49.723116] init: starting service 'exec 34 (/system/bin/halk-veille eteint)'...
+[   49.796486] smpboot: CPU 1 is now offline
+[   49.798044] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   49.809512] ueventd: 
+[   49.822488] smpboot: CPU 2 is now offline
+[   49.823890] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   49.834376] ueventd: 
+[   49.850458] smpboot: CPU 3 is now offline
+[   49.851803] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   49.865113] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[   49.867295] init: starting service 'exec 35 (/system/bin/halk-veille allume)'...
+[   49.876350] ueventd: 
+[   49.877122] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[   49.913445] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   49.931126] ueventd: 
+[   49.936756] smpboot: Booting Node 0 Processor 2 APIC 0x2
+[   49.954242] init: Command 'exec_background - root root -- /system/bin/halk-veille allume' action=debug.tracing.screen_state=2 (/system/etc/init/halk.rc:40) took 86ms and succeeded
+[   49.956924] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   49.959349] init: Service 'exec 35 (/system/bin/halk-veille allume)' (pid 1986) exited with status 0 oneshot service took 0.085000 seconds in background
+[   49.963154] smpboot: Booting Node 0 Processor 3 APIC 0x3
+[   49.973522] ueventd: 
+[   49.981606] init: Sending signal 9 to service 'exec 35 (/system/bin/halk-veille allume)' (pid 1986) process group...
+[   49.981696] libprocessgroup: Successfully killed process cgroup uid 0 pid 1986 in 0ms
+[   51.835515] init: Sending signal 9 to service 'idmap2d' (pid 441) process group...
+[   51.843056] libprocessgroup: Successfully killed process cgroup uid 1000 pid 441 in 5ms
+[   57.347813] audit: type=1400 audit(1798906076.057:151): avc:  denied  { getattr } for  pid=1898 comm="sh" path="/mnt/halktest/coeur.sh" dev="vda" ino=12 scontext=u:r:halk:s0 tcontext=u:object_r:unlabeled:s0 tclass=file permissive=1
+[   57.352896] audit: type=1300 audit(1798906076.057:151): arch=c000003e syscall=262 success=yes exit=0 a0=ffffff9c a1=760a0942a2c8 a2=7fff8539aed0 a3=0 items=0 ppid=1711 pid=1898 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="sh" exe="/system/bin/sh" subj=u:r:halk:s0 key=(null)
+[   57.355317] audit: audit_lost=43 audit_rate_limit=5 audit_backlog_limit=8192
+[   57.360766] audit: type=1327 audit(1798906076.057:151): proctitle=7368002F6D6E742F68616C6B746573742F65737361692E7368
+[   57.360769] audit: type=1400 audit(1798906076.061:152): avc:  denied  { getattr } for  pid=2002 comm="ls" path="/apex/com.android.art/bin/dex2oat32" dev="sda3" ino=59244160 scontext=u:r:halk:s0 tcontext=u:object_r:dex2oat_exec:s0 tclass=file permissive=1
+[   57.362705] audit: rate limit exceeded
+[   58.583204] audit: type=1400 audit(1798906077.289:162): avc:  denied  { execute } for  pid=2008 comm="sh" name="dex2oat64" dev="sda3" ino=59244183 scontext=u:r:halk:s0 tcontext=u:object_r:dex2oat_exec:s0 tclass=file permissive=1
+[   58.583272] audit: audit_lost=97 audit_rate_limit=5 audit_backlog_limit=8192
+[   58.590460] audit: type=1300 audit(1798906077.289:162): arch=c000003e syscall=269 success=yes exit=0 a0=ffffff9c a1=78d57b6002d8 a2=1 a3=0 items=0 ppid=2001 pid=2008 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="sh" exe="/system/bin/sh" subj=u:r:halk:s0 key=(null)
+[   58.590464] audit: type=1327 audit(1798906077.289:162): proctitle=7368002F6D6E742F68616C6B746573742F636F6575722E7368
+[   58.590467] audit: type=1400 audit(1798906077.289:163): avc:  denied  { read open } for  pid=2008 comm="sh" path="/apex/com.android.art/bin/dex2oat64" dev="sda3" ino=59244183 scontext=u:r:halk:s0 tcontext=u:object_r:dex2oat_exec:s0 tclass=file permissive=1
+[   58.609491] audit: rate limit exceeded
+[   59.865837] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[   59.869386] init: starting service 'exec 36 (/system/bin/halk-veille eteint)'...
+[   59.934606] smpboot: CPU 1 is now offline
+[   59.941224] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   59.960363] ueventd: 
+[   59.970645] smpboot: CPU 2 is now offline
+[   59.972383] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   60.001559] smpboot: CPU 3 is now offline
+[   60.008194] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[   60.020454] init: starting service 'exec 37 (/system/bin/halk-veille allume)'...
+[   60.024116] ueventd: 
+[   60.025142] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   60.052548] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[   60.081353] init: Service 'exec 37 (/system/bin/halk-veille allume)' (pid 2018) exited with status 0 oneshot service took 0.036000 seconds in background
+[   60.094735] init: Sending signal 9 to service 'exec 37 (/system/bin/halk-veille allume)' (pid 2018) process group...
+[   60.097736] ueventd: 
+[   60.111295] libprocessgroup: Successfully killed process cgroup uid 0 pid 2018 in 0ms
+[   60.117442] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   60.130785] smpboot: Booting Node 0 Processor 2 APIC 0x2
+[   60.137526] ueventd: 
+[   60.153853] smpboot: Booting Node 0 Processor 3 APIC 0x3
+[   60.155288] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   60.176364] ueventd: 
+[   63.377342] audit: audit_lost=154 audit_rate_limit=5 audit_backlog_limit=8192
+[   63.377367] audit: type=1400 audit(1798906082.085:173): avc:  denied  { write } for  pid=2008 comm="dex2oat" name="services.vdex" dev="vda" ino=19 scontext=u:r:halk:s0 tcontext=u:object_r:unlabeled:s0 tclass=file permissive=1
+[   63.379148] audit: rate limit exceeded
+[   63.384899] audit: type=1300 audit(1798906082.085:173): arch=c000003e syscall=77 success=yes exit=0 a0=5 a1=427f8 a2=3f a3=3fffffffffffffff items=0 ppid=2001 pid=2008 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="dex2oat" exe="/apex/com.android.art/bin/dex2oat64" subj=u:r:halk:s0 key=(null)
+[   63.384901] audit: type=1327 audit(1798906082.085:173): proctitle=7368002F6D6E742F68616C6B746573742F636F6575722E7368
+[   63.384903] audit: type=1400 audit(1798906082.085:174): avc:  denied  { map } for  pid=2008 comm="dex2oat" path="/mnt/halktest/services.vdex" dev="vda" ino=19 scontext=u:r:halk:s0 tcontext=u:object_r:unlabeled:s0 tclass=file permissive=1
+[   63.799473] logd: logdr: UID=0 GID=0 PID=2045 n tail=0 logMask=4 pid=0 start=0ns deadline=0ns
+[   63.899263] logd: logdr: UID=0 GID=0 PID=2070 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   64.088609] logd: logdr: UID=0 GID=0 PID=2118 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   64.118850] logd: logdr: UID=0 GID=0 PID=2122 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   64.172417] logd: logdr: UID=0 GID=0 PID=2136 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   64.238848] logd: logdr: UID=0 GID=0 PID=2145 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[   64.245308] logd: logdr: UID=0 GID=0 PID=2148 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   70.005775] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[   70.010020] init: starting service 'exec 38 (/system/bin/halk-veille eteint)'...
+[   70.057511] smpboot: CPU 1 is now offline
+[   70.059883] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   70.069574] ueventd: 
+[   70.094546] smpboot: CPU 2 is now offline
+[   70.098126] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   70.112362] ueventd: 
+[   70.130616] smpboot: CPU 3 is now offline
+[   70.132696] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   70.158434] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[   70.163498] ueventd: 
+[   70.164486] init: starting service 'exec 39 (/system/bin/halk-veille allume)'...
+[   70.188476] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[   70.204409] init: Service 'exec 39 (/system/bin/halk-veille allume)' (pid 2171) exited with status 0 oneshot service took 0.023000 seconds in background
+[   70.208203] init: Sending signal 9 to service 'exec 39 (/system/bin/halk-veille allume)' (pid 2171) process group...
+[   70.224626] libprocessgroup: Successfully killed process cgroup uid 0 pid 2171 in 0ms
+[   70.236881] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   70.248524] smpboot: Booting Node 0 Processor 2 APIC 0x2
+[   70.259048] ueventd: 
+[   70.273218] smpboot: Booting Node 0 Processor 3 APIC 0x3
+[   70.277159] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   70.288038] ueventd: 
+[   80.154263] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[   80.159147] init: starting service 'exec 40 (/system/bin/halk-veille eteint)'...
+[   80.216527] smpboot: CPU 1 is now offline
+[   80.218584] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   80.229172] ueventd: 
+[   80.246770] smpboot: CPU 2 is now offline
+[   80.248548] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   80.266306] smpboot: CPU 3 is now offline
+[   80.274360] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[   80.277781] ueventd: 
+[   80.279948] init: starting service 'exec 41 (/system/bin/halk-veille allume)'...
+[   80.282291] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   80.312444] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[   80.335228] init: Service 'exec 41 (/system/bin/halk-veille allume)' (pid 2209) exited with status 0 oneshot service took 0.035000 seconds in background
+[   80.339887] ueventd: 
+[   80.346967] init: Sending signal 9 to service 'exec 41 (/system/bin/halk-veille allume)' (pid 2209) process group...
+[   80.354033] libprocessgroup: Successfully killed process cgroup uid 0 pid 2209 in 0ms
+[   80.360896] smpboot: Booting Node 0 Processor 2 APIC 0x2
+[   80.361556] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   80.379451] smpboot: Booting Node 0 Processor 3 APIC 0x3
+[   80.391872] ueventd: 
+[   80.394596] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   80.412951] ueventd: 
+[   90.273762] init: processing action (debug.tracing.screen_state=1) from (/system/etc/init/halk.rc:36)
+[   90.286095] init: starting service 'exec 42 (/system/bin/halk-veille eteint)'...
+[   90.350586] smpboot: CPU 1 is now offline
+[   90.352370] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   90.372087] ueventd: 
+[   90.378778] smpboot: CPU 2 is now offline
+[   90.380334] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   90.392342] ueventd: 
+[   90.398366] smpboot: CPU 3 is now offline
+[   90.399951] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   90.413593] init: processing action (debug.tracing.screen_state=2) from (/system/etc/init/halk.rc:39)
+[   90.415793] init: starting service 'exec 43 (/system/bin/halk-veille allume)'...
+[   90.428290] ueventd: 
+[   90.429276] smpboot: Booting Node 0 Processor 1 APIC 0x1
+[   90.477746] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   90.501365] ueventd: 
+[   90.508509] smpboot: Booting Node 0 Processor 2 APIC 0x2
+[   90.532936] init: Command 'exec_background - root root -- /system/bin/halk-veille allume' action=debug.tracing.screen_state=2 (/system/etc/init/halk.rc:40) took 117ms and succeeded
+[   90.540134] smpboot: Booting Node 0 Processor 3 APIC 0x3
+[   90.540776] ueventd: LoadWithAliases was unable to load cpu:type:x86,ven0002fam0006mod001A:feature:,0000,0001,0002,0003,0004,0005,0006,0007,0008,0009,000B,000C,000D,000E,000F,0010,0011,0013,0017,0018,0019,001A,001C,0020,0021,0022,0023,0024,0025,0026,0027,0028,0029,002B,002C,002D,002E,002F,0030,0031,0034,0037,0038,003D,006E,0074,0075,0076,0079,007F,0080,0089,008D,0093,0094,0095,0097,009F,00C0,00C1,00C8,00ED,00F3,010F,0165,016C,0282
+[   90.553511] init: Service 'exec 43 (/system/bin/halk-veille allume)' (pid 2299) exited with status 0 oneshot service took 0.127000 seconds in background
+[   90.561740] init: Sending signal 9 to service 'exec 43 (/system/bin/halk-veille allume)' (pid 2299) process group...
+[   90.561905] ueventd: 
+[   90.565721] libprocessgroup: Successfully killed process cgroup uid 0 pid 2299 in 0ms
+[   93.674736] logd: logdr: UID=0 GID=0 PID=2342 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+[   93.715402] audit: type=1400 audit(1798906112.421:185): avc:  denied  { search } for  pid=1898 comm="sh" name="dalvik-cache" dev="sda2" ino=15 scontext=u:r:halk:s0 tcontext=u:object_r:dalvikcache_data_file:s0 tclass=dir permissive=1
+[   93.722264] audit: type=1300 audit(1798906112.421:185): arch=c000003e syscall=80 success=yes exit=0 a0=760a09404408 a1=760a0940440e a2=0 a3=ffffffe0 items=0 ppid=1711 pid=1898 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="sh" exe="/system/bin/sh" subj=u:r:halk:s0 key=(null)
+[   93.722302] audit: audit_lost=208 audit_rate_limit=5 audit_backlog_limit=8192
+[   93.730843] audit: type=1327 audit(1798906112.421:185): proctitle=7368002F6D6E742F68616C6B746573742F65737361692E7368
+[   93.732630] audit: rate limit exceeded
+[   93.736674] audit: type=1400 audit(1798906112.433:186): avc:  denied  { getattr } for  pid=2350 comm="ls" path="/data/dalvik-cache" dev="sda2" ino=15 scontext=u:r:halk:s0 tcontext=u:object_r:dalvikcache_data_file:s0 tclass=dir permissive=1
+[   95.905437] sysrq: Power Off
+[   95.905497] audit: type=1400 audit(1798906114.617:195): avc:  denied  { write } for  pid=1898 comm="sh" name="sysrq-trigger" dev="proc" ino=4026532091 scontext=u:r:halk:s0 tcontext=u:object_r:proc_sysrq:s0 tclass=file permissive=1
+[   95.912239] audit: type=1400 audit(1798906114.617:195): avc:  denied  { open } for  pid=1898 comm="sh" path="/proc/sysrq-trigger" dev="proc" ino=4026532091 scontext=u:r:halk:s0 tcontext=u:object_r:proc_sysrq:s0 tclass=file permissive=1
+[   95.912257] sd 1:0:0:0: [sda] Synchronizing SCSI cache
+[   95.918187] audit: type=1300 audit(1798906114.617:195): arch=c000003e syscall=257 success=yes exit=3 a0=ffffff9c a1=760a0942a3e8 a2=241 a3=1b6 items=0 ppid=1711 pid=1898 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="sh" exe="/system/bin/sh" subj=u:r:halk:s0 key=(null)
+[   95.918190] audit: type=1327 audit(1798906114.617:195): proctitle=7368002F6D6E742F68616C6B746573742F65737361692E7368
+[   95.928421] init: Service 'exec 27 (/system/bin/halk-essai)' (pid 1711) exited with status 0 oneshot service took 63.987000 seconds in background
+[   95.931128] sd 1:0:0:0: [sda] Stopping disk
+[   95.934501] init: Sending signal 9 to service 'exec 27 (/system/bin/halk-essai)' (pid 1711) process group...
+[   95.934558] libprocessgroup: Successfully killed process cgroup uid 0 pid 1711 in 0ms
+[   95.952607] Console: switching to colour dummy device 80x25
+[   95.969200] ACPI: PM: Preparing to enter system sleep state S5
+[   95.970893] reboot: Power down

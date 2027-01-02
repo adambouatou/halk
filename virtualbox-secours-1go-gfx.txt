@@ -1,0 +1,177 @@
+Applications Graphics Acceleration Info:
+Uptime: 363147 Realtime: 363147
+
+** Graphics info for pid 2999 [com.android.settings] **
+Profile data in ms:
+
+	com.android.settings/com.android.settings.homepage.SettingsHomepageActivity/android.view.ViewRootImpl@86d1f0 (visibility=0)
+View hierarchy:
+
+  com.android.settings/com.android.settings.homepage.SettingsHomepageActivity/android.view.ViewRootImpl@86d1f0
+  156 views, 192.56 kB of render nodes
+
+
+Total ViewRootImpl   : 1
+Total attached Views : 156
+Total RenderNode     : 192.56 kB (used) / 192.56 kB (capacity)
+
+Build configuration: [sf PRESENT_TIME_OFFSET=0 FORCE_HWC_FOR_RBG_TO_YUV=0 MAX_VIRT_DISPLAY_DIM=0 RUNNING_WITHOUT_SYNC_FRAMEWORK=0 NUM_FRAMEBUFFER_SURFACE_BUFFERS=3]
+
+Display identification data:
+Display 0 (HWC display 0): no identification data
+
+Wide-Color information:
+Device has wide color built-in display: 0
+Device uses color management: 1
+DisplayColorSetting: Managed
+Display 0 color modes:
+    ColorMode::NATIVE (0)
+    Current color mode: ColorMode::NATIVE (0)
+
+Sync configuration: [using: EGL_KHR_fence_sync]
+
+Scheduler:
++  Touch timer: off
++  Content detection: off LayerHistory{size=122, active=0}
+
+Frame Rate Overrides (backdoor): {}
+Frame Rate Overrides (setFrameRate): {}
+mScreenAcquired=1 mPrimaryHWVsyncEnabled=0 mHWVsyncAvailable=1
+ScreenOff: 0d00:00:00.003
+60.00fps: 0d00:06:32.740
+
+           app phase:      1000000 ns	         SF phase:      1000000 ns
+           app duration:  16666991 ns	         SF duration:  15666991 ns
+     early app phase:      1000000 ns	   early SF phase:      1000000 ns
+     early app duration:  16666991 ns	   early SF duration:  15666991 ns
+  GL early app phase:      1000000 ns	GL early SF phase:      1000000 ns
+  GL early app duration:  16666991 ns	GL early SF duration:  15666991 ns
+       HWC min duration:         0 ns
+      present offset:         0 ns	     VSYNC period:  16666991 ns
+
+(mode override by backdoor: no)
+
+app: state=Idle VSyncState={displayId=0, count=2695}
+  pending events (count=0):
+  connections (count=19):
+    Connection{0x742b23e39ee0, VSyncRequest::None}
+    Connection{0x742a9c7950e0, VSyncRequest::None}
+    Connection{0x742a9c7960a0, VSyncRequest::None}
+    Connection{0x742a9c797bc0, VSyncRequest::None}
+    Connection{0x742a9c799fa0, VSyncRequest::None}
+    Connection{0x742a9c79a160, VSyncRequest::None}
+    Connection{0x742a9c79a240, VSyncRequest::None}
+    Connection{0x742a9c79a320, VSyncRequest::None}
+    Connection{0x742a9c79a400, VSyncRequest::None}
+    Connection{0x742a9c79a4e0, VSyncRequest::None}
+    Connection{0x742a9c79abe0, VSyncRequest::None}
+    Connection{0x742a9c79b4a0, VSyncRequest::None}
+    Connection{0x742a9afcdfc0, VSyncRequest::None}
+    Connection{0x742a9afce0a0, VSyncRequest::None}
+    Connection{0x742a9afcf300, VSyncRequest::None}
+    Connection{0x742a9afcf3e0, VSyncRequest::None}
+    Connection{0x742a9afcf4c0, VSyncRequest::None}
+    Connection{0x742a9afd02c0, VSyncRequest::None}
+    Connection{0x742a9afcef80, VSyncRequest::None}
+VSyncReactor:
+VsyncReactor in use
+Has 0 unfired fences
+mInternalIgnoreFences=0 mExternalIgnoreFences=0
+mMoreSamplesNeeded=0 mPeriodConfirmationInProgress=0
+mPeriodTransitioningTo=nullptr
+No Last HW vsync
+VSyncTracker:
+	mIdealPeriod=16.67
+	Refresh Rate Map:
+		For ideal period 16.67ms: period = 16.67ms, intercept = 0
+		For ideal period 16.67ms: period = 16.67ms, intercept = 0
+VSyncDispatch:
+	Timer:
+		DebugState: Waiting
+	mTimerSlack: 0.50ms mMinVsyncDistance: 3.00ms
+	mIntendedWakeupTime: 9223370964992.00ms from now
+	mLastTimerCallback: 33.59ms ago mLastTimerSchedule: 33.56ms ago
+	Callbacks:
+		sf:  
+			workDuration: 15.67ms readyDuration: 0.00ms earliestVsync: -51.31ms relative to now
+			mLastDispatchTime: 34.65ms ago
+		appSf:  
+			workDuration: 16.67ms readyDuration: 15.67ms earliestVsync: -14534.93ms relative to now
+			mLastDispatchTime: 14534.93ms ago
+		app:  
+			workDuration: 16.67ms readyDuration: 15.67ms earliestVsync: -1.32ms relative to now
+			mLastDispatchTime: 1.32ms ago
+mHWCVsyncPendingState=Disable mLastHWCVsyncState=Disable
+
+Static screen stats:
+  < 1 frames: 16.860 s (4.4%)
+  < 2 frames: 16.556 s (4.3%)
+  < 3 frames: 1.312 s (0.3%)
+  < 4 frames: 2.216 s (0.6%)
+  < 5 frames: 1.617 s (0.4%)
+  < 6 frames: 1.555 s (0.4%)
+  < 7 frames: 1.052 s (0.3%)
+  7+ frames: 343.506 s (89.3%)
+
+Total missed frame count: 0
+HWC missed frame count: 0
+GPU missed frame count: 0
+
+Buffering stats:
+  [Layer name] <Active time> <Two buffer> <Double buffered> <Triple buffered>
+
+Visible layers (count = 153)
+GraphicBufferProducers: 0, max 4096
+Composition layers
+* Layer 0x742a9b021000 (com.android.settings/com.android.settings.homepage.SettingsHomepageActivity#0)
+      isSecure=false geomUsesSourceCrop=true geomBufferUsesDisplayInverseTransform=false geomLayerTransform (ROT_0) (IDENTITY)
+ 
+      geomBufferSize=[0 0 1024 768] geomContentCrop=[0 0 1024 768] geomCrop=[0 0 0 0] geomBufferTransform=0 
+        Region transparentRegionHint (this=0x742a9afe6170, count=1)
+    [  0,   0,   0,   0]
+      geomLayerBounds=[0.000000 0.000000 1024.000000 768.000000]       shadowRadius=0.000000 
+      blend=NONE (1) alpha=1.000000 backgroundBlurRadius=0 composition type=DEVICE (2) 
+      buffer: slot=61 buffer=0x742a9b0c4500 
+      sideband stream=0x0 
+      color=[0.000000 0.000000 0.000000] 
+      isOpaque=true hasProtectedContent=false isColorspaceAgnostic=false dataspace=UNKNOWN (0) hdr metadata types=0 colorTransform=[[1.000,0.000,0.000,0.000][0.000,1.000,0.000,0.000][0.000,0.000,1.000,0.000][0.000,0.000,0.000,1.000]]
+* Layer 0x742a9c7d7000 (HALK#0)
+      isSecure=false geomUsesSourceCrop=false geomBufferUsesDisplayInverseTransform=false geomLayerTransform (ROT_0) (IDENTITY)
+ 
+      geomBufferSize=[0 0 -1 -1] geomContentCrop=[0 0 -1 -1] geomCrop=[0 0 -1 -1] geomBufferTransform=0 
+        Region transparentRegionHint (this=0x742b23e29870, count=1)
+    [  0,   0, 1024, 768]
+      geomLayerBounds=[0.000000 0.000000 1024.000000 768.000000]       shadowRadius=0.000000 
+      blend=PREMULTIPLIED (2) alpha=1.000000 backgroundBlurRadius=0 composition type=INVALID (0) 
+      buffer: slot=-1 buffer=0x0 
+      sideband stream=0x0 
+      color=[0.000000 0.000000 0.000000] 
+      isOpaque=false hasProtectedContent=false isColorspaceAgnostic=false dataspace=UNKNOWN (0) hdr metadata types=0 colorTransform=[[1.000,0.000,0.000,0.000][0.000,1.000,0.000,0.000][0.000,0.000,1.000,0.000][0.000,0.000,0.000,1.000]]
+* Layer 0x742a9adeb000 (Barre HALK#0)
+      isSecure=false geomUsesSourceCrop=false geomBufferUsesDisplayInverseTransform=false geomLayerTransform (ROT_0) (TRANSLATE)
+    1.0000  0.0000  0.0000
+    0.0000  1.0000  708.0000
+    0.0000  0.0000  1.0000
+ 
+      geomBufferSize=[0 0 -1 -1] geomContentCrop=[0 0 -1 -1] geomCrop=[0 0 -1 -1] geomBufferTransform=0 
+        Region transparentRegionHint (this=0x742b23e29e70, count=1)
+    [  0,   0, 1024,  60]
+      geomLayerBounds=[0.000000 0.000000 1024.000000 60.000000]       shadowRadius=0.000000 
+      blend=PREMULTIPLIED (2) alpha=1.000000 backgroundBlurRadius=0 composition type=INVALID (0) 
+      buffer: slot=-1 buffer=0x0 
+      sideband stream=0x0 
+      color=[0.000000 0.000000 0.000000] 
+      isOpaque=false hasProtectedContent=false isColorspaceAgnostic=false dataspace=UNKNOWN (0) hdr metadata types=0 colorTransform=[[1.000,0.000,0.000,0.000][0.000,1.000,0.000,0.000][0.000,0.000,1.000,0.000][0.000,0.000,0.000,1.000]]
+* Layer 0x742a9aeea000 (bbq-wrapper#0)
+      isSecure=false geomUsesSourceCrop=true geomBufferUsesDisplayInverseTransform=false geomLayerTransform (ROT_0) (TRANSLATE)
+    1.0000  0.0000  0.0000
+[debug.renderengine.backend]: [threaded]
+[debug.ui.default_gralloc]: [2]
+[init.svc.vendor.gralloc-2-0]: [running]
+[init.svc.vendor.hwcomposer-2-1]: [running]
+[init.svc_debug_pid.vendor.gralloc-2-0]: [252]
+[init.svc_debug_pid.vendor.hwcomposer-2-1]: [395]
+[ro.boottime.vendor.gralloc-2-0]: [3263543197]
+[ro.boottime.vendor.hwcomposer-2-1]: [2625816410]
+[ro.hardware.egl]: [swiftshader]
+[ro.hwui.use_vulkan]: []

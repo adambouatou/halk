@@ -1,0 +1,120 @@
+== services
+BCP /apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/framework-graphics.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/apex/com.android.i18n/javalib/core-icu4j.jar:/system/framework/halk-fenetres.jar:/apex/com.android.appsearch/javalib/framework-appsearch.jar:/apex/com.android.conscrypt/javalib/conscrypt.jar:/apex/com.android.ipsec/javalib/android.net.ipsec.ike.jar:/apex/com.android.media/javalib/updatable-media.jar:/apex/com.android.mediaprovider/javalib/framework-mediaprovider.jar:/apex/com.android.os.statsd/javalib/framework-statsd.jar:/apex/com.android.permission/javalib/framework-permission.jar:/apex/com.android.permission/javalib/framework-permission-s.jar:/apex/com.android.scheduling/javalib/framework-scheduling.jar:/apex/com.android.sdkext/javalib/framework-sdkextensions.jar:/apex/com.android.tethering/javalib/framework-connectivity.jar:/apex/com.android.tethering/javalib/framework-tethering.jar:/apex/com.android.wifi/javalib/framework-wifi.jar
+dalvikvm
+dalvikvm32
+dalvikvm64
+dex2oat32
+dex2oat64
+dexdump
+dexlist
+dexoptanalyzer
+oatdump
+odrefresh
+profman
+54625 profil.txt
+-rw------- 1 root root 313511 2027-01-02 16:07 services.prof
+-- --class-loader-context=PCL[/system/framework/com.android.location.provider.jar] --app-image-file=/mnt/halktest/services.art
+-rw-r--r-- 1 root root 26353352 2027-01-02 16:08 services.odex
+--------- beginning of main
+01-02 16:07:57.344  2008  2008 W dex2oat64: Profile data size exceeds 500000 bytes. It has 641818 bytes.
+01-02 16:07:57.358  2008  2008 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --dex-file=/system/framework/services.jar --dex-location=/system/framework/services.jar --oat-file=/mnt/halktest/services.odex --oat-location=/system/framework/oat/x86_64/services.odex --compiler-filter=speed-profile --profile-file=/mnt/halktest/services.prof -j2 --class-loader-context=PCL[/system/framework/com.android.location.provider.jar] --app-image-file=/mnt/halktest/services.art
+01-02 16:07:57.434  2008  2008 W dex2oat64: Can't mmap dex file /system/framework/halk-fenetres.jar!classes.dex directly; please zipalign to 4 bytes. Falling back to extracting file.
+--------- beginning of system
+01-02 16:07:58.576   524   590 I PowerManagerService: Powering off display group due to timeout (groupId= 0, uid= 1000)...
+01-02 16:07:58.578   524   590 I DisplayPowerController[0]: Unblocked screen off after 1 ms
+01-02 16:07:58.581   524   585 W KernelCpuProcStringReader: File not found. It's normal if not implemented: /proc/uid_time_in_state
+01-02 16:07:58.581   524   585 W KernelCpuProcStringReader: File not found. It's normal if not implemented: /proc/uid_concurrent_active_time
+01-02 16:07:58.581   524   585 W KernelCpuProcStringReader: File not found. It's normal if not implemented: /proc/uid_concurrent_policy_time
+01-02 16:08:02.055  2008  2008 I dex2oat64: Explicit concurrent copying GC freed 52876(8239KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 2076KB/4152KB, paused 10us,5us total 5.535ms
+01-02 16:08:02.592  2008  2008 I dex2oat64: dex2oat took 5.254s (9.473s cpu) (threads: 2) arena alloc=10MB (11201128B) java alloc=2092KB (2142592B) native alloc=56MB (59732048B) free=963KB (987056B)
+-rw------- 1 root root  5656576 2027-01-02 16:08 services.art
+-rw-r--r-- 1 root root 26353352 2027-01-02 16:08 services.odex
+-rw------- 1 root root   313511 2027-01-02 16:07 services.prof
+-rw-r--r-- 1 root root   272376 2027-01-02 16:08 services.vdex
+org.halk.shell Success
+com.android.systemui Success
+com.android.launcher3 Success
+com.android.settings Success
+com.android.inputmethod.latin Success
+com.android.phone Success
+com.android.providers.media.module Success
+com.android.permissioncontroller Success
+com.android.networkstack.inprocess Success
+com.android.bluetooth Success
+android.ext.services Success
+com.android.documentsui Success
+com.android.gallery3d Success
+com.android.deskclock Success
+org.eu.droid_ng.jellyfish Success
+com.android.server.telecom Success
+com.android.providers.contacts Success
+com.android.providers.calendar Success
+com.android.se Failure: package com.android.se could not be compiled
+com.android.shell Success
+.:
+total 32
+drwxrwx--x  4 root   root   4096 2027-01-02 16:06 .
+drwxrwx--x 51 system system 4096 2027-01-02 16:07 ..
+drwx--x--x  2 root   root   4096 2027-01-02 16:06 x86
+drwx--x--x  2 root   root   4096 2027-01-02 16:08 x86_64
+
+./x86:
+total 16
+drwx--x--x 2 root root 4096 2027-01-02 16:06 .
+drwxrwx--x 4 root root 4096 2027-01-02 16:06 ..
+
+./x86_64:
+total 186656
+drwx--x--x 2 root   root          4096 2027-01-02 16:08 .
+drwxrwx--x 4 root   root          4096 2027-01-02 16:06 ..
+-rw-r----- 1 system system       21344 2027-01-02 16:07 apex@com.android.appsearch@javalib@service-appsearch.jar@classes.dex
+-rw-r----- 1 system system       15928 2027-01-02 16:07 apex@com.android.appsearch@javalib@service-appsearch.jar@classes.vdex
+-rw-r--r-- 1 system all_a69     937416 2027-01-02 16:08 apex@com.android.extservices@priv-app@ExtServices@ExtServices.apk@classes.dex
+-rw-r--r-- 1 system all_a69       8936 2027-01-02 16:08 apex@com.android.extservices@priv-app@ExtServices@ExtServices.apk@classes.vdex
+-rw-r----- 1 system system       17248 2027-01-02 16:07 apex@com.android.media@javalib@service-media-s.jar@classes.dex
+-rw-r----- 1 system system         320 2027-01-02 16:07 apex@com.android.media@javalib@service-media-s.jar@classes.vdex
+-rw-r--r-- 1 system all_a68    4031736 2027-01-02 16:08 apex@com.android.mediaprovider@priv-app@MediaProvider@MediaProvider.apk@classes.dex
+-rw-r--r-- 1 system all_a68      30664 2027-01-02 16:08 apex@com.android.mediaprovider@priv-app@MediaProvider@MediaProvider.apk@classes.vdex
+-rw-r----- 1 system system       17248 2027-01-02 16:07 apex@com.android.permission@javalib@service-permission.jar@classes.dex
+-rw-r----- 1 system system        1140 2027-01-02 16:07 apex@com.android.permission@javalib@service-permission.jar@classes.vdex
+-rw-r--r-- 1 system all_a67   11020552 2027-01-02 16:08 apex@com.android.permission@priv-app@PermissionController@PermissionController.apk@classes.dex
+-rw-r--r-- 1 system all_a67      74712 2027-01-02 16:08 apex@com.android.permission@priv-app@PermissionController@PermissionController.apk@classes.vdex
+-rw-r--r-- 1 system system       21344 2027-01-02 16:07 apex@com.android.tethering@priv-app@InProcessTethering@InProcessTethering.apk@classes.dex
+-rw-r--r-- 1 system system        7796 2027-01-02 16:07 apex@com.android.tethering@priv-app@InProcessTethering@InProcessTethering.apk@classes.vdex
+-rw-r--r-- 1 system all_a65      21344 2027-01-02 16:07 apex@com.android.wifi@app@OsuLogin@OsuLogin.apk@classes.dex
+-rw-r--r-- 1 system all_a65       3832 2027-01-02 16:07 apex@com.android.wifi@app@OsuLogin@OsuLogin.apk@classes.vdex
+-rw-r--r-- 1 system bluetooth 15774304 2027-01-02 16:08 system@app@Bluetooth@Bluetooth.apk@classes.dex
+-rw-r--r-- 1 system bluetooth   125364 2027-01-02 16:08 system@app@Bluetooth@Bluetooth.apk@classes.vdex
+-rw-r----- 1 system system      119648 2027-01-02 16:07 system@framework@services.jar@classes.dex
+-rw-r----- 1 system system      272376 2027-01-02 16:07 system@framework@services.jar@classes.vdex
+-rw-r--r-- 1 system all_a22    1033496 2027-01-02 16:08 system@priv-app@CalendarProvider@CalendarProvider.apk@classes.dex
+-rw-r--r-- 1 system all_a22       7800 2027-01-02 16:08 system@priv-app@CalendarProvider@CalendarProvider.apk@classes.vdex
+-rw-r--r-- 1 system all_a23    1894296 2027-01-02 16:08 system@priv-app@ContactsProvider@ContactsProvider.apk@classes.dex
+-rw-r--r-- 1 system all_a23      13232 2027-01-02 16:08 system@priv-app@ContactsProvider@ContactsProvider.apk@classes.vdex
+-rw-r--r-- 1 system all_a30    8199408 2027-01-02 16:08 system@priv-app@DocumentsUI@DocumentsUI.apk@classes.dex
+-rw-r--r-- 1 system all_a30      65316 2027-01-02 16:08 system@priv-app@DocumentsUI@DocumentsUI.apk@classes.vdex
+-rw-r--r-- 1 system all_a26     409480 2027-01-02 16:08 system@priv-app@HalkShell@HalkShell.apk@classes.dex
+-rw-r--r-- 1 system all_a26     136740 2027-01-02 16:08 system@priv-app@HalkShell@HalkShell.apk@classes.vdex
+-rw-r--r-- 1 system system     2075336 2027-01-02 16:08 system@priv-app@InProcessNetworkStack@InProcessNetworkStack.apk@classes.dex
+-rw-r--r-- 1 system system       14980 2027-01-02 16:08 system@priv-app@InProcessNetworkStack@InProcessNetworkStack.apk@classes.vdex
+-rw-r--r-- 1 system shell       322664 2027-01-02 16:08 system@priv-app@Shell@Shell.apk@classes.dex
+-rw-r--r-- 1 system shell         3888 2027-01-02 16:08 system@priv-app@Shell@Shell.apk@classes.vdex
+-rw-r--r-- 1 system radio      5953832 2027-01-02 16:08 system@priv-app@TeleService@TeleService.apk@classes.dex
+-rw-r--r-- 1 system radio        55800 2027-01-02 16:08 system@priv-app@TeleService@TeleService.apk@classes.vdex
+-rw-r--r-- 1 system system     8249920 2027-01-02 16:08 system@priv-app@Telecom@Telecom.apk@classes.dex
+-rw-r--r-- 1 system system       62092 2027-01-02 16:08 system@priv-app@Telecom@Telecom.apk@classes.vdex
+-rw-r--r-- 1 system all_a53    6799600 2027-01-02 16:08 system@product@app@DeskClock@DeskClock.apk@classes.dex
+-rw-r--r-- 1 system all_a53      57484 2027-01-02 16:08 system@product@app@DeskClock@DeskClock.apk@classes.vdex
+-rw-r--r-- 1 system all_a50    4019640 2027-01-02 16:08 system@product@app@Gallery2@Gallery2.apk@classes.dex
+-rw-r--r-- 1 system all_a50      33152 2027-01-02 16:08 system@product@app@Gallery2@Gallery2.apk@classes.vdex
+-rw-r--r-- 1 system all_a49   12676536 2027-01-02 16:08 system@product@app@Jellyfish@Jellyfish.apk@classes.dex
+-rw-r--r-- 1 system all_a49     116660 2027-01-02 16:08 system@product@app@Jellyfish@Jellyfish.apk@classes.vdex
+-rw-r--r-- 1 system all_a55    2006936 2027-01-02 16:08 system@product@app@LatinIME@LatinIME.apk@classes.dex
+-rw-r--r-- 1 system all_a55      15176 2027-01-02 16:08 system@product@app@LatinIME@LatinIME.apk@classes.vdex
+-rw-r--r-- 1 system all_a58   23266488 2027-01-02 16:08 system@system_ext@priv-app@Launcher3QuickStep@Launcher3QuickStep.apk@classes.dex
+-rw-r--r-- 1 system all_a58   13254416 2027-01-02 16:08 system@system_ext@priv-app@Launcher3QuickStep@Launcher3QuickStep.apk@classes.vdex
+-rw-r--r-- 1 system system    31334392 2027-01-02 16:08 system@system_ext@priv-app@Settings@Settings.apk@classes.dex
+-rw-r--r-- 1 system system      313536 2027-01-02 16:08 system@system_ext@priv-app@Settings@Settings.apk@classes.vdex
+-rw-r--r-- 1 system all_a62   35763696 2027-01-02 16:08 system@system_ext@priv-app@SystemUI@SystemUI.apk@classes.dex
+-rw-r--r-- 1 system all_a62     337612 2027-01-02 16:08 system@system_ext@priv-app@SystemUI@SystemUI.apk@classes.vdex
+PRET

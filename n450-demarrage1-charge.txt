@@ -1,0 +1,57 @@
+258.36 84.38
+5.95 3.71 1.57 7/710 1780
+some avg10=4.81 avg60=18.78 avg300=13.65 total=58036383
+full avg10=2.68 avg60=13.46 avg300=9.55 total=40340466
+Tasks: 144 total,   3 running, 141 sleeping,   0 stopped,   0 zombie
+  Mem:  1000024K total,   962136K used,    37888K free,     2536K buffers
+ Swap:   750016K total,   205972K used,   544044K free,   559984K cached
+200%cpu   0%user   0%nice   0%sys  59%idle   0%iow   0%irq   0%sirq 141%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+  706 u0_a62       20   0 5.4G 182M 125M S 53.7  18.6   0:42.46 com.android.systemui
+   43 root         20   0    0    0    0 S 38.8   0.0   0:50.04 [kswapd0]
+ 1785 root         20   0 2.1G 5.0M 4.3M R 18.5   0.5   0:00.26 top -b -n 2 -d 5 -m 20
+  224 system       -3   0 2.3G  57M  56M S 18.5   5.8   0:02.90 android.hardware.graphics.composer@2.1-service
+ 1696 system       10 -10 5.2G 145M 115M R  3.7  14.8   0:04.37 com.android.settings
+  526 system       18  -2 6.2G 218M 169M S  3.7  22.3   1:25.27 system_server
+  184 root         -3  -8 2.4G  73M  38M S  3.7   7.4   0:10.55 surfaceflinger
+  187 lmkd         -2   0 2.0G 3.3M 3.2M S  1.8   0.3   0:02.20 lmkd
+ 1643 root         39  19 2.1G 5.0M 4.4M S  0.0   0.5   0:00.04 sed -E s/([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}/xx:xx:xx:xx:xx:xx/g; s/(SSID|ssid)[= ][^ ]*/\1=masque/g
+ 1642 root         39  19 2.0G 1.3M 1.1M R  0.0   0.1   0:00.35 sh /system/bin/halk-rapport
+ 1506 root         20   0 2.0G 6.7M 5.6M S  0.0   0.6   0:01.92 adbd --root_seclabel=u:r:su:s0
+ 1489 u0_a26       20   0 5.0G  54M  35M S  0.0   5.5   0:00.09 com.android.externalstorage
+ 1445 u0_a23       20   0 5.0G  58M  38M S  0.0   5.9   0:01.17 com.android.providers.calendar
+ 1392 u0_a27       20   0 5.0G  46M  29M S  0.0   4.6   0:00.92 com.android.packageinstaller
+ 1354 u0_a22       20   0 5.1G  64M  46M S  0.0   6.5   0:03.42 android.process.acore
+ 1353 u0_a25       20   0 5.0G  53M  36M S  0.0   5.4   0:01.66 android.process.media
+ 1293 system       20   0 5.0G  47M  30M S  0.0   4.7   0:01.72 com.android.keychain
+ 1236 system       20   0 2.0G 4.1M 4.3M S  0.0   0.4   0:00.34 inotifyd /system/bin/halk-veille /data/system/users/0  y
+ 1225 system       20   0 2.0G 3.5M 3.5M S  0.0   0.3   0:00.30 thermal-daemon --adaptive --ignore-cpuid-check
+ 1187 u0_a68       20   0 5.1G  68M  50M S  0.0   6.9   0:09.45 com.android.providers.media.module
+
+
+
+Tasks: 144 total,   1 running, 143 sleeping,   0 stopped,   0 zombie
+  Mem:  1000024K total,   964332K used,    35692K free,     2532K buffers
+ Swap:   750016K total,   205972K used,   544044K free,   558968K cached
+200%cpu   0%user   0%nice   0%sys  63%idle   2%iow   0%irq   0%sirq 135%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 1696 system       10 -10 5.2G 144M 114M S  8.5  14.7   0:04.39 com.android.settings
+   43 root         20   0    0    0    0 S  6.7   0.0   0:50.25 [kswapd0]
+  224 system       -3   0 2.3G  59M  58M S  6.5   6.0   0:03.00 android.hardware.graphics.composer@2.1-service
+  184 root         -3  -8 2.4G  73M  38M S  6.3   7.4   0:10.57 surfaceflinger
+  526 system       18  -2 6.2G 216M 168M S  2.5  22.1   1:25.29 system_server
+ 1785 root         20   0 2.1G 5.1M 4.3M R  2.3   0.5   0:00.36 top -b -n 2 -d 5 -m 20
+  706 u0_a62       20   0 5.4G 181M 124M S  1.3  18.5   0:42.75 com.android.systemui
+ 1643 root         39  19 2.1G 5.0M 4.4M S  1.1   0.5   0:00.04 sed -E s/([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}/xx:xx:xx:xx:xx:xx/g; s/(SSID|ssid)[= ][^ ]*/\1=masque/g
+  186 logd         30  10 2.1G 4.3M 3.7M S  1.1   0.4   0:01.69 logd
+ 1506 root         20   0 2.0G 6.7M 5.6M S  0.7   0.6   0:01.92 adbd --root_seclabel=u:r:su:s0
+ 1642 root         39  19 2.0G 1.3M 1.1M S  0.3   0.1   0:00.35 sh /system/bin/halk-rapport
+  639 root         20   0    0    0    0 I  0.3   0.0   0:00.23 [kworker/1:3-events]
+  930 root         20   0    0    0    0 I  0.1   0.0   0:00.28 [kworker/0:3-events]
+  216 system       20   0 2.0G 4.6M 4.5M S  0.1   0.4   0:00.26 android.hardware.graphics.allocator@2.0-service
+ 1489 u0_a26       20   0 5.0G  53M  33M S  0.0   5.4   0:00.09 com.android.externalstorage
+ 1445 u0_a23       20   0 5.0G  57M  37M S  0.0   5.7   0:01.17 com.android.providers.calendar
+ 1392 u0_a27       20   0 5.0G  46M  29M S  0.0   4.6   0:00.92 com.android.packageinstaller
+ 1354 u0_a22       20   0 5.1G  64M  46M S  0.0   6.5   0:03.42 android.process.acore
+ 1353 u0_a25       20   0 5.0G  53M  35M S  0.0   5.4   0:01.66 android.process.media
+ 1293 system       20   0 5.0G  47M  30M S  0.0   4.7   0:01.72 com.android.keychain
