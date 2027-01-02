@@ -31,3 +31,4 @@ grep -h -A30 'FATAL EXC\|ANR in\|Fatal signal' rapport/complet.txt | cut -c1-220
 # base 1er janvier
 # 2 janvier
 # retour
+# texte

@@ -42,6 +42,9 @@ for k in range(480):
     if q: sh(f'am force-stop {J}; am start {O}{JA} & sleep {d}; {q}; wait'); time.sleep(.8)
     else: sh(f'am force-stop {J}'); b=sp.Popen(['adb','-s','127.0.0.1:5555','shell',f'am start {O}{JA}'],stdout=sp.DEVNULL,stderr=sp.DEVNULL); time.sleep(d+.1); combine('e'); b.wait(); time.sleep(.8)
     if k%80==79: note(f'Navigateur, {k+1} ouvertures bousculees : arrets {morts(J)}')
+# la taille du texte change deux fois de suite pendant que Fichiers est ouvert
+for k in range(200): sh('settings put system font_scale 1.05; sleep .2; settings put system font_scale 1.0'); time.sleep(.5)
+note(f'Fichiers, 200 doubles changements de texte : arrets {morts(Z)}')
 sh('wm size reset; settings put system font_scale 1.0'); photo('navigateur')
 # Fichiers change de taille de nombreuses fois, puis on revient au bureau
 sh('input keyevent HOME'); sh(f'am force-stop {Z}; am start -W {O}{ZA}'); time.sleep(8); photo('fichiers-0'); pid=sh('pidof '+Z)

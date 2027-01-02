@@ -4,7 +4,7 @@ permissions: { contents: write, actions: read }
 concurrency: { group: arrets, cancel-in-progress: true }
 jobs:
   arrets:
-    strategy: { fail-fast: false, matrix: { n: [compte, apres] } }
+    strategy: { fail-fast: false, matrix: { n: [apres] } }
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     steps:
