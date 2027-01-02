@@ -1,0 +1,326 @@
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+ro.config.low_ram=true
+ro.lmk.critical_upgrade=true
+ro.lmk.upgrade_pressure=40
+ro.lmk.downgrade_pressure=60
+ro.lmk.kill_heaviest_task=true
+ro.lmk.use_psi=true
+ro.lmk.swap_free_low_percentage=10
+pm.dexopt.shared=quicken
+ro.statsd.enable=false
+persist.traced.enable=0
+debug.sf.nobootanimation=1
+ro.halk.version=2.0-dev
+external_storage.sdcardfs.enabled=0
+ro.sf.blurs_are_expensive=1
+ro.surface_flinger.supports_background_blur=0
+persist.sys.sf.disable_blurs=1
+persist.logd.size=4194304
+ro.lmk.thrashing_limit=100
+ro.lmk.thrashing_limit_decay=10
+debug.ui.default_mapper=2
+debug.ui.default_gralloc=2
+dalvik.vm.isa.x86_64.variant=atom
+dalvik.vm.isa.x86.variant=atom
+ro.config.per_app_memcg=false
+service.adb.listen_addrs=tcp:localhost:5555
+persist.device_config.runtime_native.usap_pool_enabled=false
+dalvik.vm.usap_pool_enabled=false
+ro.logd.kernel=false
+ro.logd.auditd=false
+persist.log.tag=I
+ro.config.wallpaper=/system/etc/halk-fond.jpg
+ro.lmk.psi_complete_stall_ms=0
+ro.lmk.thrashing_limit_critical=10000
+pm.dexopt.disable_bg_dexopt=true
+dalvik.vm.systemservercompilerfilter=verify
+dalvik.vm.heapgrowthlimit=320m
+garde : AndroidBlackTheme (com.android.system.theme.black)
+garde : IconPackCircularAndroid (com.android.theme.icon_pack.circular.android)
+garde : IconPackFilledAndroid (com.android.theme.icon_pack.filled.android)
+garde : IconPackRoundedAndroid (com.android.theme.icon_pack.rounded.android)
+garde : NavigationBarModeGestural (com.android.internal.systemui.navbar.gestural)
+garde : OneHandedModeGestural (com.android.internal.systemui.onehanded.gestural)
+0 paquets inutiles retires
+AndroidBlackTheme HalkCadre.apk HalkCapot.apk HalkDemarre.apk HalkFenetres.apk HalkTouches.apk IconPackCircularAndroid IconPackFilledAndroid IconPackRoundedAndroid NavigationBarMode2Button NavigationBarMode3Button NavigationBarModeGestural OneHandedModeGestural config org.halk.style.android.apk org.halk.style.com_amaze_filemanager.apk org.halk.style.com_android_calculator2.apk org.halk.style.com_android_documentsui.apk org.halk.style.com_android_gallery3d.apk org.halk.style.com_android_settings.apk org.halk.style.org_eu_droid_ng_jellyfish.apk retire : BlissUpdater
+retire : BlissEthernetManagerApp
+retire : TSCalibration2
+retire : LatinIME
+retire : Music
+retire : MusicFX
+retire : ANGLE
+retire : BackupRestoreConfirmation
+retire : SharedStorageBackup
+retire : CellBroadcastServiceModulePlatform
+retire : ONS
+retire : MmsService
+retire : TeleService
+retire : BluetoothMidiService
+retire : CameraExtensionsProxy
+retire : ThemePicker
+retire : QuickAccessWallet
+retire : StorageManager
+retire : org.fitchfamily.android.gsmlocation
+rild : arbre/system/vendor/etc/init/rild.rc
+arbre/system/vendor/etc/permissions/android.software.connectionservice.xml
+arbre/system/vendor/etc/permissions/android.software.sip.voip.xml
+arbre/system/vendor/etc/permissions/android.software.sip.xml
+arbre/system/vendor/etc/permissions/android.hardware.fingerprint.xml
+arbre/system/product/etc/permissions/android.software.nfc.beam.xml
+arbre/system/product/etc/permissions/android.software.sip.voip.xml
+arbre/system/system_ext/etc/init/init.bliss-updater.rc
+arbre/system/etc/permissions/privapp_whitelist_com.blissos.updater.xml
+noms restants :
+      1 ro.board.platform=android-x86
+      1 ro.build.description=bliss_x86_64-userdebug 12 SQ3A.220705.004 65 test-keys
+      1 ro.build.flavor=bliss_x86_64-userdebug
+      1 ro.product.bliss.brand=HALK
+      1 ro.product.bliss.device=
+      1 ro.product.bliss.manufacturer=HALK
+      1 ro.product.bliss.model=HALK PC
+      1 ro.product.bliss.name=
+      1 ro.product.odm.name=bliss_x86_64
+      1 ro.product.odm_dlkm.name=bliss_x86_64
+      1 ro.product.product.name=bliss_x86_64
+      1 ro.product.system.name=bliss_x86_64
+      1 ro.product.system_ext.name=bliss_x86_64
+      1 ro.product.vendor.name=bliss_x86_64
+      1 ro.product.vendor_dlkm.name=bliss_x86_64
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+   127 remplacees,     0 laissees au noyau,     9 Ko : arbre/system/vendor/lib64/hw/hwcomposer.default.so
+   125 remplacees,     0 laissees au noyau,     9 Ko : arbre/system/vendor/lib64/hw/gralloc.default.so
+     6 remplacees,   151 laissees au noyau,     4 Ko : arbre/system/bin/halk-fwcutter
+LAISSE TEL QUEL arbre/system/vendor/bin/houdini64 : KeyError 'FDE_encoding'
+     0 remplacees,     5 laissees au noyau,     0 Ko : arbre/system/vendor/lib64/hw/audio.usb.default.so
+     0 remplacees,     5 laissees au noyau,     0 Ko : arbre/system/vendor/lib64/hw/audio.primary.default.so
+     0 remplacees,     4 laissees au noyau,     0 Ko : arbre/system/vendor/lib64/hw/android.hardware.audio@6.0-impl.so
+     0 remplacees,     2 laissees au noyau,     0 Ko : arbre/system/lib64/libaudioclient_aidl_conversion.so
+LAISSE TEL QUEL arbre/system/vendor/bin/houdini64 : KeyError 'FDE_encoding'
+SANS SSE4 : 7 fichiers, 258 instructions remplacees, 167 laissees au noyau, 22 Ko
+CODE COMMUN : halk-fenetres.jar ajoute
+121:key 99    TV_TIMER_PROGRAMMING
+147:key 125   META_LEFT
+148:key 126   META_RIGHT
+INTERFACE POSEE
+/tmp/tmp.flWv9H0AWT/apktool.jar: OK
+corrige : org/blissos/server/ethernet/BlissEthernetService$1$1
+corrige : com/android/server/usb/UsbService
+corrige : com/android/server/wm/ActivityRecord
+corrige : com/android/server/wm/WindowManagerService
+corrige : com/android/server/wm/WindowManagerService
+corrige : com/android/server/wm/WindowManagerService
+corrige : com/android/server/wm/DisplayContent
+corrige : com/android/server/wm/WindowManagerService protection au demarrage
+corrige : com/android/server/wm/DisplayPolicy
+corrige : com/android/server/wm/ClientLifecycleManager
+corrige : com/android/server/wm/ActivityTaskSupervisor
+corrige : com/android/server/policy/KeyCombinationManager
+corrige : com/android/server/wm/DisplayWindowSettings
+corrige : com/android/server/wm/ActivityTaskManagerService
+corrige : com/android/server/wm/TaskLaunchParamsModifier
+corrige : com/android/server/wm/TaskLaunchParamsModifier
+corrige : com/android/server/wm/Task
+corrige : com/android/server/wm/Task
+corrige : com/android/server/wm/TaskLaunchParamsModifier
+corrige : com/android/server/wm/TaskLaunchParamsModifier
+corrige : com/android/server/wm/TaskLaunchParamsModifier
+corrige : com/android/server/wm/TaskPositioningController
+corrige : com/android/server/wm/TaskPositioner
+corrige : com/android/server/wm/TaskPositioner
+corrige : com/android/server/wm/TaskPositioner
+corrige : com/android/server/wm/TaskPositioner$WindowPositionerEventReceiver
+corrige : com/android/server/wm/DisplayContent
+corrige : com/android/server/wm/DisplayContent
+corrige : com/android/server/wm/WindowState
+corrige : com/android/server/wm/TaskTapPointerEventListener
+corrige : com/android/server/policy/PhoneWindowManager
+corrige : com/android/server/policy/PhoneWindowManager
+corrige : com/android/server/policy/PhoneWindowManager
+corrige : com/android/server/policy/PhoneWindowManager
+corrige : com/android/server/wm/DisplayRotation
+corrige : com/android/server/wm/DisplayRotation
+corrige : com/android/server/wm/SystemGesturesPointerEventListener
+corrige : com/android/server/input/InputManagerService
+    ['smali', 'smali_classes2']
+    classes.dex b'dex\n039\x00' -> b'dex\n039\x00' 9958332 -> 10021040
+    classes2.dex b'dex\n039\x00' -> b'dex\n039\x00' 10351336 -> 10361236
+    code HALK : classes3.dex
+arbre/system/framework/oat/x86_64/services.odex
+arbre/system/framework/oat/x86_64/services.vdex
+arbre/system/framework/oat/x86_64/services.art
+services.jar : corrige
+corrige : com/android/systemui/volume/VolumeDialogImpl
+corrige : com/android/systemui/globalactions/GlobalActionsImpl
+corrige : com/android/systemui/statusbar/KeyboardShortcuts
+corrige : com/android/systemui/statusbar/KeyboardShortcuts
+decoupe : /smali_classes2/com/android/wm/shell/freeform/FreeformTaskListener.smali ond_1
+    return v1
+.end method
+
+.method private static synthetic lambda$onTaskAppeared$0(Landroid/app/ActivityManager$RunningTaskInfo;Landroid/view/SurfaceControl;Landroid/graphics/Rect;Landroid/view/SurfaceControl$Transaction;)V
+    .locals 1
+
+    .line 72
+    iget-object p0, p0, Landroid/app/ActivityManager$RunningTaskInfo;->positionInParent:Landroid/graphics/Point;
+
+    .line 73
+    iget v0, p0, Landroid/graphics/Point;->x:I
+
+    int-to-float v0, v0
+
+    iget p0, p0, Landroid/graphics/Point;->y:I
+
+    int-to-float p0, p0
+
+    invoke-virtual {p3, p1, v0, p0}, Landroid/view/SurfaceControl$Transaction;->setPosition(Landroid/view/SurfaceControl;FF)Landroid/view/SurfaceControl$Transaction;
+
+    move-result-object p0
+
+    .line 74
+    invoke-virtual {p2}, Landroid/graphics/Rect;->width()I
+
+    move-result p3
+
+    invoke-virtual {p2}, Landroid/graphics/Rect;->height()I
+
+    move-result p2
+
+    invoke-virtual {p0, p1, p3, p2}, Landroid/view/SurfaceControl$Transaction;->setWindowCrop(Landroid/view/SurfaceControl;II)Landroid/view/SurfaceControl$Transaction;
+
+    move-result-object p0
+
+    .line 75
+    invoke-virtual {p0, p1}, Landroid/view/SurfaceControl$Transaction;->show(Landroid/view/SurfaceControl;)Landroid/view/SurfaceControl$Transaction;
+
+    return-void
+.end method
+
+.method private static synthetic lambda$onTaskInfoChanged$1(Landroid/app/ActivityManager$RunningTaskInfo;Landroid/view/SurfaceControl;Land
+decoupe : /smali_classes2/com/android/wm/shell/freeform/FreeformTaskListener.smali   return-void
+.end method
+
+.method private static synthetic lambda$onTaskInfoChanged$1(Landroid/app/ActivityManager$RunningTaskInfo;Landroid/view/SurfaceControl;Landroid/graphics/Rect;Landroid/view/SurfaceControl$Transaction;)V
+    .locals 1
+
+    .line 105
+    iget-object p0, p0, Landroid/app/ActivityManager$RunningTaskInfo;->positionInParent:Landroid/graphics/Point;
+
+    .line 106
+    iget v0, p0, Landroid/graphics/Point;->x:I
+
+    int-to-float v0, v0
+
+    iget p0, p0, Landroid/graphics/Point;->y:I
+
+    int-to-float p0, p0
+
+    invoke-virtual {p3, p1, v0, p0}, Landroid/view/SurfaceControl$Transaction;->setPosition(Landroid/view/SurfaceControl;FF)Landroid/view/SurfaceControl$Transaction;
+
+    move-result-object p0
+
+    .line 107
+    invoke-virtual {p2}, Landroid/graphics/Rect;->width()I
+
+    move-result p3
+
+    invoke-virtual {p2}, Landroid/graphics/Rect;->height()I
+
+    move-result p2
+
+    invoke-virtual {p0, p1, p3, p2}, Landroid/view/SurfaceControl$Transaction;->setWindowCrop(Landroid/view/SurfaceControl;II)Landroid/view/SurfaceControl$Transaction;
+
+    move-result-object p0
+
+    .line 108
+    invoke-virtual {p0, p1}, Landroid/view/SurfaceControl$Transaction;->show(Landroid/view/SurfaceControl;)Landroid/view/SurfaceControl$Transaction;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public dump(Ljava/io/PrintWriter;Ljava/lang/String;)V
+    .locals 2
+
+    .line 114
+    new-instance v0, Ljava/
+    ['smali', 'smali_classes2']
+    classes.dex b'dex\n039\x00' -> b'dex\n039\x00' 9318844 -> 9429792
+    classes2.dex b'dex\n039\x00' -> b'dex\n039\x00' 7824696 -> 7891220
+SystemUI.apk : corrige
+corrige : com/android/documentsui/HorizontalBreadcrumb
+corrige : androidx/recyclerview/selection/GridModel
+corrige : com/android/documentsui/sidebar/RootsFragment
+corrige : com/android/documentsui/MenuManager$DirectoryDetails
+    ['ressources', 'smali']
+    classes.dex b'dex\n039\x00' -> b'dex\n039\x00' 3742408 -> 3791284
+DocumentsUI.apk : corrige
+corrige : com/google/android/settings/fuelgauge/DatabaseUtils
+corrige : com/android/settings/fuelgauge/PowerUsageAdvanced
+corrige : com/android/settings/fuelgauge/BatteryChartPreferenceController
+corrige : com/android/settingslib/emergencynumber/EmergencyNumberUtils
+corrige : com/android/settingslib/emergencynumber/EmergencyNumberUtils
+corrige : com/android/settingslib/emergencynumber/EmergencyNumberUtils
+corrige : com/android/settingslib/emergencynumber/EmergencyNumberUtils
+corrige : com/android/settingslib/emergencynumber/EmergencyNumberUtils
+corrige : com/android/settingslib/emergencynumber/EmergencyNumberUtils
+corrige : com/android/settings/emergency/EmergencyGestureNumberOverridePreferenceController
+    ['smali_classes20', 'smali_classes21', 'smali_classes24']
+    classes20.dex b'dex\n039\x00' -> b'dex\n039\x00' 4598952 -> 4644032
+    classes21.dex b'dex\n039\x00' -> b'dex\n039\x00' 1741988 -> 1744832
+    classes24.dex b'dex\n039\x00' -> b'dex\n039\x00' 3057152 -> 3082016
+Settings.apk : corrige
+corrige : com/android/gallery3d/ui/GLRootView
+corrige : com/android/gallery3d/ui/GLRootView
+corrige : com/android/gallery3d/ui/GLRootView
+corrige : com/android/gallery3d/app/PhotoPage
+    ['ressources', 'smali']
+    classes.dex b'dex\n039\x00' -> b'dex\n039\x00' 1759000 -> 1771976
+Gallery2.apk : corrige
+corrige : androidx/swiperefreshlayout/widget/SwipeRefreshLayout
+    ['smali']
+    classes.dex b'dex\n035\x00' -> b'dex\n039\x00' 3612520 -> 3628612
+Jellyfish.apk : corrige
+corrige : com/android/deskclock/ringtone/RingtonePickerActivity
+    ['smali']
+    classes.dex b'dex\n039\x00' -> b'dex\n039\x00' 2854648 -> 2886392
+DeskClock.apk : corrige
+ANDROID CORRIGE
+      2 connectivity
+      7 garde
+      6 media
+      2 networkstack
+      1 osulogin
+     40 platform
+      3 shared
+     20 testkey
+      1 wifi
+garde arbre/system/app/com.aurora.store/com.aurora.store.apk ancienne-signature
+garde arbre/system/app/com.machiav3lli.fdroid/com.machiav3lli.fdroid.apk 6d8fa0e2d8f4c1d811b85cc733e87d5dac666740c5d73238e2375b81a11761b5
+garde arbre/system/app/de.marmaro.krt.ffupdater/de.marmaro.krt.ffupdater.apk 194370c0f729e44ec16c9f7308df645a6b086a071a770e431db5d2eb567be7be
+garde arbre/system/app/org.fdroid.fdroid.privileged/org.fdroid.fdroid.privileged.apk 43238d512c1e5eb2d6569f4a3afbf5523418b82e0a3ed1552770abb9a9c9ccab
+garde arbre/system/etc/user_app/amaze.apk aff656d7ca84d71254d272c55fb420edf172b2549de14f5ccefd5a82528df554
+garde arbre/system/product/overlay/HalkCapot.apk 07d2462cfadecdd87a61d692c231b67b9e671ab249df51a677a78e34868fbff9
+garde arbre/system/product/overlay/HalkDemarre.apk d8610dc31469a3d1de6054e62b62947413bc564dad6bfd45a9452a97ee125984
+arbre/system/vendor/etc/selinux/vendor_mac_permissions.xml : 1 signature(s) remplacee(s)
+arbre/system/system_ext/etc/selinux/system_ext_mac_permissions.xml : 0 signature(s) remplacee(s)
+arbre/system/etc/selinux/plat_mac_permissions.xml : 3 signature(s) remplacee(s)
+SYSTEME SIGNE AVEC DES CLES PRIVEES, DETRUITES
+(class system (ipc_info syslog_read syslog_mod syslog_console module_request module_load firmware_load))
+14
+*                                         u:object_r:halk_service:s0
+-rw-r--r-- 1 root root 579858 Jan  2 19:44 arbre/system/vendor/etc/selinux/precompiled_sepolicy
+REGLES SELINUX COMPILEES
+-rw-r--r-- 1 root root 2051723264 Jan  2 19:45 system.img
+2176843776
+IMAGE D'ESSAI PRETE
