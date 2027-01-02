@@ -46,10 +46,21 @@ x,y=36,Y-34
 if c.absoluteSupported: c.putMouseEventAbsolute(x,y,0,0,0); time.sleep(.3); c.putMouseEventAbsolute(x,y,0,0,1); time.sleep(.08); c.putMouseEventAbsolute(x,y,0,0,0)
 time.sleep(2); photo('clic-menu'); c.putMouseEventAbsolute(700,300,0,0,0); time.sleep(1); photo('apres'); note('clic : '+' '.join(re.findall(r'(?:OUVRE|FERME) \w+',sh('logcat -d -s HALK:*'))[-2:])); # fenetres a la souris : deplacer, agrandir au double-clic, tirer les bords, choisir du texte, molette, clic droit
 refus=[0]
+def etat(): return sp.run("VBoxManage showvminfo halk --machinereadable | grep -E '^VMState|^GuestAdd|^GuestMem'; cp \"$HOME/VirtualBox VMs/halk/Logs/VBox.log\" rapport/VBox.log; tail -25 rapport/VBox.log",shell=True,capture_output=True,text=True).stdout
+def relie():
+    global c,s,m,v
+    try: s.unlockMachine()
+    except Exception: pass
+    s=g.getSessionObject(v); m=v.findMachine('halk'); m.lockMachine(s,g.constants.LockType_Shared); c=s.console.mouse
 def va(x,y,b=0):
-    for k in range(40):
+    for k in range(6):
         try: c.putMouseEventAbsolute(int(x),int(y),0,0,b); return
-        except Exception as x0: refus[0]+=1; k or note(f'refus {x0} en {int(x)},{int(y)} boutons {b}, absolue {c.absoluteSupported}'); k==3 and open('rapport/refus.txt','a').write(sh('dmesg | tail -40; getevent -pl; cat /proc/interrupts; uptime',15)); time.sleep(.25)
+        except Exception as x0:
+            refus[0]+=1
+            if refus[0]<4: note(f'refus {x0} en {int(x)},{int(y)} boutons {b}'); open('rapport/refus.txt','a').write(etat()+sh('dmesg | tail -40; uptime',15))
+            time.sleep(.5)
+            try: relie()
+            except Exception as x1: note(f'session perdue {x1}')
 def glisse(a,b,t=.8,n=40):
     va(*a); time.sleep(.25); va(*a,1); time.sleep(.12)
     for k in range(1,n+1): va(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,1); time.sleep(t/n)
@@ -72,7 +83,7 @@ if c.absoluteSupported:
         time.sleep(.2)
     note(f'refus : {refus[0]}')
     time.sleep(1); photo('f-5-molette')
-open('rapport/fenetres.txt','w').write(sh('dumpsys window windows')); open('rapport/logcat.txt','w').write(sh('logcat -d'))
+etat(); open('rapport/fenetres.txt','w').write(sh('dumpsys window windows')); open('rapport/logcat.txt','w').write(sh('logcat -d'))
 P
 VBoxManage controlvm $V poweroff; cp "$HOME/VirtualBox VMs/$V/Logs/VBox.log" "$R/"; sudo chmod -R a+r "$R"; exit 0
 # base 1er janvier
