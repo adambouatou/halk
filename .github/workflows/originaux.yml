@@ -1,0 +1,17 @@
+name: Originaux
+on: { push: { branches: [essai], paths: ['scripts/originaux.sh', '.github/workflows/originaux.yml'] } }
+permissions: { contents: read, actions: read }
+concurrency: { group: originaux, cancel-in-progress: true }
+jobs:
+  originaux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: bliss.iso, key: bliss-15-foss }
+      - uses: actions/download-artifact@v4
+        with: { name: noyau, run-id: 53320693293, github-token: "${{ github.token }}", path: sortie }
+      - run: bash scripts/originaux.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: originaux, path: originaux, retention-days: 90, if-no-files-found: error }
