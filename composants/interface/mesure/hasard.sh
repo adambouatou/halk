@@ -30,3 +30,4 @@ note "IG-13, journal complet : $(wc -l < rapport/complet.txt) lignes, de $(head 
 grep -h -A30 'FATAL EXC\|ANR in\|Fatal signal' rapport/complet.txt | cut -c1-220 | head -600 > rapport/plantages.txt; gzip -9 rapport/logcat-hasard.txt rapport/complet.txt
 # base 1er janvier
 # 2 janvier
+# retour
