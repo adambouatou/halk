@@ -1,0 +1,1 @@
+Code HALK ajoute au serveur d'Android (services.jar), pour les fenetres a la souris. `java/` est le code ; `modeles/` ne sert qu'a compiler : ces classes existent deja dans Android et n'y sont jamais copiees.

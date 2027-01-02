@@ -11,6 +11,8 @@ public final class Titre extends DecorCaptionView {
     /** Jamais plus petit que les maquettes : sur un petit ecran, Android reduit tout. */
     static float echelle(Context c) { return Math.max(1, c.getResources().getDisplayMetrics().densityDpi / 160f); }
     static boolean nuit() { return (Resources.getSystem().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) != Configuration.UI_MODE_NIGHT_NO; }
+    /** Agrandie, la fenetre se prend aussi par sa barre : Android lui rend d'abord sa taille, sous le pointeur. */
+    boolean attrape() { int m = getResources().getConfiguration().windowConfiguration.getWindowingMode(); return m == 5 || m == 1 && fenetre != null && fenetre.getWindowControllerCallback() != null; }
     boolean flotte() { return getResources().getConfiguration().windowConfiguration.getWindowingMode() == 5; }
     @Override public void setPhoneWindow(PhoneWindow w, boolean montre) { super.setPhoneWindow(w, montre); fenetre = w; forme(); }
     @Override public void onConfigurationChanged(boolean montre) { super.onConfigurationChanged(montre); forme(); }
@@ -59,7 +61,7 @@ public final class Titre extends DecorCaptionView {
         /** Deplacement, et double-clic pour agrandir ou rendre sa taille. */
         @Override public boolean onTouchEvent(MotionEvent m) { Titre t = titre(); if (t == null) return false; switch (m.getActionMasked()) {
             case MotionEvent.ACTION_DOWN: if (m.isButtonPressed(MotionEvent.BUTTON_SECONDARY)) return true; x0 = m.getRawX(); y0 = m.getRawY(); pris = true; return true;
-            case MotionEvent.ACTION_MOVE: if (pris && t.flotte() && Math.hypot(m.getRawX() - x0, m.getRawY() - y0) > 4 * e) { pris = false; clic = 0; startMovingTask(x0, y0); } return true;
+            case MotionEvent.ACTION_MOVE: if (pris && t.attrape() && Math.hypot(m.getRawX() - x0, m.getRawY() - y0) > (t.flotte() ? 4 : 8) * e) { pris = false; clic = 0; startMovingTask(x0, y0); } return true;
             case MotionEvent.ACTION_UP: if (pris) { long k = m.getEventTime(); if (k - clic < 400 && Math.hypot(m.getRawX() - cx, m.getRawY() - cy) < 8 * e) { clic = 0; t.agrandit(); } else { clic = k; cx = m.getRawX(); cy = m.getRawY(); } } pris = false; return true;
             default: pris = false; return true; } }
     }

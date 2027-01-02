@@ -1,0 +1,2 @@
+package com.android.server.wm; import android.graphics.*; import android.view.*; import android.util.*;
+class Task extends WindowContainer { final int mTaskId = 0; Rect mLastNonFullscreenBounds; public Rect getBounds() { return null; } public boolean inFreeformWindowingMode() { return false; } boolean supportsFreeform() { return false; } public void setWindowingMode(int m) { } boolean resize(Rect r, int m, boolean p) { return false; } public int setBounds(Rect r) { return 0; } DisplayContent getDisplayContent() { return null; } WindowContainer getParent() { return null; } }

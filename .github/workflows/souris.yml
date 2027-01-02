@@ -13,6 +13,8 @@ jobs:
         with: { path: sortie-interface/android-tout.jar, key: android-tout-1 }
       - uses: actions/download-artifact@v4
         with: { name: HALK-cle-USB, run-id: 53320693293, github-token: "${{ github.token }}", path: . }
+      - uses: actions/download-artifact@v4
+        with: { name: originaux, run-id: 53338949678, github-token: "${{ github.token }}", path: originaux }
       - run: |
           sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb imagemagick >/dev/null
           V="-vga none -device virtio-vga,xres=1024,yres=600,edid=off"; X="-vga none -device VGA,xres=1024,yres=600,edid=on"; MODE=essai

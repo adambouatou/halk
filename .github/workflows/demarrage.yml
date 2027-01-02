@@ -14,6 +14,8 @@ jobs:
       - run: mv ancien/HALK.img avant.img; rm -rf ancien
       - uses: actions/download-artifact@v4
         with: { name: HALK-cle-USB, run-id: 53320693293, github-token: "${{ github.token }}", path: . }
+      - uses: actions/download-artifact@v4
+        with: { name: originaux, run-id: 53338949678, github-token: "${{ github.token }}", path: originaux }
       - run: sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 adb socat imagemagick attr >/dev/null; df -h .; export SANS_PROFIL=1 SANS_ESSAI=1; export COMPARE=1; bash composants/interface/mesure/demarrage.sh
       - if: always()
         run: |

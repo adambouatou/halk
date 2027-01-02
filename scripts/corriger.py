@@ -584,6 +584,22 @@ if nom == 'services.jar':
     # seules les fenetres visibles comptent : une fenetre reduite ne deplace plus la place retenue d'une autre
     corrige(w + 'TaskLaunchParamsModifier', '.method static synthetic lambda$adjustBoundsToAvoidConflictInDisplayArea$1(', lambda m: un(m, '    .locals 2\n', '    .locals 2\n\n    const/4 v0, 0x0\n\n    invoke-virtual {p1, v0}, ' + T + 'Task;->shouldBeVisible(' + T + 'ActivityRecord;)Z\n\n    move-result v0\n\n    if-nez v0, :halk\n\n    return-void\n\n    :halk\n'), lambda m: ':halk' in m)
     corrige(w + 'TaskLaunchParamsModifier', '.method private adjustBoundsToAvoidConflictInDisplayArea(', borne, lambda m: 'adjustBoundsToFit' in m)
+    # fenetres a la souris, code de composants/serveur : deplacer depuis le plein ecran, ranger contre un bord avec un apercu, cotes et coins plus justes, taille minimale utile
+    V = T + 'HalkServeur;'; serveur = lambda m: V in m; P2 = T + 'TaskPositioner;'
+    f = glob.glob(f'{D}/smali*/{w}TaskPositioner.smali')[0]; t = open(f).read()
+    for c in ('mCtrlType:I', 'mDisplayContent:' + T + 'DisplayContent;', 'mMinVisibleHeight:I', 'mMinVisibleWidth:I', 'mStartDragX:F', 'mStartDragY:F'): t = un(t, '.field private ' + c, '.field ' + c)
+    for c in ('mWindowDragBounds', 'mWindowOriginalBounds'): t = un(t, '.field private final ' + c, '.field final ' + c)
+    open(f, 'w').write(t)
+    def saisie(m): k = m.index('    move-result-object p1\n') + len('    move-result-object p1\n'); return m[:k] + '\n    invoke-static {p1, p2, p3}, ' + V + '->saisit(' + T + 'WindowState;FF)V\n' + m[k:]
+    corrige(w + 'TaskPositioningController', '.method startMovingTask(', saisie, serveur)
+    corrige(w + 'TaskPositioner', '.method startDrag(ZZFF)V', lambda m: un(m, '    if-eqz p1, :cond_5\n', '    if-eqz p1, :cond_5\n\n    invoke-static {p0, v0}, ' + V + '->commence(' + P2 + 'Landroid/graphics/Rect;)V\n\n    goto :cond_3\n'), serveur)
+    corrige(w + 'TaskPositioner', '.method notifyMoveLocked(FF)Z', lambda m: un(m, '    if-eqz v0, :cond_0\n', '    if-eqz v0, :cond_0\n' + ''.join(f'\n    invoke-static {{p0, p{i}}}, {V}->borne{c}({P2}F)F\n\n    move-result p{i}\n' for i, c in ((1, 'X'), (2, 'Y')))), serveur)
+    corrige(w + 'TaskPositioner', '.method private updateWindowDragBounds(', lambda m: un(m, '    .locals 4\n', '    .locals 4\n\n    invoke-static {p0, p1, p2, p3}, ' + V + '->bouge(' + P2 + 'IILandroid/graphics/Rect;)V\n\n    return-void\n'), serveur)
+    fin = '    invoke-static {v4}, ' + P2 + '->access$400(' + P2 + ')V\n'
+    corrige(w + 'TaskPositioner$WindowPositionerEventReceiver', '.method public onInputEvent(', lambda m: un(m, fin, fin + '\n    invoke-static {v4}, ' + V + '->pose(' + P2 + ')V\n'), serveur)
+    for c, d in (('DisplayContent', '.method findTaskForResizePoint('), ('DisplayContent', '.method updateTouchExcludeRegion('), ('WindowState', '.method private adjustRegionInFreefromWindowMode(')): corrige(w + c, d, lambda m: un(m, 'const/16 v1, 0x1e\n', 'const/16 v1, 0xa\n'), lambda m: 'const/16 v1, 0xa\n' in m)
+    o = '    invoke-virtual {v1, v0, p1}, Landroid/graphics/Rect;->contains(II)Z\n\n    move-result v1\n\n    if-nez v1, :cond_8\n'
+    corrige(w + 'TaskTapPointerEventListener', '.method public onPointerEvent(', lambda m: un(m, o, o + '\n    iget-object v1, p0, ' + T + 'TaskTapPointerEventListener;->mTmpRect:Landroid/graphics/Rect;\n\n    iget-object v3, p0, ' + T + 'TaskTapPointerEventListener;->mDisplayContent:' + T + 'DisplayContent;\n\n    invoke-static {v1, v0, p1, v3}, ' + V + '->fleche(Landroid/graphics/Rect;II' + T + 'DisplayContent;)I\n\n    move-result v3\n\n    goto :goto_2\n'), serveur)
     f = glob.glob(f'{D}/smali*/{w}TaskLaunchParamsModifier.smali')[0].replace('TaskLaunchParamsModifier', 'HalkFenetres')
     if any('smali' in x for x in faits): open(f, 'w').write(FENETRES)
 elif nom == 'SystemUI.apk':
