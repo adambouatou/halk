@@ -1,0 +1,107 @@
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: FATAL EXCEPTION: main
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: Process: org.eu.droid_ng.jellyfish, PID: 1980
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: java.lang.IllegalArgumentException: Activity client record must not be null to execute transaction item
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: 	at android.app.servertransaction.ActivityTransactionItem.getActivityClientRecord(ActivityTransactionItem.java:90)
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: 	at android.app.servertransaction.ActivityTransactionItem.getActivityClientRecord(ActivityTransactionItem.java:58)
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:43)
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2253)
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+01-02 14:54:29.601  1980  1980 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
+01-02 14:54:29.603   552   696 I am_crash: [1980,0,org.eu.droid_ng.jellyfish,950582853,java.lang.IllegalArgumentException,Activity client record must not be null to execute transaction item,ActivityTransactionItem.java,90]
+01-02 14:54:29.613  2052  2069 W chromium: [0102/145429.613015:WARNING:library_prefetcher.cc(329)] Code not ordered, madvise optimization skipped
+01-02 14:54:29.613   552   696 W ActivityTaskManager:   Force finishing activity org.eu.droid_ng.jellyfish/acr.browser.lightning.MainActivity
+01-02 14:54:29.613   552   696 I wm_finish_activity: [0,211948626,10,org.eu.droid_ng.jellyfish/acr.browser.lightning.MainActivity,force-crash]
+01-02 14:54:29.614   552   696 I wm_task_moved: [5,1,3]
+01-02 14:54:29.614   552   696 I wm_task_to_front: [0,5]
+01-02 14:54:29.614   552   696 I wm_focused_root_task: [0,0,5,10,finish-top adjustFocusToNextFocusableTask]
+01-02 14:54:29.616  2052  2069 I cr_LibraryLoader: Successfully loaded native library
+01-02 14:54:29.619  2052  2069 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms, 0 samples were dropped.
+01-02 14:54:29.621   552   696 I wm_pause_activity: [0,211948626,org.eu.droid_ng.jellyfish/acr.browser.lightning.MainActivity,userLeaving=false,finish]
+--
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: FATAL EXCEPTION: main
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: Process: org.eu.droid_ng.jellyfish, PID: 7009
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: java.lang.IllegalArgumentException: Activity client record must not be null to execute transaction item
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: 	at android.app.servertransaction.ActivityTransactionItem.getActivityClientRecord(ActivityTransactionItem.java:90)
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: 	at android.app.servertransaction.ActivityTransactionItem.getActivityClientRecord(ActivityTransactionItem.java:58)
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:43)
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2253)
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+01-02 14:55:33.960  7009  7009 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
+01-02 14:55:33.961   552  3831 I am_crash: [7009,0,org.eu.droid_ng.jellyfish,950582853,java.lang.IllegalArgumentException,Activity client record must not be null to execute transaction item,ActivityTransactionItem.java,90]
+01-02 14:55:33.962   400   400 I sf_frame_dur: [org.eu.droid_ng.jellyfish/acr.browser.lightning.SplashActivity#0,2,1,0,1,0,0,0]
+01-02 14:55:33.964   552  3831 W ActivityTaskManager:   Force finishing activity org.eu.droid_ng.jellyfish/acr.browser.lightning.MainActivity
+01-02 14:55:33.964   552  3831 I wm_finish_activity: [0,140967515,66,org.eu.droid_ng.jellyfish/acr.browser.lightning.MainActivity,force-crash]
+01-02 14:55:33.964   552  3831 I wm_task_moved: [5,1,3]
+01-02 14:55:33.964   552  3831 I wm_task_to_front: [0,5]
+01-02 14:55:33.964   552  3831 I wm_focused_root_task: [0,0,5,66,finish-top adjustFocusToNextFocusableTask]
+01-02 14:55:33.968   552  3831 I wm_pause_activity: [0,140967515,org.eu.droid_ng.jellyfish/acr.browser.lightning.MainActivity,userLeaving=false,finish]
+01-02 14:55:33.982   552   570 I input_focus: [Focus request aaa9d6c Application Error: org.eu.droid_ng.jellyfish,reason=UpdateInputWindows]
+01-02 14:55:33.983   552   567 I Gralloc2: Adding additional valid usage bits: 0x0
+--
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: FATAL EXCEPTION: main
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: Process: org.eu.droid_ng.jellyfish, PID: 18586
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: java.lang.IllegalArgumentException: Activity client record must not be null to execute transaction item
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: 	at android.app.servertransaction.ActivityTransactionItem.getActivityClientRecord(ActivityTransactionItem.java:90)
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: 	at android.app.servertransaction.ActivityTransactionItem.getActivityClientRecord(ActivityTransactionItem.java:58)
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:43)
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2253)
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+01-02 14:58:14.096 18586 18586 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
+01-02 14:58:14.099   552  1164 I am_crash: [18586,0,org.eu.droid_ng.jellyfish,950582853,java.lang.IllegalArgumentException,Activity client record must not be null to execute transaction item,ActivityTransactionItem.java,90]
+01-02 14:58:14.100   552  1164 W ActivityTaskManager:   Force finishing activity org.eu.droid_ng.jellyfish/acr.browser.lightning.MainActivity
+01-02 14:58:14.101   552  1164 I wm_finish_activity: [0,223482126,203,org.eu.droid_ng.jellyfish/acr.browser.lightning.MainActivity,force-crash]
+01-02 14:58:14.101   552  1164 I wm_task_moved: [178,1,3]
+01-02 14:58:14.101   552  1164 I wm_task_to_front: [0,178]
+01-02 14:58:14.101   552  1164 I wm_focused_root_task: [0,0,178,203,finish-top adjustFocusToNextFocusableTask]
+01-02 14:58:14.105   400   400 I sf_frame_dur: [org.eu.droid_ng.jellyfish/acr.browser.lightning.SplashActivity#0,2,1,1,0,0,0,0]
+01-02 14:58:14.107   552  1164 I wm_pause_activity: [0,223482126,org.eu.droid_ng.jellyfish/acr.browser.lightning.MainActivity,userLeaving=false,finish]
+01-02 14:58:14.111   552  1164 I sysui_multi_action: [757,316,758,4,759,-1]
+01-02 14:58:14.111 18586 18586 I Process : Sending signal. PID: 18586 SIG: 9
+--
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: FATAL EXCEPTION: main
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: Process: org.eu.droid_ng.jellyfish, PID: 18871
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: java.lang.IllegalArgumentException: Activity client record must not be null to execute transaction item
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: 	at android.app.servertransaction.ActivityTransactionItem.getActivityClientRecord(ActivityTransactionItem.java:90)
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: 	at android.app.servertransaction.ActivityTransactionItem.getActivityClientRecord(ActivityTransactionItem.java:58)
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:43)
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2253)
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+01-02 14:58:18.756 18871 18871 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
+01-02 14:58:18.757   400   400 I sf_frame_dur: [org.eu.droid_ng.jellyfish/acr.browser.lightning.SplashActivity#0,2,0,0,1,0,0,0]
+01-02 14:58:18.764   552  1164 I am_crash: [18871,0,org.eu.droid_ng.jellyfish,950582853,java.lang.IllegalArgumentException,Activity client record must not be null to execute transaction item,ActivityTransactionItem.java,90]
+01-02 14:58:18.766   552  1164 W ActivityTaskManager:   Force finishing activity org.eu.droid_ng.jellyfish/acr.browser.lightning.MainActivity
+01-02 14:58:18.766   552  1164 I wm_finish_activity: [0,189318794,207,org.eu.droid_ng.jellyfish/acr.browser.lightning.MainActivity,force-crash]
+01-02 14:58:18.766   552  1164 I wm_task_moved: [178,1,3]
+01-02 14:58:18.766   552  1164 I wm_task_to_front: [0,178]
+01-02 14:58:18.767   552  1164 I wm_focused_root_task: [0,0,178,207,finish-top adjustFocusToNextFocusableTask]
+01-02 14:58:18.774   552  1164 I wm_pause_activity: [0,189318794,org.eu.droid_ng.jellyfish/acr.browser.lightning.MainActivity,userLeaving=false,finish]
+01-02 14:58:18.791   552   624 I input_focus: [Focus leaving 989e43b org.eu.droid_ng.jellyfish/acr.browser.lightning.MainActivity (server),reason=NO_WINDOW]
+01-02 14:58:18.794   552   570 I input_focus: [Focus request 922618d Application Error: org.eu.droid_ng.jellyfish,reason=UpdateInputWindows]
