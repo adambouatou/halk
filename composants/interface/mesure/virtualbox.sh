@@ -45,7 +45,11 @@ w=sh('wm size'); m2=re.search(r'(\d+)x(\d+)',w); X,Y=map(int,m2.groups()); note(
 x,y=36,Y-34
 if c.absoluteSupported: c.putMouseEventAbsolute(x,y,0,0,0); time.sleep(.3); c.putMouseEventAbsolute(x,y,0,0,1); time.sleep(.08); c.putMouseEventAbsolute(x,y,0,0,0)
 time.sleep(2); photo('clic-menu'); c.putMouseEventAbsolute(700,300,0,0,0); time.sleep(1); photo('apres'); note('clic : '+' '.join(re.findall(r'(?:OUVRE|FERME) \w+',sh('logcat -d -s HALK:*'))[-2:])); # fenetres a la souris : deplacer, agrandir au double-clic, tirer les bords, choisir du texte, molette, clic droit
-def va(x,y,b=0): c.putMouseEventAbsolute(int(x),int(y),0,0,b)
+refus=[0]
+def va(x,y,b=0):
+    for k in range(40):
+        try: c.putMouseEventAbsolute(int(x),int(y),0,0,b); return
+        except Exception as x0: refus[0]+=1; k or note(f'refus {x0} en {int(x)},{int(y)} boutons {b}, absolue {c.absoluteSupported}'); k==3 and open('rapport/refus.txt','a').write(sh('dmesg | tail -40; getevent -pl; cat /proc/interrupts; uptime',15)); time.sleep(.25)
 def glisse(a,b,t=.8,n=40):
     va(*a); time.sleep(.25); va(*a,1); time.sleep(.12)
     for k in range(1,n+1): va(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,1); time.sleep(t/n)
@@ -62,7 +66,11 @@ if c.absoluteSupported:
     if f:
         g=f; glisse((f[2]+3,f[3]+3),(f[2]-120,f[3]-60)); f=cadre(S); note(('BON   ' if f and f[2]-f[0]<g[2]-g[0] else 'ECHEC ')+f'coin bas droit : {g} -> {f}'); photo('f-3')
         g=f; glisse((f[0]-3,(f[1]+f[3])//2),(f[0]+60,(f[1]+f[3])//2)); f=cadre(S); note(('BON   ' if f and f[0]>g[0] else 'ECHEC ')+f'bord gauche : {g} -> {f}'); photo('f-4')
-    for _ in range(5): c.putMouseEventAbsolute(f[0]+200,f[1]+250,1,0,0) if f else None; time.sleep(.1)
+    for _ in range(5):
+        try: c.putMouseEventAbsolute(f[0]+200,f[1]+250,1,0,0) if f else None
+        except Exception as x0: note(f'molette refusee {x0}')
+        time.sleep(.2)
+    note(f'refus : {refus[0]}')
     time.sleep(1); photo('f-5-molette')
 open('rapport/fenetres.txt','w').write(sh('dumpsys window windows')); open('rapport/logcat.txt','w').write(sh('logcat -d'))
 P
