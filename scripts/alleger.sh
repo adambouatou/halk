@@ -12,3 +12,9 @@ echo "$n paquets inutiles retires"; sudo ls $D | tr '\n' ' '; rm -rf "${W:?}"
 for l in lib64 lib; do sudo test -s "$A/system/vendor/$l/hw/gralloc.default.so"; done; sudo test -s "$A/system/vendor/lib64/hw/hwcomposer.default.so"
 sudo find "$A" -name 'android.hardware.graphics.mapper@4.0-impl.minigbm*.so' -print -delete
 ! sudo find "$A" -name 'android.hardware.graphics.mapper@4.0-impl*' | grep -q .
+# applications et services sans usage sur un ordinateur HALK : pages et outils de BlissOS, clavier a l'ecran, reglage d'ecran tactile, telephonie mobile, sauvegarde vers un autre appareil, lecteur d'origine
+for x in BlissUpdater BlissEthernetManagerApp TSCalibration2 LatinIME Music MusicFX ANGLE BackupRestoreConfirmation SharedStorageBackup CellBroadcastServiceModulePlatform ONS MmsService TeleService BluetoothMidiService CameraExtensionsProxy ThemePicker QuickAccessWallet StorageManager org.fitchfamily.android.gsmlocation; do t=0; for d in system/app system/priv-app system/product/app system/product/priv-app system/system_ext/app system/system_ext/priv-app; do if sudo test -d "$A/$d/$x"; then sudo rm -rf "${A:?}/$d/${x:?}"; t=1; fi; done; [ $t = 1 ] && echo "retire : $x" || echo "deja absent : $x"; done
+# puce de telephone : plus rien ne lui parle
+sudo find "$A" -name '*.rc' -path '*init*' -exec grep -lE '^service (vendor\.)?ril-daemon' {} + | while read -r f; do echo "rild : $f"; [ "$(sudo grep -c '^service ' "$f")" = 1 ] && sudo rm "$f" || sudo sed -i '/^service .*ril-daemon/,/^$/d' "$f"; done
+# plus de capteur d'empreintes ni de telephonie annonces aux applications
+sudo find "$A" \( -name 'android.hardware.fingerprint.xml' -o -name 'android.software.sip*.xml' -o -name 'android.software.connectionservice.xml' -o -name 'com.nxp*.xml' -o -name '*nfc*.xml' \) -path '*permissions*' -print -delete

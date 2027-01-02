@@ -62,6 +62,7 @@ va(500,H-30); time.sleep(.5); clic(*boutons(f[0])[0]); time.sleep(3); photo('26-
 m=F(p)[0]; lm,hm=m[2]-m[0],m[3]-m[1]; combine('meta_l','up'); tire((300,17),(390,180)); f=F(p); photo('27-tiree-du-plein-ecran'); note(f[0][2]-f[0][0]==lm and f[0][3]-f[0][1]==hm and f[0][0]<=390<=f[0][2] and abs(f[0][1]-163)<=8,'tiree depuis le plein ecran : sa taille revient sous le pointeur',(m,f))
 for n,v,c in (('gauche',(0,0,L//2,H-60),(0,260)),('droite',(L//2,0,L,H-60),(L-1,260)),('haut',(0,0,L,H),(L//2,0))):
     f=F(p); tire((f[0][0]+120,f[0][1]+17),c); mesure.sp.run(['cp','rapport/pendant.png',f'rapport/28-apercu-{n}.png']); f=F(p); photo('28-rangee-'+n); note(f[0]==v,'rangee contre le bord : '+n,f); tire((f[0][0]+150,f[0][1]+17),(L//2-60,110)); f=F(p); note(f[0][2]-f[0][0]==lm and f[0][3]-f[0][1]==hm,'puis reprise : sa taille revient ('+n+')',f)
+f=F(p)[0]; tire((f[0]+150,f[1]+17),(210,70)) # entiere a l'ecran
 for n,i,j,ex,ey in (('gauche',0,None,-1,0),('droite',2,None,1,0),('haut',None,1,0,-1),('bas',None,3,0,1),('haut gauche',0,1,-1,-1),('haut droite',2,1,1,-1),('bas gauche',0,3,-1,1),('bas droite',2,3,1,1)):
     f=F(p)[0]; x=f[i]+ex*4 if i is not None else (f[0]+f[2])//2; y=f[j]+ey*4 if j is not None else (f[1]+f[3])//2; va(x,y); time.sleep(.5); photo('29-fleche-'+n.replace(' ','-')); d=-26; tire((x,y),(x+ex*d,y+ey*d)); g=F(p)[0]; v=list(f)
     if i is not None: v[i]+=ex*d

@@ -1,0 +1,11 @@
+package org.halk.parametres;
+import static org.halk.parametres.Ui.t;
+import android.app.admin.DevicePolicyManager; import android.app.KeyguardManager; import android.content.Intent; import android.hardware.*; import android.location.LocationManager; import android.os.Process; import android.provider.Settings;
+/** Ce que les applications peuvent voir, et verrouillage. Le code de verrouillage reste gere par Android seul : HALK ne le voit jamais. */
+public final class Vie extends Fenetre.Page {
+    @Override void montre() { SensorPrivacyManager s = service(SensorPrivacyManager.class); u.titre(t("Pour toutes les applications", "For every app")); capteur(s, "camera", t("Caméra", "Camera"), SensorPrivacyManager.Sensors.CAMERA); capteur(s, "mic", t("Microphone", "Microphone"), SensorPrivacyManager.Sensors.MICROPHONE); LocationManager l = service(LocationManager.class); u.bascule("location", t("Position", "Location"), null, l.isLocationEnabled(), v -> f.fais(() -> l.setLocationEnabledForUser(v, Process.myUserHandle())));
+        u.va("apps", t("Choisir application par application", "Choose app by app"), null, () -> f.ouvre(Applis.class, null));
+        u.titre(t("Verrouillage", "Lock")); boolean code = service(KeyguardManager.class).isDeviceSecure(); u.ligne("lock_closed", t("Code de verrouillage", "Lock code"), code ? t("Un code protège cet ordinateur", "A code protects this computer") : t("Aucun code : tout le monde peut ouvrir la session", "No code: anyone can open the session"), u.bouton(code ? t("Changer", "Change") : t("Choisir un code", "Choose a code"), !code, () -> f.lance(new Intent(DevicePolicyManager.ACTION_SET_NEW_PASSWORD))), null);
+        u.bascule("eye", t("Montrer les lettres des mots de passe", "Show password characters"), t("Un court instant, pendant la frappe", "Briefly, while typing"), Settings.System.getInt(f.getContentResolver(), Settings.System.TEXT_SHOW_PASSWORD, 1) == 1, v -> Settings.System.putInt(f.getContentResolver(), Settings.System.TEXT_SHOW_PASSWORD, v ? 1 : 0)); }
+    private void capteur(SensorPrivacyManager s, String i, String n, int q) { if (s == null || !s.supportsSensorToggle(q)) return; u.bascule(i, n, null, !s.isSensorPrivacyEnabled(q), v -> f.fais(() -> s.setSensorPrivacy(SensorPrivacyManager.Sources.SETTINGS, q, !v))); }
+}

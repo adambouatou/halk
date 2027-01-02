@@ -50,6 +50,7 @@ sudo install -o 0 -g 2000 -m 755 $W/fwcutter arbre/system/bin/halk-fwcutter; sud
 bash scripts/capot.sh
 bash scripts/interface.sh construire > $R/interface.txt 2>&1; bash scripts/interface.sh poser arbre
 bash scripts/alleger.sh arbre
+bash scripts/identite.sh arbre
 bash scripts/sans_sse4.sh arbre
 bash scripts/corriger.sh arbre
 convert -size 1024x640 gradient:'#17465a'-'#0a1a24' -quality 88 fond.jpg; sudo install -m 644 fond.jpg arbre/system/etc/halk-fond.jpg; sudo install -m 644 scripts/halk-composants.xml arbre/system/etc/sysconfig/halk-composants.xml

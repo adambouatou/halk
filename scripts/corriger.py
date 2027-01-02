@@ -600,6 +600,20 @@ if nom == 'services.jar':
     for c, d in (('DisplayContent', '.method findTaskForResizePoint('), ('DisplayContent', '.method updateTouchExcludeRegion('), ('WindowState', '.method private adjustRegionInFreefromWindowMode(')): corrige(w + c, d, lambda m: un(m, 'const/16 v1, 0x1e\n', 'const/16 v1, 0xa\n'), lambda m: 'const/16 v1, 0xa\n' in m)
     o = '    invoke-virtual {v1, v0, p1}, Landroid/graphics/Rect;->contains(II)Z\n\n    move-result v1\n\n    if-nez v1, :cond_8\n'
     corrige(w + 'TaskTapPointerEventListener', '.method public onPointerEvent(', lambda m: un(m, o, o + '\n    iget-object v1, p0, ' + T + 'TaskTapPointerEventListener;->mTmpRect:Landroid/graphics/Rect;\n\n    iget-object v3, p0, ' + T + 'TaskTapPointerEventListener;->mDisplayContent:' + T + 'DisplayContent;\n\n    invoke-static {v1, v0, p1, v3}, ' + V + '->fleche(Landroid/graphics/Rect;II' + T + 'DisplayContent;)I\n\n    move-result v3\n\n    goto :goto_2\n'), serveur)
+    # ordinateur : clavier et souris seulement
+    import re
+    def tete(code, n=2):
+        def f(m): k = re.search(r'    \.locals (\d+)\n', m); return m[:k.start()] + f'    .locals {max(n, int(k[1]))}\n\n{code}\n    # halk\n' + m[k.end():]
+        return f
+    marque = lambda m: '# halk\n' in m; W = 'Lcom/android/server/policy/PhoneWindowManager;'; W0 = 'com/android/server/policy/PhoneWindowManager'
+    dit = lambda a: f'    iget-object v0, p0, {W}->mContext:Landroid/content/Context;\n\n    const-string v1, "{a}"\n\n    invoke-static {{v0, v1}}, {V}->annonce(Landroid/content/Context;Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-eqz v0, :halk\n\n    return-void\n\n    :halk\n'
+    corrige(W0, '.method private showRecentApps(Z)V', tete(dit('org.halk.ALTTAB')), marque); corrige(W0, '.method private toggleRecentApps()V', tete(dit('org.halk.ALTTAB')), marque); corrige(W0, '.method private hideRecentApps(ZZ)V', tete('    if-eqz p1, :halk\n\n' + dit('org.halk.ALTFIN')), marque); corrige(W0, '.method private preloadRecentApps()V', tete('    return-void\n'), marque)
+    # l'ecran ne tourne jamais, quoi que demande une application ou un capteur
+    corrige(w + 'DisplayRotation', '.method rotationForOrientation(II)I', tete('    const/4 v0, 0x0\n\n    return v0\n'), marque); corrige(w + 'DisplayRotation', '.method private needSensorRunning()Z', tete('    const/4 v0, 0x0\n\n    return v0\n'), marque)
+    # glisser depuis un bord n'ouvre plus les barres d'Android
+    corrige(w + 'SystemGesturesPointerEventListener', '.method private detectSwipe(Landroid/view/MotionEvent;)I', tete('    const/4 v0, 0x0\n\n    return v0\n'), marque)
+    # la disposition du clavier se choisit dans les Parametres de HALK : plus de notification d'Android a ce sujet
+    corrige('com/android/server/input/InputManagerService', '.method private showMissingKeyboardLayoutNotification(', tete('    return-void\n'), marque)
     f = glob.glob(f'{D}/smali*/{w}TaskLaunchParamsModifier.smali')[0].replace('TaskLaunchParamsModifier', 'HalkFenetres')
     if any('smali' in x for x in faits): open(f, 'w').write(FENETRES)
 elif nom == 'SystemUI.apk':
