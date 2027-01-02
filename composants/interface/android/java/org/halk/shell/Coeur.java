@@ -60,7 +60,10 @@ final class Coeur {
     void etatChange() { fil.removeCallbacks(etat); fil.postDelayed(etat, 50); }
     private void etat() { machine.lit(); rapide.pret = notifs.pret = volume.pret = false; avance(); barre.envoie(); redessine(rapide); redessine(notifs); redessine(volume); }
     // --- applications
-    void lance(Appli a) { ferme(); if (a.c == null) return; Log.i(T, "LANCE " + a.paquet); demarre(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(a.c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)); }
+    void lance(Appli a) { ferme(); if (a.c == null) return;
+        // deja ouverte : sa fenetre revient telle quelle. La relancer empilait une page de plus dans Fichiers, jusqu'a l'arret
+        try { for (ActivityManager.RunningTaskInfo t : am.getRunningTasks(100)) if (t.numActivities > 0 && t.baseIntent != null && a.c.equals(t.baseIntent.getComponent())) { Log.i(T, "RAMENE " + a.paquet); am.moveTaskToFront(t.taskId, 0); return; } } catch (RuntimeException e) { Log.e(T, "ECHEC retour", e); }
+        Log.i(T, "LANCE " + a.paquet); demarre(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(a.c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)); }
     void reglages(String a) { ferme(); demarre(new Intent(a).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
     private void demarre(Intent i) { try { c.startActivity(i); } catch (RuntimeException e) { Log.e(T, "ECHEC lancement", e); } }
     private List<String> epingles() { return new ArrayList<>(Arrays.asList(choix.getString("epingles", "com.amaze.filemanager org.eu.droid_ng.jellyfish com.android.gallery3d com.android.deskclock com.android.settings").split(" "))); }
