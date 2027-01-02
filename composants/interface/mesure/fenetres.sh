@@ -58,6 +58,16 @@ double(f[0]); h=F(p)[0]; note(h==(0,0,L,H),'double-clic sur la barre : agrandit'
 tire((f[0][0]+150,f[0][1]+17),(f[0][0]+110,f[0][1]-13)); f=F(p); a=f[0]; tire((a[2]+2,a[3]+2),(a[2]-80,a[3]-60)); f=F(p); photo('24-taille'); note(f[0][:2]==a[:2] and f[0][2]<a[2]-40 and f[0][3]<a[3]-30,'fenetre redimensionnee par le coin',(a,f[0]))
 a=f[0]; clic(*boutons(a)[1]); time.sleep(3); f=F(p); photo('25-agrandie'); note(f[0]==(0,0,L,H),'bouton agrandir',f); clic(*boutons((0,0,L,H))[1]); time.sleep(3); f=F(p); note(f[0]==a,'bouton agrandir encore : sa taille revient',(a,f[0]))
 va(500,H-30); time.sleep(.5); clic(*boutons(f[0])[0]); time.sleep(3); photo('26-reduite'); note(not F(p)[1],'bouton reduire',F(p)); ouvre(p); f=F(p); note(f[0]==a and f[1],'rouverte a la meme place',f)
+# a la souris seulement : prise depuis le plein ecran, rangee contre les bords, huit cotes
+m=F(p)[0]; lm,hm=m[2]-m[0],m[3]-m[1]; combine('meta_l','up'); tire((300,17),(390,180)); f=F(p); photo('27-tiree-du-plein-ecran'); note(f[0][2]-f[0][0]==lm and f[0][3]-f[0][1]==hm and f[0][0]<=390<=f[0][2] and abs(f[0][1]-163)<=8,'tiree depuis le plein ecran : sa taille revient sous le pointeur',(m,f))
+for n,v,c in (('gauche',(0,0,L//2,H-60),(0,260)),('droite',(L//2,0,L,H-60),(L-1,260)),('haut',(0,0,L,H),(L//2,0))):
+    f=F(p); tire((f[0][0]+120,f[0][1]+17),c); mesure.sp.run(['cp','rapport/pendant.png',f'rapport/28-apercu-{n}.png']); f=F(p); photo('28-rangee-'+n); note(f[0]==v,'rangee contre le bord : '+n,f); tire((f[0][0]+150,f[0][1]+17),(L//2-60,110)); f=F(p); note(f[0][2]-f[0][0]==lm and f[0][3]-f[0][1]==hm,'puis reprise : sa taille revient ('+n+')',f)
+for n,i,j,ex,ey in (('gauche',0,None,-1,0),('droite',2,None,1,0),('haut',None,1,0,-1),('bas',None,3,0,1),('haut gauche',0,1,-1,-1),('haut droite',2,1,1,-1),('bas gauche',0,3,-1,1),('bas droite',2,3,1,1)):
+    f=F(p)[0]; x=f[i]+ex*4 if i is not None else (f[0]+f[2])//2; y=f[j]+ey*4 if j is not None else (f[1]+f[3])//2; va(x,y); time.sleep(.5); photo('29-fleche-'+n.replace(' ','-')); d=-26; tire((x,y),(x+ex*d,y+ey*d)); g=F(p)[0]; v=list(f)
+    if i is not None: v[i]+=ex*d
+    if j is not None: v[j]+=ey*d
+    note(all(abs(u-w)<=6 for u,w in zip(g,v)),'cote tire : '+n,(f,g))
+f=F(p)[0]; tire((f[2]+3,f[3]+3),(f[0]+5,f[1]+5)); g=F(p)[0]; note(g[2]-g[0]>=300 and g[3]-g[1]>=190,'taille minimale utile',g); f=g; tire((f[0]+120,f[1]+17),(30,H-20)); g=F(p)[0]; photo('29-coin-bas'); note(g[0]<0 and g[1]<=H-60-30,'sortie a moitie de l ecran, barre de titre toujours atteignable',g); tire((60,g[1]+17),(300,120))
 for k,n,v in (('left','moitie gauche',(0,0,L//2,H-60)),('right','moitie droite',(L//2,0,L,H-60)),('up','agrandir',(0,0,L,H))): combine('meta_l',k); f=F(p); photo('30-super-'+k); note(f[0]==v,'Super+fleche : '+n,f)
 combine('meta_l','down'); f=F(p); note(f[0]!=(0,0,L,H) and f[1],'Super+bas : rend sa taille',f); combine('meta_l','down'); note(not F(p)[1],'Super+bas encore : reduit',F(p))
 ouvre(p); ouvre('com.android.calculator2'); f=F('com.android.calculator2'); 
@@ -90,7 +100,7 @@ kill $P 2>/dev/null; true
 
 
 
-# construction 53320693293
+# construction 53320693293, depuis les programmes d origine
 
 # retour
 # texte

@@ -44,3 +44,4 @@ sh('locksettings set-pin 1234; input keyevent SLEEP'); time.sleep(3); sh('input 
 open('rapport/logcat.txt','w').write(sh('logcat -d')); open('rapport/textes.txt','w').write(sh("grep -rliaE 'bliss|android-x86' /system /vendor /product /system_ext 2>/dev/null | head -400",300))
 P
 kill $P; exit 0
+# depuis les programmes d'origine
